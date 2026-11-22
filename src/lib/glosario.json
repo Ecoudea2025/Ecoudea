@@ -494,6 +494,16 @@
       }
     ]
   },
+  "nivel-de-significancia": {
+    "label": "Nivel de significancia",
+    "refs": [
+      {
+        "course": "estadistica-ii",
+        "class": "estadistica-ii-clase-09",
+        "classTitle": "Clase 13"
+      }
+    ]
+  },
   "numerario": {
     "label": "Numerario",
     "refs": [
@@ -511,6 +521,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
         "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
+      }
+    ]
+  },
+  "potencia-estadistica": {
+    "label": "Potencia estadística",
+    "refs": [
+      {
+        "course": "estadistica-ii",
+        "class": "estadistica-ii-clase-09",
+        "classTitle": "Clase 13"
       }
     ]
   },

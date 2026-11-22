@@ -14,7 +14,11 @@ Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
 `$Var(X)=\sigma^2<\infty$`, entonces dependiendo de las condiciones, se
 tendrán los siguientes pruebas de hipótesis para la media `$\mu$`.
 
-![](/assets/images/Hipotesis3.jpg)
+| Condición sobre `$\sigma^2$` y `$n$` | Estadístico de prueba | Región Crítica (`$H_1: \mu \neq \mu_0$`) | Región Crítica (`$H_1: \mu > \mu_0$`) | Región Crítica (`$H_1: \mu < \mu_0$`) |
+| :--- | :---: | :---: | :---: | :---: |
+| `$\sigma^2$` conocida, normal o `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$` | `$|Z_c| > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
+| `$\sigma^2$` desconocida, `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}}$` | `$|Z_c| > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
+| `$\sigma^2$` desconocida, normal y `$n < 30$` | `$t_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}} \sim t_{n-1}$` | `$|t_c| > t_{\alpha/2,\,n-1}$` | `$t_c > t_{\alpha,\,n-1}$` | `$t_c < -t_{\alpha,\,n-1}$` |
 
 <button id="Show1" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -1019,3 +1023,41 @@ proporción de proyectos que poseen costos superiores a $1900$ millones
 de pesos no es mayor a $40\%$.
 </p>
 </main>
+
+## Implementación en R: Pruebas para la Media y la Proporción
+
+El siguiente script en R reproduce los cálculos de prueba de hipótesis para los costos de los `$n = 20$` proyectos de renovación de parques en Medellín, tanto para la media (`$\mu$`) mediante `t.test()` como para la proporción (`$p$`) de proyectos superiores a `$\$1{,}900$` millones:
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II: Pruebas para Media y Proporción en R
+# ==============================================================================
+
+costos <- c(
+  1780, 2933, 1220, 1278, 1170, 1032, 1245, 2070, 2040, 1289,
+  1531,  980, 1730, 1380, 2243, 1687, 1422, 1731, 1435, 2080
+)
+
+# ------------------------------------------------------------------------------
+# 1. Prueba t para una media (H0: mu <= 1500 vs H1: mu > 1500, alpha = 0.05)
+# ------------------------------------------------------------------------------
+shapiro.test(costos)  # Verificar supuesto de normalidad (n < 30)
+
+res_media <- t.test(costos, mu = 1500, alternative = "greater", conf.level = 0.95)
+print(res_media)
+
+# ------------------------------------------------------------------------------
+# 2. Prueba Z para una proporción (H0: p <= 0.40 vs H1: p > 0.40, alpha = 0.05)
+# ------------------------------------------------------------------------------
+n     <- length(costos)
+x     <- sum(costos > 1900)
+phat  <- x / n
+p0    <- 0.40
+alpha <- 0.05
+
+Zc      <- (phat - p0) / sqrt(p0 * (1 - p0) / n)
+p_valor <- pnorm(Zc, lower.tail = FALSE)
+
+cat(sprintf("Éxitos: %d/%d (p_hat = %.2f) | Zc = %.4f | P-valor = %.4f\n",
+            x, n, phat, Zc, p_valor))
+```
