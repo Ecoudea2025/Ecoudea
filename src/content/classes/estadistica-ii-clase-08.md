@@ -16,9 +16,9 @@ tendrán los siguientes pruebas de hipótesis para la media `$\mu$`.
 
 | Condición sobre `$\sigma^2$` y `$n$` | Estadístico de prueba | Región Crítica (`$H_1: \mu \neq \mu_0$`) | Región Crítica (`$H_1: \mu > \mu_0$`) | Región Crítica (`$H_1: \mu < \mu_0$`) |
 | :--- | :---: | :---: | :---: | :---: |
-| `$\sigma^2$` conocida, normal o `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$` | `$|Z_c| > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
-| `$\sigma^2$` desconocida, `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}}$` | `$|Z_c| > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
-| `$\sigma^2$` desconocida, normal y `$n < 30$` | `$t_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}} \sim t_{n-1}$` | `$|t_c| > t_{\alpha/2,\,n-1}$` | `$t_c > t_{\alpha,\,n-1}$` | `$t_c < -t_{\alpha,\,n-1}$` |
+| `$\sigma^2$` conocida, normal o `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
+| `$\sigma^2$` desconocida, `$n \geq 30$` | `$Z_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` | `$Z_c > Z_{\alpha}$` | `$Z_c < -Z_{\alpha}$` |
+| `$\sigma^2$` desconocida, normal y `$n < 30$` | `$t_c = \dfrac{\bar{X}-\mu_0}{S/\sqrt{n}} \sim t_{n-1}$` | `$\lvert t_c \rvert > t_{\alpha/2,\,n-1}$` | `$t_c > t_{\alpha,\,n-1}$` | `$t_c < -t_{\alpha,\,n-1}$` |
 
 <button id="Show1" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -366,10 +366,10 @@ siguientes pruebas de hipótesis para la diferencia de medias
 
 | Condición sobre varianzas y `$n$` | Estadístico de prueba | Región Crítica (`$H_1: \mu_1-\mu_2 \neq d_0$`) |
 | :--- | :---: | :---: |
-| `$\sigma_1^2, \sigma_2^2$` conocidas o `$n_1,n_2 \geq 30$` | `$Z_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}}$` | `$|Z_c| > Z_{\alpha/2}$` |
-| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{S_p^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \sim t_{n_1+n_2-2}$` | `$|t_c| > t_{\alpha/2,\, n_1+n_2-2}$` |
-| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \sim t_\nu$` | `$|t_c| > t_{\alpha/2,\, \nu}$` |
-| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`) | `$t_c = \dfrac{\bar{d} - d_0}{S_d / \sqrt{n_d}} \sim t_{n_d - 1}$` | `$|t_c| > t_{\alpha/2,\, n_d - 1}$` |
+| `$\sigma_1^2, \sigma_2^2$` conocidas o `$n_1,n_2 \geq 30$` | `$Z_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` |
+| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{S_p^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \sim t_{n_1+n_2-2}$` | `$\lvert t_c \rvert > t_{\alpha/2,\, n_1+n_2-2}$` |
+| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \sim t_\nu$` | `$\lvert t_c \rvert > t_{\alpha/2,\, \nu}$` |
+| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`) | `$t_c = \dfrac{\bar{d} - d_0}{S_d / \sqrt{n_d}} \sim t_{n_d - 1}$` | `$\lvert t_c \rvert > t_{\alpha/2,\, n_d - 1}$` |
 
 <button id="Show4" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -852,7 +852,7 @@ será de la forma
 
 | Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
 | :--- | :---: | :---: |
-| `$H_1: p \neq p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$|Z_c| > Z_{\alpha/2}$` |
+| `$H_1: p \neq p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` |
 | `$H_1: p > p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$Z_c > Z_{\alpha}$` |
 | `$H_1: p < p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$Z_c < -Z_{\alpha}$` |
 

@@ -20,7 +20,7 @@ para la diferencia de las proporciones `$p_1-p_2$` será de la forma
 
 | Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba (`$\hat{p}^* = \frac{x_1+x_2}{n_1+n_2}$`) | Región Crítica (`$RC$`) |
 | :--- | :---: | :---: |
-| `$H_1: p_1 - p_2 \neq d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$|Z_c| > Z_{\alpha/2}$` |
+| `$H_1: p_1 - p_2 \neq d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` |
 | `$H_1: p_1 - p_2 > d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c > Z_{\alpha}$` |
 | `$H_1: p_1 - p_2 < d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c < -Z_{\alpha}$` |
 
