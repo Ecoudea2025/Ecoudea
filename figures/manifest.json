@@ -447,6 +447,34 @@
       "title": "Deposito reembolsable para residuos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-14"
+    },
+    {
+      "id": "estadistica/hipotesis-curvas",
+      "script": "figures/estadistica_hipotesis_curvas.py",
+      "title": "Distribuciones H0 y H1 con alfa, beta y potencia",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "estadistica/error-tradeoff",
+      "script": "figures/estadistica_error_tradeoff.py",
+      "title": "Compensacion entre error tipo I y tipo II",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "estadistica/potencia-n",
+      "script": "figures/estadistica_potencia_n.py",
+      "title": "Curvas de potencia segun tamano muestral n",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-22"
+    },
+    {
+      "id": "estadistica/pvalor-interpretacion",
+      "script": "figures/estadistica_pvalor_interpretacion.py",
+      "title": "Comparacion entre Region Critica y P-valor",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-22"
     }
   ]
 }
