@@ -6,8 +6,11 @@ Uso: python figures/estadistica_hipotesis_curvas.py [--theme light|dark|both]
 import sys
 sys.path.insert(0, "figures")
 import numpy as np
-from scipy.stats import norm
 from style import setup_eco, save, PALETTE, OUTDIR_MD, label, shade, flow
+
+
+def norm_pdf(x, mu=0.0, sigma=1.0):
+    return (1.0 / (sigma * np.sqrt(2.0 * np.pi))) * np.exp(-0.5 * ((x - mu) / sigma) ** 2)
 
 
 def draw(theme):
@@ -19,8 +22,8 @@ def draw(theme):
     kc = 1.645  # z_0.05 unilateral derecho
 
     x = np.linspace(-3.8, 7.0, 500)
-    y0 = norm.pdf(x, mu0, sigma)
-    y1 = norm.pdf(x, mu1, sigma)
+    y0 = norm_pdf(x, mu0, sigma)
+    y1 = norm_pdf(x, mu1, sigma)
 
     c_h0 = PALETTE["macro"]
     c_h1 = PALETTE["estadistica"]

@@ -4,10 +4,16 @@ Genera: public/assets/figures/estadistica/potencia-n-{light,dark}.svg
 Uso: python figures/estadistica_potencia_n.py [--theme light|dark|both]
 """
 import sys
+import math
 sys.path.insert(0, "figures")
 import numpy as np
-from scipy.stats import norm
 from style import setup_eco, save, PALETTE, THEMES, OUTDIR_MD, label, flow
+
+
+def norm_cdf(x):
+    if np.isscalar(x):
+        return 0.5 * (1.0 + math.erf(x / math.sqrt(2.0)))
+    return 0.5 * (1.0 + np.vectorize(math.erf)(np.asarray(x) / math.sqrt(2.0)))
 
 
 def draw(theme):
@@ -15,7 +21,7 @@ def draw(theme):
     t = THEMES[theme]
 
     delta = np.linspace(0, 1.0, 300)
-    z_alpha = norm.ppf(0.95)
+    z_alpha = 1.6448536269514722  # norm.ppf(0.95)
 
     curves = [
         (20, PALETTE["micro"]),
@@ -24,7 +30,7 @@ def draw(theme):
         (500, PALETTE["estadistica"]),
     ]
     for n, col in curves:
-        pwr = 1 - norm.cdf(z_alpha - delta * np.sqrt(n))
+        pwr = 1.0 - norm_cdf(z_alpha - delta * np.sqrt(n))
         ax.plot(delta, pwr, color=col, lw=2.3, zorder=2)
 
     ax.axhline(0.05, color=PALETTE["matematicas"], ls=":", lw=1.4, zorder=1)

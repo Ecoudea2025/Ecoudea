@@ -6,15 +6,18 @@ Uso: python figures/estadistica_pvalor_interpretacion.py [--theme light|dark|bot
 import sys
 sys.path.insert(0, "figures")
 import numpy as np
-from scipy.stats import norm
-from style import setup_eco, save, PALETTE, THEMES, OUTDIR_MD, label, shade, flow
+from style import setup_eco, save, PALETTE, OUTDIR_MD, label, shade, flow
+
+
+def norm_pdf(x, mu=0.0, sigma=1.0):
+    return (1.0 / (sigma * np.sqrt(2.0 * np.pi))) * np.exp(-0.5 * ((x - mu) / sigma) ** 2)
 
 
 def draw(theme):
     fig, ax = setup_eco(theme, figsize=(7.6, 4.3))
 
     x = np.linspace(-3.6, 4.0, 400)
-    y = norm.pdf(x, 0, 1)
+    y = norm_pdf(x, 0, 1)
 
     z_crit = 1.645   # alfa = 0.05
     z_obs = 2.15     # estadistico observado Z_c
