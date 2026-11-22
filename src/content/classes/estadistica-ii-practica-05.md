@@ -884,3 +884,63 @@ math: true
 <!--   <li> ¿Está de acuerdo con la afirmación de normalidad realizada por el propietario? -->
 <!--   </li> -->
 <!-- </ol> -->
+
+
+## Taller Computacional en R con Datos Reales
+
+Para complementar los ejercicios teóricos anteriores, descarga el conjunto de datos sobre salud mental y uso de redes sociales y ejecuta el siguiente script en R para calcular intervalos de diferencia de proporciones y pruebas de hipótesis sobre la varianza:
+
+- [Descargar dataset real (`mental_health_social_media_dataset.csv`)](/assets/data/estadistica/mental_health_social_media_dataset.csv)
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Práctica 03): Inferencia con Datos Reales
+# ==============================================================================
+
+BD <- read.csv("mental_health_social_media_dataset.csv")
+
+# ------------------------------------------------------------------------------
+# Ejercicio A: IC 93% para diferencia de proporciones (uso > 80 min/día)
+#              comparando estado "Stressed" vs "At_Risk"
+# ------------------------------------------------------------------------------
+table(BD$mental_state)
+
+BDS <- subset(BD, mental_state == "Stressed")
+BDA <- subset(BD, mental_state == "At_Risk")
+
+x_S <- sum(BDS$social_media_time_min > 80)
+x_A <- sum(BDA$social_media_time_min > 80)
+n_S <- nrow(BDS)
+n_A <- nrow(BDA)
+
+phat_S <- x_S / n_S
+phat_A <- x_A / n_A
+
+alpha  <- 0.07
+Z_crit <- qnorm(alpha / 2, lower.tail = FALSE)
+dif    <- phat_S - phat_A
+error  <- Z_crit * sqrt((phat_S * (1 - phat_S) / n_S) +
+                        (phat_A * (1 - phat_A) / n_A))
+
+cat(sprintf("IC 93%% (p_Stressed - p_AtRisk): [%.4f, %.4f]\n",
+            dif - error, dif + error))
+
+# ------------------------------------------------------------------------------
+# Ejercicio B: Prueba Chi-cuadrado para la varianza de horas de sueño
+#              en hombres usuarios de Instagram (H0: sigma^2 >= 0.5^2, alpha=0.03)
+# ------------------------------------------------------------------------------
+BD_HI <- subset(BD, gender == "Male" & platform == "Instagram")
+
+S2      <- var(BD_HI$sleep_hours)
+n       <- nrow(BD_HI)
+sigma20 <- 0.5^2
+alpha_v <- 0.03
+
+chi2_crit <- qchisq(1 - alpha_v, df = n - 1, lower.tail = FALSE)
+chi2_c    <- (n - 1) * S2 / sigma20
+p_val_v   <- pchisq(chi2_c, df = n - 1, lower.tail = TRUE)
+
+cat(sprintf("Chi2_c = %.4f | Chi2_crit = %.4f | P-valor = %.4f\n",
+            chi2_c, chi2_crit, p_val_v))
+ifelse(chi2_c < chi2_crit, "Rechaza H0", "No Rechaza H0")
+```

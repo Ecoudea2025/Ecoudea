@@ -18,7 +18,11 @@ que `$n_1, n_2\geq30$`, y si las proporciones desconocidas `$p_1$` y
 y `$n_i(1-p_i)>5$`, para `$i=1,2$`, entonces un una prueba de hipótesis
 para la diferencia de las proporciones `$p_1-p_2$` será de la forma
 
-![](/assets/images/Hipotesis6.jpg)
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba (`$\hat{p}^* = \frac{x_1+x_2}{n_1+n_2}$`) | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: p_1 - p_2 \neq d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$|Z_c| > Z_{\alpha/2}$` |
+| `$H_1: p_1 - p_2 > d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c > Z_{\alpha}$` |
+| `$H_1: p_1 - p_2 < d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c < -Z_{\alpha}$` |
 
 <button id="Show10" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -157,7 +161,11 @@ varianza desconocidas `$Var(X)=\sigma_1^2<\infty$`, entonces un
 contraste de hipótesis para la varianza real `$\sigma^2$`, a un nivel de
 significancia `$\alpha$` será de la forma
 
-![](/assets/images/Hipotesis7.jpg)
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: \sigma^2 \neq \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha/2,\, n-1}$` o `$\chi^2_c > \chi^2_{\alpha/2,\, n-1}$` |
+| `$H_1: \sigma^2 > \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c > \chi^2_{\alpha,\, n-1}$` |
+| `$H_1: \sigma^2 < \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha,\, n-1}$` |
 
 <button id="Show11" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -315,7 +323,11 @@ respectivamente, entonces un contraste de hipótesis para el cociente de
 varianzas `$\sigma^2_1/\sigma^2_2$`, a un nivel de significancia
 `$\alpha$` será de la forma
 
-![](/assets/images/Hipotesis8.jpg)
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: \sigma_1^2 / \sigma_2^2 \neq 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha/2,\, n_1-1,\, n_2-1}$` o `$F_c > F_{\alpha/2,\, n_1-1,\, n_2-1}$` |
+| `$H_1: \sigma_1^2 / \sigma_2^2 > 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c > F_{\alpha,\, n_1-1,\, n_2-1}$` |
+| `$H_1: \sigma_1^2 / \sigma_2^2 < 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha,\, n_1-1,\, n_2-1}$` |
 
 <button id="Show12" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -515,3 +527,35 @@ sin encapsulado no es menor a la variabilidad de los cables con
 encapsulado.
 </p>
 </main>
+
+
+## Implementación en R: Diferencia de Proporciones y Pruebas de Varianza
+
+El siguiente script implementa la prueba de hipótesis para una varianza poblacional (`$\chi^2$`, caso `Clase13WV.R`) y el contraste de diferencia de proporciones (`$p_1 - p_2$`):
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 15): Prueba para Varianza y Dos Proporciones
+# ==============================================================================
+
+# 1. Prueba de hipótesis para una varianza (H0: sigma^2 <= 400^2 vs H1: > 400^2)
+set.seed(63345)
+precio <- round(rnorm(n = 52, mean = 4500, sd = 200), 2)
+
+S2       <- var(precio)
+n        <- length(precio)
+alpha    <- 0.08
+sigma2_0 <- 400^2
+
+chi2_crit <- qchisq(alpha, df = n - 1, lower.tail = FALSE)
+chi2_c    <- (n - 1) * S2 / sigma2_0
+p_valor   <- pchisq(chi2_c, df = n - 1, lower.tail = FALSE)
+
+cat(sprintf("Chi2_c = %.4f | Chi2_crit = %.4f | P-valor = %.6f\n",
+            chi2_c, chi2_crit, p_valor))
+ifelse(p_valor < alpha, "Rechaza H0", "No Rechaza H0")
+
+# 2. Prueba para diferencia de proporciones (computadores nuevos vs actuales)
+prop.test(x = c(220, 120), n = c(700, 500),
+          alternative = "less", conf.level = 0.98, correct = FALSE)
+```

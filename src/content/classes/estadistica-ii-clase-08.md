@@ -364,7 +364,12 @@ respectivamente, entonces dependiendo de las condiciones, se tendrán los
 siguientes pruebas de hipótesis para la diferencia de medias
 `$\mu_1 - \mu_2$`.
 
-![](/assets/images/Hipotesis4.jpg)
+| Condición sobre varianzas y `$n$` | Estadístico de prueba | Región Crítica (`$H_1: \mu_1-\mu_2 \neq d_0$`) |
+| :--- | :---: | :---: |
+| `$\sigma_1^2, \sigma_2^2$` conocidas o `$n_1,n_2 \geq 30$` | `$Z_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}}$` | `$|Z_c| > Z_{\alpha/2}$` |
+| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{S_p^2\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \sim t_{n_1+n_2-2}$` | `$|t_c| > t_{\alpha/2,\, n_1+n_2-2}$` |
+| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n<30$` | `$t_c = \dfrac{(\bar{X}_1 - \bar{X}_2) - d_0}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \sim t_\nu$` | `$|t_c| > t_{\alpha/2,\, \nu}$` |
+| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`) | `$t_c = \dfrac{\bar{d} - d_0}{S_d / \sqrt{n_d}} \sim t_{n_d - 1}$` | `$|t_c| > t_{\alpha/2,\, n_d - 1}$` |
 
 <button id="Show4" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -845,7 +850,11 @@ encuentre cercana a `$0$` o `$1$`, tal que `$np>5$` y `$n(1-p)>5$`,
 entonces un una prueba de hipótesis para la proporción verdadera `$p$`
 será de la forma
 
-![](/assets/images/Hipotesis5.jpg)
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: p \neq p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$|Z_c| > Z_{\alpha/2}$` |
+| `$H_1: p > p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$Z_c > Z_{\alpha}$` |
+| `$H_1: p < p_0$` | `$Z_c = \dfrac{\hat{p} - p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$` | `$Z_c < -Z_{\alpha}$` |
 
 <button id="Show9" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -1026,7 +1035,7 @@ de pesos no es mayor a $40\%$.
 
 ## Implementación en R: Pruebas para la Media y la Proporción
 
-El siguiente script en R reproduce los cálculos de prueba de hipótesis para los costos de los `$n = 20$` proyectos de renovación de parques en Medellín, tanto para la media (`$\mu$`) mediante `t.test()` como para la proporción (`$p$`) de proyectos superiores a `$\$1{,}900$` millones:
+El siguiente script en R reproduce los cálculos de prueba de hipótesis para los costos de los `$n = 20$` proyectos de renovación de parques en Medellín, tanto para la media (`$\mu$`) mediante `t.test()` como para la proporción (`$p$`) de proyectos superiores a **1,900 millones** de pesos:
 
 ```r
 # ==============================================================================

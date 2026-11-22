@@ -14,7 +14,13 @@ Sea `$X_1,X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
 grande tal que `$n\geq30$`, y la proporción desconocida `$p$` no se
 encuentre cercana a `$0$` o `$1$`, tal que `$np>5$` y `$n(1-p)>5$`,
 entonces un intervalo de confianza para la proporción `$p$` es de la
-forma ![](/assets/images/Intervalos3.jpg)
+forma:
+
+$$
+\begin{align*}
+\hat{p} - Z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}} < p < \hat{p} + Z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}
+\end{align*}
+$$
 
 <button id="Show6" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -127,7 +133,11 @@ grandes tal que `$n_1, n_2 \geq30$`, y las proporciones desconocidas
 entonces un intervalo de confianza para la diferencia de proporciones
 `$p_1-p_2$` es de la forma
 
-![](/assets/images/Intervalos4.jpg)
+$$
+\begin{align*}
+(\hat{p}_1 - \hat{p}_2) \pm Z_{\alpha/2}\sqrt{\frac{\hat{p}_1(1-\hat{p}_1)}{n_1} + \frac{\hat{p}_2(1-\hat{p}_2)}{n_2}}
+\end{align*}
+$$
 
 <button id="Show7" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -267,7 +277,11 @@ tamaño `$n$` con media `$\mathbb{E}(X)=\mu$` y varianza desconocida
 confianza del `$100(1-\alpha)\%$` para una varianza `$\sigma^2$` estará
 dado por
 
-![](/assets/images/Intervalos5.jpg)
+$$
+\begin{align*}
+\frac{(n-1)S^2}{\chi^2_{\alpha/2,\, n-1}} < \sigma^2 < \frac{(n-1)S^2}{\chi^2_{1-\alpha/2,\, n-1}}
+\end{align*}
+$$
 
 <button id="Show8" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -410,3 +424,42 @@ construcción de cualquier parque estará entre $365.1472$ y
 $701.2892$ millones de pesos.
 </p>
 </main>
+
+
+## Implementación en R: Proporciones y Varianza (`$\chi^2$`)
+
+El siguiente bloque muestra cómo construir intervalos de confianza en R para una proporción (`$p$`), una diferencia de proporciones (`$p_1 - p_2$`) y una varianza poblacional (`$\sigma^2$`):
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 11): IC para Proporciones y Varianza en R
+# ==============================================================================
+
+# 1. Intervalo para una proporción (x = 42 éxitos en n = 120 ensayos, IC 95%)
+x <- 42; n <- 120; alpha <- 0.05
+phat <- x / n
+Z_crit <- qnorm(alpha / 2, lower.tail = FALSE)
+error_p <- Z_crit * sqrt(phat * (1 - phat) / n)
+c(Linf = phat - error_p, Lsup = phat + error_p)
+
+# Equivalente con prop.test() (sin corrección de continuidad de Yates)
+prop.test(x = 42, n = 120, conf.level = 0.95, correct = FALSE)$conf.int
+
+# 2. Intervalo para diferencia de proporciones (p1 - p2)
+prop.test(x = c(42, 30), n = c(120, 110), conf.level = 0.95, correct = FALSE)$conf.int
+
+# 3. Intervalo del 95% para una varianza poblacional (distribución Chi-cuadrado)
+set.seed(123)
+muestra <- rnorm(20, mean = 50, sd = 4.5)
+n_v  <- length(muestra)
+S2   <- var(muestra)
+
+chi_sup <- qchisq(alpha / 2,     df = n_v - 1, lower.tail = FALSE)
+chi_inf <- qchisq(1 - alpha / 2, df = n_v - 1, lower.tail = FALSE)
+
+ic_var <- c(
+  Linf = (n_v - 1) * S2 / chi_sup,
+  Lsup = (n_v - 1) * S2 / chi_inf
+)
+print(round(ic_var, 4))
+```

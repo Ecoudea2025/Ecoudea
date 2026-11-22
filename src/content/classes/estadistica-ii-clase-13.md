@@ -71,7 +71,11 @@ Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
 `$Var(X)=\sigma^2<\infty$`, entonces dependiendo de las condiciones, se
 tendrán los siguientes intervalos de confianza para la media `$\mu$`.
 
-![](/assets/images/Intervalos1.jpg)
+| Condición sobre `$\sigma^2$` y `$n$` | Fórmula del Intervalo de Confianza (`$100(1-\alpha)\%$` para `$\mu$`) |
+| :--- | :---: |
+| `$\sigma^2$` conocida, población normal o `$n \geq 30$` | `$\bar{X} \pm Z_{\alpha/2} \dfrac{\sigma}{\sqrt{n}}$` |
+| `$\sigma^2$` desconocida, `$n \geq 30$` (TLC) | `$\bar{X} \pm Z_{\alpha/2} \dfrac{S}{\sqrt{n}}$` |
+| `$\sigma^2$` desconocida, población normal y `$n < 30$` | `$\bar{X} \pm t_{\alpha/2,\, n-1} \dfrac{S}{\sqrt{n}}$` |
 
 <button id="Show1" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -284,3 +288,39 @@ afirmar que la cantidad mínima promedio de nicotina que poseen los
 cigarrillos Malboro es de $1.000204$ miligramos de nicotina.
 </p>
 </main>
+
+
+## Implementación en R: Intervalo de Confianza para la Media
+
+El siguiente script en R reproduce el flujo de trabajo completo para construir intervalos de confianza de una media (`$\mu$`) y verificar el supuesto de normalidad, incluyendo el cálculo paso a paso y la función nativa `t.test()`:
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 09): IC para la Media en R
+# ==============================================================================
+
+set.seed(6642)
+ataques <- rpois(n = 49, lambda = 26)
+
+# 1. Prueba de normalidad (Shapiro-Wilk)
+shapiro.test(ataques)
+
+# 2. Estadísticos muestrales (n = 49 >= 30 -> aproximación Normal Z)
+Xbar  <- mean(ataques)
+S     <- sd(ataques)
+n     <- length(ataques)
+alpha <- 0.05
+Z_crit <- qnorm(p = alpha / 2, lower.tail = FALSE)
+
+error <- Z_crit * S / sqrt(n)
+ic_z  <- c(Linf = Xbar - error, Lsup = Xbar + error)
+print(round(ic_z, 4))
+
+# 3. Comparación directa con t.test() (distribución t de Student)
+t.test(ataques, conf.level = 0.95)$conf.int
+
+# 4. Cálculo del tamaño de muestra necesario para un margen de error dado (E = 0.5)
+E_deseado <- 0.5
+n_req <- ceiling((Z_crit * S / E_deseado)^2)
+cat("Tamaño de muestra requerido para error <= 0.5:", n_req, "\n")
+```

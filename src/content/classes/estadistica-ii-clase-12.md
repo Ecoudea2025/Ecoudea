@@ -18,7 +18,13 @@ respectivamente, entonces dependiendo de las condiciones, se tendrán los
 siguientes intervalos de confianza para la diferencia de medias
 `$\mu_1 - \mu_2$`.
 
-![](/assets/images/Intervalos2.jpg)
+| Condición sobre varianzas y tamaños muestrales | Intervalo de Confianza `$100(1-\alpha)\%$` para `$\mu_1 - \mu_2$` |
+| :--- | :---: |
+| `$\sigma_1^2, \sigma_2^2$` conocidas, normales o `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$` |
+| `$\sigma_1^2, \sigma_2^2$` desconocidas, `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
+| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, n_1+n_2-2}\sqrt{S_p^2\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$` |
+| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, \nu}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
+| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`, `$n_d$` pares) | `$\bar{d} \pm t_{\alpha/2,\, n_d - 1} \dfrac{S_d}{\sqrt{n_d}}$` |
 
 <button id="Show1" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -493,3 +499,38 @@ afirmar que existen diferencias significativas entre la tensión promedio
 de corte de dos tipos de madera.
 </p>
 </main>
+
+
+## Implementación en R: Diferencia de Medias y Datos Pareados
+
+En R, los intervalos de confianza para `$\mu_1 - \mu_2$` se calculan directamente con `t.test()`, controlando si las varianzas son iguales (`var.equal = TRUE`) o distintas (Welch, por defecto), o bien si las muestras son pareadas (`paired = TRUE`):
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 10): Diferencia de Medias en R
+# ==============================================================================
+
+# Caso A: Muestras independientes (rendimiento antes vs después)
+set.seed(2025)
+grupo_A <- rnorm(25, mean = 78.4, sd = 6.2)
+grupo_B <- rnorm(28, mean = 82.9, sd = 6.5)
+
+# 1. Prueba previa de igualdad de varianzas (F de Fisher)
+var.test(grupo_A, grupo_B)
+
+# 2. IC del 95% asumiendo varianzas iguales (varianza combinada Sp^2)
+t.test(grupo_A, grupo_B, var.equal = TRUE, conf.level = 0.95)$conf.int
+
+# 3. IC del 95% con varianzas desiguales (aproximación de Welch-Satterthwaite)
+t.test(grupo_A, grupo_B, var.equal = FALSE, conf.level = 0.95)$conf.int
+
+# Caso B: Muestras pareadas (ej. Esperanza de vida Hombres vs Mujeres por país)
+hombres <- c(72.1, 75.4, 68.9, 79.2, 74.0, 71.5, 76.8, 73.3)
+mujeres <- c(77.8, 80.5, 73.2, 83.9, 79.1, 76.4, 81.2, 78.0)
+
+dif <- hombres - mujeres
+shapiro.test(dif)  # Verificar normalidad de las diferencias
+
+# IC del 96% para la diferencia media pareada (alpha = 0.04)
+t.test(hombres, mujeres, paired = TRUE, conf.level = 0.96)$conf.int
+```

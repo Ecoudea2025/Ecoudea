@@ -17,7 +17,11 @@ de tamaños `$n_1$`, y `$n_2$` con medias `$\mathbb{E}(X_{1})=\mu_1$` y
 respectivamente, entonces un intervalo de confianza del
 `$100(1-\alpha)\%$` para `$\sigma^2_1/\sigma^2_2$` estará dada por
 
-![](/assets/images/Intervalos6.jpg)
+$$
+\begin{align*}
+\frac{S_1^2}{S_2^2} \cdot \frac{1}{F_{\alpha/2,\, n_1-1,\, n_2-1}} < \frac{\sigma_1^2}{\sigma_2^2} < \frac{S_1^2}{S_2^2} \cdot F_{\alpha/2,\, n_2-1,\, n_1-1}
+\end{align*}
+$$
 
 <button id="Show9" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -203,3 +207,31 @@ encapsulados o sin encapsular son diferentes, y por tanto, debe asumirse
 que NO son iguales.
 </p>
 </main>
+
+
+## Implementación en R: Razón de Varianzas (`$F$` de Fisher)
+
+En R, la función `var.test()` calcula tanto el estadístico `$F = S_1^2 / S_2^2$` como el intervalo de confianza exacto para el cociente de varianzas `$\sigma_1^2 / \sigma_2^2$`:
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 12): IC para Razón de Varianzas en R
+# ==============================================================================
+
+sin_encapsulado <- c(19.8, 12.7, 13.2, 16.9, 10.6, 18.8, 11.1, 14.3, 17.0, 12.5)
+con_encapsulado <- c(24.9, 22.8, 23.6, 22.1, 20.4, 21.6, 21.8, 22.5)
+
+# 1. Cálculo con la función nativa var.test() (IC del 95%)
+res_f <- var.test(sin_encapsulado, con_encapsulado, conf.level = 0.95)
+print(res_f$conf.int)
+
+# 2. Verificación analítica manual
+S2_1 <- var(sin_encapsulado); n1 <- length(sin_encapsulado)
+S2_2 <- var(con_encapsulado); n2 <- length(con_encapsulado)
+razon <- S2_1 / S2_2
+
+F_1 <- qf(0.025, df1 = n1 - 1, df2 = n2 - 1, lower.tail = FALSE)
+F_2 <- qf(0.025, df1 = n2 - 1, df2 = n1 - 1, lower.tail = FALSE)
+
+c(Linf = razon / F_1, Lsup = razon * F_2)
+```

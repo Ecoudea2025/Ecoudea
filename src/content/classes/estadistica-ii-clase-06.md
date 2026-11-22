@@ -1541,3 +1541,58 @@ región crítica, y el P-valor es menor al nivel de significancia
 $\alpha = 0.05$.
 </p>
 </main>
+
+
+## Implementación en R: Tablas de Contingencia y Prueba `$\chi^2$`
+
+El siguiente script en R simula una encuesta sobre medio de transporte y estado emocional (caso `Clase15WV.R`), construye la tabla de frecuencias observadas `$O_{ij}$`, calcula los totales marginales, obtiene las frecuencias esperadas `$E_{ij}$` y ejecuta la prueba de independencia con `chisq.test()`:
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 16): Tablas de Contingencia y Prueba Chi2
+# ==============================================================================
+
+set.seed(6754)
+tipo <- sample(c("Moto", "Carro", "Bus", "Bicicleta", "Metro"),
+               size = 892, replace = TRUE, prob = c(8, 3, 4, 2, 5))
+
+emocion <- ifelse(tipo == "Moto",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Moto"), replace = TRUE,
+                         prob = c(0.15, 0.15, 0.40, 0.30)),
+           ifelse(tipo == "Carro",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Carro"), replace = TRUE,
+                         prob = c(0.10, 0.30, 0.30, 0.30)),
+           ifelse(tipo == "Bus",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Bus"), replace = TRUE,
+                         prob = c(0.10, 0.10, 0.20, 0.60)),
+           ifelse(tipo == "Bicicleta",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Bicicleta"), replace = TRUE,
+                         prob = c(0.35, 0.25, 0.20, 0.20)),
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Metro"), replace = TRUE,
+                         prob = c(0.30, 0.35, 0.10, 0.25))))))
+
+BD <- data.frame(tipo, emocion)
+
+# 1. Tabla de frecuencias observadas Oij y sumas marginales
+Oij <- table(BD$emocion, BD$tipo)
+addmargins(Oij)
+
+# 2. Cálculo manual de frecuencias esperadas Eij = (Ri * Cj) / n
+Ri <- rowSums(Oij)
+Cj <- colSums(Oij)
+n  <- sum(Oij)
+Eij <- outer(Ri, Cj) / n
+
+# 3. Estadístico Chi-cuadrado y verificación con chisq.test()
+chi2_c <- sum((Oij - Eij)^2 / Eij)
+gl     <- (nrow(Oij) - 1) * (ncol(Oij) - 1)
+p_val  <- pchisq(chi2_c, df = gl, lower.tail = FALSE)
+
+cat(sprintf("Chi2_c = %.4f (gl = %d) | P-valor = %.6e\n", chi2_c, gl, p_val))
+chisq.test(Oij)
+```
