@@ -532,15 +532,14 @@
 .prose-class code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: color-mix(in srgb, #1a7f4d 9%, transparent);
-  border: 1px solid color-mix(in srgb, #1a7f4d 16%, transparent);
-  padding: 0.05rem 0.3rem;
+  background: var(--color-accent-soft);
+  border: 1px solid oklch(from var(--color-accent) l c h / 0.25);
+  padding: 0.08rem 0.35rem;
   border-radius: 6px;
   color: inherit;
-  text-decoration: underline 2px solid #1a7f4d;
-  text-underline-offset: 3px;
-  text-decoration-skip-ink: auto;
-  white-space: nowrap;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 /* LaTeX nunca es código: si KaTeX quedó dentro de <code>, sin píldora */
 .prose-class code:has(.katex),
@@ -557,22 +556,33 @@
 .prose-class pre {
   background: #0f172a;
   border: 1px solid var(--color-border-subtle);
-  border-radius: 0.5rem;
-  padding: 1rem;
+  border-radius: 0.75rem;
+  padding: 1rem 1.15rem;
   overflow-x: auto;
-  margin: 1.25rem 0;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
+  margin: 1.5rem 0;
+  font-size: 0.88rem;
+  line-height: 1.65;
 }
 /* Bloque de código siempre oscuro (Shiki one-dark-pro) en ambos temas */
 .prose-class pre code {
   background: none;
+  border: 0;
   padding: 0;
   color: #e2e8f0;
+  overflow-wrap: normal;
+  word-break: normal;
 }
 .prose-class table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
   font-size: 0.9rem;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .prose-class th, .prose-class td {
   border: 1px solid var(--color-border-subtle);
