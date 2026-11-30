@@ -210,9 +210,10 @@ math: true
     Minimizando la función de costos de ajuste $C(I_t) = \epsilon(K_{t+1} - K^*)^2 + (1 - \epsilon)(K_{t+1} - K_t)^2$,
     deduzca la ecuación de inversión neta:
 
-$$
-I_t = \epsilon \left[ \left( \frac{P_t \alpha A_t}{P_K (r + \delta)} \right)^{\frac{1}{1 - \alpha}} N_t - K_t \right]
-$$
+    $$
+    I_t = \epsilon \left[ \left( \frac{P_t \alpha A_t}{P_K (r + \delta)} \right)^{\frac{1}{1 - \alpha}} N_t - K_t \right]
+    $$
+
     Explique el significado económico de $\epsilon \in (0, 1)$, por qué es
     costoso operar fuera de $K^*$, y calcule e interprete el signo de
     $\frac{\partial I_t}{\partial r}$, $\frac{\partial I_t}{\partial A_t}$ y $\frac{\partial I_t}{\partial K_t}$.
@@ -224,9 +225,9 @@ $$
     `$K_{t+1} = (1 - \delta)K_t + I_t$` y a una función de costos de
     ajuste del capital de la forma:
 
-$$
-\begin{align*}C(I_t) = \bar{C} + \psi (K_{t+1} - K_t)^2, \quad \psi > 0\end{align*}
-$$
+    $$
+    \begin{align*}C(I_t) = \bar{C} + \psi (K_{t+1} - K_t)^2, \quad \psi > 0\end{align*}
+    $$
 
     *(o en su formulación general convexa `$C(I_t)$`)*:
     <ol type="a">
@@ -239,9 +240,9 @@ $$
     Defina la $q$ marginal de Tobin ($q_t \equiv 1 + C'(I_t)$) y explique
     las siguientes dos expresiones fundamentales:
 
-$$
-q_t = \frac{f'(K_{t+1}) - \delta + q_{t+1}}{1 + r} \qquad \text{y} \qquad r = \frac{f'(K_{t+1}) - \delta}{q_t} + \frac{\Delta q_{t+1}}{q_t}
-$$
+    $$
+    q_t = \frac{f'(K_{t+1}) - \delta + q_{t+1}}{1 + r} \qquad \text{y} \qquad r = \frac{f'(K_{t+1}) - \delta}{q_t} + \frac{\Delta q_{t+1}}{q_t}
+    $$
     </li>
     <li>
     Itere hacia adelante la ecuación de $q_t$, enuncie la condición de
@@ -261,9 +262,10 @@ $$
     itere hacia adelante para deducir la Restricción Presupuestaria
     Intertemporal del Gobierno:
 
-$$
-(1 + r)B_t = \sum_{s=0}^\infty \frac{T_{t+s} - G_{t+s}}{(1 + r)^s}
-$$
+    $$
+    (1 + r)B_t = \sum_{s=0}^\infty \frac{T_{t+s} - G_{t+s}}{(1 + r)^s}
+    $$
+
     Explique su significado económico y argumente analíticamente por qué
     es indispensable la condición de no-juego Ponzi.
     </li>
@@ -273,9 +275,9 @@ $$
     como proporción del PIB real ($b_t = B_t / Y_t$) cuando la economía
     crece a la tasa $\gamma_y$:
     
-$$
-b_{t+1} = \frac{g_t - t_t}{1 + \gamma_y} + \left( \frac{1 + r}{1 + \gamma_y} \right) b_t \iff b_{t+1} - b_t = \frac{g_t - t_t}{1 + \gamma_y} + \left( \frac{r - \gamma_y}{1 + \gamma_y} \right) b_t
-$$
+    $$
+    b_{t+1} = \frac{g_t - t_t}{1 + \gamma_y} + \left( \frac{1 + r}{1 + \gamma_y} \right) b_t \iff b_{t+1} - b_t = \frac{g_t - t_t}{1 + \gamma_y} + \left( \frac{r - \gamma_y}{1 + \gamma_y} \right) b_t
+    $$
     </li>
     <li>
     Definiendo $\varphi \equiv \frac{g_t - t_t}{1 + \gamma_y}$ y $\rho \equiv \frac{1 + r}{1 + \gamma_y}$,
