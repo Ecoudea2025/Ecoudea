@@ -61,7 +61,7 @@ const learningJsonLd = classEntry ? JSON.stringify({
 }) : '';
 ---
 
-<BaseLayout title={pageTitle} description={classEntry?.data.description} showTools={!!classEntry} enhance={!!classEntry} jsonLd={classEntry ? learningJsonLd : undefined} noindex={archivedCourse ? true : undefined}>
+<BaseLayout title={pageTitle} description={classEntry?.data.description} showTools={!!classEntry} enhance={!!classEntry} interactive={!!classEntry?.data.interactive} jsonLd={classEntry ? learningJsonLd : undefined} noindex={archivedCourse ? true : undefined}>
   <Fragment slot="header"><Navbar currentPath={url(`/cursos/${courseId}/${classId}`)} /></Fragment>
 
   {archivedCourse ? (

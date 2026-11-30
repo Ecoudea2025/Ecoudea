@@ -15,7 +15,7 @@ import { url } from '../lib/url';
 const areas = ['area-micro', 'area-macro', 'area-econometria', 'area-estadistica', 'area-matematicas', 'area-historia'] as const;
 ---
 
-<BaseLayout title="Guía de estilo - Ecoudea" description="Sistema de diseño de Ecoudea" noindex={true}>
+<BaseLayout title="Guía de estilo - Ecoudea" description="Sistema de diseño de Ecoudea" interactive={true} noindex={true}>
   <Fragment slot="header"><Navbar currentPath={url(`/styleguide`)} /></Fragment>
 
   <Section width="wide">
@@ -71,6 +71,13 @@ const areas = ['area-micro', 'area-macro', 'area-econometria', 'area-estadistica
         alt="Gráfico con curva de demanda decreciente y curva de oferta creciente que se cruzan en el punto de equilibrio E. Áreas sombreadas de excedentes."
         fuente="Elaboración propia (figures/oferta_demanda.py)"
       />
+    </div>
+
+    <h3 class="text-lg font-bold text-text mb-4 mt-12">Figuras Interactivas Multi-Curva (&lt;eco-plot&gt;)</h3>
+    <div class="space-y-8 max-w-4xl">
+      <eco-plot model="fisher-intertemporal"></eco-plot>
+      <eco-plot model="is-lm"></eco-plot>
+      <eco-plot model="hipotesis-potencia"></eco-plot>
     </div>
   </Section>
 </BaseLayout>
