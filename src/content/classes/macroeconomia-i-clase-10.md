@@ -3,6 +3,7 @@ title: "Clase 10: Modelo del Ciclo de Vida, Series Geométricas y Etapas Product
 course: "macroeconomia-i"
 order: 10
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Deducción algebraica del consumo constante en el modelo del ciclo de vida mediante series geométricas convergentes y partición temporal en edad no productiva, productiva y retiro."
 math: true
 ---

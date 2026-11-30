@@ -3,6 +3,7 @@ title: "Clase 13: Estática Comparativa de la Inversión: Derivadas, Signos e In
 course: "macroeconomia-i"
 order: 13
 classType: "clase"
+unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Cálculo paso a paso, verificación de signos, análisis de concavidad e interpretación económica de todas las derivadas parciales de la función de inversión neoclásica."
 math: true
 ---

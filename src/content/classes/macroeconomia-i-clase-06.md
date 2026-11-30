@@ -3,6 +3,7 @@ title: "Clase 06: Sensibilidad del Consumo a la Tasa de Interés y Restricciones
 course: "macroeconomia-i"
 order: 6
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Derivación analítica general del impacto de la tasa de interés según el parámetro sigma, neutralidad, efectos sustitución e ingreso, y modelación de restricciones de liquidez cuantitativas y por riesgo de impago."
 math: true
 ---

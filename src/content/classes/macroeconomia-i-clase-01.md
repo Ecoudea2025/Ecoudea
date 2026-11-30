@@ -3,6 +3,7 @@ title: "Clase 01: La Restricción Presupuestaria Intertemporal"
 course: "macroeconomia-i"
 order: 1
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Deducción paso a paso de la ley de acumulación de activos y la restricción presupuestaria intertemporal en horizonte finito e infinito."
 math: true
 conceptos: ["Restricción presupuestaria intertemporal", "Ley de movimiento de activos", "Riqueza"]

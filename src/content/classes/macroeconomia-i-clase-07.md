@@ -3,6 +3,7 @@ title: "Clase 07: Teoría del Ingreso Permanente y Teoría del Ciclo de Vida"
 course: "macroeconomia-i"
 order: 7
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Deducción formal de la hipótesis del ingreso permanente de Friedman y del ciclo de vida de Modigliani, respuesta del consumo y ahorro ante choques transitorios frente a permanentes."
 math: true
 ---

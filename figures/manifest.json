@@ -475,6 +475,48 @@
       "title": "Comparacion entre Region Critica y P-valor",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-22"
+    },
+    {
+      "id": "macroeconomia/equilibrio-laboral-rigidez",
+      "script": "figures/macro_equilibrio_laboral_rigidez.py",
+      "title": "Equilibrio laboral: desempleo voluntario vs. involuntario",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "macroeconomia/choques-factoriales",
+      "script": "figures/macro_choques_factoriales.py",
+      "title": "Choques factoriales simultaneos en (N, w) y (N, Y)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "macroeconomia/derivacion-ys-3paneles",
+      "script": "figures/macro_derivacion_ys_3paneles.py",
+      "title": "Derivacion simultanea de la oferta agregada Ys en 3 paneles",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "macroeconomia/derivacion-yd-45grados",
+      "script": "figures/macro_derivacion_yd_45grados.py",
+      "title": "Derivacion de la demanda agregada Yd desde la linea de 45 grados",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "macroeconomia/demanda-dinero-cia",
+      "script": "figures/macro_demanda_dinero_cia.py",
+      "title": "Demanda de dinero Md(P, y, R) en el modelo Cash-in-Advance",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
+    },
+    {
+      "id": "macroeconomia/equilibrio-monetario",
+      "script": "figures/macro_equilibrio_monetario.py",
+      "title": "Equilibrio en el mercado monetario Ms = Md y neutralidad",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-11-30"
     }
   ]
 }

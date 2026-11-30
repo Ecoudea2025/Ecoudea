@@ -291,6 +291,256 @@
         ];
       },
     },
+
+    'mercado-trabajo': {
+      title: 'Equilibrio del Mercado Laboral y Rigideces Salariales',
+      caption: 'Ajusta PTF (z₁), capital (K₁), tasa real (r) o fija un salario mínimo (w̄ > w*) para observar el desempleo involuntario frente al voluntario.',
+      domain: { xmin: 0, xmax: 11.2, ymin: 0, ymax: 9.5, xlabel: 'Horas de trabajo (N)', ylabel: 'Salario real (w)' },
+      defaults: { z1: 1.0, K1: 1.0, r: 0.15, wbar: 0.0 },
+      sliders: [
+        { key: 'z1', label: 'PTF presente (z₁)', min: 0.70, max: 1.40, step: 0.05, fmt: (v) => v.toFixed(2) },
+        { key: 'K1', label: 'Capital inicial (K₁)', min: 0.70, max: 1.40, step: 0.05, fmt: (v) => v.toFixed(2) },
+        { key: 'r', label: 'Tasa interés real (r)', min: 0.00, max: 0.40, step: 0.01, fmt: (v) => (v * 100).toFixed(0) + '%' },
+        { key: 'wbar', label: 'Salario mínimo (w̄)', min: 0.0, max: 7.0, step: 0.1, fmt: (v) => (v < 0.5 ? 'Flexible' : v.toFixed(1)) },
+      ],
+      scenarios: [
+        { label: 'Equilibrio Base', params: { z1: 1.0, K1: 1.0, r: 0.15, wbar: 0.0 } },
+        { label: 'Rigidez (w̄ > w*)', params: { z1: 1.0, K1: 1.0, r: 0.15, wbar: 5.2 } },
+        { label: 'Choque PTF (+z₁)', params: { z1: 1.25, K1: 1.0, r: 0.15, wbar: 0.0 } },
+        { label: 'Alza de tasa (+r)', params: { z1: 1.0, K1: 1.0, r: 0.35, wbar: 0.0 } },
+      ],
+      solve(p) {
+        const h = 10.0;
+        const wNd = (n) => 3.2 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.25, n / 5.0), -0.45);
+        const wNs = (n) => 1.65 * Math.pow(1 + p.r, -0.85) * n / (h - n + 1.8);
+        let lo = 0.25, hi = 9.7;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (wNd(mid) > wNs(mid)) lo = mid; else hi = mid;
+        }
+        const Nstar = 0.5 * (lo + hi);
+        const wStar = wNd(Nstar);
+
+        // Resolver Nbar y NsBar si hay salario minimo vinculante
+        const rigid = p.wbar > wStar + 0.08;
+        let Nbar = Nstar, NsBar = Nstar;
+        if (rigid) {
+          let a = 0.2, b = 9.8;
+          for (let i = 0; i < 24; i++) {
+            const m = 0.5 * (a + b);
+            if (wNd(m) > p.wbar) a = m; else b = m;
+          }
+          Nbar = 0.5 * (a + b);
+          a = 0.2; b = 9.8;
+          for (let i = 0; i < 24; i++) {
+            const m = 0.5 * (a + b);
+            if (wNs(m) < p.wbar) a = m; else b = m;
+          }
+          NsBar = 0.5 * (a + b);
+        }
+        return { h, wNd, wNs, Nstar, wStar, rigid, Nbar, NsBar };
+      },
+      render(ctx, p, baseP) {
+        const s = this.solve(p);
+        const sb = this.solve(baseP);
+
+        // Curvas base fantasma
+        ctx.curve(sb.wNd, 0.6, 9.6, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        ctx.curve(sb.wNs, 0.2, 9.4, { color: 'var(--area-estadistica)', dashed: true, width: 1.3, opacity: 0.35 });
+
+        // Asintota h
+        ctx.vline(s.h, 0, 9.2, 'var(--color-text-muted)');
+        ctx.label(s.h + 0.15, 8.6, 'h (Total)', 'var(--color-text-muted)', 'start');
+
+        // Curvas actuales
+        ctx.curve(s.wNd, 0.6, 9.6, { color: 'var(--area-macro)', width: 2.7 });
+        ctx.curve(s.wNs, 0.2, 9.4, { color: 'var(--area-estadistica)', width: 2.7 });
+        ctx.label(8.8, Math.max(0.8, s.wNd(8.8)), 'Nᵈ', 'var(--area-macro)', 'start');
+        ctx.label(8.4, Math.min(8.6, s.wNs(8.4)), 'Nˢ(r)', 'var(--area-estadistica)', 'end');
+
+        if (s.rigid) {
+          ctx.hline(p.wbar, 0, s.h, 'var(--area-matematicas)');
+          ctx.label(0.3, p.wbar + 0.35, 'w̄ (Rígido)', 'var(--area-matematicas)', 'start');
+          ctx.project(s.Nbar, p.wbar, 'N̄', '', 'var(--area-matematicas)');
+          ctx.project(s.NsBar, p.wbar, 'Nˢ(w̄)', '', 'var(--area-micro)');
+          ctx.point(s.Nbar, p.wbar, 'var(--area-matematicas)', 6);
+          ctx.point(s.NsBar, p.wbar, 'var(--area-micro)', 6);
+          ctx.point(s.Nstar, s.wStar, 'var(--color-text-muted)', 4.5);
+        } else {
+          ctx.project(s.Nstar, s.wStar, 'N*', 'w*', 'var(--color-accent-ink)');
+          ctx.point(s.Nstar, s.wStar, 'var(--color-accent-ink)', 6.5);
+          ctx.label(s.Nstar, s.wStar + 0.55, 'E*', 'var(--color-accent-ink)', 'middle');
+        }
+
+        const emp = s.rigid ? s.Nbar : s.Nstar;
+        const wage = s.rigid ? p.wbar : s.wStar;
+        const invol = s.rigid ? Math.max(0, s.NsBar - s.Nbar) : 0;
+        const vol = s.h - (s.rigid ? s.NsBar : s.Nstar);
+        return [
+          { k: 'Empleo (N)', v: emp.toFixed(2) },
+          { k: 'Salario real (w)', v: wage.toFixed(2) },
+          { k: 'Desemp. Involuntario', v: invol.toFixed(2) },
+          { k: 'Desemp. Voluntario', v: vol.toFixed(2) },
+        ];
+      },
+    },
+
+    'modelo-intertemporal-real': {
+      title: 'Equilibrio General Intertemporal Real: Trabajo (N₁, w₁) y Bienes (Y₁, r)',
+      caption: 'Aplica choques de gasto (G₁), PTF presente (z₁), capital (K₁) o expectativas futuras (E[z₂]) y observa la transmisión simultánea entre ambos mercados.',
+      panels: [
+        { title: 'Mercado de Trabajo (N₁, w₁)', domain: { xmin: 1.5, xmax: 9.5, ymin: 1.5, ymax: 7.5, xlabel: 'Trabajo (N₁)', ylabel: 'Salario real (w₁)' } },
+        { title: 'Mercado de Bienes (Y₁, r)', domain: { xmin: 5.0, xmax: 16.0, ymin: 0.0, ymax: 12.0, xlabel: 'Producto (Y₁)', ylabel: 'Tasa real (r %)' } },
+      ],
+      defaults: { G1: 2.0, z1: 1.0, K1: 1.0, Ez2: 1.0 },
+      sliders: [
+        { key: 'G1', label: 'Gasto público (G₁)', min: 1.0, max: 4.5, step: 0.1, fmt: (v) => v.toFixed(1) },
+        { key: 'z1', label: 'PTF presente (z₁)', min: 0.75, max: 1.30, step: 0.01, fmt: (v) => v.toFixed(2) },
+        { key: 'K1', label: 'Capital inicial (K₁)', min: 0.70, max: 1.30, step: 0.01, fmt: (v) => v.toFixed(2) },
+        { key: 'Ez2', label: 'PTF futura E[z₂]', min: 0.75, max: 1.35, step: 0.01, fmt: (v) => v.toFixed(2) },
+      ],
+      scenarios: [
+        { label: 'Equilibrio Base', params: { G1: 2.0, z1: 1.0, K1: 1.0, Ez2: 1.0 } },
+        { label: 'Expansión Fiscal (+G₁)', params: { G1: 3.8, z1: 1.0, K1: 1.0, Ez2: 1.0 } },
+        { label: 'Caída Capital (-K₁)', params: { G1: 2.0, z1: 1.0, K1: 0.75, Ez2: 1.0 } },
+        { label: 'Choque PTF (+z₁, RBC)', params: { G1: 2.0, z1: 1.25, K1: 1.0, Ez2: 1.0 } },
+        { label: 'Expectativa (+E[z₂])', params: { G1: 2.0, z1: 1.0, K1: 1.0, Ez2: 1.30 } },
+      ],
+      solve(p) {
+        const wNd = (n) => 4.4 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.5, n / 5.0), -0.35);
+        const wNs = (n, r) => 4.4 * Math.pow(Math.max(0.5, n / 5.0), 0.75) * Math.exp(-0.045 * (r - 5.0)) * Math.exp(-0.055 * (p.G1 - 2.0));
+        const NofR = (r) => 5.0 * Math.pow(p.z1 * Math.pow(p.K1, 0.35) * Math.exp(0.045 * (r - 5.0) + 0.055 * (p.G1 - 2.0)), 1 / 1.10);
+        const Ys = (r) => 10.0 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(NofR(r) / 5.0, 0.65);
+        const Yd = (r) => 10.0 + 1.30 * (p.G1 - 2.0) - 0.80 * (r - 5.0) - 3.60 * (p.K1 - 1.0) + 5.70 * (p.Ez2 - 1.0);
+
+        // Bisect r in [0.1, 14.0] such that Ys(r) = Yd(r)
+        let lo = 0.1, hi = 14.0;
+        for (let i = 0; i < 24; i++) {
+          const mid = 0.5 * (lo + hi);
+          if (Ys(mid) < Yd(mid)) lo = mid; else hi = mid;
+        }
+        const rStar = 0.5 * (lo + hi);
+        const Ystar = Ys(rStar);
+        const Nstar = NofR(rStar);
+        const wStar = wNd(Nstar);
+        const Cstar = 0.50 * Ystar - 0.14 * (rStar - 5.0) - 0.35 * (p.G1 - 2.0) + 0.65 * (p.Ez2 - 1.0);
+        const Istar = 3.0 - 0.26 * (rStar - 5.0) - 1.80 * (p.K1 - 1.0) + 2.20 * (p.Ez2 - 1.0);
+        return { wNd, wNs, Ys, Yd, rStar, Ystar, Nstar, wStar, Cstar, Istar };
+      },
+      render(ctxs, p, baseP) {
+        const s = this.solve(p);
+        const sb = this.solve(baseP);
+        const [cL, cB] = ctxs;
+
+        // Panel izquierdo: Mercado de Trabajo (N1, w1)
+        cL.curve(sb.wNd, 1.8, 9.2, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        cL.curve((n) => sb.wNs(n, sb.rStar), 1.8, 9.2, { color: 'var(--area-estadistica)', dashed: true, width: 1.3, opacity: 0.35 });
+        cL.point(sb.Nstar, sb.wStar, 'var(--color-text-muted)', 4.5);
+
+        cL.curve(s.wNd, 1.8, 9.2, { color: 'var(--area-macro)', width: 2.6 });
+        cL.curve((n) => s.wNs(n, s.rStar), 1.8, 9.2, { color: 'var(--area-estadistica)', width: 2.6 });
+        cL.label(8.8, Math.max(1.9, s.wNd(8.8)), 'Nᵈ', 'var(--area-macro)', 'end');
+        cL.label(8.6, Math.min(7.1, s.wNs(8.6, s.rStar)), 'Nˢ(r*)', 'var(--area-estadistica)', 'end');
+        cL.project(s.Nstar, s.wStar, 'N*', 'w*', 'var(--color-accent-ink)');
+        cL.point(s.Nstar, s.wStar, 'var(--color-accent-ink)', 6.5);
+        cL.label(s.Nstar, s.wStar + 0.45, 'E*', 'var(--color-accent-ink)', 'middle');
+
+        // Panel derecho: Mercado de Bienes (Y1, r) -> graficado como r(Y)
+        const rOfYs = (y, sol, prm) => {
+          // Invert Ys(r) numerically or via exact power formula:
+          const ratio = y / (10.0 * prm.z1 * Math.pow(prm.K1, 0.35));
+          if (ratio <= 0) return -5;
+          const nRatio = Math.pow(ratio, 1 / 0.65);
+          const rhs = Math.pow(nRatio, 1.10) / (prm.z1 * Math.pow(prm.K1, 0.35));
+          return 5.0 + (Math.log(rhs) - 0.055 * (prm.G1 - 2.0)) / 0.045;
+        };
+        const rOfYd = (y, prm) => 5.0 + (10.0 + 1.30 * (prm.G1 - 2.0) - 3.60 * (prm.K1 - 1.0) + 5.70 * (prm.Ez2 - 1.0) - y) / 0.80;
+
+        cB.curve((y) => rOfYs(y, sb, baseP), 5.2, 15.8, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        cB.curve((y) => rOfYd(y, baseP), 5.2, 15.8, { color: 'var(--area-micro)', dashed: true, width: 1.3, opacity: 0.35 });
+        cB.point(sb.Ystar, sb.rStar, 'var(--color-text-muted)', 4.5);
+
+        cB.curve((y) => rOfYs(y, s, p), 5.2, 15.8, { color: 'var(--area-macro)', width: 2.6 });
+        cB.curve((y) => rOfYd(y, p), 5.2, 15.8, { color: 'var(--area-micro)', width: 2.6 });
+
+        const yLabelS = Math.min(15.2, Math.max(6.0, s.Ystar + 2.2));
+        const yLabelD = Math.min(15.2, Math.max(6.0, s.Ystar + 2.2));
+        cB.label(yLabelS, Math.min(11.3, Math.max(0.7, rOfYs(yLabelS, s, p))), 'Yˢ', 'var(--area-macro)', 'start');
+        cB.label(yLabelD, Math.min(11.3, Math.max(0.7, rOfYd(yLabelD, p))), 'Yᵈ', 'var(--area-micro)', 'start');
+        cB.project(s.Ystar, s.rStar, 'Y*', 'r*', 'var(--color-accent-ink)');
+        cB.point(s.Ystar, s.rStar, 'var(--color-accent-ink)', 6.5);
+        cB.label(s.Ystar, s.rStar + 0.75, 'E*', 'var(--color-accent-ink)', 'middle');
+
+        const fmtD = (val, base) => {
+          const d = val - base;
+          if (Math.abs(d) < 0.005) return val.toFixed(2);
+          return `${val.toFixed(2)} (${d > 0 ? '+' : ''}${d.toFixed(2)})`;
+        };
+        return [
+          { k: 'Producto (Y*)', v: fmtD(s.Ystar, sb.Ystar) },
+          { k: 'Tasa real (r*)', v: fmtD(s.rStar, sb.rStar) + '%' },
+          { k: 'Empleo (N*)', v: fmtD(s.Nstar, sb.Nstar) },
+          { k: 'Salario (w*)', v: fmtD(s.wStar, sb.wStar) },
+          { k: 'Consumo (C*)', v: fmtD(s.Cstar, sb.Cstar) },
+          { k: 'Inversión (I*)', v: fmtD(s.Istar, sb.Istar) },
+        ];
+      },
+    },
+
+    'modelo-cia-monetario': {
+      title: 'Equilibrio Monetario Cash-in-Advance (Mˢ = Mᵈ)',
+      caption: 'Explora la homogeneidad de grado 1 en precios (neutralidad ante ΔMˢ), el efecto de la tasa nominal R sobre el crédito Xᵈ y la estanflación (ΔMˢ > 0 con ΔY < 0).',
+      domain: { xmin: 0, xmax: 140, ymin: 0, ymax: 6.0, xlabel: 'Dinero nominal (M)', ylabel: 'Nivel de precios (P)' },
+      defaults: { Ms: 60, Y: 100, R: 0.08 },
+      sliders: [
+        { key: 'Ms', label: 'Oferta monetaria (Mˢ)', min: 30, max: 120, step: 1, fmt: (v) => v.toFixed(0) },
+        { key: 'Y', label: 'Producto real (Y)', min: 65, max: 135, step: 1, fmt: (v) => v.toFixed(0) },
+        { key: 'R', label: 'Tasa nominal (R)', min: 0.02, max: 0.22, step: 0.01, fmt: (v) => (v * 100).toFixed(0) + '%' },
+      ],
+      scenarios: [
+        { label: 'Equilibrio Base', params: { Ms: 60, Y: 100, R: 0.08 } },
+        { label: 'Expansión (+Mˢ)', params: { Ms: 96, Y: 100, R: 0.08 } },
+        { label: 'Estanflación (+Mˢ, -Y)', params: { Ms: 96, Y: 72, R: 0.08 } },
+        { label: 'Alza Tasa (+R)', params: { Ms: 60, Y: 100, R: 0.20 } },
+      ],
+      solve(p) {
+        const Xd = 20.0 + 180.0 * p.R;
+        const L = 0.48 * Math.max(14.0, p.Y - (1 + p.R) * Xd);
+        const Pstar = p.Ms / L;
+        const realBalances = p.Ms / Pstar;
+        const pOfM = (m) => m / L;
+        return { Xd, L, Pstar, realBalances, pOfM };
+      },
+      render(ctx, p, baseP) {
+        const s = this.solve(p);
+        const sb = this.solve(baseP);
+
+        // Curvas base fantasma
+        ctx.curve(sb.pOfM, 0, 136, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        ctx.vline(baseP.Ms, 0, 5.8, 'var(--color-text-muted)');
+        ctx.point(baseP.Ms, sb.Pstar, 'var(--color-text-muted)', 4.5);
+
+        // Curvas actuales
+        ctx.curve(s.pOfM, 0, 136, { color: 'var(--area-macro)', width: 2.7 });
+        ctx.vline(p.Ms, 0, 5.8, 'var(--area-micro)');
+
+        const mLbl = Math.min(132, Math.max(25, s.L * 4.8));
+        ctx.label(mLbl, Math.min(5.6, s.pOfM(mLbl)), 'Mᵈ(Y, R)', 'var(--area-macro)', 'end');
+        ctx.label(p.Ms + 2.5, 5.5, 'Mˢ', 'var(--area-micro)', 'start');
+
+        ctx.project(p.Ms, s.Pstar, 'M*', 'P*', 'var(--color-accent-ink)');
+        ctx.point(p.Ms, s.Pstar, 'var(--color-accent-ink)', 6.5);
+        ctx.label(p.Ms + 3.0, Math.min(5.5, s.Pstar + 0.35), 'E*', 'var(--color-accent-ink)', 'start');
+
+        const dP = ((s.Pstar - sb.Pstar) / sb.Pstar) * 100;
+        return [
+          { k: 'Nivel de precios (P*)', v: s.Pstar.toFixed(2) },
+          { k: 'Inflación (ΔP%)', v: (dP >= 0 ? '+' : '') + dP.toFixed(1) + '%' },
+          { k: 'Saldos reales (M/P)', v: s.realBalances.toFixed(1) },
+          { k: 'Crédito trans. (Xᵈ)', v: s.Xd.toFixed(1) },
+        ];
+      },
+    },
   };
 
   class EcoPlotElement extends HTMLElement {
@@ -450,25 +700,20 @@
       });
     }
 
-    draw() {
-      const W = 680, H = 410;
-      const pad = { left: 62, right: 24, top: 24, bottom: 48 };
-      const pw = W - pad.left - pad.right;
-      const ph = H - pad.top - pad.bottom;
-      const dom = this.spec.domain;
+    drawPanel(defs, dom, box, panelTitle) {
+      const pad = { left: 56, right: 20, top: panelTitle ? 32 : 24, bottom: 46 };
+      const pw = box.w - pad.left - pad.right;
+      const ph = box.h - pad.top - pad.bottom;
+      const ox = box.x;
+      const oy = box.y;
 
-      const toX = (x) => pad.left + ((x - dom.xmin) / (dom.xmax - dom.xmin)) * pw;
-      const toY = (y) => pad.top + ph - ((y - dom.ymin) / (dom.ymax - dom.ymin)) * ph;
+      const toX = (x) => ox + pad.left + ((x - dom.xmin) / (dom.xmax - dom.xmin)) * pw;
+      const toY = (y) => oy + pad.top + ph - ((y - dom.ymin) / (dom.ymax - dom.ymin)) * ph;
 
-      this.svg.innerHTML = '';
-
-      // Clip path para que ninguna curva salga del area de trazado
       const clipId = 'ep-clip-' + Math.random().toString(36).slice(2, 8);
-      const defs = el('defs');
       const cp = el('clipPath', { id: clipId });
-      cp.appendChild(el('rect', { x: pad.left, y: pad.top, width: pw, height: ph }));
+      cp.appendChild(el('rect', { x: ox + pad.left, y: oy + pad.top, width: pw, height: ph }));
       defs.appendChild(cp);
-      this.svg.appendChild(defs);
 
       const gGrid = el('g');
       const gFills = el('g', { 'clip-path': `url(#${clipId})` });
@@ -478,19 +723,21 @@
       const gAxes = el('g');
       const gLabels = el('g');
 
-      // Cuadricula sutil
       for (let i = 1; i <= 4; i++) {
-        const gx = pad.left + (pw * i) / 5;
-        const gy = pad.top + (ph * i) / 5;
-        gGrid.appendChild(el('line', { x1: gx, y1: pad.top, x2: gx, y2: pad.top + ph, stroke: 'var(--color-border-subtle)', 'stroke-dasharray': '3 4', opacity: 0.55 }));
-        gGrid.appendChild(el('line', { x1: pad.left, y1: gy, x2: pad.left + pw, y2: gy, stroke: 'var(--color-border-subtle)', 'stroke-dasharray': '3 4', opacity: 0.55 }));
+        const gx = ox + pad.left + (pw * i) / 5;
+        const gy = oy + pad.top + (ph * i) / 5;
+        gGrid.appendChild(el('line', { x1: gx, y1: oy + pad.top, x2: gx, y2: oy + pad.top + ph, stroke: 'var(--color-border-subtle)', 'stroke-dasharray': '3 4', opacity: 0.55 }));
+        gGrid.appendChild(el('line', { x1: ox + pad.left, y1: gy, x2: ox + pad.left + pw, y2: gy, stroke: 'var(--color-border-subtle)', 'stroke-dasharray': '3 4', opacity: 0.55 }));
       }
 
-      // Ejes
-      gAxes.appendChild(el('line', { x1: pad.left, y1: pad.top + ph, x2: pad.left + pw, y2: pad.top + ph, stroke: 'var(--color-text-muted)', 'stroke-width': 1.5 }));
-      gAxes.appendChild(el('line', { x1: pad.left, y1: pad.top, x2: pad.left, y2: pad.top + ph, stroke: 'var(--color-text-muted)', 'stroke-width': 1.5 }));
-      gAxes.appendChild(el('text', { x: pad.left + pw / 2, y: H - 10, 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 12.5, 'font-weight': 700 }, dom.xlabel));
-      gAxes.appendChild(el('text', { x: 16, y: pad.top + ph / 2, 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 12.5, 'font-weight': 700, transform: `rotate(-90 16 ${pad.top + ph / 2})` }, dom.ylabel));
+      if (panelTitle) {
+        gAxes.appendChild(el('text', { x: ox + pad.left + pw / 2, y: oy + 16, 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 12.5, 'font-weight': 700 }, panelTitle));
+      }
+
+      gAxes.appendChild(el('line', { x1: ox + pad.left, y1: oy + pad.top + ph, x2: ox + pad.left + pw, y2: oy + pad.top + ph, stroke: 'var(--color-text-muted)', 'stroke-width': 1.5 }));
+      gAxes.appendChild(el('line', { x1: ox + pad.left, y1: oy + pad.top, x2: ox + pad.left, y2: oy + pad.top + ph, stroke: 'var(--color-text-muted)', 'stroke-width': 1.5 }));
+      gAxes.appendChild(el('text', { x: ox + pad.left + pw / 2, y: oy + box.h - 8, 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 12, 'font-weight': 700 }, dom.xlabel));
+      gAxes.appendChild(el('text', { x: ox + 15, y: oy + pad.top + ph / 2, 'text-anchor': 'middle', fill: 'var(--color-text)', 'font-size': 12, 'font-weight': 700, transform: `rotate(-90 ${ox + 15} ${oy + pad.top + ph / 2})` }, dom.ylabel));
 
       const labelQueue = [];
 
@@ -540,12 +787,18 @@
             stroke: color, 'stroke-width': 1.8, 'stroke-dasharray': '5 4',
           }));
         },
+        hline(y, x0, x1, color) {
+          gGuides.appendChild(el('line', {
+            x1: toX(x0), y1: toY(y), x2: toX(x1), y2: toY(y),
+            stroke: color, 'stroke-width': 1.8, 'stroke-dasharray': '5 4',
+          }));
+        },
         project(x, y, lx, ly, color) {
           const px = toX(x), py = toY(y);
-          gGuides.appendChild(el('line', { x1: px, y1: py, x2: px, y2: pad.top + ph, stroke: color, 'stroke-width': 1.2, 'stroke-dasharray': '3 3', opacity: 0.75 }));
-          gGuides.appendChild(el('line', { x1: pad.left, y1: py, x2: px, y2: py, stroke: color, 'stroke-width': 1.2, 'stroke-dasharray': '3 3', opacity: 0.75 }));
-          if (lx) gAxes.appendChild(el('text', { x: px, y: pad.top + ph + 15, 'text-anchor': 'middle', fill: color, 'font-size': 11, 'font-weight': 700, class: 'ep-label-halo' }, lx));
-          if (ly) gAxes.appendChild(el('text', { x: pad.left - 8, y: py + 4, 'text-anchor': 'end', fill: color, 'font-size': 11, 'font-weight': 700, class: 'ep-label-halo' }, ly));
+          gGuides.appendChild(el('line', { x1: px, y1: py, x2: px, y2: oy + pad.top + ph, stroke: color, 'stroke-width': 1.2, 'stroke-dasharray': '3 3', opacity: 0.75 }));
+          gGuides.appendChild(el('line', { x1: ox + pad.left, y1: py, x2: px, y2: py, stroke: color, 'stroke-width': 1.2, 'stroke-dasharray': '3 3', opacity: 0.75 }));
+          if (lx) gAxes.appendChild(el('text', { x: px, y: oy + pad.top + ph + 15, 'text-anchor': 'middle', fill: color, 'font-size': 11, 'font-weight': 700, class: 'ep-label-halo' }, lx));
+          if (ly) gAxes.appendChild(el('text', { x: ox + pad.left - 8, y: py + 4, 'text-anchor': 'end', fill: color, 'font-size': 11, 'font-weight': 700, class: 'ep-label-halo' }, ly));
         },
         point(x, y, color, r = 6) {
           gPoints.appendChild(el('circle', {
@@ -558,35 +811,58 @@
         },
       };
 
-      const readouts = this.spec.render(ctx, this.params, this.baseParams) || [];
+      const flush = () => {
+        const placed = resolveLabelCollisions(labelQueue, {
+          left: ox + pad.left,
+          right: ox + pad.left + pw,
+          top: oy + pad.top,
+          bottom: oy + pad.top + ph,
+        });
+        placed.forEach((lb) => {
+          gLabels.appendChild(el('text', {
+            x: lb.px.toFixed(1),
+            y: lb.py.toFixed(1),
+            'text-anchor': lb.anchor,
+            'dominant-baseline': 'middle',
+            fill: lb.color,
+            'font-size': 12,
+            'font-weight': 700,
+            class: 'ep-label-halo',
+          }, lb.text));
+        });
+        this.svg.appendChild(gGrid);
+        this.svg.appendChild(gFills);
+        this.svg.appendChild(gGuides);
+        this.svg.appendChild(gCurves);
+        this.svg.appendChild(gAxes);
+        this.svg.appendChild(gPoints);
+        this.svg.appendChild(gLabels);
+      };
 
-      const placed = resolveLabelCollisions(labelQueue, {
-        left: pad.left,
-        right: pad.left + pw,
-        top: pad.top,
-        bottom: pad.top + ph,
-      });
+      return { ctx, flush };
+    }
 
-      placed.forEach((lb) => {
-        gLabels.appendChild(el('text', {
-          x: lb.px.toFixed(1),
-          y: lb.py.toFixed(1),
-          'text-anchor': lb.anchor,
-          'dominant-baseline': 'middle',
-          fill: lb.color,
-          'font-size': 12,
-          'font-weight': 700,
-          class: 'ep-label-halo',
-        }, lb.text));
-      });
+    draw() {
+      this.svg.innerHTML = '';
+      const defs = el('defs');
+      this.svg.appendChild(defs);
 
-      this.svg.appendChild(gGrid);
-      this.svg.appendChild(gFills);
-      this.svg.appendChild(gGuides);
-      this.svg.appendChild(gCurves);
-      this.svg.appendChild(gAxes);
-      this.svg.appendChild(gPoints);
-      this.svg.appendChild(gLabels);
+      let readouts = [];
+      if (this.spec.panels && this.spec.panels.length === 2) {
+        const W = 880, H = 390;
+        this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const p0 = this.drawPanel(defs, this.spec.panels[0].domain, { x: 0, y: 0, w: 432, h: H }, this.spec.panels[0].title);
+        const p1 = this.drawPanel(defs, this.spec.panels[1].domain, { x: 448, y: 0, w: 432, h: H }, this.spec.panels[1].title);
+        readouts = this.spec.render([p0.ctx, p1.ctx], this.params, this.baseParams) || [];
+        p0.flush();
+        p1.flush();
+      } else {
+        const W = 680, H = 410;
+        this.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const p0 = this.drawPanel(defs, this.spec.domain, { x: 0, y: 0, w: W, h: H }, null);
+        readouts = this.spec.render(p0.ctx, this.params, this.baseParams) || [];
+        p0.flush();
+      }
 
       this.readoutsEl.innerHTML = '';
       readouts.forEach((ro) => {

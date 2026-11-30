@@ -3,6 +3,7 @@ title: "Clase 04: Optimización con Preferencias Cobb-Douglas e Impuestos Distor
 course: "macroeconomia-i"
 order: 4
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Resolución paso a paso del problema intertemporal con función Cobb-Douglas no separable, impuestos al consumo y a la renta, estática comparativa y diferencial total."
 math: true
 ---

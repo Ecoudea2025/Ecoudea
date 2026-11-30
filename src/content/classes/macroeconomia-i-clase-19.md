@@ -3,6 +3,7 @@ title: "Clase 19: Oferta de Trabajo y Sustitución Intertemporal del Ocio"
 course: "macroeconomia-i"
 order: 19
 classType: "clase"
+unit: "Unidad 4: Modelo Intertemporal Real y Equilibrio General"
 description: "Deducción paso a paso de la función de oferta de trabajo a partir de las C.P.O. del consumidor, demostración de su pendiente positiva y análisis gráfico y analítico de sus desplazamientos ante cambios en la tasa de interés real."
 math: true
 ---

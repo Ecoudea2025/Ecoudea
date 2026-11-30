@@ -3,6 +3,7 @@ title: "Clase 09: Ejercicio de Optimización Intertemporal CES en Tres Períodos
 course: "macroeconomia-i"
 order: 9
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Desarrollo directo paso a paso del problema de maximización con utilidad CES en tres períodos e impuestos, obtención de demandas óptimas y cálculo e interpretación de derivadas parciales."
 math: true
 ---

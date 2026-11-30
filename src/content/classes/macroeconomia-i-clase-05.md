@@ -3,6 +3,7 @@ title: "Clase 05: Función de Utilidad CRRA, Desigualdad de Jensen y Consumo Óp
 course: "macroeconomia-i"
 order: 5
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Análisis geométrico y analítico de la función CRRA, aversión al riesgo mediante la Desigualdad de Jensen, límite de L'Hôpital y deducción de la función de consumo óptimo."
 math: true
 conceptos: ["Aversión al riesgo", "Función CRRA", "Desigualdad de Jensen"]

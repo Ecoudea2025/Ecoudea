@@ -3,6 +3,7 @@ title: "Clase 16: Crecimiento Económico, Dinámica de la Relación Deuda/PIB y 
 course: "macroeconomia-i"
 order: 16
 classType: "clase"
+unit: "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda"
 description: "Efecto de la inflación e independencia del Banco Central, deducción paso a paso de la dinámica de la deuda como proporción del PIB, iteración en N períodos y condiciones de sostenibilidad fiscal."
 math: true
 ---

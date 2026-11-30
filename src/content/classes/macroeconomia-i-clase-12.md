@@ -3,6 +3,7 @@ title: "Clase 12: Tasa de Interés Real, Ecuación de Fisher y Costo de Uso del 
 course: "macroeconomia-i"
 order: 12
 classType: "clase"
+unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Deducción de la relación exacta y aproximada de Fisher entre tasa nominal y real, desglose del costo de arriendo del capital e integración en la función de inversión óptima."
 math: true
 ---

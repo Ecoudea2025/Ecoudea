@@ -3,6 +3,7 @@ title: "Clase 17: Sostenibilidad Fiscal y Equivalencia Ricardiana"
 course: "macroeconomia-i"
 order: 17
 classType: "clase"
+unit: "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda"
 description: "Aplicación numérica completa de deuda/PIB sostenible, deducción paso a paso del teorema de Equivalencia Ricardiana y extensión analítica con hogares ricardianos y no ricardianos."
 math: true
 ---

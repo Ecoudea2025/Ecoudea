@@ -3,6 +3,7 @@ title: "Clase 18: Modelo Intertemporal Real con Inversión y Trabajo (Equilibrio
 course: "macroeconomia-i"
 order: 18
 classType: "clase"
+unit: "Unidad 4: Modelo Intertemporal Real y Equilibrio General"
 description: "Arquitectura completa del modelo intertemporal real de equilibrio general (Williamson), flujo circular en economía cerrada, supuestos de primer mejor, restricción presupuestaria intertemporal, Lagrangiano y deducción paso a paso de todas las C.P.O."
 math: true
 ---

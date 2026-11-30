@@ -3,6 +3,7 @@ title: "Clase 11: Teoría de la Inversión, Capital Óptimo y Costos de Ajuste"
 course: "macroeconomia-i"
 order: 11
 classType: "clase"
+unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Demanda de factores productivos, propiedades de la función de producción neoclásica, deducción paso a paso del stock de capital óptimo y modelo de inversión con costos cuadráticos de ajuste."
 math: true
 ---

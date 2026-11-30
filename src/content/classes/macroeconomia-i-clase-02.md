@@ -3,6 +3,7 @@ title: "Clase 02: Condición de Transversalidad y Preferencias Intertemporales"
 course: "macroeconomia-i"
 order: 2
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Condición de no-Ponzi, consolidación de la restricción intertemporal, modelación de preferencias aditivas y tasa subjetiva de descuento."
 math: true
 ---

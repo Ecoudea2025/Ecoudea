@@ -3,6 +3,7 @@ title: "Clase 08: Choques Transitorios, Permanentes y bajo Incertidumbre con Des
 course: "macroeconomia-i"
 order: 8
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Comparación analítica de choques futuros de ingreso, diferencial total ante choques permanentes, efecto sobre el ahorro y modelación del cambio esperado en el consumo bajo incertidumbre."
 math: true
 ---

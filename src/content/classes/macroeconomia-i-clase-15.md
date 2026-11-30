@@ -3,6 +3,7 @@ title: "Clase 15: Gobierno y Política Fiscal: Déficit, Restricción Intertempo
 course: "macroeconomia-i"
 order: 15
 classType: "clase"
+unit: "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda"
 description: "Definición de déficit primario y déficit total, deducción iterativa de la restricción presupuestaria intertemporal del gobierno, condición de solvencia y efecto de la inflación sobre la deuda real."
 math: true
 ---

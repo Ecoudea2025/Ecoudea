@@ -74,6 +74,26 @@
       }
     ]
   },
+  "cash-in-advance": {
+    "label": "Cash-in-Advance",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-23",
+        "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "ciclos-economicos-reales-rbc": {
+    "label": "Ciclos económicos reales (RBC)",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-22",
+        "classTitle": "Clase 22: Estática Comparativa en el Modelo Intertemporal Real — Choques de Gasto, Capital, PTF e Incertidumbre"
+      }
+    ]
+  },
   "coeficiente-de-determinacion": {
     "label": "Coeficiente de determinación",
     "refs": [
@@ -124,6 +144,16 @@
       }
     ]
   },
+  "cruz-de-45-grados": {
+    "label": "Cruz de 45 grados",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-21",
+        "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
   "curva-de-contrato": {
     "label": "Curva de contrato",
     "refs": [
@@ -134,6 +164,36 @@
       }
     ]
   },
+  "demanda-agregada-intertemporal": {
+    "label": "Demanda agregada intertemporal",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-21",
+        "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
+  "demanda-de-inversion": {
+    "label": "Demanda de inversión",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-20",
+        "classTitle": "Clase 20: El Problema Intertemporal de las Firmas — Demanda Factorial, Inversión y Equilibrio Laboral"
+      }
+    ]
+  },
+  "demanda-de-trabajo": {
+    "label": "Demanda de trabajo",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-20",
+        "classTitle": "Clase 20: El Problema Intertemporal de las Firmas — Demanda Factorial, Inversión y Equilibrio Laboral"
+      }
+    ]
+  },
   "demanda-neta": {
     "label": "Demanda neta",
     "refs": [
@@ -141,6 +201,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-04-ley-walras",
         "classTitle": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer"
+      }
+    ]
+  },
+  "desempleo-involuntario": {
+    "label": "Desempleo involuntario",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-20",
+        "classTitle": "Clase 20: El Problema Intertemporal de las Firmas — Demanda Factorial, Inversión y Equilibrio Laboral"
       }
     ]
   },
@@ -164,6 +234,16 @@
       }
     ]
   },
+  "dominancia-fiscal": {
+    "label": "Dominancia fiscal",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-23",
+        "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
   "ecuacion-de-euler": {
     "label": "Ecuación de Euler",
     "refs": [
@@ -171,6 +251,16 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-03",
         "classTitle": "Clase 03: Optimización Intertemporal, Ecuación de Euler y Función CRRA"
+      }
+    ]
+  },
+  "efecto-desplazamiento": {
+    "label": "Efecto desplazamiento",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-22",
+        "classTitle": "Clase 22: Estática Comparativa en el Modelo Intertemporal Real — Choques de Gasto, Capital, PTF e Incertidumbre"
       }
     ]
   },
@@ -229,6 +319,16 @@
       }
     ]
   },
+  "equilibrio-general-competitivo": {
+    "label": "Equilibrio general competitivo",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-21",
+        "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
   "equivalente-cierto": {
     "label": "Equivalente cierto",
     "refs": [
@@ -266,6 +366,26 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-05-fpp-robinson-venus",
         "classTitle": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus"
+      }
+    ]
+  },
+  "estanflacion": {
+    "label": "Estanflación",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-23",
+        "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "estatica-comparativa": {
+    "label": "Estática comparativa",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-22",
+        "classTitle": "Clase 22: Estática Comparativa en el Modelo Intertemporal Real — Choques de Gasto, Capital, PTF e Incertidumbre"
       }
     ]
   },
@@ -351,6 +471,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-06-produccion-comercio",
         "classTitle": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional"
+      }
+    ]
+  },
+  "ilusion-monetaria": {
+    "label": "Ilusión monetaria",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-23",
+        "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
       }
     ]
   },
@@ -514,6 +644,16 @@
       }
     ]
   },
+  "oferta-agregada-intertemporal": {
+    "label": "Oferta agregada intertemporal",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-21",
+        "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
   "paradoja-de-condorcet": {
     "label": "Paradoja de Condorcet",
     "refs": [
@@ -624,6 +764,16 @@
       }
     ]
   },
+  "rigidez-salarial": {
+    "label": "Rigidez salarial",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-20",
+        "classTitle": "Clase 20: El Problema Intertemporal de las Firmas — Demanda Factorial, Inversión y Equilibrio Laboral"
+      }
+    ]
+  },
   "riqueza": {
     "label": "Riqueza",
     "refs": [
@@ -711,6 +861,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-11-sistema-precios",
         "classTitle": "Clase 11: El sistema de precios y su equilibrio"
+      }
+    ]
+  },
+  "tasa-de-sacrificio": {
+    "label": "Tasa de sacrificio",
+    "refs": [
+      {
+        "course": "macroeconomia-i",
+        "class": "macroeconomia-i-clase-22",
+        "classTitle": "Clase 22: Estática Comparativa en el Modelo Intertemporal Real — Choques de Gasto, Capital, PTF e Incertidumbre"
       }
     ]
   },

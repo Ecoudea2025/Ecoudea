@@ -3,8 +3,10 @@ title: "Clase 03: Optimización Intertemporal, Ecuación de Euler y Función CRR
 course: "macroeconomia-i"
 order: 3
 classType: "clase"
+unit: "Unidad 1: Consumo Intertemporal e Incertidumbre"
 description: "Resolución del problema del consumidor en dos períodos por sustitución y Lagrange, deducción de la Ecuación de Euler, análisis gráfico y estudio de la función CRRA."
 math: true
+interactive: true
 conceptos: ["Multiplicadores de Lagrange", "Ecuación de Euler", "Elasticidad de sustitución intertemporal"]
 ---
 
@@ -251,3 +253,10 @@ $$
   <img src="/assets/figures/macroeconomia/jensen-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: con utilidad cóncava, el valor en el promedio supera el promedio de los valores.</figcaption>
 </figure>
+
+### Simulador Interactivo: Equilibrio de Fisher
+
+Experimenta cómo pivota la restricción presupuestaria sobre la dotación `$W = (Y_1, Y_2)$` al cambiar la tasa real `$r$`, los ingresos o la paciencia `$\beta$`, y observa cómo cambia el régimen (Ahorrador vs. Prestatario):
+
+<eco-plot model="fisher-intertemporal"></eco-plot>
+

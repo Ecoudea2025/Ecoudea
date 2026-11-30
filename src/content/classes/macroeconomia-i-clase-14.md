@@ -3,6 +3,7 @@ title: "Clase 14: Teoría q de Tobin y Optimización Intertemporal de la Firma"
 course: "macroeconomia-i"
 order: 14
 classType: "clase"
+unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Maximización intertemporal del valor presente de la firma con costos de ajuste convexos, deducción paso a paso de la q de Tobin, condición de arbitraje e iteración hacia adelante."
 math: true
 ---

@@ -1,4 +1,12 @@
 {
+  "1": {
+    "course": "macroeconomia-i",
+    "class": "macroeconomia-i-clase-21"
+  },
+  "2": {
+    "course": "macroeconomia-i",
+    "class": "macroeconomia-i-clase-21"
+  },
   "3.1": {
     "course": "macroeconomia-i",
     "class": "macroeconomia-i-clase-03"
@@ -89,10 +97,10 @@
   },
   "17.1": {
     "course": "macroeconomia-i",
-    "class": "macroeconomia-i-practica-01"
+    "class": "macroeconomia-i-practica-04"
   },
   "17.2": {
     "course": "macroeconomia-i",
-    "class": "macroeconomia-i-practica-01"
+    "class": "macroeconomia-i-practica-04"
   }
 }
