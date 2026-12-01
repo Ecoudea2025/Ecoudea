@@ -67,64 +67,50 @@ math: true
 - **a. Significado de `$\alpha_1 > \alpha_2 > \dots > \alpha_N$`:** Refleja la **impaciencia intertemporal** (o descuento subjetivo del futuro). El consumidor asigna una mayor ponderación marginal a consumir en los períodos más cercanos que en los más lejanos.
 - **b. Propensiones marginales a consumir en `$i = 1$`:**
   - Choque transitorio (`$\Delta Y_1 > 0$`, resto cero):
-    `
     $$
     PMC_{\text{trans}} = \frac{\partial C_1^*}{\partial Y_1} = \alpha_1 (1 - \tau_1)
     $$
-`
   - Choque permanente (`$\Delta Y_j = \Delta Y$` para todo `$j$`):
-    `
 $$
 PMC_{\text{perm}} = \frac{d C_1^*}{d Y} = \alpha_1 \sum_{j=1}^N \frac{1 - \tau_j}{(1+r)^{j-1}}
 $$
-`
   - **Comparación:** `$PMC_{\text{perm}} > PMC_{\text{trans}}$` porque ante un choque transitorio el hogar suaviza su consumo ahorrando la mayor parte del ingreso extra para períodos futuros; ante un choque permanente, toda la riqueza intertemporal se expande de forma duradera y permite elevar el consumo hoy en una proporción mucho mayor.
 - **c. Utilidad de la función CRRA:** A diferencia de la función keynesiana miope `$(C = \bar{C} + c Y)$`, la CRRA `$(U(C_t) = \frac{C_t^{1-\theta}}{1-\theta})$` es estrictamente cóncava `$(U'' < 0)$` y posee **aversión relativa al riesgo constante `$(\theta)$`**. Esto permite modelar simultáneamente el deseo de **suavizamiento del consumo** frente a saltos bruscos y determinar analíticamente cuándo domina el efecto sustitución (`$\theta > 1$`, `$\frac{\partial C_1^*}{\partial r} < 0$`) o el efecto ingreso `$(\theta < 1)$` ante cambios en la tasa de interés.
 
 ### Solución Ejercicio 3: Ciclo de Vida y Reforma Pensional
 
 - **a. `$PMC$` durante la etapa productiva:** Durante `$i \in [26, 60]$`, un aumento permanente `$\Delta \bar{Y}$` a lo largo de los 35 años productivos eleva la riqueza intertemporal en `$\Delta W = \Delta \bar{Y} \sum_{j=26}^{60} \frac{1-\tau_j}{(1+r)^{j-1}}$`, por lo que:
-  `
   $$
   PMC_{\text{etapa 2}} = \alpha_i (1+r)^{i-1} \sum_{j=26}^{60} \frac{1 - \tau_j}{(1+r)^{j-1}}
   $$
-`
   El individuo **no consume todo el aumento hoy** porque debe ahorrar una fracción sustancial durante su vida laboral (etapa II) para financiar su consumo constante durante la jubilación (etapa III, años 61 a 80), cuando su ingreso laboral cae a cero.
 - **b. Importancia para las pensiones y reforma pensional:** La teoría del ciclo de vida demuestra que el ahorro privado y los sistemas pensionales existen para **transferir poder adquisitivo desde los años productivos hacia la vejez**. Ante el envejecimiento poblacional (mayor esperanza de vida) y déficits actuariales, una reforma pensional debe: (1) ajustar la **edad de jubilación** (acortando el tramo de desahorro y ampliando el de contribución), (2) elevar la **tasa de cotización/ahorro obligatorio** durante la etapa II para evitar caídas abruptas del consumo en la vejez, y (3) fortalecer mecanismos de capitalización que impulsen el ahorro agregado y la acumulación de capital de largo plazo.
 
 ### Solución Ejercicio 4: Destrucción de capital y costos de ajuste
 
 - **a. Derivación de `$I_t^*$`:** Derivando `$C(I)$` respecto a `$K_{t+1}$` e igualando a cero:
-  `
   $$
   \frac{\partial C}{\partial K_{t+1}} = 2\varphi(K_{t+1} - K^*) + 2(1-\varphi)(K_{t+1} - K_t) = 0
   $$
-`
   Dividiendo por `2` y agrupando `$K_{t+1}$`:
-  `
 $$
 K_{t+1} - K_t = \varphi (K^* - K_t) \implies I_t^* = \varphi (K^* - K_t)
 $$
-`
   Aquí `$\varphi$` (análogo a `$\epsilon \in (0, 1]$`) es la **velocidad de ajuste**: mide qué fracción de la brecha entre el capital deseado `$K^*$` y el actual `$K_t$` cierra la firma en cada período.
 - **b. Choque destructor de capital y rol de `$\epsilon$` `$(\varphi)$`:** Cuando un choque destruye capital, `$K_t$` cae muy por debajo de `$K^*$`, generando una brecha positiva masiva `$(K^* - K_t \gg 0)$`. En la función de costos, el término `$\varphi(K_{t+1}-K^*)^2$` penaliza quedarse lejos del óptimo productivo, mientras que `$(1-\varphi)(K_{t+1}-K_t)^2$` penaliza instalar demasiado capital de golpe en un solo período.
   - Si `$\epsilon$` `$(\varphi)$` es **bajo**, los costos de instalación rápida pesan mucho: la firma dosifica la inversión suavemente en muchos períodos.
   - Si `$\epsilon$` `$(\varphi)$` es **muy alto** (cercano a `1`), la firma valora mucho más cerrar la brecha productiva que el costo de instalación, por lo que concentra el esfuerzo inversor en los primeros períodos; aun así, mientras exista cualquier fricción `$(\epsilon < 1)$` tras una destrucción severa de capital, el stock `$K_t$` converge asintóticamente a `$K^*$` a lo largo de varios períodos.
 - **c. Derivada respecto a `$r$`:**
-  `
   $$
   \frac{\partial I_t^*}{\partial r} = \varphi \left(\frac{1}{1-\beta}\right) \left(\frac{\beta A}{\delta + r}\right)^{\frac{\beta}{1-\beta}} \left[ -\frac{\beta A}{(\delta + r)^2} \right] < 0
   $$
-`
   **Signo negativo:** Un aumento de la tasa de interés real eleva el costo de uso del capital `$(\delta + r)$`, reduce el stock de capital deseado `$K^*$` y contrae la inversión óptima en el período presente.
 
 ### Solución Ejercicio 5: Teoría `$q$` de Tobin con expectativas
 
 - **a. Interpretación y papel de las expectativas:** `$q_t$` representa el valor presente descontado de los productos marginales netos futuros que generará una unidad adicional de capital instalada hoy, en relación con su costo de reposición `$(1)$`. Si las firmas esperan hoy que la productividad futura `$(A_{t+j})$` aumentará, sube inmediatamente el numerador esperado de `$q_t$`: cuando `$q_t > 1$`, resulta rentable expandir la inversión **hoy** para llegar al futuro con mayor capacidad instalada.
 - **b. Escenarios binarios e incertidumbre:** Bajo el escenario optimista `$\bar{A}$` (probabilidad `$\theta$`) y adverso `$\underline{A}$` (probabilidad `$1 - \theta$`):
-  `
   $$
   \mathbb{E}_t[q_t] = \sum_{j=1}^{\infty} \frac{\alpha \left[ \theta \bar{A} + (1-\theta)\underline{A} \right] K_{t+j}^{\alpha-1} - \delta}{(1+r)^{j-1}}
   $$
-`
   Si aumenta el pesimismo (cae `$\theta$`) o sube la prima de riesgo/incertidumbre exigida en el denominador (`$r$` efectivo más alto), `$\mathbb{E}_t[q_t]$` disminuye, acercándose o cayendo por debajo de `1`, lo que frena inmediatamente el ritmo de inversión presente.

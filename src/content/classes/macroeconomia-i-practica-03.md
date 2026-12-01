@@ -18,11 +18,9 @@ math: true
      - iii. Los países desarrollados sufrirán inexorablemente una contracción permanente en sus estándares de vida.
      - iv. Los países en desarrollo no podrán cerrar la brecha de ingresos a menos que eliminen la acumulación de capital.
    - **b.** Considere la ecuación de tasa de crecimiento del producto per cápita en la transición:
-     `
      $$
      \gamma_y = \gamma_A + \alpha \gamma_k = \gamma_A + \alpha \left[ s A k_t^{\alpha - 1} - (n + \delta) \right]
      $$
-`
      De esta relación se deduce formalmente que:
      - i. Países con mayor ritmo de crecimiento demográfico `$(n)$` exhiben dinámicas de crecimiento per cápita más aceleradas.
      - ii. Economías que renuncian al cambio técnico alcanzan una senda sostenida de mayor acumulación.
@@ -70,31 +68,23 @@ math: true
 
 - **a. Crecimiento del producto por habitante `$(y = Y/L)$`:**
   Dividiendo la función de producción por `$L_t$`, definimos `$k_t \equiv K_t / L_t$`:
-  `
   $$
   y_t = \frac{Y_t}{L_t} = A_t \left(\frac{K_t}{L_t}\right)^\alpha = A_t k_t^\alpha
   $$
-`
   Tomando logaritmos naturales y derivando respecto al tiempo `$t$`:
-  `
 $$
 \ln y_t = \ln A_t + \alpha \ln k_t \implies \frac{\dot{y}_t}{y_t} = \frac{\dot{A}_t}{A_t} + \alpha \frac{\dot{k}_t}{k_t}
 $$
-`
   En la senda de crecimiento balanceado (estado estacionario), `$y_t$` y `$k_t$` crecen a la misma tasa constante `$(\gamma_y = \gamma_k = \gamma)$` para mantener constante la relación capital/producto `$(K/Y)$`. Sustituyendo `$\frac{\dot{A}_t}{A_t} = x$` y `$\gamma_y = \gamma_k$` (con `$\alpha \in (0, 1)$`):
-  `
 $$
 \gamma = x + \alpha \gamma \implies (1 - \alpha)\gamma = x \implies \gamma_y = \frac{x}{1-\alpha}
 $$
-`
   *(Nota: si el progreso técnico es aumentador de trabajo `$Y_t = K_t^\alpha (A_t L_t)^{1-\alpha}$`, se obtiene directamente `$\gamma_y = x$`.)* En ambos casos, **el crecimiento per cápita de largo plazo depende única y exclusivamente de la tasa de progreso técnico `$x$`** (si `$x = 0$`, `$\gamma_y = 0$`).
 - **b. Crecimiento del producto agregado `$(Y_t)$`:**
   Como `$Y_t = y_t L_t$`, tomando logaritmos y derivando respecto a `$t$`:
-  `
   $$
   \frac{\dot{Y}_t}{Y_t} = \frac{\dot{y}_t}{y_t} + \frac{\dot{L}_t}{L_t} = \gamma_y + n
   $$
-`
   En la especificación aumentadora de trabajo donde `$\gamma_y = x$`, el producto agregado crece exactamente a la tasa **`$x + n$`** (progreso técnico más crecimiento poblacional).
 
 ### Solución Ejercicio 3: Naturaleza y funciones del dinero
@@ -114,10 +104,8 @@ $$
 ### Solución Ejercicio 5: Ecuación cuantitativa e hiperinflación
 
 - **a. Regla monetaria de Friedman:** Tomando logaritmos y diferencias en `$M \cdot V = P \cdot Y$` (con `$\frac{\Delta V}{V} = 0$`):
-  `
   $$
   \frac{\Delta M}{M} + \cancel{\frac{\Delta V}{V}} = \frac{\Delta P}{P} + \frac{\Delta Y}{Y} \implies \pi = \frac{\Delta M}{M} - \frac{\Delta Y}{Y}
   $$
-`
   Para mantener la estabilidad de precios (`$\pi \approx 0$` o inflación baja controlada), la regla precisa que el Banco Central debe expandir la oferta monetaria a una tasa igual al crecimiento del PIB real `$(\frac{\Delta M}{M} = \frac{\Delta Y}{Y})$`.
 - **b. Hiperinflación en países muy pobres:** Los países muy pobres suelen tener **bajo o nulo crecimiento del PIB real** (`$\frac{\Delta Y}{Y} \approx 0$` o negativo) y mercados de deuda poco profundos. Cuando el gobierno enfrenta déficits fiscales crónicos sin poder financiarse con bonos y obliga al Banco Central a emitir dinero `$(\frac{\Delta M}{M} \gg 0)$`, toda la expansión monetaria excede por completo al crecimiento real `$(\frac{\Delta M}{M} - \frac{\Delta Y}{Y} \gg 0)$`, disparando la inflación. A medida que la inflación acelera, cae la demanda de saldos reales (huyendo del impuesto inflación, sube `$V$`), obligando al gobierno a emitir aún más rápido para recaudar el mismo señoreaje y desatando una **espiral hiperinflacionaria**.
