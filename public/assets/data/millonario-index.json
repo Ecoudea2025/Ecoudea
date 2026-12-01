@@ -16,11 +16,11 @@
       "id": "macroeconomia-i",
       "title": "Macroeconomía I",
       "file": "millonario-macroeconomia-i.json",
-      "questionCount": 20,
-      "levels": 20,
+      "questionCount": 30,
+      "levels": 30,
       "safeHavens": [
-        6,
-        13
+        10,
+        20
       ],
       "topPrize": 1000000
     },

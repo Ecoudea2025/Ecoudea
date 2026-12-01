@@ -1031,7 +1031,9 @@ function refreshMath() {
   }
 
   function init() {
-    if (!$('mq-app')) return; // sin DOM de juego (tests / otras páginas)
+    var app = $('mq-app');
+    if (!app || app.dataset.mqReady) return; // sin DOM de juego o ya inicializado
+    app.dataset.mqReady = '1';
     soundLoad();
     bind();
     refreshRecord();
@@ -1048,6 +1050,7 @@ function refreshMath() {
   } else {
     init();
   }
+  document.addEventListener('astro:page-load', init);
 
   /* ═══════════════════════════════════════════════════════════════════
      API PÚBLICA (integración + tests)
