@@ -80,66 +80,15 @@
 </div>
 
 <script>
-(function() {
+function initFloatingButtons() {
   var toggle = document.getElementById('text-settings-toggle');
   var backToTop = document.getElementById('back-to-top');
   var panel = document.getElementById('text-settings-panel');
   var closeBtn = document.getElementById('text-settings-close');
   var resetBtn = document.getElementById('text-settings-reset');
-  var panelVisible = false;
+  if (!toggle || !backToTop || !panel || !closeBtn || !resetBtn) return;
 
   var defaults = { 'font-size': '16', 'font-family': "'Inter Variable', system-ui, sans-serif", 'line-height': '1.75', 'content-width': '800px' };
-
-  // Scroll: tuerca sube, flecha aparece debajo
-  window.addEventListener('scroll', function() {
-    if (window.scrollY > 300) {
-      toggle.style.bottom = '80px';
-      backToTop.style.opacity = '1';
-      backToTop.style.pointerEvents = 'auto';
-    } else {
-      toggle.style.bottom = '24px';
-      backToTop.style.opacity = '0';
-      backToTop.style.pointerEvents = 'none';
-    }
-  }, { passive: true });
-
-  backToTop.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  // Panel settings
-  toggle.addEventListener('click', function() {
-    panelVisible = !panelVisible;
-    toggle.setAttribute('aria-expanded', panelVisible ? 'true' : 'false');
-    if (panelVisible) {
-      panel.style.transform = 'translateY(0)';
-      panel.style.opacity = '1';
-      panel.style.pointerEvents = 'auto';
-    } else {
-      panel.style.transform = 'translateY(20px)';
-      panel.style.opacity = '0';
-      panel.style.pointerEvents = 'none';
-    }
-  });
-
-  closeBtn.addEventListener('click', function() {
-    panelVisible = false;
-    toggle.setAttribute('aria-expanded', 'false');
-    panel.style.transform = 'translateY(20px)';
-    panel.style.opacity = '0';
-    panel.style.pointerEvents = 'none';
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && panelVisible) {
-      panelVisible = false;
-      toggle.setAttribute('aria-expanded', 'false');
-      panel.style.transform = 'translateY(20px)';
-      panel.style.opacity = '0';
-      panel.style.pointerEvents = 'none';
-      toggle.focus();
-    }
-  });
 
   function loadSettings() {
     var saved = {};
@@ -164,6 +113,62 @@
     });
   }
 
+  loadSettings();
+  if (toggle.dataset.fbReady) return;
+  toggle.dataset.fbReady = '1';
+
+  var panelVisible = false;
+  function setPanel(open) {
+    panelVisible = open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      panel.style.transform = 'translateY(0)';
+      panel.style.opacity = '1';
+      panel.style.pointerEvents = 'auto';
+    } else {
+      panel.style.transform = 'translateY(20px)';
+      panel.style.opacity = '0';
+      panel.style.pointerEvents = 'none';
+    }
+  }
+
+  if (!window.__ecoudeaFbScroll) {
+    window.__ecoudeaFbScroll = true;
+    window.addEventListener('scroll', function() {
+      var t = document.getElementById('text-settings-toggle');
+      var b = document.getElementById('back-to-top');
+      if (!t || !b) return;
+      if (window.scrollY > 300) {
+        t.style.bottom = '80px';
+        b.style.opacity = '1';
+        b.style.pointerEvents = 'auto';
+      } else {
+        t.style.bottom = '24px';
+        b.style.opacity = '0';
+        b.style.pointerEvents = 'none';
+      }
+    }, { passive: true });
+  }
+
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  toggle.addEventListener('click', function() {
+    setPanel(!panelVisible);
+  });
+
+  closeBtn.addEventListener('click', function() {
+    setPanel(false);
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && panelVisible) {
+      setPanel(false);
+      toggle.focus();
+    }
+  });
+
   document.querySelectorAll('.setting-btn').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var saved = {};
@@ -178,7 +183,8 @@
     localStorage.removeItem('ecoudea-text-settings');
     loadSettings();
   });
+}
 
-  loadSettings();
-})();
+initFloatingButtons();
+document.addEventListener('astro:page-load', initFloatingButtons);
 </script>
