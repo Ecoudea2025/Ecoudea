@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import FloatingButtons from '../components/FloatingButtons.astro';
 import { url } from '../lib/url';
@@ -54,13 +55,20 @@ const canonical = Astro.url;
     <meta name="theme-color" content="#0a0f1a" />
     <meta name="astro-base" content={base} />
     <title>{title}</title>
+    <ClientRouter />
     <script is:inline>
       // Tema antes del primer paint (anti-FOUC). Ausencia de data-theme = sistema.
-      try {
-        const t = localStorage.getItem('ecoudea-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-        else document.documentElement.removeAttribute('data-theme');
-      } catch (e) {}
+      (function () {
+        function syncTheme() {
+          try {
+            var t = localStorage.getItem('ecoudea-theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            else document.documentElement.removeAttribute('data-theme');
+          } catch (e) {}
+        }
+        syncTheme();
+        document.addEventListener('astro:after-swap', syncTheme);
+      })();
     </script>
     <script>document.documentElement.classList.add('js')</script>
     {jsonLd && <script type="application/ld+json" set:html={jsonLd}></script>}
@@ -172,6 +180,7 @@ const canonical = Astro.url;
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
         else setTimeout(go, 0);
         window.addEventListener('hashchange', go);
+        document.addEventListener('astro:page-load', go);
       })();
     </script>
   </body>

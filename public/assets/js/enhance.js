@@ -118,9 +118,14 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function initEnhance() {
     var article = document.querySelector('.prose-class');
-    if (article) enhanceContent(article);
+    if (article && !article.dataset.enhanced) {
+      article.dataset.enhanced = '1';
+      enhanceContent(article);
+    }
+    if (!article || article.dataset.controlsEnhanced) return;
+    article.dataset.controlsEnhanced = '1';
 
     // ── Modernizar botones Show/Hide ────────────────────────────────
     var buttons = document.querySelectorAll('button[id^="Show"]');
@@ -258,5 +263,8 @@
         setTimeout(updateSpy, 500);
       }
     }
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initEnhance);
+  else initEnhance();
+  document.addEventListener('astro:page-load', initEnhance);
 })();

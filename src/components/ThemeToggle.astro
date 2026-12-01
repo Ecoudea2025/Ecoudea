@@ -6,7 +6,7 @@
 <button
   id="theme-toggle"
   type="button"
-  class="flex items-center justify-center w-11 h-11 rounded-lg text-text-muted hover:text-text hover:bg-white/5 transition-all no-underline border-0 bg-transparent cursor-pointer"
+  class="flex items-center justify-center w-11 h-11 rounded-lg text-text-muted hover:text-text hover:bg-text/5 transition-all no-underline border-0 bg-transparent cursor-pointer"
   aria-label="Cambiar tema de color"
   title="Cambiar tema: claro / oscuro / sistema"
 >
@@ -63,16 +63,34 @@
     }
     function init() {
       const btn = document.getElementById('theme-toggle');
-      if (!btn || btn.dataset.themeReady) return;
-      btn.dataset.themeReady = '1';
+      if (!btn) return;
       apply(stored());
-      btn.addEventListener('click', () => {
+      if (btn.dataset.themeReady) return;
+      btn.dataset.themeReady = '1';
+      btn.addEventListener('click', (e) => {
         const next = order[(order.indexOf(stored()) + 1) % order.length];
-        try { localStorage.setItem(KEY, next); } catch (e) {}
-        apply(next);
+        try { localStorage.setItem(KEY, next); } catch (err) {}
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          apply(next);
+          return;
+        }
+        const x = e.clientX || window.innerWidth - 40;
+        const y = e.clientY || 32;
+        const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const vt = document.startViewTransition(() => apply(next));
+        vt.ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+            { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        }).catch(() => {});
       });
+    }
+    if (!window.__ecoudeaThemeBound) {
+      window.__ecoudeaThemeBound = true;
       window.matchMedia('(prefers-color-scheme: light)').addEventListener?.('change', () => paint(stored()));
       document.addEventListener('astro:after-swap', () => apply(stored()));
+      document.addEventListener('astro:page-load', init);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

@@ -152,16 +152,7 @@
   }
 
   // ── Init ────────────────────────────────────────────────────────────
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      initScrollProgress();
-      initReveals();
-      initCounters();
-      initTypewriter(document.querySelector('[data-typewriter]'));
-      initTilt();
-      initParallax();
-    });
-  } else {
+  function runAll() {
     initScrollProgress();
     initReveals();
     initCounters();
@@ -169,4 +160,10 @@
     initTilt();
     initParallax();
   }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runAll);
+  } else {
+    runAll();
+  }
+  document.addEventListener('astro:page-load', runAll);
 })();
