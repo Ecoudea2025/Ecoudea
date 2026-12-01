@@ -174,9 +174,10 @@ const learningJsonLd = classEntry ? JSON.stringify({
 </BaseLayout>
 
 <script>
-  (() => {
+  function initClassProgress() {
     const btn = document.getElementById('progress-btn');
-    if (!btn) return;
+    if (!btn || btn.dataset.progReady) return;
+    btn.dataset.progReady = '1';
     const key = 'ecoudea-progress-' + btn.dataset.course;
     const classKey = btn.dataset.class;
     let done = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
@@ -194,6 +195,7 @@ const learningJsonLd = classEntry ? JSON.stringify({
       update();
       window.dispatchEvent(new CustomEvent('ecoudea:progress', { detail: { courseId: btn.dataset.course } }));
     });
-
-  })();
+  }
+  initClassProgress();
+  document.addEventListener('astro:page-load', initClassProgress);
 </script>

@@ -48,7 +48,7 @@ const id = (n) => `${n}${uid}`;
 </div>
 
 <script is:inline define:vars={{ base, archivedIds, uid }}>
-  (() => {
+  function initSearch() {
     const $ = (n) => document.getElementById(n + uid);
     const openBtn = $('search-open');
     const modal = $('search-modal');
@@ -156,7 +156,9 @@ const id = (n) => `${n}${uid}`;
         }
       }, 220);
     });
-  })();
+  }
+  initSearch();
+  document.addEventListener('astro:page-load', initSearch);
 </script>
 
 <style>

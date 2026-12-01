@@ -202,10 +202,11 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
 </BaseLayout>
 
 <script define:vars={{ courseId, classCount }}>
-  document.addEventListener('DOMContentLoaded', function() {
+  function initCourse() {
     var list = document.getElementById('class-list');
     // Stubs archivados no tienen listado.
-    if (!list) return;
+    if (!list || list.dataset.courseReady) return;
+    list.dataset.courseReady = '1';
     var listBtn = document.getElementById('view-list');
     var gridBtn = document.getElementById('view-grid');
     var key = 'ecoudea-progress-' + courseId;
@@ -297,5 +298,8 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
       };
       r.readAsText(f);
     });
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCourse);
+  else initCourse();
+  document.addEventListener('astro:page-load', initCourse);
 </script>

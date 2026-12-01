@@ -146,6 +146,7 @@ const iconBtn =
   import { groups, defaultTex, templates } from '../lib/latex-palette.js';
   import { katexMacros } from '../lib/katex-macros.mjs';
 
+  function initTablero() {
   const input = document.getElementById('latex-input');
   const preview = document.getElementById('preview');
   const errorEl = document.getElementById('preview-error');
@@ -158,6 +159,8 @@ const iconBtn =
   const resizer = document.getElementById('resizer');
   const templatesEl = document.getElementById('templates');
   const zoomLabel = document.getElementById('zoom-label');
+  if (!input || !preview || !board || board.dataset.boardReady) return;
+  board.dataset.boardReady = '1';
 
   let zoom = 1;
   const statusEl = document.getElementById('preview-status');
@@ -401,4 +404,7 @@ const iconBtn =
   buildTemplates();
   applyZoom();
   render();
+  }
+  initTablero();
+  document.addEventListener('astro:page-load', initTablero);
 </script>

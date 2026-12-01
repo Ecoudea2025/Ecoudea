@@ -109,9 +109,10 @@
 </div>
 
 <script>
-  (function () {
+  function initHeroAnim() {
     const stage = document.getElementById('heroEcoudeaStage');
-    if (!stage) return;
+    if (!stage || stage.dataset.heroReady) return;
+    stage.dataset.heroReady = '1';
 
     const box = document.getElementById('heroBoxContainer');
     const axes = document.getElementById('heroAxesPath');
@@ -390,5 +391,7 @@
     }
 
     requestAnimationFrame(frame);
-  })();
+  }
+  initHeroAnim();
+  document.addEventListener('astro:page-load', initHeroAnim);
 </script>
