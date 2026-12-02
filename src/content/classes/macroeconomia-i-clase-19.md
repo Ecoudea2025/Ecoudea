@@ -138,6 +138,6 @@ $$
 </figure>
 
 
-### Laboratorio Interactivo: Mercado de Trabajo, Producción y Bienes Simultáneos
+### Laboratorio Interactivo: Oferta y Demanda de Trabajo
 
-<eco-lab model="equilibrio-general" layout="L"></eco-lab>
+<eco-lab model="mercado-laboral"></eco-lab>

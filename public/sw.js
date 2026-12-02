@@ -1,6 +1,6 @@
 // v3: Soporte offline granular por curso y por clase + núcleo completo (KaTeX, Pagefind, herramientas)
-const CORE_CACHE = 'ecoudea-core-v3';
-const PAGES_CACHE = 'ecoudea-pages-v3';
+const CORE_CACHE = 'ecoudea-core-v4';
+const PAGES_CACHE = 'ecoudea-pages-v4';
 const COURSE_PREFIX = 'ecoudea-course-';
 const CLASS_PREFIX = 'ecoudea-class-';
 

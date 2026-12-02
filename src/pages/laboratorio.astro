@@ -5,6 +5,7 @@ import { url } from '../lib/url';
 
 const models = [
   { id: 'equilibrio-general', label: 'Equilibrio General (Williamson)', layout: 'L' },
+  { id: 'mercado-laboral', label: 'Oferta y Demanda de Trabajo', layout: '3' },
   { id: 'inversion-tobin', label: 'Inversión y q de Tobin', layout: '3' },
   { id: 'fisher-intertemporal', label: 'Consumidor de Fisher', layout: '3' },
   { id: 'deuda-sostenibilidad', label: 'Deuda / PIB', layout: '3' },
@@ -53,12 +54,19 @@ const models = [
 
       function mount(id, layout) {
         tabs.forEach((t) => t.classList.toggle('is-active', t.getAttribute('data-lab-model') === id));
-        stage.innerHTML = '';
-        const el = document.createElement('eco-lab');
-        el.setAttribute('model', id);
-        if (layout) el.setAttribute('layout', layout);
-        el.setAttribute('studio', 'true');
-        stage.appendChild(el);
+        const render = () => {
+          stage.innerHTML = '';
+          const el = document.createElement('eco-lab');
+          el.setAttribute('model', id);
+          if (layout) el.setAttribute('layout', layout);
+          el.setAttribute('studio', 'true');
+          stage.appendChild(el);
+        };
+        if (window.customElements && !customElements.get('eco-lab')) {
+          customElements.whenDefined('eco-lab').then(render);
+        } else {
+          render();
+        }
       }
 
       const params = new URLSearchParams(location.search);

@@ -664,8 +664,117 @@
     },
   };
 
+  // =========================================================================
+  // 6. OFERTA Y DEMANDA DE TRABAJO (Clase 19)
+  // =========================================================================
+  const MERCADO_LABORAL = {
+    id: 'mercado-laboral',
+    title: 'Oferta y Demanda de Trabajo (Sustitución Intertemporal del Ocio)',
+    caption: 'Panel 1: cruce entre Nd(W; z₁, K₁) y Ns(W; r, β). Panel 2: al subir r, la sustitución intertemporal del ocio aumenta el empleo N*(r). Panel 3: efecto sobre el producto Y₁ = z₁F(K₁, N*).',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { r: 0.12, z1: 1.80, K1: 4.50, beta: 0.90, h: 10.0 },
+    sliders: [
+      { key: 'r', label: 'Tasa interés real (r)', min: -0.05, max: 0.60, step: 0.01, fmt: (v) => (v * 100).toFixed(0) + '%' },
+      { key: 'z1', label: 'PTF (z₁)', min: 1.0, max: 3.2, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'K1', label: 'Capital (K₁)', min: 2.0, max: 8.5, step: 0.15, fmt: (v) => v.toFixed(2) },
+      { key: 'beta', label: 'Paciencia (β)', min: 0.65, max: 0.98, step: 0.01, fmt: (v) => v.toFixed(2) },
+      { key: 'h', label: 'Tiempo total (h)', min: 7.5, max: 12.5, step: 0.25, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Base', params: { r: 0.12, z1: 1.80, K1: 4.50, beta: 0.90, h: 10.0 } },
+      { label: 'Alza fuerte r ↑', params: { r: 0.50, z1: 1.80, K1: 4.50, beta: 0.90, h: 10.0 } },
+      { label: 'Boom PTF (z₁ ↑)', params: { r: 0.12, z1: 2.85, K1: 4.50, beta: 0.90, h: 10.0 } },
+      { label: 'Más capital (K₁ ↑)', params: { r: 0.12, z1: 1.80, K1: 7.80, beta: 0.90, h: 10.0 } },
+    ],
+    solve(p) {
+      const alpha = 0.33;
+      const cw = 1.65;
+      const Wd = (N) => (1 - alpha) * p.z1 * Math.pow(p.K1, alpha) * Math.pow(Math.max(N, 0.15), -alpha);
+      const Ws = (N, r = p.r) => (cw / (Math.pow(1 + r, 1.35) * Math.pow(p.beta, 0.8))) * (N / Math.max(p.h - N, 0.25));
+      const prod = (N) => p.z1 * Math.pow(p.K1, alpha) * Math.pow(Math.max(N, 0.01), 1 - alpha);
+      const eqAtR = (r) => {
+        const N = bisect((n) => Wd(n) - Ws(n, r), 0.3, p.h - 0.35);
+        return { N, W: Wd(N), Y: prod(N) };
+      };
+      const eq = eqAtR(p.r);
+      return { p, NStar: eq.N, WStar: eq.W, YStar: eq.Y, Wd, Ws, prod, eqAtR };
+    },
+    buildPanels(st, base) {
+      const Ngrid = linspace(0.5, Math.min(11.8, st.p.h - 0.45), 140);
+      const Nbase = linspace(0.5, Math.min(11.8, base.p.h - 0.45), 120);
+      const rgrid = linspace(-0.05, 0.60, 60);
+      return [
+        {
+          id: 'labor',
+          title: '1. Oferta y Demanda de Trabajo (N, W)',
+          domain: { xmin: 0, xmax: 13, ymin: 0, ymax: 6.2, xlabel: 'Trabajo (N)', ylabel: 'Salario real (W)' },
+          curves: [
+            { id: 'nd0', pts: Nbase.map((n) => [n, base.Wd(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'ns0', pts: Nbase.map((n) => [n, base.Ws(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'nd', pts: Ngrid.map((n) => [n, st.Wd(n)]), color: C.macro, width: 2.8, label: 'Nd (PMgN)', linkVar: 'N' },
+            { id: 'ns', pts: Ngrid.map((n) => [n, st.Ws(n)]), color: C.primary, width: 2.8, label: 'Ns(r)', linkVar: 'N' },
+          ],
+          guides: [
+            { x1: st.NStar, y1: 0, x2: st.NStar, y2: st.WStar, color: C.amber, linkVar: 'N' },
+            { x1: 0, y1: st.WStar, x2: st.NStar, y2: st.WStar, color: C.muted },
+          ],
+          points: [
+            { x: base.NStar, y: base.WStar, color: C.muted, label: 'E₀', r: 5, ghost: true },
+            { x: st.NStar, y: st.WStar, color: C.amber, label: 'E*', r: 6.5, priority: 10 },
+          ],
+          labels: [
+            { x: st.NStar, y: 0.3, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
+          ],
+        },
+        {
+          id: 'nr',
+          title: '2. Sustitución Intertemporal N*(r)',
+          domain: { xmin: -0.05, xmax: 0.60, ymin: 2, ymax: 10.5, xlabel: 'Tasa real (r)', ylabel: 'Empleo (N*)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+          curves: [
+            { id: 'nr0', pts: rgrid.map((r) => [r, base.eqAtR(r).N]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'nr1', pts: rgrid.map((r) => [r, st.eqAtR(r).N]), color: C.secondary, width: 2.8, label: 'N*(r)', linkVar: 'N' },
+          ],
+          guides: [{ x1: st.p.r, y1: 2, x2: st.p.r, y2: st.NStar, color: C.amber, linkVar: 'N' }],
+          points: [
+            { x: base.p.r, y: base.NStar, color: C.muted, label: 'N₀*', r: 5, ghost: true },
+            { x: st.p.r, y: st.NStar, color: C.amber, label: 'N*', r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'prod',
+          title: '3. Producto Agregado Y₁(N)',
+          domain: { xmin: 0, xmax: 13, ymin: 0, ymax: 20, xlabel: 'Trabajo (N)', ylabel: 'Producto (Y₁)' },
+          curves: [
+            { id: 'p0', pts: Nbase.map((n) => [n, base.prod(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'p1', pts: Ngrid.map((n) => [n, st.prod(n)]), color: C.violet, width: 2.8, label: 'z₁F(K₁,N)', linkVar: 'Y' },
+          ],
+          guides: [
+            { x1: st.NStar, y1: 0, x2: st.NStar, y2: st.YStar, color: C.amber, linkVar: 'N' },
+            { x1: 0, y1: st.YStar, x2: st.NStar, y2: st.YStar, color: C.violet, linkVar: 'Y' },
+          ],
+          points: [
+            { x: base.NStar, y: base.YStar, color: C.muted, label: 'Y₀', r: 5, ghost: true },
+            { x: st.NStar, y: st.YStar, color: C.violet, label: 'Y*', r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st, base) {
+      return [
+        { k: 'Empleo N*', val: st.NStar.toFixed(2), delta: (st.NStar - base.NStar).toFixed(2) },
+        { k: 'Salario real W*', val: st.WStar.toFixed(2), delta: (st.WStar - base.WStar).toFixed(2) },
+        { k: 'Producto Y*', val: st.YStar.toFixed(2), delta: (st.YStar - base.YStar).toFixed(2) },
+        { k: 'Ocio ℓ* = h − N*', val: (st.p.h - st.NStar).toFixed(2), delta: '' },
+      ];
+    },
+  };
+
   return {
     'equilibrio-general': EQUILIBRIO_GENERAL,
+    'mercado-laboral': MERCADO_LABORAL,
     'inversion-tobin': INVERSION_TOBIN,
     'fisher-intertemporal': FISHER,
     'deuda-sostenibilidad': DEUDA,
