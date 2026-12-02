@@ -1746,3 +1746,90 @@ html[data-nav-dir="prev"]::view-transition-new(root) {
     break-inside: avoid;
   }
 }
+
+/* ── Eco-Lab Multi-Panel & Modal Pro ───────────────────────────────────────── */
+.eco-lab-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+.eco-lab-grid.layout-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.eco-lab-grid.layout-L {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.eco-lab-grid.layout-overview {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1080px) {
+  .eco-lab-grid.layout-3,
+  .eco-lab-grid.layout-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .eco-lab-grid.layout-3,
+  .eco-lab-grid.layout-L,
+  .eco-lab-grid.layout-overview {
+    grid-template-columns: 1fr;
+  }
+}
+.eco-linked-highlight {
+  stroke-width: 4px !important;
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 1 !important;
+}
+.eco-high-contrast .ep-svg path {
+  stroke-width: 3.4px;
+}
+.eco-high-contrast .ep-axes text {
+  fill: var(--color-text) !important;
+  font-weight: 700;
+}
+.eco-high-contrast .ep-axes line {
+  stroke: var(--color-text) !important;
+  stroke-width: 2px;
+}
+
+/* Modal pantalla completa para Eco-Lab y Figuras Estáticas */
+.eco-modal {
+  width: min(96vw, 1520px);
+  height: min(92vh, 980px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 25px 60px rgb(0 0 0 / 0.55);
+}
+.eco-modal::backdrop {
+  background: rgb(5 8 15 / 0.78);
+  backdrop-filter: blur(4px);
+}
+.eco-modal-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Visor de figuras estáticas (.eco-figure) */
+.prose-class .eco-figure {
+  position: relative;
+}
+.eco-fig-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.eco-fig-hi-contrast img {
+  filter: contrast(1.38) saturate(1.18);
+  background: #ffffff;
+}
+:root[data-theme="dark"] .eco-fig-hi-contrast img {
+  background: #070b14;
+}
