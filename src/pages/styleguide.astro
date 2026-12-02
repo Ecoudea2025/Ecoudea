@@ -73,11 +73,13 @@ const areas = ['area-micro', 'area-macro', 'area-econometria', 'area-estadistica
       />
     </div>
 
-    <h3 class="text-lg font-bold text-text mb-4 mt-12">Figuras Interactivas Multi-Curva (&lt;eco-plot&gt;)</h3>
-    <div class="space-y-8 max-w-4xl">
-      <eco-plot model="fisher-intertemporal"></eco-plot>
-      <eco-plot model="is-lm"></eco-plot>
-      <eco-plot model="hipotesis-potencia"></eco-plot>
+    <h3 class="text-lg font-bold text-text mb-4 mt-12">Laboratorios Interactivos Multi-Eje (&lt;eco-lab&gt;)</h3>
+    <div class="space-y-10 max-w-7xl">
+      <eco-lab model="equilibrio-general" layout="L"></eco-lab>
+      <eco-lab model="inversion-tobin"></eco-lab>
+      <eco-lab model="fisher-intertemporal"></eco-lab>
+      <eco-lab model="deuda-sostenibilidad"></eco-lab>
+      <eco-lab model="hipotesis-potencia"></eco-lab>
     </div>
   </Section>
 </BaseLayout>

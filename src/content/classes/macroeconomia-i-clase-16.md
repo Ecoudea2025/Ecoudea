@@ -6,6 +6,7 @@ classType: "clase"
 unit: "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda"
 description: "Efecto de la inflación e independencia del Banco Central, deducción paso a paso de la dinámica de la deuda como proporción del PIB, iteración en N períodos y condiciones de sostenibilidad fiscal."
 math: true
+interactive: true
 ---
 
 
@@ -213,3 +214,8 @@ $$
   <img src="/assets/figures/macroeconomia/deuda-dinamica-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: si el interés supera al crecimiento la deuda explota; solo el superávit la estabiliza.</figcaption>
 </figure>
+
+
+### Laboratorio Interactivo: Sostenibilidad de la Deuda / PIB
+
+<eco-lab model="deuda-sostenibilidad"></eco-lab>

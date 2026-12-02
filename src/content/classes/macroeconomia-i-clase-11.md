@@ -6,6 +6,7 @@ classType: "clase"
 unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Demanda de factores productivos, propiedades de la función de producción neoclásica, deducción paso a paso del stock de capital óptimo y modelo de inversión con costos cuadráticos de ajuste."
 math: true
+interactive: true
 ---
 
 
@@ -218,3 +219,8 @@ $$
 La inversión óptima en cada período es una fracción `$\epsilon$` de la brecha existente entre el capital deseado y el capital actual (`$K^* - K_t$`):
 * **Si `$\epsilon \to 1$` (muy grande):** El costo de estar fuera del óptimo domina sobre el costo de ajuste. La empresa cierra casi toda la brecha de inmediato (ajuste muy rápido).
 * **Si `$\epsilon \to 0$` (muy pequeño):** El costo de instalar nuevo capital es muy alto. La empresa ajusta su stock de capital de forma muy lenta y gradual a lo largo de muchos períodos.
+
+
+### Laboratorio Interactivo: Capital Óptimo, Inversión y Costos de Ajuste
+
+<eco-lab model="inversion-tobin"></eco-lab>

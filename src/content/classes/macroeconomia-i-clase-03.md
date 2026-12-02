@@ -254,9 +254,8 @@ $$
   <figcaption>Figura: con utilidad cóncava, el valor en el promedio supera el promedio de los valores.</figcaption>
 </figure>
 
-### Simulador Interactivo: Equilibrio de Fisher
+### Laboratorio Interactivo: Equilibrio Intertemporal de Fisher
 
-Experimenta cómo pivota la restricción presupuestaria sobre la dotación `$W = (Y_1, Y_2)$` al cambiar la tasa real `$r$`, los ingresos o la paciencia `$\beta$`, y observa cómo cambia el régimen (Ahorrador vs. Prestatario):
+Experimenta cómo pivota la restricción presupuestaria sobre la dotación `$W = (Y_1, Y_2)$` al cambiar la tasa real `$r$`, los ingresos o la paciencia `$\beta$`, y observa cómo cambia el régimen (Ahorrador vs. Prestatario) en tres vistas simultáneas:
 
-<eco-plot model="fisher-intertemporal"></eco-plot>
-
+<eco-lab model="fisher-intertemporal"></eco-lab>

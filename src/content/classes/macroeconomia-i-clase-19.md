@@ -6,6 +6,7 @@ classType: "clase"
 unit: "Unidad 4: Modelo Intertemporal Real y Equilibrio General"
 description: "Deducción paso a paso de la función de oferta de trabajo a partir de las C.P.O. del consumidor, demostración de su pendiente positiva y análisis gráfico y analítico de sus desplazamientos ante cambios en la tasa de interés real."
 math: true
+interactive: true
 ---
 
 Sistema de Condiciones de Primer Orden del Consumidor
@@ -135,3 +136,8 @@ $$
   <img src="/assets/figures/macroeconomia/oferta-trabajo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: mayor r desplaza la oferta de trabajo a la derecha (sustitución intertemporal del ocio).</figcaption>
 </figure>
+
+
+### Laboratorio Interactivo: Mercado de Trabajo, Producción y Bienes Simultáneos
+
+<eco-lab model="equilibrio-general" layout="L"></eco-lab>

@@ -6,6 +6,7 @@ classType: "clase"
 unit: "Unidad 4: Modelo Intertemporal Real y Equilibrio General"
 description: "Arquitectura completa del modelo intertemporal real de equilibrio general (Williamson), flujo circular en economía cerrada, supuestos de primer mejor, restricción presupuestaria intertemporal, Lagrangiano y deducción paso a paso de todas las C.P.O."
 math: true
+interactive: true
 ---
 
 Modelo Intertemporal Real con Inversión y Trabajo (Equilibrio General)
@@ -247,3 +248,8 @@ U_{mg \ell_2} = U_{mg C_2} W_2
 $$
 
 > **Intuición económica:** Tanto en `$t = 1$` como en `$t = 2$`, el consumidor óptimo iguala la utilidad marginal de una hora adicional de ocio `$(U_{mg \ell_t})$` con el valor en utilidad del consumo que podría comprar si trabajara esa hora al salario real `$W_t$` `$(U_{mg C_t} W_t)$`.
+
+
+### Laboratorio Interactivo: Equilibrio General Intertemporal (Ejes Acoplados)
+
+<eco-lab model="equilibrio-general" layout="L"></eco-lab>

@@ -6,6 +6,7 @@ classType: "clase"
 unit: "Unidad 2: Inversión y Mercados de Capital"
 description: "Maximización intertemporal del valor presente de la firma con costos de ajuste convexos, deducción paso a paso de la q de Tobin, condición de arbitraje e iteración hacia adelante."
 math: true
+interactive: true
 ---
 
 
@@ -200,3 +201,8 @@ Como `$q_t = 1 + C'(I_t)$` y `$C'(0) = 0$` con `$C'' > 0$`:
   <img src="/assets/figures/macroeconomia/q-tobin-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: si el mercado valora el capital por encima de reponerlo, se invierte; si no, se desinvierte.</figcaption>
 </figure>
+
+
+### Laboratorio Interactivo: q de Tobin e Inversión Óptima
+
+<eco-lab model="inversion-tobin"></eco-lab>
