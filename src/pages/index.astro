@@ -30,6 +30,7 @@ for (const cls of allClasses) {
 const areaMap = {
   'macroeconomia-i': 'Macro',
   'microeconomia-ii': 'Micro',
+  'teoria-de-juegos': 'Micro',
   'economia-clasica': 'Clásica',
   'estadistica-ii': 'Datos',
 };
@@ -38,6 +39,7 @@ const areaCounts = areaOrder.map((area) => ({
   area,
   count: sortedCourses.filter((c) => areaMap[c.id] === area).length,
 })).filter((a) => a.count > 0);
+const teoriaCount = sortedCourses.filter((c) => areaMap[c.id] && areaMap[c.id] !== 'Datos').length;
 
 const routes = [
   {
@@ -47,8 +49,8 @@ const routes = [
     icon: 'book',
     tone: 'text-accent border-accent/30 bg-accent-soft',
     title: 'Teoría Económica',
-    badge: '3 cursos',
-    desc: 'De Smith y Sraffa a la micro y macro intertemporal: precios, equilibrio general, política fiscal y dinero.',
+    badge: `${teoriaCount} cursos`,
+    desc: 'De Smith y Sraffa a la micro, teoría de juegos y macro intertemporal: precios, equilibrio general, estrategia y dinero.',
   },
   {
     href: '#directorio',

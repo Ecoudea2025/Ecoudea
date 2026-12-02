@@ -1,4 +1,14 @@
 {
+  "amenaza-no-creible": {
+    "label": "Amenaza no creíble",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
+        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
   "analisis-de-varianza": {
     "label": "Análisis de varianza",
     "refs": [
@@ -16,6 +26,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-06-produccion-comercio",
         "classTitle": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional"
+      }
+    ]
+  },
+  "arbitraje-de-oferta-final": {
+    "label": "Arbitraje de oferta final",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
       }
     ]
   },
@@ -39,6 +59,16 @@
       }
     ]
   },
+  "batalla-de-los-sexos": {
+    "label": "Batalla de los Sexos",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+      }
+    ]
+  },
   "bien-publico": {
     "label": "Bien público",
     "refs": [
@@ -56,6 +86,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-19-sraffa-definitivo",
         "classTitle": "Clase 19: El sistema definitivo de Sraffa"
+      }
+    ]
+  },
+  "caballo-de-selten": {
+    "label": "Caballo de Selten",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-02-forma-extensiva",
+        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
       }
     ]
   },
@@ -114,6 +154,26 @@
       }
     ]
   },
+  "conjunto-de-informacion": {
+    "label": "Conjunto de información",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-02-forma-extensiva",
+        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+      }
+    ]
+  },
+  "conocimiento-comun": {
+    "label": "Conocimiento común",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
+        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
+      }
+    ]
+  },
   "continuidad": {
     "label": "Continuidad",
     "refs": [
@@ -164,6 +224,16 @@
       }
     ]
   },
+  "debreu-fan-glicksberg": {
+    "label": "Debreu-Fan-Glicksberg",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
+        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+      }
+    ]
+  },
   "demanda-agregada-intertemporal": {
     "label": "Demanda agregada intertemporal",
     "refs": [
@@ -204,6 +274,16 @@
       }
     ]
   },
+  "desayuno-en-el-lejano-oeste": {
+    "label": "Desayuno en el Lejano Oeste",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
+        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+      }
+    ]
+  },
   "desempleo-involuntario": {
     "label": "Desempleo involuntario",
     "refs": [
@@ -224,6 +304,16 @@
       }
     ]
   },
+  "dilema-del-prisionero": {
+    "label": "Dilema del Prisionero",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+      }
+    ]
+  },
   "distribucion-del-producto": {
     "label": "Distribución del producto",
     "refs": [
@@ -234,6 +324,16 @@
       }
     ]
   },
+  "dominancia-estricta": {
+    "label": "Dominancia estricta",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
+        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
+      }
+    ]
+  },
   "dominancia-fiscal": {
     "label": "Dominancia fiscal",
     "refs": [
@@ -241,6 +341,16 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-23",
         "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "e-i-e-e-d": {
+    "label": "E.I.E.E.D.",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
+        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
       }
     ]
   },
@@ -294,6 +404,46 @@
       }
     ]
   },
+  "enps": {
+    "label": "ENPS",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg",
+        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+      }
+    ]
+  },
+  "equilibrio-agrupador": {
+    "label": "Equilibrio agrupador",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
+        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+      }
+    ]
+  },
+  "equilibrio-bayesiano-perfecto": {
+    "label": "Equilibrio Bayesiano Perfecto",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-pbe",
+        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+      }
+    ]
+  },
+  "equilibrio-de-bayes-nash": {
+    "label": "Equilibrio de Bayes-Nash",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
+        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+      }
+    ]
+  },
   "equilibrio-de-lindahl": {
     "label": "Equilibrio de Lindahl",
     "refs": [
@@ -301,6 +451,26 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-12-bienes-publicos",
         "classTitle": "Clase 10: Bienes Públicos y Condición de Samuelson"
+      }
+    ]
+  },
+  "equilibrio-de-nash": {
+    "label": "Equilibrio de Nash",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-05-nash-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
       }
     ]
   },
@@ -326,6 +496,26 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-21",
         "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
+  "equilibrio-perfecto-en-subjuegos": {
+    "label": "Equilibrio Perfecto en Subjuegos",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
+        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
+  "equilibrio-separador": {
+    "label": "Equilibrio separador",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
+        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
       }
     ]
   },
@@ -389,6 +579,36 @@
       }
     ]
   },
+  "estrategia-completa": {
+    "label": "Estrategia completa",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-03-forma-estrategica",
+        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+      }
+    ]
+  },
+  "estrategia-mixta": {
+    "label": "Estrategia mixta",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-05-nash-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+      }
+    ]
+  },
+  "estrategia-racionalizable": {
+    "label": "Estrategia racionalizable",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-05-nash-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+      }
+    ]
+  },
   "excedente": {
     "label": "Excedente",
     "refs": [
@@ -421,6 +641,46 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-11-externalidades",
         "classTitle": "Clase 09: Externalidades, Pigou y Coase"
+      }
+    ]
+  },
+  "forma-estrategica": {
+    "label": "Forma estratégica",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-03-forma-estrategica",
+        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+      }
+    ]
+  },
+  "forma-extensiva": {
+    "label": "Forma extensiva",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-02-forma-extensiva",
+        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+      }
+    ]
+  },
+  "forma-normal": {
+    "label": "Forma normal",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-03-forma-estrategica",
+        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
       }
     ]
   },
@@ -464,6 +724,16 @@
       }
     ]
   },
+  "funcion-de-reaccion": {
+    "label": "Función de reacción",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg",
+        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+      }
+    ]
+  },
   "ganancia-de-bienestar": {
     "label": "Ganancia de bienestar",
     "refs": [
@@ -494,6 +764,16 @@
       }
     ]
   },
+  "incertidumbre-del-arbitro": {
+    "label": "Incertidumbre del árbitro",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+      }
+    ]
+  },
   "independencia-de-alternativas-irrelevantes": {
     "label": "Independencia de alternativas irrelevantes",
     "refs": [
@@ -504,6 +784,46 @@
       }
     ]
   },
+  "induccion-hacia-atras": {
+    "label": "Inducción hacia atrás",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
+        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
+  "informacion-perfecta": {
+    "label": "Información perfecta",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-02-forma-extensiva",
+        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+      }
+    ]
+  },
+  "interaccion-estrategica": {
+    "label": "Interacción estratégica",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+      }
+    ]
+  },
+  "interdependencia-estrategica": {
+    "label": "Interdependencia estratégica",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+      }
+    ]
+  },
   "interes-propio": {
     "label": "Interés propio",
     "refs": [
@@ -511,6 +831,36 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-02-sociedad-mercado",
         "classTitle": "Clase 02: La sociedad de mercado"
+      }
+    ]
+  },
+  "juego-bayesiano": {
+    "label": "Juego Bayesiano",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
+        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+      }
+    ]
+  },
+  "juego-de-entrada": {
+    "label": "Juego de entrada",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+      }
+    ]
+  },
+  "juego-de-senalizacion": {
+    "label": "Juego de señalización",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
+        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
       }
     ]
   },
@@ -559,6 +909,16 @@
       }
     ]
   },
+  "maximin": {
+    "label": "Maximin",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-06-suma-cero",
+        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+      }
+    ]
+  },
   "medida-invariable-del-valor": {
     "label": "Medida invariable del valor",
     "refs": [
@@ -566,6 +926,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-14-smith",
         "classTitle": "Clase 14: Smith y los precios naturales"
+      }
+    ]
+  },
+  "mejor-respuesta": {
+    "label": "Mejor respuesta",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-05-nash-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
       }
     ]
   },
@@ -591,6 +961,26 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-06-metodos-excedente",
         "classTitle": "Clase 06: Métodos, sistema y excedente"
+      }
+    ]
+  },
+  "minimax": {
+    "label": "Minimax",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-06-suma-cero",
+        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+      }
+    ]
+  },
+  "modelo-de-stackelberg": {
+    "label": "Modelo de Stackelberg",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg",
+        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
       }
     ]
   },
@@ -654,6 +1044,36 @@
       }
     ]
   },
+  "oligopolio-de-bertrand": {
+    "label": "Oligopolio de Bertrand",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
+        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+      }
+    ]
+  },
+  "oligopolio-de-cournot": {
+    "label": "Oligopolio de Cournot",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
+        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+      }
+    ]
+  },
+  "paradoja-de-bertrand": {
+    "label": "Paradoja de Bertrand",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
+        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+      }
+    ]
+  },
   "paradoja-de-condorcet": {
     "label": "Paradoja de Condorcet",
     "refs": [
@@ -661,6 +1081,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
         "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
+      }
+    ]
+  },
+  "perfil-estrategico": {
+    "label": "Perfil estratégico",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-03-forma-estrategica",
+        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
       }
     ]
   },
@@ -741,6 +1171,36 @@
         "course": "estadistica-ii",
         "class": "estadistica-ii-clase-13",
         "classTitle": "Clase 13"
+      }
+    ]
+  },
+  "punto-de-silla": {
+    "label": "Punto de silla",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-06-suma-cero",
+        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+      }
+    ]
+  },
+  "racionalidad-secuencial": {
+    "label": "Racionalidad secuencial",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-pbe",
+        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+      }
+    ]
+  },
+  "regla-de-bayes": {
+    "label": "Regla de Bayes",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-pbe",
+        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
       }
     ]
   },
@@ -834,6 +1294,26 @@
       }
     ]
   },
+  "soluble-por-dominancia": {
+    "label": "Soluble por dominancia",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
+        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
+      }
+    ]
+  },
+  "subjuego-propio": {
+    "label": "Subjuego propio",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
+        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
   "subsistencias": {
     "label": "Subsistencias",
     "refs": [
@@ -841,6 +1321,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-06-metodos-excedente",
         "classTitle": "Clase 06: Métodos, sistema y excedente"
+      }
+    ]
+  },
+  "suma-cero": {
+    "label": "Suma cero",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-06-suma-cero",
+        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
       }
     ]
   },
@@ -904,6 +1394,16 @@
       }
     ]
   },
+  "teorema-de-von-neumann": {
+    "label": "Teorema de von Neumann",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-06-suma-cero",
+        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+      }
+    ]
+  },
   "teoria-clasica-de-los-precios": {
     "label": "Teoría clásica de los precios",
     "refs": [
@@ -911,6 +1411,46 @@
         "course": "economia-clasica",
         "class": "economia-clasica-presentacion-01-curso",
         "classTitle": "Presentación del curso"
+      }
+    ]
+  },
+  "tipos-privados": {
+    "label": "Tipos privados",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
+        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+      }
+    ]
+  },
+  "trade-off-estrategico": {
+    "label": "Trade-off estratégico",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+      }
+    ]
+  },
+  "transformacion-de-harsanyi": {
+    "label": "Transformación de Harsanyi",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
+        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+      }
+    ]
+  },
+  "ventaja-del-primer-movedor": {
+    "label": "Ventaja del primer movedor",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg",
+        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
       }
     ]
   },
@@ -931,6 +1471,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-09-votante-mediano",
         "classTitle": "Clase 08: Votante Mediano, Gasto Público y Corrupción"
+      }
+    ]
+  },
+  "wpbe": {
+    "label": "WPBE",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-pbe",
+        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
       }
     ]
   }

@@ -552,6 +552,118 @@
       "title": "Intervalo de confianza de la respuesta media vs intervalo de predicción",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/panorama-curso",
+      "script": "figures/juegos_panorama_curso.py",
+      "title": "Panorama completo del curso de Teoría de Juegos (Información x Tiempo)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/batalla-sexos-secuencial",
+      "script": "figures/juegos_batalla_sexos_secuencial.py",
+      "title": "La Batalla de los Sexos Secuencial: ventaja de mover primero",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/anatomia-arbol-extensivo",
+      "script": "figures/juegos_anatomia_arbol_extensivo.py",
+      "title": "Anatomía de un juego en forma extensiva (nodos, acciones, conjuntos de información)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/caballo-selten",
+      "script": "figures/juegos_caballo_selten.py",
+      "title": "El Caballo de Selten (1975): árbol con conjunto de información de 3 jugadores",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/eieeed-ejemplo1-reduccion",
+      "script": "figures/juegos_eieeed_reduccion.py",
+      "title": "Reducción iterativa E.I.E.E.D. paso a paso (Ejemplo 1)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/mejor-respuesta-monedas",
+      "script": "figures/juegos_mejor_respuesta_monedas.py",
+      "title": "Correspondencias de mejor respuesta y Equilibrio de Nash mixto en Matching Pennies",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/dominancia-mixta-ejemplo3",
+      "script": "figures/juegos_dominancia_mixta_ejemplo3.py",
+      "title": "Dominancia estricta de estrategia pura por estrategia mixta (Ejemplo 3, Tabla 7)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/punto-silla-suma-cero",
+      "script": "figures/juegos_punto_silla_suma_cero.py",
+      "title": "Punto de Silla Maximin = Minimax en juego bilateral de suma cero",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/cournot-mejores-respuestas",
+      "script": "figures/juegos_cournot_mejores_respuestas.py",
+      "title": "Curvas de mejor respuesta en el Duopolio de Cournot vs. colusión",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/arbitraje-oferta-final",
+      "script": "figures/juegos_arbitraje_oferta_final.py",
+      "title": "Arbitraje de Oferta Final (Farber, 1980): ofertas de equilibrio y distribución normal",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/subjuegos-ejemplo2-enps",
+      "script": "figures/juegos_subjuegos_ejemplo2_enps.py",
+      "title": "Subjuegos propios e inducción hacia atrás en forma extensiva (Ejemplo 2)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/stackelberg-vs-cournot",
+      "script": "figures/juegos_stackelberg_vs_cournot.py",
+      "title": "Oligopolio de Stackelberg vs. Cournot: reacción de la seguidora e isobeneficio",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/pbe-ejemplo1-creencias",
+      "script": "figures/juegos_pbe_ejemplo1_creencias.py",
+      "title": "Equilibrio Bayesiano Perfecto (Ejemplo 1): conjeturas mu y racionalidad secuencial",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/bayes-nash-batalla-umbral",
+      "script": "figures/juegos_bayes_nash_batalla_umbral.py",
+      "title": "Umbral crítico p* = 3/4 en la Batalla de los Sexos Bayesiana",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/senalizacion-ejemplo1-arbol",
+      "script": "figures/juegos_senalizacion_ejemplo1_arbol.py",
+      "title": "Árbol de Juego de Señalización (Ejemplo 1): tipos, mensajes y creencias",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
+    },
+    {
+      "id": "teoria-de-juegos/desayuno-lejano-oeste",
+      "script": "figures/juegos_desayuno_lejano_oeste.py",
+      "title": "Desayuno en el Lejano Oeste (Beer-Quiche Game): tipos, señales y duelos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-01"
     }
   ]
 }
