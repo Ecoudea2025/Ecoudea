@@ -16,11 +16,7 @@ Con esta sesión iniciamos el estudio del **Modelo Intertemporal Real con Invers
 
 A diferencia de los modelos de equilibrio parcial vistos anteriormente —donde analizábamos por separado el consumo de las familias, la inversión de las firmas o la deuda del gobierno—, aquí integramos simultáneamente a **todos los agentes económicos** interactuando en el mercado de bienes, de trabajo y de fondos prestables dentro de una **economía cerrada** (aislada del resto del mundo).
 
-<figure class="eco-figure">
-  <img src="/assets/figures/macroeconomia/flujo-williamson-light.svg" alt="Flujo circular en economia cerrada: familias y firmas intercambian trabajo y salarios, mercado en el centro y gobierno con impuestos y gasto." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/macroeconomia/flujo-williamson-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: familias, firmas, mercado y gobierno en economía cerrada; el resto del mundo queda fuera sin flujos.</figcaption>
-</figure>
+<eco-diagram diagram="flujo-williamson"></eco-diagram>
 
 ### Supuestos Fundamentales para el Equilibrio General Óptimo de Pareto
 

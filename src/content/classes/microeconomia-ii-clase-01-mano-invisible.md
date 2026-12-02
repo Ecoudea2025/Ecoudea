@@ -116,11 +116,7 @@ Finalmente, debemos situar el modelo de equilibrio general dentro de dos marcos 
 * **El Estado de Bienestar y los bienes meritorios:** Los Estados modernos definen un conjunto de **servicios esenciales (bienes meritorios o preferentes)** cuya provisión universal deben garantizar o facilitar: justicia, agua potable y saneamiento básico, salud, educación y cultura.
   * **Distinción clave:** **Provisión pública de bienes y servicios públicos `$\not\equiv$` empresa pública.** El Estado puede financiar y regular el acceso universal a un servicio esencial sin que necesariamente deba producirlo a través de un monopolio estatal, interviniendo para corregir desigualdades y regular los fallos del mercado.
 
-<figure class="eco-figure">
-  <img src="/assets/figures/micro2/flujo-biosfera-light.svg" alt="Hogares, empresas y gobierno intercambiando flujos dentro de la biosfera, con entradas de recursos y salidas de contaminación." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/micro2/flujo-biosfera-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: la economía vive dentro de la biosfera; produce con recursos y devuelve contaminación.</figcaption>
-</figure>
+<eco-diagram diagram="biosfera"></eco-diagram>
 
 
 <IdeaClave>
