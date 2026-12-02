@@ -775,6 +775,22 @@
   white-space: nowrap;
   min-width: 100%;
 }
+/* Evita que \tag{...} (p. ej. TJ-8.3) se solape con ecuaciones anchas */
+.katex-display > .katex > .katex-html:has(> .tag) {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 100%;
+}
+.katex-display > .katex > .katex-html:has(> .tag)::before {
+  content: "";
+  margin-right: auto;
+}
+.katex-display > .katex > .katex-html > .tag {
+  position: static;
+  margin-left: auto;
+  padding-left: 1.5rem;
+  flex-shrink: 0;
+}
 /* Fórmulas largas: el contenedor display ya scrollea; inline se ajusta al ancho */
 @media (max-width: 640px) {
   .prose-class { font-size: 0.95rem; line-height: 1.7; }
