@@ -124,7 +124,7 @@
       const invDemand = (r) => {
         const N2 = 5.5;
         const K2 = Math.pow((alpha * p.z2) / Math.max(r + p.delta, 0.03), 1 / (1 - alpha)) * N2 * 0.48;
-        return Math.max(0.2, K2 - (1 - p.delta) * p.K1 * 0.65);
+        return K2 - (1 - p.delta) * p.K1 * 0.65;
       };
 
       const consDemand = (r, Y1) => {
