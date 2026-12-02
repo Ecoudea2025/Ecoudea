@@ -155,13 +155,13 @@ $$
 2. **Unicidad salvo transformaciones afines positivas:** en la teoría del consumidor bajo certeza, la utilidad es *ordinal* (cualquier transformación monótona creciente preserva el orden). En cambio, bajo riesgo, el índice VNM tiene carácter *cardinal*: **solo es único salvo transformaciones afines positivas**.
    * **Demostración:** sea `$\tilde{U}(x) = \alpha U(x) + \gamma$` con `$\alpha > 0$` y `$\gamma \in \mathbb{R}$`. Evaluemos si la desigualdad `$EU(1) > EU(2)$` se mantiene bajo `$\tilde{U}$`:
 
-$$
-\begin{align*}
-E\tilde{U}(1) &= q(\alpha U(x_2) + \gamma) + (1 - q)(\alpha U(x_3) + \gamma) \\
-&= \alpha\left[q U(x_2) + (1 - q) U(x_3)\right] + (q + 1 - q)\gamma \\
-&= \alpha EU(1) + \gamma
-\end{align*}
-$$
+   $$
+   \begin{align*}
+   E\tilde{U}(1) &= q(\alpha U(x_2) + \gamma) + (1 - q)(\alpha U(x_3) + \gamma) \\
+   &= \alpha\left[q U(x_2) + (1 - q) U(x_3)\right] + (q + 1 - q)\gamma \\
+   &= \alpha EU(1) + \gamma
+   \end{align*}
+   $$
 
    * De forma análoga, `$E\tilde{U}(2) = \alpha EU(2) + \gamma$`. Como `$\alpha > 0$`, se cumple que:
 

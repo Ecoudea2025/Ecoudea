@@ -71,9 +71,9 @@ math: true
     PMC_{\text{trans}} = \frac{\partial C_1^*}{\partial Y_1} = \alpha_1 (1 - \tau_1)
     $$
   - Choque permanente (`$\Delta Y_j = \Delta Y$` para todo `$j$`):
-$$
-PMC_{\text{perm}} = \frac{d C_1^*}{d Y} = \alpha_1 \sum_{j=1}^N \frac{1 - \tau_j}{(1+r)^{j-1}}
-$$
+  $$
+  PMC_{\text{perm}} = \frac{d C_1^*}{d Y} = \alpha_1 \sum_{j=1}^N \frac{1 - \tau_j}{(1+r)^{j-1}}
+  $$
   - **Comparación:** `$PMC_{\text{perm}} > PMC_{\text{trans}}$` porque ante un choque transitorio el hogar suaviza su consumo ahorrando la mayor parte del ingreso extra para períodos futuros; ante un choque permanente, toda la riqueza intertemporal se expande de forma duradera y permite elevar el consumo hoy en una proporción mucho mayor.
 - **c. Utilidad de la función CRRA:** A diferencia de la función keynesiana miope `$(C = \bar{C} + c Y)$`, la CRRA `$(U(C_t) = \frac{C_t^{1-\theta}}{1-\theta})$` es estrictamente cóncava `$(U'' < 0)$` y posee **aversión relativa al riesgo constante `$(\theta)$`**. Esto permite modelar simultáneamente el deseo de **suavizamiento del consumo** frente a saltos bruscos y determinar analíticamente cuándo domina el efecto sustitución (`$\theta > 1$`, `$\frac{\partial C_1^*}{\partial r} < 0$`) o el efecto ingreso `$(\theta < 1)$` ante cambios en la tasa de interés.
 
@@ -93,9 +93,9 @@ $$
   \frac{\partial C}{\partial K_{t+1}} = 2\varphi(K_{t+1} - K^*) + 2(1-\varphi)(K_{t+1} - K_t) = 0
   $$
   Dividiendo por `2` y agrupando `$K_{t+1}$`:
-$$
-K_{t+1} - K_t = \varphi (K^* - K_t) \implies I_t^* = \varphi (K^* - K_t)
-$$
+  $$
+  K_{t+1} - K_t = \varphi (K^* - K_t) \implies I_t^* = \varphi (K^* - K_t)
+  $$
   Aquí `$\varphi$` (análogo a `$\epsilon \in (0, 1]$`) es la **velocidad de ajuste**: mide qué fracción de la brecha entre el capital deseado `$K^*$` y el actual `$K_t$` cierra la firma en cada período.
 - **b. Choque destructor de capital y rol de `$\epsilon$` `$(\varphi)$`:** Cuando un choque destruye capital, `$K_t$` cae muy por debajo de `$K^*$`, generando una brecha positiva masiva `$(K^* - K_t \gg 0)$`. En la función de costos, el término `$\varphi(K_{t+1}-K^*)^2$` penaliza quedarse lejos del óptimo productivo, mientras que `$(1-\varphi)(K_{t+1}-K_t)^2$` penaliza instalar demasiado capital de golpe en un solo período.
   - Si `$\epsilon$` `$(\varphi)$` es **bajo**, los costos de instalación rápida pesan mucho: la firma dosifica la inversión suavemente en muchos períodos.

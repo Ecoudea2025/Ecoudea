@@ -72,9 +72,9 @@ math: true
   y_t = \frac{Y_t}{L_t} = A_t \left(\frac{K_t}{L_t}\right)^\alpha = A_t k_t^\alpha
   $$
   Tomando logaritmos naturales y derivando respecto al tiempo `$t$`:
-$$
-\ln y_t = \ln A_t + \alpha \ln k_t \implies \frac{\dot{y}_t}{y_t} = \frac{\dot{A}_t}{A_t} + \alpha \frac{\dot{k}_t}{k_t}
-$$
+  $$
+  \ln y_t = \ln A_t + \alpha \ln k_t \implies \frac{\dot{y}_t}{y_t} = \frac{\dot{A}_t}{A_t} + \alpha \frac{\dot{k}_t}{k_t}
+  $$
   En la senda de crecimiento balanceado (estado estacionario), `$y_t$` y `$k_t$` crecen a la misma tasa constante `$(\gamma_y = \gamma_k = \gamma)$` para mantener constante la relación capital/producto `$(K/Y)$`. Sustituyendo `$\frac{\dot{A}_t}{A_t} = x$` y `$\gamma_y = \gamma_k$` (con `$\alpha \in (0, 1)$`):
 $$
 \gamma = x + \alpha \gamma \implies (1 - \alpha)\gamma = x \implies \gamma_y = \frac{x}{1-\alpha}
