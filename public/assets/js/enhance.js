@@ -28,6 +28,7 @@
     accessibleMath(scope);
     copyableMath(scope);
     linkTerms(scope);
+    enhanceClassLinks(scope);
   }
 
   // ── TÉRMINOS DEL GLOSARIO (<Term id> → enlace) ────────────────────
@@ -42,6 +43,123 @@
       a.className = 'term-ref';
       while (t.firstChild) a.appendChild(t.firstChild);
       t.appendChild(a);
+    });
+  }
+
+  // ── LINKS ENTRE CLASES + VENTANA EMERGENTE ("RECORDERIS") ─────────
+  var classLinksPromise = null;
+  function loadClassLinks() {
+    if (!classLinksPromise) {
+      var base = (document.querySelector('meta[name="astro-base"]')?.content || '').replace(/\/$/, '');
+      classLinksPromise = fetch(base + '/assets/data/class-links.json')
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; });
+    }
+    return classLinksPromise;
+  }
+
+  function getPopover() {
+    var pop = document.getElementById('eco-class-popover');
+    if (pop) return pop;
+    pop = document.createElement('div');
+    pop.id = 'eco-class-popover';
+    pop.className = 'eco-class-popover';
+    pop.setAttribute('role', 'tooltip');
+    pop.hidden = true;
+    pop.innerHTML =
+      '<div class="eco-pop-meta"></div>' +
+      '<div class="eco-pop-title"></div>' +
+      '<div class="eco-pop-body"></div>' +
+      '<a class="eco-pop-go" href="#">Abrir clase →</a>';
+    document.body.appendChild(pop);
+    return pop;
+  }
+
+  function enhanceClassLinks(scope) {
+    var root = (scope || document).querySelector('.prose-class') || (scope || document);
+    var links = root.querySelectorAll('a[href*="/cursos/"]:not([data-class-ref]):not(.eq-ref):not(.term-ref)');
+    if (!links.length) return;
+
+    var pop = getPopover();
+    var hideTimer = null;
+    var activeAnchor = null;
+
+    function hidePop() {
+      clearTimeout(hideTimer);
+      pop.hidden = true;
+      activeAnchor = null;
+    }
+
+    function scheduleHide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hidePop, 140);
+    }
+
+    if (!pop.dataset.bound) {
+      pop.dataset.bound = '1';
+      pop.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+      pop.addEventListener('mouseleave', scheduleHide);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !pop.hidden) hidePop();
+      });
+      document.addEventListener('click', function (e) {
+        if (!pop.hidden && !pop.contains(e.target) && activeAnchor && !activeAnchor.contains(e.target)) {
+          hidePop();
+        }
+      });
+    }
+
+    links.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var m = href.match(/\/cursos\/([^/?#]+)\/([^/?#]+)/);
+      if (!m) return;
+      var classId = m[2];
+      a.setAttribute('data-class-ref', classId);
+      a.classList.add('class-ref');
+
+      var customTip = a.getAttribute('title');
+      if (customTip) {
+        a.dataset.recorderis = customTip;
+        a.removeAttribute('title');
+      }
+
+      async function showPop() {
+        clearTimeout(hideTimer);
+        activeAnchor = a;
+        var data = await loadClassLinks();
+        var info = data[classId] || {};
+        var meta = info.unit || 'Clase relacionada';
+        var title = info.title || a.textContent.trim();
+        var body = a.dataset.recorderis || info.summary || 'Haz clic para repasar este concepto en su clase original.';
+
+        pop.querySelector('.eco-pop-meta').textContent = 'Recorderis · ' + meta;
+        pop.querySelector('.eco-pop-title').textContent = title;
+        pop.querySelector('.eco-pop-body').textContent = body;
+        pop.querySelector('.eco-pop-go').setAttribute('href', a.href);
+
+        pop.hidden = false;
+        var rect = a.getBoundingClientRect();
+        var pw = pop.offsetWidth || 300;
+        var ph = pop.offsetHeight || 120;
+        var left = Math.min(Math.max(12, rect.left), window.innerWidth - pw - 12);
+        var top = rect.bottom + 8 + ph > window.innerHeight && rect.top - ph - 8 > 12
+          ? rect.top - ph - 8
+          : rect.bottom + 8;
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+
+      a.addEventListener('mouseenter', showPop);
+      a.addEventListener('focus', showPop);
+      a.addEventListener('mouseleave', scheduleHide);
+      a.addEventListener('blur', scheduleHide);
+      a.addEventListener('click', function (e) {
+        var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+        if (isTouch && activeAnchor !== a) {
+          e.preventDefault();
+          showPop();
+        }
+      });
     });
   }
 

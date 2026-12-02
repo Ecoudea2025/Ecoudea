@@ -1,0 +1,668 @@
+{
+  "economia-clasica-clase-02-sociedad-mercado": {
+    "course": "economia-clasica",
+    "title": "Clase 02: La sociedad de mercado",
+    "unit": "",
+    "summary": "Sistema económico, sociedad de mercado y sus cuatro rasgos: intercambio, descentralización, interés propio y propiedad privada."
+  },
+  "economia-clasica-clase-03-regulacion-equilibrio": {
+    "course": "economia-clasica",
+    "title": "Clase 03: Regulación por los mercados y equilibrio",
+    "unit": "",
+    "summary": "El problema de la coordinación, el sistema de precios como mecanismo y las nociones de equilibrio y estabilidad."
+  },
+  "economia-clasica-clase-04-clasica-vs-neoclasica": {
+    "course": "economia-clasica",
+    "title": "Clase 04: Enfoque clásico vs enfoque neoclásico",
+    "unit": "",
+    "summary": "Presupuestos, núcleo y diferencias: reproducción-excedente frente a oferta-demanda; contraste con el equilibrio general."
+  },
+  "economia-clasica-clase-06-metodos-excedente": {
+    "course": "economia-clasica",
+    "title": "Clase 06: Métodos, sistema y excedente",
+    "unit": "",
+    "summary": "Método de producción, sistema viable y excedente social con el ejemplo trigo-hierro de 2 sectores."
+  },
+  "economia-clasica-clase-07-matrices-leontief": {
+    "course": "economia-clasica",
+    "title": "Clase 07: Matrices A, B y Leontief",
+    "unit": "",
+    "summary": "Coeficientes aij, bij, matriz sociotécnica B = A + ls, excedente E = y[I − B] e inversa de Leontief."
+  },
+  "economia-clasica-clase-08-crecimiento-hipotesis": {
+    "course": "economia-clasica",
+    "title": "Clase 08: Crecimiento y las 10 hipótesis",
+    "unit": "",
+    "summary": "Tasa física de excedente, condiciones de crecimiento y el blindaje de 10 hipótesis del sistema simplificado."
+  },
+  "economia-clasica-clase-10-precio-relativo": {
+    "course": "economia-clasica",
+    "title": "Clase 10: Precio relativo y numerario",
+    "unit": "",
+    "summary": "Precio relativo, numerario, precio absoluto y por qué la teoría empieza por el trueque generalizado."
+  },
+  "economia-clasica-clase-11-sistema-precios": {
+    "course": "economia-clasica",
+    "title": "Clase 11: El sistema de precios y su equilibrio",
+    "unit": "",
+    "summary": "Capital, tasa de ganancia y el ejemplo Sraffa 2×2: de precios de desequilibrio al precio de equilibrio con r uniforme."
+  },
+  "economia-clasica-clase-12-trabajo-salario": {
+    "course": "economia-clasica",
+    "title": "Clase 12: Trabajo homogéneo y salario",
+    "unit": "",
+    "summary": "Definición económica del trabajo, homogenización por salarios y el salario natural de Smith y Ricardo."
+  },
+  "economia-clasica-clase-14-smith": {
+    "course": "economia-clasica",
+    "title": "Clase 14: Smith y los precios naturales",
+    "unit": "",
+    "summary": "Teoría smithiana: componentes del precio, medida invariable en trabajo comandado y determinación de los naturales."
+  },
+  "economia-clasica-clase-15-trigo-trigo": {
+    "course": "economia-clasica",
+    "title": "Clase 15: Ricardo y el modelo trigo-trigo",
+    "unit": "",
+    "summary": "El modelo de un solo bien: la tasa de beneficio como cociente físico y su independencia de los precios."
+  },
+  "economia-clasica-clase-16-valor-trabajo": {
+    "course": "economia-clasica",
+    "title": "Clase 16: Valor-trabajo y su modificación",
+    "unit": "",
+    "summary": "Teoría del valor-trabajo, sus fallos con capital heterogéneo y la versión modificada con proporciones salariales."
+  },
+  "economia-clasica-clase-17-dificultad-produccion": {
+    "course": "economia-clasica",
+    "title": "Clase 17: Dificultad de producción",
+    "unit": "",
+    "summary": "Teoría general del valor-dificultad: mercancía homotética, r como tasa física y precios determinados por dh."
+  },
+  "economia-clasica-clase-19-sraffa-definitivo": {
+    "course": "economia-clasica",
+    "title": "Clase 19: El sistema definitivo de Sraffa",
+    "unit": "",
+    "summary": "De la teoría provisional a la definitiva: salario fuera del costo, sistema simultáneo y distribución como reparto."
+  },
+  "economia-clasica-clase-20-frontera-w-r": {
+    "course": "economia-clasica",
+    "title": "Clase 20: La frontera salario-beneficio",
+    "unit": "",
+    "summary": "Relación inversa w-r, tasa máxima R y lectura del conflicto distributivo en la frontera."
+  },
+  "economia-clasica-clase-21-mercancia-patron": {
+    "course": "economia-clasica",
+    "title": "Clase 21: La mercancía patrón",
+    "unit": "",
+    "summary": "Unidad invariable de medida: mercancía compuesta patrón, precio patrón y frontera lineal."
+  },
+  "economia-clasica-clase-23-gravitacion": {
+    "course": "economia-clasica",
+    "title": "Clase 23: La gravitación de los mercados",
+    "unit": "",
+    "summary": "Teoría de la gravitación: Smith, Ricardo-Marx, competencia real y autores contemporáneos."
+  },
+  "economia-clasica-clase-24-torrens-bbk": {
+    "course": "economia-clasica",
+    "title": "Clase 24: Torrens y BBK, equilibrio y desequilibrio juntos",
+    "unit": "",
+    "summary": "Precios de reproducción: modelo de Torrens y modelo Benetti-Bidard-Klimovsky como generalización."
+  },
+  "economia-clasica-clase-25-metodo": {
+    "course": "economia-clasica",
+    "title": "Clase 25: El método de la economía clásica",
+    "unit": "",
+    "summary": "Anexos 1 y 2: objeto de las ciencias económicas y método de abstracción, concretización y validación."
+  },
+  "economia-clasica-guia-27-cierre": {
+    "course": "economia-clasica",
+    "title": "Guía de cierre y lecturas",
+    "unit": "",
+    "summary": "Qué sigue: renta, capital fijo, producción conjunta, debates y bibliografía esencial."
+  },
+  "economia-clasica-practica-05-fundamentos": {
+    "course": "economia-clasica",
+    "title": "Práctica 01: fundamentos ortodoxos",
+    "unit": "",
+    "summary": "Cuestionario y ejercicios de síntesis sobre sociedad de mercado, regulación y contraste clásico-neoclásico."
+  },
+  "economia-clasica-practica-09-sistema-productivo": {
+    "course": "economia-clasica",
+    "title": "Práctica 02: sistema productivo",
+    "unit": "",
+    "summary": "Ejercicios numéricos con el sistema trigo-hierro: coeficientes, excedente, Leontief y crecimiento."
+  },
+  "economia-clasica-practica-13-precios-relativos": {
+    "course": "economia-clasica",
+    "title": "Práctica 03: precios relativos",
+    "unit": "",
+    "summary": "Ejercicios con numerario, sistema Sraffa 2×2, tasas diferenciales y homogenización del trabajo."
+  },
+  "economia-clasica-practica-18-smith-ricardo": {
+    "course": "economia-clasica",
+    "title": "Práctica 04: Smith y Ricardo",
+    "unit": "",
+    "summary": "Ejercicios sobre precio natural, trigo-trigo, valor-trabajo y dificultad de producción."
+  },
+  "economia-clasica-practica-22-sistema-sraffa": {
+    "course": "economia-clasica",
+    "title": "Práctica 05: el sistema Sraffa",
+    "unit": "",
+    "summary": "Ejercicios con el sistema definitivo, frontera w-r y mercancía patrón."
+  },
+  "economia-clasica-practica-26-integracion": {
+    "course": "economia-clasica",
+    "title": "Práctica 06: integración final",
+    "unit": "",
+    "summary": "Cuestionario de síntesis y ejercicios numéricos integradores de todo el curso (base: pp. 267-298)."
+  },
+  "economia-clasica-presentacion-01-curso": {
+    "course": "economia-clasica",
+    "title": "Presentación del curso",
+    "unit": "",
+    "summary": "Mapa del curso: pregunta guía, unidades, notación y método de trabajo."
+  },
+  "estadistica-ii-clase-01": {
+    "course": "estadistica-ii",
+    "title": "Clase 01",
+    "unit": "",
+    "summary": "Introducción a la inferencia estadística. Estadísticos. Distribuciones muestrales: - Distribución muestral para la media muestral."
+  },
+  "estadistica-ii-clase-02": {
+    "course": "estadistica-ii",
+    "title": "Clase 02",
+    "unit": "",
+    "summary": "Teorema del límite central Distribuciones muestrales: - Distribución para combinaciones lineales - Distribución muestral chi-cuadrado. - Distribución muestral t de Student. - Distribución muestral…"
+  },
+  "estadistica-ii-clase-03": {
+    "course": "estadistica-ii",
+    "title": "Clase 03",
+    "unit": "",
+    "summary": "Transformación para el cálculo de probabilidades basadas en datos muestrales: - Transformaciones para una media. - Transformación para una varianza - Transformación para una proporción - Transforma…"
+  },
+  "estadistica-ii-clase-04": {
+    "course": "estadistica-ii",
+    "title": "Clase 04",
+    "unit": "",
+    "summary": "Estadísticos de orden Convergencia de variables aleatorias: - Convergencia en probabilidad - Convergencia en distribución - Convergencia en media - Convergencia casi segura"
+  },
+  "estadistica-ii-clase-05": {
+    "course": "estadistica-ii",
+    "title": "Clase 05",
+    "unit": "",
+    "summary": "Estimación puntual Insesgadez - Estimador insesgado - Estimador asintóticamente insesgado Eficiencia - Eficiencia relativa"
+  },
+  "estadistica-ii-clase-06": {
+    "course": "estadistica-ii",
+    "title": "Clase 06",
+    "unit": "",
+    "summary": "Eficiencia - Estimador insesgado de varianza mínima - Error cuadrático medio"
+  },
+  "estadistica-ii-clase-07": {
+    "course": "estadistica-ii",
+    "title": "Clase 07",
+    "unit": "",
+    "summary": "Consistencia Suficiencia"
+  },
+  "estadistica-ii-clase-08": {
+    "course": "estadistica-ii",
+    "title": "Clase 08",
+    "unit": "",
+    "summary": "Método de estimación puntual - Método de momentos - Método de máxima verosimilitud"
+  },
+  "estadistica-ii-clase-09": {
+    "course": "estadistica-ii",
+    "title": "Clase 09",
+    "unit": "",
+    "summary": "Estimación por intervalos. - Intervalos de confianza para una media."
+  },
+  "estadistica-ii-clase-10": {
+    "course": "estadistica-ii",
+    "title": "Clase 10",
+    "unit": "",
+    "summary": "Estimación por intervalos. - Intervalos de confianza para diferencia de medias."
+  },
+  "estadistica-ii-clase-11": {
+    "course": "estadistica-ii",
+    "title": "Clase 11",
+    "unit": "",
+    "summary": "Estimación por intervalos. - Intervalos de confianza para una proporción. - Intervalos de confianza para diferencia de proporciones - Intervalos de confianza para una varianza"
+  },
+  "estadistica-ii-clase-12": {
+    "course": "estadistica-ii",
+    "title": "Clase 12",
+    "unit": "",
+    "summary": "Estimación por intervalos. - Intervalos de confianza para razón de varianzas."
+  },
+  "estadistica-ii-clase-13": {
+    "course": "estadistica-ii",
+    "title": "Clase 13",
+    "unit": "",
+    "summary": "Prueba de hipótesis. - Componentes de una prueba de hipótesis. - Errores tipo I, II, potencia de la prueba y selección del nivel de significancia alfa."
+  },
+  "estadistica-ii-clase-14": {
+    "course": "estadistica-ii",
+    "title": "Clase 14",
+    "unit": "",
+    "summary": "Prueba de hipótesis. - Prueba de hipótesis para una media - Prueba de hipótesis para diferencia de medias - Prueba de hipótesis para una proporción"
+  },
+  "estadistica-ii-clase-15": {
+    "course": "estadistica-ii",
+    "title": "Clase 15",
+    "unit": "",
+    "summary": "Prueba de hipótesis. - Prueba de hipótesis para diferencia de proporciones - Prueba de hipótesis para una varianza. - Prueba de hipótesis para razón de varianzas."
+  },
+  "estadistica-ii-clase-16": {
+    "course": "estadistica-ii",
+    "title": "Clase 16",
+    "unit": "",
+    "summary": "Prueba de hipótesis. - Prueba de bondad de ajuste - Tablas de contingencia"
+  },
+  "estadistica-ii-clase-17": {
+    "course": "estadistica-ii",
+    "title": "Clase 17",
+    "unit": "",
+    "summary": "Análisis de Regresión - Regresión lineal simple - Estimación de parámetros"
+  },
+  "estadistica-ii-clase-18": {
+    "course": "estadistica-ii",
+    "title": "Clase 18",
+    "unit": "",
+    "summary": "Análisis de Regresión - Regresión lineal múltiple - Notación matricial - Estimación de parámetros"
+  },
+  "estadistica-ii-clase-19": {
+    "course": "estadistica-ii",
+    "title": "Clase 19",
+    "unit": "",
+    "summary": "Análisis de Regresión Lineal Simple - Prueba de hipótesis - Intervalos de confianza Análisis de Regresión Lineal Múltiple - Prueba de hipótesis - Intervalos de confianza Revisión de supuestos del m…"
+  },
+  "estadistica-ii-clase-20": {
+    "course": "estadistica-ii",
+    "title": "Clase 20",
+    "unit": "",
+    "summary": "Análisis de Regresión Lineal Simple - Análisis de varianza - Coeficiente de determinación Análisis de Regresión Lineal Múltiple - Análisis de varianza - Coeficiente de determinación Respuesta media…"
+  },
+  "estadistica-ii-practica-01": {
+    "course": "estadistica-ii",
+    "title": "Práctica 01",
+    "unit": "",
+    "summary": "Ejercicio sobre: - Distribuciones muestrales."
+  },
+  "estadistica-ii-practica-02": {
+    "course": "estadistica-ii",
+    "title": "Práctica 02",
+    "unit": "",
+    "summary": "Ejercicio sobre: - Estimadores puntuales. - Métodos de estimación puntual."
+  },
+  "estadistica-ii-practica-03": {
+    "course": "estadistica-ii",
+    "title": "Práctica 03",
+    "unit": "",
+    "summary": "Ejercicio sobre: - Intervalos de confianza. - Errores tipo I y tipo II - Pruebas de hipótesis - Pruebas de bondad de ajuste"
+  },
+  "estadistica-ii-presentacion": {
+    "course": "estadistica-ii",
+    "title": "Presentación Curso",
+    "unit": "",
+    "summary": "Presentación del curso de Estadística II y generalidades a tener en cuenta."
+  },
+  "macroeconomia-i-clase-01": {
+    "course": "macroeconomia-i",
+    "title": "Clase 01: La Restricción Presupuestaria Intertemporal",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Deducción paso a paso de la ley de acumulación de activos y la restricción presupuestaria intertemporal en horizonte finito e infinito."
+  },
+  "macroeconomia-i-clase-02": {
+    "course": "macroeconomia-i",
+    "title": "Clase 02: Condición de Transversalidad y Preferencias Intertemporales",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Condición de no-Ponzi, consolidación de la restricción intertemporal, modelación de preferencias aditivas y tasa subjetiva de descuento."
+  },
+  "macroeconomia-i-clase-03": {
+    "course": "macroeconomia-i",
+    "title": "Clase 03: Optimización Intertemporal, Ecuación de Euler y Función CRRA",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Resolución del problema del consumidor en dos períodos por sustitución y Lagrange, deducción de la Ecuación de Euler, análisis gráfico y estudio de la función CRRA."
+  },
+  "macroeconomia-i-clase-04": {
+    "course": "macroeconomia-i",
+    "title": "Clase 04: Optimización con Preferencias Cobb-Douglas e Impuestos Distorsionantes",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Resolución paso a paso del problema intertemporal con función Cobb-Douglas no separable, impuestos al consumo y a la renta, estática comparativa y diferencial total."
+  },
+  "macroeconomia-i-clase-05": {
+    "course": "macroeconomia-i",
+    "title": "Clase 05: Función de Utilidad CRRA, Desigualdad de Jensen y Consumo Óptimo",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Análisis geométrico y analítico de la función CRRA, aversión al riesgo mediante la Desigualdad de Jensen, límite de L'Hôpital y deducción de la función de consumo óptimo."
+  },
+  "macroeconomia-i-clase-06": {
+    "course": "macroeconomia-i",
+    "title": "Clase 06: Sensibilidad del Consumo a la Tasa de Interés y Restricciones de Liquidez",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Derivación analítica general del impacto de la tasa de interés según el parámetro sigma, neutralidad, efectos sustitución e ingreso, y modelación de restricciones de liquidez cuantitativas y por ri…"
+  },
+  "macroeconomia-i-clase-07": {
+    "course": "macroeconomia-i",
+    "title": "Clase 07: Teoría del Ingreso Permanente y Teoría del Ciclo de Vida",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Deducción formal de la hipótesis del ingreso permanente de Friedman y del ciclo de vida de Modigliani, respuesta del consumo y ahorro ante choques transitorios frente a permanentes."
+  },
+  "macroeconomia-i-clase-08": {
+    "course": "macroeconomia-i",
+    "title": "Clase 08: Choques Transitorios, Permanentes y bajo Incertidumbre con Descuento Financiero",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Comparación analítica de choques futuros de ingreso, diferencial total ante choques permanentes, efecto sobre el ahorro y modelación del cambio esperado en el consumo bajo incertidumbre."
+  },
+  "macroeconomia-i-clase-09": {
+    "course": "macroeconomia-i",
+    "title": "Clase 09: Ejercicio de Optimización Intertemporal CES en Tres Períodos",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Desarrollo directo paso a paso del problema de maximización con utilidad CES en tres períodos e impuestos, obtención de demandas óptimas y cálculo e interpretación de derivadas parciales."
+  },
+  "macroeconomia-i-clase-10": {
+    "course": "macroeconomia-i",
+    "title": "Clase 10: Modelo del Ciclo de Vida, Series Geométricas y Etapas Productivas",
+    "unit": "Unidad 1: Consumo Intertemporal e Incertidumbre",
+    "summary": "Deducción algebraica del consumo constante en el modelo del ciclo de vida mediante series geométricas convergentes y partición temporal en edad no productiva, productiva y retiro."
+  },
+  "macroeconomia-i-clase-11": {
+    "course": "macroeconomia-i",
+    "title": "Clase 11: Teoría de la Inversión, Capital Óptimo y Costos de Ajuste",
+    "unit": "Unidad 2: Inversión y Mercados de Capital",
+    "summary": "Demanda de factores productivos, propiedades de la función de producción neoclásica, deducción paso a paso del stock de capital óptimo y modelo de inversión con costos cuadráticos de ajuste."
+  },
+  "macroeconomia-i-clase-12": {
+    "course": "macroeconomia-i",
+    "title": "Clase 12: Tasa de Interés Real, Ecuación de Fisher y Costo de Uso del Capital",
+    "unit": "Unidad 2: Inversión y Mercados de Capital",
+    "summary": "Deducción de la relación exacta y aproximada de Fisher entre tasa nominal y real, desglose del costo de arriendo del capital e integración en la función de inversión óptima."
+  },
+  "macroeconomia-i-clase-13": {
+    "course": "macroeconomia-i",
+    "title": "Clase 13: Estática Comparativa de la Inversión: Derivadas, Signos e Interpretación",
+    "unit": "Unidad 2: Inversión y Mercados de Capital",
+    "summary": "Cálculo paso a paso, verificación de signos, análisis de concavidad e interpretación económica de todas las derivadas parciales de la función de inversión neoclásica."
+  },
+  "macroeconomia-i-clase-14": {
+    "course": "macroeconomia-i",
+    "title": "Clase 14: Teoría q de Tobin y Optimización Intertemporal de la Firma",
+    "unit": "Unidad 2: Inversión y Mercados de Capital",
+    "summary": "Maximización intertemporal del valor presente de la firma con costos de ajuste convexos, deducción paso a paso de la q de Tobin, condición de arbitraje e iteración hacia adelante."
+  },
+  "macroeconomia-i-clase-15": {
+    "course": "macroeconomia-i",
+    "title": "Clase 15: Gobierno y Política Fiscal: Déficit, Restricción Intertemporal e Inflación",
+    "unit": "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda",
+    "summary": "Definición de déficit primario y déficit total, deducción iterativa de la restricción presupuestaria intertemporal del gobierno, condición de solvencia y efecto de la inflación sobre la deuda real."
+  },
+  "macroeconomia-i-clase-16": {
+    "course": "macroeconomia-i",
+    "title": "Clase 16: Crecimiento Económico, Dinámica de la Relación Deuda/PIB y Sostenibilidad Fiscal",
+    "unit": "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda",
+    "summary": "Efecto de la inflación e independencia del Banco Central, deducción paso a paso de la dinámica de la deuda como proporción del PIB, iteración en N períodos y condiciones de sostenibilidad fiscal."
+  },
+  "macroeconomia-i-clase-17": {
+    "course": "macroeconomia-i",
+    "title": "Clase 17: Sostenibilidad Fiscal y Equivalencia Ricardiana",
+    "unit": "Unidad 3: Política Fiscal y Sostenibilidad de la Deuda",
+    "summary": "Aplicación numérica completa de deuda/PIB sostenible, deducción paso a paso del teorema de Equivalencia Ricardiana y extensión analítica con hogares ricardianos y no ricardianos."
+  },
+  "macroeconomia-i-clase-18": {
+    "course": "macroeconomia-i",
+    "title": "Clase 18: Modelo Intertemporal Real con Inversión y Trabajo (Equilibrio General)",
+    "unit": "Unidad 4: Modelo Intertemporal Real y Equilibrio General",
+    "summary": "Arquitectura completa del modelo intertemporal real de equilibrio general (Williamson), flujo circular en economía cerrada, supuestos de primer mejor, restricción presupuestaria intertemporal, Lagr…"
+  },
+  "macroeconomia-i-clase-19": {
+    "course": "macroeconomia-i",
+    "title": "Clase 19: Oferta de Trabajo y Sustitución Intertemporal del Ocio",
+    "unit": "Unidad 4: Modelo Intertemporal Real y Equilibrio General",
+    "summary": "Deducción paso a paso de la función de oferta de trabajo a partir de las C.P.O. del consumidor, demostración de su pendiente positiva y análisis gráfico y analítico de sus desplazamientos ante camb…"
+  },
+  "macroeconomia-i-clase-20": {
+    "course": "macroeconomia-i",
+    "title": "Clase 20: El Problema Intertemporal de las Firmas — Demanda Factorial, Inversión y Equilibrio Laboral",
+    "unit": "Unidad 4: Modelo Intertemporal Real y Equilibrio General",
+    "summary": "Maximización intertemporal de beneficios de la firma competitiva, derivación de las demandas de trabajo Nd e inversión Id, equilibrio del mercado laboral con desempleo voluntario e involuntario y c…"
+  },
+  "macroeconomia-i-clase-21": {
+    "course": "macroeconomia-i",
+    "title": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General",
+    "unit": "Unidad 4: Modelo Intertemporal Real y Equilibrio General",
+    "summary": "Construcción microfundamentada del modelo intertemporal real: mercado de trabajo, derivación simultánea en 3 paneles de Ys, equivalencia ricardiana, línea de 45 grados para Yd y definición de equil…"
+  },
+  "macroeconomia-i-clase-22": {
+    "course": "macroeconomia-i",
+    "title": "Clase 22: Estática Comparativa en el Modelo Intertemporal Real — Choques de Gasto, Capital, PTF e Incertidumbre",
+    "unit": "Unidad 4: Modelo Intertemporal Real y Equilibrio General",
+    "summary": "Análisis de estática comparativa paso a paso en el equilibrio general intertemporal real ante choques de gasto público, destrucción de capital, PTF corriente (RBC), expectativas futuras con incerti…"
+  },
+  "macroeconomia-i-clase-23": {
+    "course": "macroeconomia-i",
+    "title": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación",
+    "unit": "Unidad 5: Dinero, Política Monetaria e Inflación",
+    "summary": "Definición y funciones del dinero, modelo cash-in-advance con crédito para transacciones (Xd), homogeneidad de grado 1 en precios sin ilusión monetaria, Banco Central independiente vs. financiamien…"
+  },
+  "macroeconomia-i-practica-01": {
+    "course": "macroeconomia-i",
+    "title": "Práctica 01: Consumo Intertemporal, Liquidez, Ciclo de Vida e Inversión (Parcial 1)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Ejercicios analíticos estilo Wilman Gómez para el Parcial 1: - Trampa de liquidez e impaciencia - Preferencias Cobb-Douglas y CRRA - Teoría del ciclo de vida y reforma pensional - Destrucción de ca…"
+  },
+  "macroeconomia-i-practica-02": {
+    "course": "macroeconomia-i",
+    "title": "Práctica 02: Sostenibilidad Fiscal, Equilibrio General y Dinero CIA (Parcial 2)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Ejercicios analíticos estilo Wilman Gómez para el Parcial 2: - Sostenibilidad deuda/PIB y R.P.I. del gobierno - Equilibrio general competitivo y estática comparativa - Boom tecnológico permanente v…"
+  },
+  "macroeconomia-i-practica-03": {
+    "course": "macroeconomia-i",
+    "title": "Práctica 03: Crecimiento Económico (Solow-Swan), Dinero e Inflación (Parcial 3)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Ejercicios analíticos estilo Wilman Gómez para el Parcial 3: - Modelo de crecimiento de Solow-Swan y Regla de Oro - Progreso técnico exógeno en estado estacionario - Funciones del dinero y evaluaci…"
+  },
+  "macroeconomia-i-practica-04": {
+    "course": "macroeconomia-i",
+    "title": "Práctica 04: Banco de Ejercicios Resueltos (Consumo, Inversión y Política Fiscal)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Ejercicios sobre: - Restricción Presupuestaria Intertemporal y Condición de Transversalidad - Optimización con Preferencias Cobb-Douglas, CES y CRRA - Impuestos Distorsionantes y Estática Comparati…"
+  },
+  "macroeconomia-i-practica-williamson-cap11": {
+    "course": "macroeconomia-i",
+    "title": "Práctica Especial: Modelo Intertemporal Real con Inversión (Williamson, Cap. 11)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Compendio completo y solucionario riguroso de los 14 problemas del Capítulo 11 de Stephen D. Williamson con fórmulas específicas por enunciado, figuras duales y enlaces directos con recordatorios a…"
+  },
+  "microeconomia-ii-clase-01-mano-invisible": {
+    "course": "microeconomia-ii",
+    "title": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones",
+    "unit": "",
+    "summary": "Motivación clásica de Adam Smith, desmitificación del interés propio, supuestos de competencia perfecta y ausencia de fallos de mercado, contratos incompletos y economía institucional de Coase y No…"
+  },
+  "microeconomia-ii-clase-02-fundamentos-intercambio": {
+    "course": "microeconomia-ii",
+    "title": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción",
+    "unit": "",
+    "summary": "Formalización matemática y geométrica de la monotonicidad, no saciabilidad local (LNS), conjuntos de contorno, convexidad estricta, continuidad de preferencias y conjuntos de producción convexos."
+  },
+  "microeconomia-ii-clase-03-pareto-edgeworth": {
+    "course": "microeconomia-ii",
+    "title": "Clase 03: Eficiencia de Pareto, Solución Planificada y Curva de Contrato en la Caja de Edgeworth",
+    "unit": "",
+    "summary": "Definición del criterio de Pareto, planteamiento del problema del planificador social sin precios, deducción algebraica paso a paso de la curva de contrato para consumidores Cobb-Douglas y análisis…"
+  },
+  "microeconomia-ii-clase-04-ley-walras": {
+    "course": "microeconomia-ii",
+    "title": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer",
+    "unit": "",
+    "summary": "Deducción paso a paso del equilibrio de mercado para consumidores Cobb-Douglas, demostración algebraica de la Ley de Walras, normalización de precios y condiciones del Teorema de Punto Fijo de Brou…"
+  },
+  "microeconomia-ii-clase-05-fpp-robinson-venus": {
+    "course": "microeconomia-ii",
+    "title": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus",
+    "unit": "",
+    "summary": "Deducción paso a paso de las fronteras de posibilidades de producción individuales y conjunta de Robinson y Venus, parametrización por proporciones de tiempo y ganancias de la especialización."
+  },
+  "microeconomia-ii-clase-06-produccion-comercio": {
+    "course": "microeconomia-ii",
+    "title": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional",
+    "unit": "",
+    "summary": "Deducción paso a paso de la FPP estrictamente cóncava con rendimientos decrecientes, condición de eficiencia global RMS = Px/Py = TMT, equilibrio autárquico y ganancias del comercio internacional."
+  },
+  "microeconomia-ii-clase-08-eleccion-social-arrow": {
+    "course": "microeconomia-ii",
+    "title": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow",
+    "unit": "",
+    "summary": "Agregación de preferencias colectivas, estabilidad en sistemas de emparejamiento (afinidades electivas), ciclos de votación de Condorcet, axiomas y demostración paso a paso del Teorema de la Imposi…"
+  },
+  "microeconomia-ii-clase-09-votante-mediano": {
+    "course": "microeconomia-ii",
+    "title": "Clase 08: Votante Mediano, Gasto Público y Corrupción",
+    "unit": "",
+    "summary": "Preferencias unimodales vs. irreconciliables, Teorema del Votante Mediano de Black, análisis comparativo de Pluralidad, Condorcet, Borda, Approval Voting y Segunda Vuelta, modelo de gasto público y…"
+  },
+  "microeconomia-ii-clase-11-externalidades": {
+    "course": "microeconomia-ii",
+    "title": "Clase 09: Externalidades, Pigou y Coase",
+    "unit": "",
+    "summary": "Tipología de externalidades en producción y consumo, divergencia entre costos y beneficios privados y sociales, deducción paso a paso del impuesto de Pigou, Teorema de Coase y mercados de permisos…"
+  },
+  "microeconomia-ii-clase-12-bienes-publicos": {
+    "course": "microeconomia-ii",
+    "title": "Clase 10: Bienes Públicos y Condición de Samuelson",
+    "unit": "",
+    "summary": "Clasificación de los bienes según rivalidad y exclusión, deducción paso a paso de la Condición de Samuelson vs. bienes privados, subprovisión voluntaria por el problema del polizón (free-rider) y e…"
+  },
+  "microeconomia-ii-clase-13-riesgo-informacion": {
+    "course": "microeconomia-ii",
+    "title": "Clase 11: Riesgo, Seguros e Información Asimétrica",
+    "unit": "",
+    "summary": "Utilidad esperada de Von Neumann-Morgenstern, equivalente cierto, prima por riesgo, medidas de aversión al riesgo de Arrow-Pratt, mercado de seguros, selección adversa (limones de Akerlof y señaliz…"
+  },
+  "microeconomia-ii-clase-14-riesgo-capm": {
+    "course": "microeconomia-ii",
+    "title": "Clase 14: Elección bajo riesgo, utilidad esperada y modelo CAPM",
+    "unit": "",
+    "summary": "Teoría de la elección bajo riesgo: loterías, paradoja de San Petersburgo, utilidad esperada de von Neumann-Morgenstern, medidas de Arrow-Pratt, seguros, modelo media-varianza, CAPM y paradojas cond…"
+  },
+  "microeconomia-ii-clase-15-externalidades-ambientales": {
+    "course": "microeconomia-ii",
+    "title": "Clase 15: Externalidades ambientales, equilibrio general y mecanismos de regulación",
+    "unit": "",
+    "summary": "Teoría de las externalidades ambientales: modelo de equilibrio general con un consumidor y una empresa, impuesto pigouviano, teorema de Coase, comparación impuestos vs. normas, y decisiones simultá…"
+  },
+  "microeconomia-ii-clase-16-redes-bilaterales": {
+    "course": "microeconomia-ii",
+    "title": "Clase 16: Externalidades de red, economía digital y mercados bilaterales",
+    "unit": "",
+    "summary": "Economía de la información y bienes digitales, externalidades de red directas e indirectas, equilibrios múltiples y masa crítica, mercados bilaterales (two-sided markets), poder de mercado en plata…"
+  },
+  "microeconomia-ii-practica-07-equilibrio-general": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 01A: Equilibrio General e Intercambio",
+    "unit": "",
+    "summary": "Bloques I y II más preguntas del Examen 1: Edgeworth, Walras, FPP y preferencias no estándar."
+  },
+  "microeconomia-ii-practica-10-eleccion-social": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 01B: Elección Social y Votación",
+    "unit": "",
+    "summary": "Bloque III más taller de votación: mecanismos, Condorcet, IIA y voto estratégico."
+  },
+  "microeconomia-ii-practica-17-externalidades-ambientales": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 03: Guía de Estudio sobre Externalidades Ambientales",
+    "unit": "",
+    "summary": "Ejercicios sobre: - Identificación de externalidades ambientales - Impuestos pigouvianos, normas y teorema de Coase - Depósitos reembolsables - Equilibrio general con externalidades - Decisiones si…"
+  },
+  "microeconomia-ii-practica-18-bienes-publicos-redes": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 04: Guía de Estudio sobre Bienes Públicos y Externalidades de Red",
+    "unit": "",
+    "summary": "Ejercicios sobre: - Clasificación de bienes públicos, clubes y comunes - Criterio de Samuelson y equilibrio de Lindahl - Contribuciones voluntarias e ineficiencia - Externalidades de red y mercados…"
+  },
+  "teoria-de-juegos-clase-01-introduccion-dilemas": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo",
+    "unit": "Unidad 1: Estructura Teórica",
+    "summary": "Introducción intuitiva a los juegos no cooperativos a través del Dilema del Prisionero, la Batalla de los Sexos (simultánea vs. secuencial) y el Juego Simple de Entrada."
+  },
+  "teoria-de-juegos-clase-02-forma-extensiva": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos",
+    "unit": "Unidad 1: Estructura Teórica",
+    "summary": "Traducción didáctica y formalización matemática de los 6 componentes de un juego en forma extensiva (K, Z, R, P, Ki, A(x), Hi, pi) con árboles de tres jugadores, Matching Pennies, Carta Más Alta y…"
+  },
+  "teoria-de-juegos-clase-03-forma-estrategica": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)",
+    "unit": "Unidad 1: Estructura Teórica",
+    "summary": "Distinción estricta entre acción puntual y estrategia completa (s_i: H_i -> A_i), construcción de perfiles estratégicos y conversión equivalente de árboles extensivos a juegos en forma estratégica…"
+  },
+  "teoria-de-juegos-clase-04-dominancia-eieeed": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad",
+    "unit": "Unidad 2: Análisis de la Forma Estratégica",
+    "summary": "Definición formal de dominancia estricta, desarrollo paso a paso del proceso iterativo E.I.E.E.D., cadena epistémica de conocimiento común de la racionalidad, juegos solubles por dominancia y sus l…"
+  },
+  "teoria-de-juegos-clase-05-nash-mixtas": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas",
+    "unit": "Unidad 2: Análisis de la Forma Estratégica",
+    "summary": "Equilibrio de Nash en estrategias puras, correspondencias de mejor respuesta, extensión mixta de von Neumann-Morgenstern, Teorema de Existencia de Nash (1951), Debreu-Fan-Glicksberg (1952) y estrat…"
+  },
+  "teoria-de-juegos-clase-06-suma-cero": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla",
+    "unit": "Unidad 2: Análisis de la Forma Estratégica",
+    "summary": "Formalización de juegos bilaterales de suma cero, matriz compacta A, estrategias de seguridad Maximin y Minimax, Teorema Minimax de von Neumann (1928) y el concepto de Punto de Silla."
+  },
+  "teoria-de-juegos-clase-07-cournot-bertrand": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand",
+    "unit": "Unidad 2: Análisis de la Forma Estratégica",
+    "summary": "Aplicación del Teorema de Debreu, Fan y Glicksberg (1952) a juegos económicos continuos: derivación paso a paso del duopolio de Cournot (1838) en cantidades y del oligopolio de Bertrand (1883) en p…"
+  },
+  "teoria-de-juegos-clase-08-arbitraje-oferta-final": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)",
+    "unit": "Unidad 2: Análisis de la Forma Estratégica",
+    "summary": "Análisis completo del juego simultáneo de Arbitraje de Oferta Final (Farber, 1980): probabilidades de elección del árbitro, condiciones de primer orden y equilibrio de Nash bajo incertidumbre normal."
+  },
+  "teoria-de-juegos-clase-09-enps-subjuegos": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)",
+    "unit": "Unidad 3: Refinamientos del Equilibrio de Nash",
+    "summary": "Por qué el Equilibrio de Nash admite amenazas no creíbles en juegos dinámicos, formalización matemática de subjuegos propios (K sombrero, s.1 y s.2), Teorema de Zermelo e Inducción hacia Atrás."
+  },
+  "teoria-de-juegos-clase-10-stackelberg": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)",
+    "unit": "Unidad 3: Refinamientos del Equilibrio de Nash",
+    "summary": "Formalización dinámica en dos etapas del duopolio de Stackelberg (1934), resolución paso a paso mediante inducción hacia atrás para hallar el ENPS y comparación analítica y gráfica con Cournot."
+  },
+  "teoria-de-juegos-clase-11-pbe": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial",
+    "unit": "Unidad 3: Refinamientos del Equilibrio de Nash",
+    "summary": "Por qué el ENPS falla cuando no existen subjuegos propios en árboles con información imperfecta; los cuatro requisitos del Equilibrio Bayesiano Perfecto (PBE), distinción con WPBE y el Requisito 5."
+  },
+  "teoria-de-juegos-clase-12-juegos-bayesianos": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)",
+    "unit": "Unidad 4: Información Incompleta",
+    "summary": "Transformación de Harsanyi (1967-1968) para juegos estáticos de información incompleta, formalización del Juego Bayesiano BG, definición del Equilibrio de Bayes-Nash (BNE) y aplicaciones a la Batal…"
+  },
+  "teoria-de-juegos-clase-13-juegos-senalizacion": {
+    "course": "teoria-de-juegos",
+    "title": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores",
+    "unit": "Unidad 4: Información Incompleta",
+    "summary": "Dinámica de información asimétrica en Juegos de Señalización (SG): Emisor y Receptor, requisitos del PBE adaptados a señalización, equilibrios de agrupación (pooling) vs. separación (separating), E…"
+  },
+  "teoria-de-juegos-presentacion": {
+    "course": "teoria-de-juegos",
+    "title": "Presentación: Panorama Completo del Curso y la Revolución de Nash",
+    "unit": "Unidad 1: Estructura Teórica",
+    "summary": "Mapa completo de las cuatro unidades del curso de Teoría de Juegos (1503704, UdeA), su conexión histórica desde Cournot y von Neumann hasta Nash, y la guía para leer la notación formal sin perder l…"
+  }
+}

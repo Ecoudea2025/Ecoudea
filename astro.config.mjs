@@ -27,6 +27,9 @@ function remarkBaseImages() {
       if (node.type === 'image' && node.url && node.url.startsWith('/assets/')) {
         node.url = base + node.url;
       }
+      if (node.type === 'link' && node.url && /^\/(cursos|glosario|descargas|millonario|tablero-latex|laboratorio|acercade)(\/|$|#)/.test(node.url)) {
+        node.url = base + node.url;
+      }
       if (node.children) node.children.forEach(visit);
     };
     visit(tree);
@@ -40,6 +43,12 @@ function rehypeBaseImages() {
         const src = node.properties?.src;
         if (typeof src === 'string' && src.startsWith('/assets/')) {
           node.properties.src = base + src;
+        }
+      }
+      if (node.type === 'element' && node.tagName === 'a') {
+        const href = node.properties?.href;
+        if (typeof href === 'string' && /^\/(cursos|glosario|descargas|millonario|tablero-latex|laboratorio|acercade)(\/|$|#)/.test(href)) {
+          node.properties.href = base + href;
         }
       }
       if (node.children) node.children.forEach(visit);

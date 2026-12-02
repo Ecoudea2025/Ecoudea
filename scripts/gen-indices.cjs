@@ -103,3 +103,27 @@ for (const f of fs.readdirSync(CLASSES).filter((f) => f.endsWith('.md'))) {
 const ordered = Object.fromEntries(Object.entries(terms).sort((a, b) => a[1].label.localeCompare(b[1].label, 'es')));
 fs.writeFileSync(path.join(ROOT, 'src', 'lib', 'glosario.json'), JSON.stringify(ordered, null, 2) + '\n');
 console.log(`[glosario] ${Object.keys(ordered).length} términos -> src/lib/glosario.json`);
+
+// ── Índice de clases para enlaces cruzados ("Recorderis") ─────────────
+// Escribe public/assets/data/class-links.json (incluido automáticamente en
+// offline-manifest.json para funcionar sin conexión).
+const classLinks = {};
+for (const f of fs.readdirSync(CLASSES).filter((f) => f.endsWith('.md'))) {
+  const raw = fs.readFileSync(path.join(CLASSES, f), 'utf8');
+  const { course, draft } = frontmatter(raw);
+  if (draft || !course) continue;
+  const classId = f.replace(/\.md$/, '');
+  const getField = (k) => {
+    const m = raw.match(new RegExp(`^${k}:\\s*"([^"\\n]+)"`, 'm'));
+    return m ? m[1].trim() : '';
+  };
+  const title = getField('title') || classId;
+  const unit = getField('unit');
+  const desc = getField('description');
+  const summary = desc.length > 200 ? desc.slice(0, 197).trimEnd() + '…' : desc;
+  classLinks[classId] = { course, title, unit, summary };
+}
+const dataDir = path.join(ROOT, 'public', 'assets', 'data');
+fs.mkdirSync(dataDir, { recursive: true });
+fs.writeFileSync(path.join(dataDir, 'class-links.json'), JSON.stringify(classLinks, null, 2) + '\n');
+console.log(`[class-links] ${Object.keys(classLinks).length} clases -> public/assets/data/class-links.json`);
