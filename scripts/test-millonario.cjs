@@ -173,22 +173,22 @@ check('ids usados/quemados únicos', new Set(st.usedIds).size === st.usedIds.len
 check('bucket map parametrizado: nivel 7 → dificultad 4, nivel 6 → 3 (tamaños 2/2/2/2/2)',
   MQ.core.difficultyForLevel(7, TOTAL) === 4 && MQ.core.difficultyForLevel(6, TOTAL) === 3);
 
-/* 4b. 2º banco: Macro I (20 niveles, tamaños 4×5) ----------------------- */
-console.log('4b) Banco independiente macroeconomia-i (20 niveles)');
-check('config del banco B: 20 niveles, refugios [6,13]',
-  bankB.config.questionsPerGame === 20 && JSON.stringify(bankB.config.safeHavens) === '[6,13]');
+/* 4b. 2º banco: Macro I (30 niveles, tamaños 6×5) ----------------------- */
+console.log('4b) Banco independiente macroeconomia-i (30 niveles)');
+check('config del banco B: 30 niveles, refugios [10,20]',
+  bankB.config.questionsPerGame === 30 && JSON.stringify(bankB.config.safeHavens) === '[10,20]');
 check('ids del banco B prefijados por curso',
   bankB.questions.every((q) => q.id.startsWith('macroeconomia-i-')));
-check('dificultad nivel 7 (de 20) → 2', MQ.core.difficultyForLevel(7, 20) === 2);
-check('dificultad nivel 16 (de 20) → 4 y nivel 17 → 5', MQ.core.difficultyForLevel(16, 20) === 4 && MQ.core.difficultyForLevel(17, 20) === 5);
+check('dificultad nivel 7 (de 30) → 2', MQ.core.difficultyForLevel(7, 30) === 2);
+check('dificultad nivel 24 (de 30) → 4 y nivel 25 → 5', MQ.core.difficultyForLevel(24, 30) === 4 && MQ.core.difficultyForLevel(25, 30) === 5);
 MQ.loadBank(bankB);
 MQ.startGame();
-for (let lv = 1; lv <= 20; lv++) {
+for (let lv = 1; lv <= 30; lv++) {
   answer(correctIdxOf(MQ.state()));
-  if (lv < 20) MQ.advance();
+  if (lv < 30) MQ.advance();
 }
 MQ.advance();
-check('victoria en el banco B (20 niveles)', MQ.state().outcome === 'win');
+check('victoria en el banco B (30 niveles)', MQ.state().outcome === 'win');
 check('stats por banco B separadas',
   JSON.parse(win.localStorage.getItem('ecoudea-millonario-stats-macroeconomia-i')).wins === 1);
 
