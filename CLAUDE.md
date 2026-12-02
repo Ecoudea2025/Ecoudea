@@ -62,6 +62,15 @@ Commit scoped to content: `git add src/content/classes/estadistica-i-clase-05.md
 .\tools\optimize-images.ps1 -Source "D:\Ecoudea.github.io\public\assets\images" -Out "D:\imgs-web" -MaxWidth 1200
 ```
 
+## Figures (Ecoudea)
+
+Al crear o mejorar figuras SVG para clases `.md`:
+
+- **Guía maestra obligatoria:** [`docs/GUIA_GRAFICAS_ECOUDEA.md`](docs/GUIA_GRAFICAS_ECOUDEA.md) (flujo de 6 pasos y Prompt Maestro).
+- **Taxonomía de patrones y propiedades matemáticas:** [`docs/graficas/taxonomia_y_patrones.md`](docs/graficas/taxonomia_y_patrones.md).
+- **API de `figures/style.py` y reglas anti-solapamiento (`figures/overlap.py`):** [`docs/graficas/reglas_anti_solapamiento_y_estilo.md`](docs/graficas/reglas_anti_solapamiento_y_estilo.md).
+- **Comandos:** registrar en `figures/manifest.json`, generar con `npm run figures -- <id>` y validar con `python figures/check_figures.py <id>` (**0 errores y 0 avisos** en `light` y `dark`).
+
 ## Ground truth (verificado 2026-10-23)
 
 - Raíz canónica: `D:\Ecoudea-master` (`master` → `origin/master`, tag `v1-legacy`).

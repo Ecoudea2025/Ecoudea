@@ -35,69 +35,38 @@ En **Ecoudea**, los gráficos y animaciones no son adornos técnicos ni pizarras
 
 ---
 
-## 3. Estándar Matplotlib: Plantilla y Reglas de Producción
+## 3. Estándar Matplotlib: Biblioteca Oficial (`figures/style.py`)
 
-### 3.1. Plantilla Base Reutilizable (`eco_matplotlib.py`)
+Para las figuras estáticas SVG (modo claro y oscuro) de las clases en `src/content/classes/*.md`, **no** se deben crear estilos ad-hoc. El estándar operativo completo vive en:
+
+- **Guía Maestra Operativa (flujo `.md` $\to$ SVG + Prompt Maestro):** [`docs/GUIA_GRAFICAS_ECOUDEA.md`](GUIA_GRAFICAS_ECOUDEA.md)
+- **Taxonomía de Patrones Económicos y Matemáticos:** [`docs/graficas/taxonomia_y_patrones.md`](graficas/taxonomia_y_patrones.md)
+- **API de `figures/style.py` y Reglas Anti-Solapamiento (`figures/overlap.py`):** [`docs/graficas/reglas_anti_solapamiento_y_estilo.md`](graficas/reglas_anti_solapamiento_y_estilo.md)
+
+### 3.1. Plantilla Base Real (`figures/style.py`)
 ```python
-import matplotlib.pyplot as plt
-import numpy as np
+import sys
+sys.path.insert(0, "figures")
+from style import (
+    setup_eco, save, ROLES, THEMES, OUTDIR_MD,
+    accent, pure_axes, project, label, end_label,
+    smart_label, fit_margins, shade, span, flow, gap_caps
+)
 
-# Paleta Dark Mode Ecoudea
-C = {
-    "bg": "#0F172A",
-    "card": "#1E293B",
-    "text": "#F8FAFC",
-    "muted": "#94A3B8",
-    "grid": "#1E293B",
-    "demand": "#38BDF8",
-    "supply": "#FB7185",
-    "mr": "#A855F7",
-    "eq": "#34D399",
-    "dot": "#F59E0B",
-    "proj": "#334155"
-}
-
-def setup_ecoudea_plot(figsize=(10.5, 6.8)):
-    fig, ax = plt.subplots(figsize=figsize, dpi=300, facecolor=C["bg"])
-    ax.set_facecolor(C["bg"])
-
-    # 1. Eliminar spines obsoletos
-    ax.spines['top'].set_visible(False)
-    ax.spines['right'].set_visible(False)
-    ax.spines['left'].set_color(C["muted"])
-    ax.spines['bottom'].set_color(C["muted"])
-    ax.spines['left'].set_linewidth(1.3)
-    ax.spines['bottom'].set_linewidth(1.3)
-    
-    # 2. Rejilla ultra suave en zorder inferior
-    ax.grid(True, linestyle="--", linewidth=0.6, color=C["grid"], alpha=0.5, zorder=0)
-    ax.set_axisbelow(True)
-    return fig, ax
-
-def set_pure_econ_axes(ax, x_ticks, x_labels, y_ticks, y_labels, xlabel="", ylabel=""):
-    """Configura los ejes donde SOLO existen las variables teóricas del modelo."""
-    ax.set_xticks(x_ticks)
-    ax.set_xticklabels(x_labels, fontsize=12, fontweight="bold")
-    ax.set_yticks(y_ticks)
-    ax.set_yticklabels(y_labels, fontsize=12, fontweight="bold")
-    ax.tick_params(colors=C["muted"], length=5, width=1.2)
-
-    # Rótulos en los extremos absolutos protegidos (cero colisión con títulos)
-    if xlabel:
-        ax.set_xlabel(xlabel, fontsize=11.5, fontweight="bold", color=C["muted"], labelpad=12)
-    if ylabel:
-        ax.set_ylabel(ylabel, fontsize=11.5, fontweight="bold", color=C["muted"], labelpad=14)
-
-def add_projection(ax, x, y, color=C["muted"]):
-    """Directrices ortogonales limpias hacia ambos ejes."""
-    ax.plot([x, x], [0, y], linestyle=":", linewidth=1.2, color=color, alpha=0.8, zorder=2)
-    ax.plot([0, x], [y, y], linestyle=":", linewidth=1.2, color=color, alpha=0.8, zorder=2)
+def draw(theme):
+    fig, ax = setup_eco(theme)
+    # 1. Cálculos analíticos exactos (tangencias, raíces, mínimos)
+    # 2. Áreas sólidas con shade() / span() y TINTS (prohibido alpha en fills)
+    # 3. Curvas con ROLES y etiquetas protegidas con label() / smart_label() / end_label(..., ha="left")
+    # 4. pure_axes(...) y project(...)
+    return fig
 ```
 
 ### 3.2. Reglas Estrictas Anti-Solapamiento en Matplotlib
-- **Prohibido `plt.legend()` flotante:** Toda curva lleva su nombre directo en el extremo o paralelo a ella usando rotación tangente (`angulo_de_recta`).
-- **Aislamiento de la Banda Superior:** Siempre usar `fig.subplots_adjust(top=0.84)` para que títulos y subtítulos nunca rocen la parte superior del gráfico cartesiano.
-- **Curvas de Eje a Eje:** Toda restricción presupuestaria debe nacer en $c_1 = 0$ y terminar tocando $c_2 = 0$.
+- **Etiquetado directo en diagramas teóricos ($\le 4$ curvas):** Prohibido `plt.legend()` flotante; usar `end_label(..., ha="left")`, `label()` (con `halo(theme)`) o `smart_label()`. En datos empíricos con $> 4$ series se permite leyenda ordenada por valor final.
+- **Rellenos siempre sólidos (`TINTS`):** Usar `shade()` y `span()`, nunca `alpha` en rellenos.
+- **Aislamiento de la Banda Superior:** `setup_eco()` aplica `fig.subplots_adjust(top=0.84)` automáticamente.
+- **Gate obligatorio:** Toda figura debe pasar `python figures/check_figures.py <id>` con **`0 errores, 0 avisos`** en `light` y `dark`.
 
 ---
 
