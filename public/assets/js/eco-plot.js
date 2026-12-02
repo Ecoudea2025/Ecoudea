@@ -311,7 +311,7 @@
       ],
       solve(p) {
         const h = 10.0;
-        const wNd = (n) => 3.2 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.25, n / 5.0), -0.45);
+        const wNd = (n) => 3.2 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.02, n / 5.0), -0.45);
         const wNs = (n) => 1.65 * Math.pow(Math.max(0.35, 1 + p.r), -1.15) * n / (h - n + 1.8);
         let lo = 0.25, hi = 9.7;
         for (let i = 0; i < 24; i++) {
@@ -408,10 +408,10 @@
         { label: 'Expectativa (+E[z₂])', params: { G1: 2.0, z1: 1.0, K1: 1.0, Ez2: 1.50 } },
       ],
       solve(p) {
-        const wNd = (n) => 4.4 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.4, n / 5.0), -0.35);
-        const wNs = (n, r) => 4.4 * Math.pow(Math.max(0.4, n / 5.0), 0.75) * Math.exp(-0.055 * (r - 5.0)) * Math.exp(-0.075 * (p.G1 - 2.0));
+        const wNd = (n) => 4.4 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.02, n / 5.0), -0.35);
+        const wNs = (n, r) => 4.4 * Math.pow(Math.max(0, n / 5.0), 0.75) * Math.exp(-0.055 * (r - 5.0)) * Math.exp(-0.075 * (p.G1 - 2.0));
         const NofR = (r) => 5.0 * Math.pow(p.z1 * Math.pow(p.K1, 0.35) * Math.exp(0.055 * (r - 5.0) + 0.075 * (p.G1 - 2.0)), 1 / 1.10);
-        const YofN = (n) => 10.0 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0.2, n / 5.0), 0.65);
+        const YofN = (n) => 10.0 * p.z1 * Math.pow(p.K1, 0.35) * Math.pow(Math.max(0, n / 5.0), 0.65);
         const Ys = (r) => YofN(NofR(r));
         const Yd = (r) => 10.0 + 1.15 * (p.G1 - 2.0) - 0.85 * (r - 5.0) - 3.60 * (p.K1 - 1.0) + 5.70 * (p.Ez2 - 1.0);
 
@@ -435,12 +435,12 @@
         const [cL, cP, cB] = ctxs;
 
         // Panel 1: Mercado de Trabajo (w1 vs N1)
-        cL.curve(sb.wNd, 1.0, 9.5, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
-        cL.curve((n) => sb.wNs(n, sb.rStar), 1.0, 9.5, { color: 'var(--area-estadistica)', dashed: true, width: 1.3, opacity: 0.35 });
+        cL.curve(sb.wNd, 0.5, 9.5, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        cL.curve((n) => sb.wNs(n, sb.rStar), 0.1, 9.5, { color: 'var(--area-estadistica)', dashed: true, width: 1.3, opacity: 0.35 });
         cL.point(sb.Nstar, sb.wStar, 'var(--color-text-muted)', 4.5);
 
-        cL.curve(s.wNd, 1.0, 9.5, { color: 'var(--area-macro)', width: 2.6 });
-        cL.curve((n) => s.wNs(n, s.rStar), 1.0, 9.5, { color: 'var(--area-estadistica)', width: 2.6 });
+        cL.curve(s.wNd, 0.5, 9.5, { color: 'var(--area-macro)', width: 2.6 });
+        cL.curve((n) => s.wNs(n, s.rStar), 0.1, 9.5, { color: 'var(--area-estadistica)', width: 2.6 });
         cL.label(8.9, Math.max(1.4, Math.min(8.0, s.wNd(8.9))), 'Nᵈ', 'var(--area-macro)', 'end');
         cL.label(8.6, Math.max(1.4, Math.min(8.0, s.wNs(8.6, s.rStar))), 'Nˢ(r*)', 'var(--area-estadistica)', 'end');
         cL.project(s.Nstar, s.wStar, 'N*', 'w*', 'var(--color-accent-ink)');
@@ -448,10 +448,10 @@
         cL.label(s.Nstar, s.wStar + 0.5, 'E*', 'var(--color-accent-ink)', 'middle');
 
         // Panel 2: Funcion de Produccion (Y1 vs N1)
-        cP.curve(sb.YofN, 1.0, 9.5, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
+        cP.curve(sb.YofN, 0.1, 9.5, { color: 'var(--area-macro)', dashed: true, width: 1.3, opacity: 0.35 });
         cP.point(sb.Nstar, sb.Ystar, 'var(--color-text-muted)', 4.5);
 
-        cP.curve(s.YofN, 1.0, 9.5, { color: 'var(--area-macro)', width: 2.6 });
+        cP.curve(s.YofN, 0.1, 9.5, { color: 'var(--area-macro)', width: 2.6 });
         cP.label(8.8, Math.max(3.0, Math.min(17.2, s.YofN(8.8))), 'z₁F(K₁,N₁)', 'var(--area-macro)', 'end');
         cP.project(s.Nstar, s.Ystar, 'N*', 'Y*', 'var(--color-accent-ink)');
         cP.point(s.Nstar, s.Ystar, 'var(--color-accent-ink)', 6.5);
