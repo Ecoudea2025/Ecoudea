@@ -53,6 +53,24 @@ function fileSize(u) {
   return p ? fs.statSync(p).size : 0;
 }
 
+function extractAssetsFromCss(cssText) {
+  const found = [];
+  const re = /url\(["']?([^"')]+)["']?\)/gi;
+  let m;
+  while ((m = re.exec(cssText)) !== null) {
+    const raw = m[1];
+    if (!raw || raw.startsWith('http') || raw.startsWith('data:')) continue;
+    const cleanNoHash = raw.split('#')[0].split('?')[0];
+    if (!cleanNoHash.startsWith(base + '/') && !cleanNoHash.startsWith('/')) continue;
+    const withBase = cleanNoHash.startsWith(base + '/') ? cleanNoHash : base + cleanNoHash;
+    const afterBase = withBase.slice(base.length);
+    if (afterBase.startsWith('/_astro/') || afterBase.startsWith('/assets/')) {
+      if (urlToDistPath(withBase)) found.push(withBase);
+    }
+  }
+  return found;
+}
+
 function extractAssetsFromHtml(html) {
   const found = new Set();
   const re = /(?:href|src)=["']([^"']+)["']/gi;
@@ -71,7 +89,14 @@ function extractAssetsFromHtml(html) {
       afterBase === '/favicon.svg' ||
       afterBase === '/manifest.webmanifest'
     ) {
-      if (urlToDistPath(withBase)) found.add(withBase);
+      const distPath = urlToDistPath(withBase);
+      if (distPath) {
+        found.add(withBase);
+        if (withBase.endsWith('.css')) {
+          const css = fs.readFileSync(distPath, 'utf8');
+          for (const cssAsset of extractAssetsFromCss(css)) found.add(cssAsset);
+        }
+      }
     }
   }
   return [...found];
@@ -109,6 +134,7 @@ function main() {
   for (const p of [
     '/favicon.svg',
     '/manifest.webmanifest',
+    '/offline-manifest.json',
     '/assets/images/logo-ecoudea.svg',
     '/assets/images/icon-192.png',
     '/assets/images/icon-512.png',
@@ -118,7 +144,7 @@ function main() {
     '/assets/js/offline-manager.js',
   ]) {
     const u = base + p;
-    if (urlToDistPath(u)) coreSet.add(u);
+    if (p === '/offline-manifest.json' || urlToDistPath(u)) coreSet.add(u);
   }
 
   // Datos JSON (millonario, etc.)

@@ -113,26 +113,40 @@ const description = 'Descarga cursos o clases individuales para estudiar sin con
 
       const coreBtn = document.getElementById('dl-core-btn');
       const coreStatus = document.getElementById('dl-core-status');
-      if (coreStatus) {
-        coreStatus.textContent = `Núcleo (${api.formatBytes(manifest.core.bytes)})`;
-      }
+      const syncCoreUi = () => {
+        const ready = api.isCoreCached && api.isCoreCached(manifest);
+        if (coreStatus) {
+          coreStatus.textContent = ready
+            ? `Listo sin conexión (${api.formatBytes(manifest.core.bytes)})`
+            : `Sincronizando (${api.formatBytes(manifest.core.bytes)})`;
+        }
+        if (coreBtn && !coreBtn.disabled) {
+          coreBtn.textContent = ready ? 'Actualizar herramientas' : 'Preparar herramientas offline';
+        }
+      };
+      syncCoreUi();
       if (coreBtn && !coreBtn.dataset.bound) {
         coreBtn.dataset.bound = '1';
         coreBtn.addEventListener('click', async () => {
+          if (!navigator.onLine) {
+            if (coreStatus) coreStatus.textContent = api.isCoreCached(manifest) ? `Listo sin conexión (${api.formatBytes(manifest.core.bytes)})` : 'Conéctate para sincronizar';
+            return;
+          }
           coreBtn.disabled = true;
-          coreBtn.textContent = 'Preparando…';
+          coreBtn.textContent = 'Actualizando…';
           try {
-            const reg = await navigator.serviceWorker?.ready;
-            const sw = navigator.serviceWorker?.controller || reg?.active;
-            if (sw) {
-              sw.postMessage({ type: 'CACHE_CORE', urls: manifest.core.urls, force: true });
+            const res = await api.ensureCoreCached(true);
+            if (res && res.failed === 0) {
+              if (coreStatus) coreStatus.textContent = `Listo sin conexión (${api.formatBytes(manifest.core.bytes)})`;
+              coreBtn.textContent = 'Herramientas listas';
+            } else {
+              if (coreStatus) coreStatus.textContent = 'Sincronización incompleta';
+              coreBtn.textContent = 'Reintentar';
             }
-            if (coreStatus) coreStatus.textContent = `Listo (${api.formatBytes(manifest.core.bytes)})`;
-            coreBtn.textContent = 'Herramientas listas';
           } finally {
             setTimeout(() => {
               coreBtn.disabled = false;
-              coreBtn.textContent = 'Actualizar herramientas';
+              syncCoreUi();
             }, 1200);
           }
         });

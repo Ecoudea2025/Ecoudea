@@ -1,6 +1,6 @@
-// v3: Soporte offline granular por curso y por clase + núcleo completo (KaTeX, Pagefind, herramientas)
-const CORE_CACHE = 'ecoudea-core-v4';
-const PAGES_CACHE = 'ecoudea-pages-v4';
+// v5: Soporte offline granular por curso y por clase + núcleo completo + ClientRouter + slash-agnostic
+const CORE_CACHE = 'ecoudea-core-v5';
+const PAGES_CACHE = 'ecoudea-pages-v5';
 const COURSE_PREFIX = 'ecoudea-course-';
 const CLASS_PREFIX = 'ecoudea-class-';
 
@@ -16,6 +16,7 @@ const PRECACHE = [
   '/',
   '/offline/',
   '/descargas/',
+  '/offline-manifest.json',
   '/favicon.svg',
   '/manifest.webmanifest',
   '/assets/images/logo-ecoudea.svg',
@@ -61,12 +62,30 @@ async function trimCache(cache, max) {
   for (let i = 0; i < del; i++) await cache.delete(keys[i]);
 }
 
+async function matchUrlVariants(cache, req) {
+  const direct = await cache.match(req, { ignoreSearch: true });
+  if (direct) return direct;
+  let url;
+  try {
+    url = new URL(typeof req === 'string' ? req : req.url);
+  } catch (e) {
+    return null;
+  }
+  const p = url.pathname;
+  if (!/\.[a-zA-Z0-9]+$/.test(p)) {
+    const altPath = p.endsWith('/') ? (p.slice(0, -1) || '/') : p + '/';
+    const altHit = await cache.match(url.origin + altPath, { ignoreSearch: true });
+    if (altHit) return altHit;
+  }
+  return null;
+}
+
 async function findInDownloadedCaches(req) {
   const keys = await caches.keys();
   const dlKeys = keys.filter((k) => k.startsWith(COURSE_PREFIX) || k.startsWith(CLASS_PREFIX));
   for (const k of dlKeys) {
     const cache = await caches.open(k);
-    const hit = await cache.match(req, { ignoreSearch: false });
+    const hit = await matchUrlVariants(cache, req);
     if (hit) return hit;
   }
   return null;
@@ -174,8 +193,19 @@ self.addEventListener('fetch', (e) => {
   const path = url.pathname;
   const b = base();
 
-  // 1. Navegaciones
-  if (req.mode === 'navigate') {
+  // 1. Navegaciones y peticiones de página (incluye Astro ClientRouter fetch)
+  const accept = req.headers.get('accept') || '';
+  const isAssetPath =
+    path.indexOf('/_astro/') !== -1 ||
+    path.indexOf('/pagefind/') !== -1 ||
+    path.endsWith('/offline-manifest.json') ||
+    path.indexOf('/assets/') !== -1;
+  const isPageReq =
+    req.mode === 'navigate' ||
+    req.destination === 'document' ||
+    (!isAssetPath && (accept.indexOf('text/html') !== -1 || !/\.[a-zA-Z0-9]+$/.test(path)));
+
+  if (isPageReq) {
     e.respondWith(
       (async () => {
         // Si la página fue descargada explícitamente para offline, sirve cache-first instantáneo
@@ -194,10 +224,10 @@ self.addEventListener('fetch', (e) => {
           }
           return res;
         } catch (err) {
-          const cachedPage = await pagesCache.match(req);
+          const cachedPage = await matchUrlVariants(pagesCache, req);
           if (cachedPage) return cachedPage;
           const core = await caches.open(CORE_CACHE);
-          const coreHit = await core.match(req);
+          const coreHit = await matchUrlVariants(core, req);
           if (coreHit) return coreHit;
           const offline = await core.match(b + '/offline/');
           if (offline) return offline;

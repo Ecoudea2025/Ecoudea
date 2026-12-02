@@ -28,8 +28,17 @@
     if (!manifestPromise || force) {
       const url = `${getBase()}/offline-manifest.json`;
       manifestPromise = fetch(url)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null);
+        .then((r) => {
+          if (!r.ok) {
+            manifestPromise = null;
+            return null;
+          }
+          return r.json();
+        })
+        .catch(() => {
+          manifestPromise = null;
+          return null;
+        });
     }
     return manifestPromise;
   }
@@ -152,16 +161,39 @@
     }
   }
 
-  async function ensureCoreCached() {
-    const manifest = await loadManifest();
-    if (!manifest || !manifest.core) return;
+  let coreSyncPromise = null;
+  function isCoreCached(manifest) {
+    if (!manifest) return false;
     const meta = readJson(OFFLINE_META_KEY, {});
-    if (meta.coreVersion === manifest.version) return;
-    const sw = await getController();
-    if (!sw) return;
-    sw.postMessage({ type: 'CACHE_CORE', urls: manifest.core.urls });
-    meta.coreVersion = manifest.version;
-    writeJson(OFFLINE_META_KEY, meta);
+    return meta.coreVersion === manifest.version;
+  }
+
+  async function ensureCoreCached(force = false) {
+    if (!navigator.onLine) return null;
+    if (coreSyncPromise && !force) return coreSyncPromise;
+    coreSyncPromise = (async () => {
+      const manifest = await loadManifest();
+      if (!manifest || !manifest.core) return null;
+      if (!force && isCoreCached(manifest)) return { ok: manifest.core.urls.length, failed: 0, skipped: true };
+      const sw = await getController();
+      if (!sw) return null;
+      await requestPersist();
+      const res = await new Promise((resolve) => {
+        listeners.set('core', (msg) => {
+          if (msg.type === 'OFFLINE_DONE') resolve(msg);
+        });
+        sw.postMessage({ type: 'CACHE_CORE', urls: manifest.core.urls, force });
+      });
+      if (res && res.failed === 0) {
+        const meta = readJson(OFFLINE_META_KEY, {});
+        meta.coreVersion = manifest.version;
+        writeJson(OFFLINE_META_KEY, meta);
+      }
+      return res;
+    })().finally(() => {
+      coreSyncPromise = null;
+    });
+    return coreSyncPromise;
   }
 
   async function downloadCourse(courseId, onProgress) {
@@ -346,6 +378,7 @@
     downloadClass,
     removeClass,
     ensureCoreCached,
+    isCoreCached,
     getProgress,
     isCompleted,
     toggleCompleted,
@@ -420,10 +453,16 @@
     bindCourseButton();
     bindClassButtons();
     updateOnlineIndicators();
+    if (navigator.onLine) {
+      ensureCoreCached(false).catch(() => {});
+    }
   }
 
   document.addEventListener('astro:page-load', init);
-  window.addEventListener('online', updateOnlineIndicators);
+  window.addEventListener('online', () => {
+    updateOnlineIndicators();
+    ensureCoreCached(false).catch(() => {});
+  });
   window.addEventListener('offline', updateOnlineIndicators);
   if (document.readyState !== 'loading') init();
 })();
