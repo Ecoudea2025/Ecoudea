@@ -664,6 +664,27 @@
       "title": "Desayuno en el Lejano Oeste (Beer-Quiche Game): tipos, señales y duelos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
+    },
+    {
+      "id": "macroeconomia/williamson-tom-cocos",
+      "script": "figures/macro_williamson_tom_cocos.py",
+      "title": "Problema 2 (Williamson Cap. 11): Huerto de cocos de Tom — Y'(K') y MP_K' - d",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "macroeconomia/williamson-colateral-k",
+      "script": "figures/macro_williamson_colateral_k.py",
+      "title": "Problema 12 (Williamson Cap. 11): Destrucción de capital K como colateral",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-02"
+    },
+    {
+      "id": "macroeconomia/williamson-choque-sectorial",
+      "script": "figures/macro_williamson_choque_sectorial.py",
+      "title": "Problema 14 (Williamson Cap. 11): Choque sectorial combinado con gasto público",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-02"
     }
   ]
 }
