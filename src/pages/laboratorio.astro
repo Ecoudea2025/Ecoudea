@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import { url } from '../lib/url';
+
+const models = [
+  { id: 'equilibrio-general', label: 'Equilibrio General (Williamson)', layout: 'L' },
+  { id: 'inversion-tobin', label: 'Inversión y q de Tobin', layout: '3' },
+  { id: 'fisher-intertemporal', label: 'Consumidor de Fisher', layout: '3' },
+  { id: 'deuda-sostenibilidad', label: 'Deuda / PIB', layout: '3' },
+  { id: 'hipotesis-potencia', label: 'Hipótesis y Potencia', layout: '3' },
+];
+---
+
+<BaseLayout
+  title="Laboratorio de Gráficas Simultáneas — Ecoudea"
+  description="Vista dedicada para explorar modelos macroeconómicos y estadísticos con múltiples ejes acoplados y animaciones en tiempo real."
+  interactive={true}
+  showTools={false}
+>
+  <Navbar slot="header" currentPath={url('/laboratorio')} />
+
+  <section class="flex flex-col min-h-[calc(100vh-4rem)] bg-surface">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border-subtle bg-elevated/80">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-soft text-accent">Laboratorio</span>
+        <span class="text-xs text-text-muted hidden sm:inline">Selecciona un modelo para graficación simultánea a pantalla completa:</span>
+      </div>
+      <div id="lab-model-tabs" class="flex flex-wrap items-center gap-1.5">
+        {models.map((m, idx) => (
+          <button
+            type="button"
+            class={`ep-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-lab-model={m.id}
+            data-lab-layout={m.layout}
+          >
+            {m.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div id="lab-stage" class="flex-1 flex flex-col min-h-0">
+      <eco-lab model="equilibrio-general" layout="L" studio="true"></eco-lab>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('[data-lab-model]');
+      const stage = document.getElementById('lab-stage');
+      if (!tabs.length || !stage) return;
+
+      function mount(id, layout) {
+        tabs.forEach((t) => t.classList.toggle('is-active', t.getAttribute('data-lab-model') === id));
+        stage.innerHTML = '';
+        const el = document.createElement('eco-lab');
+        el.setAttribute('model', id);
+        if (layout) el.setAttribute('layout', layout);
+        el.setAttribute('studio', 'true');
+        stage.appendChild(el);
+      }
+
+      const params = new URLSearchParams(location.search);
+      const qModel = params.get('model');
+      if (qModel) {
+        const match = Array.from(tabs).find((t) => t.getAttribute('data-lab-model') === qModel);
+        if (match) mount(qModel, match.getAttribute('data-lab-layout'));
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-lab-model');
+          const layout = btn.getAttribute('data-lab-layout');
+          mount(id, layout);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>
