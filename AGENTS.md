@@ -78,7 +78,9 @@ Para evitar errores de renderizado en notas y prácticas:
    - No uses `\label`, `\nonumber` ni `\notag`; para ecuaciones referenciables usa `\tag{id}` + `$\ref{id}$`. Dentro de `\text{...}` escapa `_` y `#` (`\_`, `\#`).
 7. **Bloques didácticos:**
    - Usa `:::definicion Título` … `:::` (soportados por `src/lib/remark-blocks.mjs`), no etiquetas JSX/HTML inventadas.
-8. **Validación obligatoria antes de commit:**
+8. **Links entre clases ("Recorderis"):**
+   - Usa `[concepto](/cursos/<curso>/<clase> "Recorderis breve opcional")` en cualquier `.md`. `astro.config.mjs` añade el `base` automáticamente y `enhance.js` muestra el enlace en azul (`.class-ref`) con ventana emergente de recordatorio (o el resumen de `public/assets/data/class-links.json` si se omite el título).
+9. **Validación obligatoria antes de commit:**
    - `npm run content:fix && npm run build && npm run check:math` (exige 0 errores de KaTeX y 0 bloques `$$` sin convertir).
 
 ## Commit Convention
