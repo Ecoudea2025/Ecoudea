@@ -261,25 +261,75 @@
       this.params = { ...spec.defaults };
       this.baseState = spec.solve(spec.defaults);
       this.layout = this.getAttribute('layout') || spec.defaultLayout || '3';
+      this.studioMode = this.getAttribute('studio') === 'true';
       this.highContrast = false;
       this.panelZoom = {};
+      this._animRaf = null;
 
       this.renderShell();
       this.update();
     }
 
+    cancelAnim() {
+      if (this._animRaf) {
+        cancelAnimationFrame(this._animRaf);
+        this._animRaf = null;
+      }
+    }
+
+    animateTo(targetParams, duration = 720) {
+      this.cancelAnim();
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || duration <= 0) {
+        this.params = { ...targetParams };
+        this.syncSliders();
+        this.update();
+        return;
+      }
+      const startParams = { ...this.params };
+      const keys = Object.keys(targetParams);
+      const t0 = performance.now();
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+      const step = (now) => {
+        const raw = Math.min(1, (now - t0) / duration);
+        const k = ease(raw);
+        for (const key of keys) {
+          const a = startParams[key];
+          const b = targetParams[key];
+          if (typeof a === 'number' && typeof b === 'number') {
+            this.params[key] = a + (b - a) * k;
+          } else {
+            this.params[key] = b;
+          }
+        }
+        this.syncSliders();
+        this.update();
+        if (raw < 1) {
+          this._animRaf = requestAnimationFrame(step);
+        } else {
+          this._animRaf = null;
+        }
+      };
+      this._animRaf = requestAnimationFrame(step);
+    }
+
     renderShell() {
-      this.className = 'eco-lab-root not-prose block my-8 rounded-2xl border border-border-subtle bg-elevated/60 overflow-hidden shadow-sm';
+      this.className = this.studioMode
+        ? 'eco-lab-root eco-lab-studio not-prose flex flex-col w-full h-full bg-surface overflow-hidden'
+        : 'eco-lab-root not-prose block my-8 rounded-2xl border border-border-subtle bg-elevated/60 overflow-hidden shadow-sm';
       this.innerHTML = '';
 
       // Header
-      const header = h('div', 'ep-header flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-border-subtle bg-card/70');
+      const header = h('div', 'ep-header flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-border-subtle bg-card/70');
       const titleWrap = h('div', 'min-w-0');
-      titleWrap.appendChild(h('div', 'text-xs font-bold uppercase tracking-wider text-accent', 'Laboratorio Interactivo'));
-      titleWrap.appendChild(h('h4', 'text-base sm:text-lg font-bold text-text m-0', this.spec.title));
+      if (!this.studioMode) {
+        titleWrap.appendChild(h('div', 'text-xs font-bold uppercase tracking-wider text-accent', 'Laboratorio Interactivo'));
+      }
+      titleWrap.appendChild(h('h4', 'text-sm sm:text-base font-bold text-text m-0 truncate', this.spec.title));
       header.appendChild(titleWrap);
 
-      const actions = h('div', 'flex flex-wrap items-center gap-2');
+      const actions = h('div', 'flex flex-wrap items-center gap-1.5');
 
       // Selector de vista si soporta overview
       if (this.spec.supportedLayouts && this.spec.supportedLayouts.includes('overview')) {
@@ -298,38 +348,57 @@
         actions.append(btnL, btnOv);
       }
 
-      // Presets
+      // Presets con animación fluida estilo Manim
       if (this.spec.presets) {
         for (const pr of this.spec.presets) {
           const b = h('button', 'ep-btn', pr.label);
           b.type = 'button';
-          b.onclick = () => {
-            this.params = { ...pr.params };
-            this.syncSliders();
-            this.update();
-          };
+          b.onclick = () => this.animateTo(pr.params, 750);
           actions.appendChild(b);
         }
       }
 
-      const btnReset = h('button', 'ep-btn', 'Reiniciar');
-      btnReset.type = 'button';
-      btnReset.onclick = () => {
+      const btnPlay = h('button', 'ep-btn font-semibold', '▶ Animar');
+      btnPlay.type = 'button';
+      btnPlay.title = 'Animar transición desde el equilibrio base';
+      btnPlay.onclick = () => {
+        const target = { ...this.params };
+        const sameAsDefault = Object.keys(this.spec.defaults).every((k) => Math.abs(target[k] - this.spec.defaults[k]) < 1e-4);
+        const dest = sameAsDefault && this.spec.presets && this.spec.presets[1] ? this.spec.presets[1].params : target;
+        this.cancelAnim();
         this.params = { ...this.spec.defaults };
         this.syncSliders();
         this.update();
+        setTimeout(() => this.animateTo(dest, 900), 40);
       };
 
-      const btnExpand = h('button', 'ep-btn font-semibold', '⛶ Ampliar Pro');
-      btnExpand.type = 'button';
-      btnExpand.onclick = () => this.openModal();
+      const btnReset = h('button', 'ep-btn', 'Reiniciar');
+      btnReset.type = 'button';
+      btnReset.onclick = () => this.animateTo(this.spec.defaults, 650);
 
-      actions.append(btnReset, btnExpand);
+      actions.append(btnPlay, btnReset);
+
+      if (this.studioMode) {
+        const btnToggleSliders = h('button', 'ep-btn', 'Ocultar controles');
+        btnToggleSliders.type = 'button';
+        btnToggleSliders.onclick = () => {
+          const hidden = this.controlsBar.classList.toggle('hidden');
+          btnToggleSliders.textContent = hidden ? 'Mostrar controles' : 'Ocultar controles';
+          btnToggleSliders.classList.toggle('is-active', hidden);
+        };
+        actions.append(btnToggleSliders);
+      } else {
+        const btnExpand = h('button', 'ep-btn font-semibold', '⛶ Lienzo Dedicado');
+        btnExpand.type = 'button';
+        btnExpand.onclick = () => this.openModal();
+        actions.append(btnExpand);
+      }
+
       header.appendChild(actions);
       this.appendChild(header);
 
-      // Sliders superiores (barra horizontal compacta: no quita ancho a los gráficos)
-      this.controlsBar = h('div', 'eco-lab-sliders grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2.5 px-4 py-3 border-b border-border-subtle bg-elevated');
+      // Sliders superiores (barra horizontal compacta)
+      this.controlsBar = h('div', 'eco-lab-sliders grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 px-4 py-2.5 border-b border-border-subtle bg-elevated');
       this.sliderInputs = {};
       this.sliderVals = {};
 
@@ -348,6 +417,7 @@
         input.value = this.params[s.key];
         input.setAttribute('aria-label', s.label);
         input.addEventListener('input', () => {
+          this.cancelAnim();
           this.params[s.key] = parseFloat(input.value);
           valEl.textContent = s.fmt(this.params[s.key]);
           this.update();
@@ -361,15 +431,15 @@
       this.appendChild(this.controlsBar);
 
       // Grid de paneles
-      this.gridEl = h('div', 'eco-lab-grid p-3 sm:p-4 bg-surface');
+      this.gridEl = h('div', 'eco-lab-grid p-3 sm:p-4 bg-surface flex-1 min-h-0 overflow-auto');
       this.appendChild(this.gridEl);
 
       // Readouts en vivo
       this.readoutsEl = h('div', 'ep-readouts');
       this.appendChild(this.readoutsEl);
 
-      // Caption
-      if (this.spec.caption) {
+      // Caption (solo fuera de studioMode)
+      if (this.spec.caption && !this.studioMode) {
         this.appendChild(h('div', 'ep-caption', this.spec.caption));
       }
     }
@@ -379,6 +449,10 @@
         if (this.sliderInputs[s.key]) {
           this.sliderInputs[s.key].value = this.params[s.key];
           this.sliderVals[s.key].textContent = s.fmt(this.params[s.key]);
+        }
+        if (this._modalSliders && this._modalSliders[s.key]) {
+          this._modalSliders[s.key].inp.value = this.params[s.key];
+          this._modalSliders[s.key].vEl.textContent = s.fmt(this.params[s.key]);
         }
       }
     }
@@ -479,13 +553,13 @@
 
     openModal() {
       if (this._dialog) this._dialog.remove();
-      const dlg = h('dialog', 'eco-modal');
+      const dlg = h('dialog', 'eco-modal eco-studio');
       const shell = h('div', 'eco-modal-shell');
 
-      const top = h('div', 'flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-border-subtle bg-card');
-      top.appendChild(h('h3', 'text-base sm:text-lg font-bold text-text m-0', this.spec.title));
+      const top = h('div', 'flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-b border-border-subtle bg-card/95 shrink-0');
+      top.appendChild(h('h3', 'text-sm sm:text-base font-bold text-text m-0 truncate', this.spec.title));
 
-      const tools = h('div', 'flex flex-wrap items-center gap-2');
+      const tools = h('div', 'flex flex-wrap items-center gap-1.5');
       if (this.spec.supportedLayouts && this.spec.supportedLayouts.includes('overview')) {
         const bL = h('button', 'ep-btn', '3 Ejes (L)');
         const bOv = h('button', 'ep-btn', 'Vista General (6 Óptimos)');
@@ -494,6 +568,30 @@
         tools.append(bL, bOv);
       }
 
+      if (this.spec.presets) {
+        for (const pr of this.spec.presets) {
+          const b = h('button', 'ep-btn', pr.label);
+          b.type = 'button';
+          b.onclick = () => this.animateTo(pr.params, 750);
+          tools.appendChild(b);
+        }
+      }
+
+      const bPlay = h('button', 'ep-btn font-semibold', '▶ Animar');
+      bPlay.onclick = () => {
+        const target = { ...this.params };
+        const sameAsDefault = Object.keys(this.spec.defaults).every((k) => Math.abs(target[k] - this.spec.defaults[k]) < 1e-4);
+        const dest = sameAsDefault && this.spec.presets && this.spec.presets[1] ? this.spec.presets[1].params : target;
+        this.cancelAnim();
+        this.params = { ...this.spec.defaults };
+        this.syncSliders();
+        this.update();
+        setTimeout(() => this.animateTo(dest, 900), 40);
+      };
+
+      const bReset = h('button', 'ep-btn', 'Reiniciar');
+      bReset.onclick = () => this.animateTo(this.spec.defaults, 650);
+
       const bContrast = h('button', 'ep-btn', 'Alto contraste');
       bContrast.onclick = () => {
         this.highContrast = !this.highContrast;
@@ -501,14 +599,21 @@
         this.update();
       };
 
+      const mSliders = h('div', 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 px-4 py-2 border-b border-border-subtle bg-elevated shrink-0');
+      const bToggle = h('button', 'ep-btn', 'Ocultar controles');
+      bToggle.onclick = () => {
+        const hidden = mSliders.classList.toggle('hidden');
+        bToggle.textContent = hidden ? 'Mostrar controles' : 'Ocultar controles';
+        bToggle.classList.toggle('is-active', hidden);
+      };
+
       const bClose = h('button', 'ep-btn font-bold', '✕ Cerrar (Esc)');
       bClose.onclick = () => dlg.close();
-      tools.append(bContrast, bClose);
+      tools.append(bPlay, bReset, bContrast, bToggle, bClose);
       top.appendChild(tools);
       shell.appendChild(top);
 
-      // Sliders espejo en el modal
-      const mSliders = h('div', 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 px-5 py-3 border-b border-border-subtle bg-elevated');
+      this._modalSliders = {};
       for (const s of this.spec.sliders) {
         const grp = h('div', 'ep-slider-group');
         const st = h('div', 'ep-slider-top');
@@ -520,6 +625,7 @@
         inp.min = s.min; inp.max = s.max; inp.step = s.step;
         inp.value = this.params[s.key];
         inp.addEventListener('input', () => {
+          this.cancelAnim();
           this.params[s.key] = parseFloat(inp.value);
           vEl.textContent = s.fmt(this.params[s.key]);
           this.syncSliders();
@@ -527,14 +633,18 @@
         });
         grp.append(st, inp);
         mSliders.appendChild(grp);
+        this._modalSliders[s.key] = { inp, vEl };
       }
       shell.appendChild(mSliders);
 
-      this._modalGrid = h('div', 'eco-lab-grid p-4 bg-surface flex-1 overflow-auto');
+      this._modalGrid = h('div', 'eco-lab-grid p-3 bg-surface flex-1 min-h-0 overflow-auto');
       shell.appendChild(this._modalGrid);
 
       dlg.appendChild(shell);
-      dlg.addEventListener('close', () => dlg.remove());
+      dlg.addEventListener('close', () => {
+        this._modalSliders = null;
+        dlg.remove();
+      });
       document.body.appendChild(dlg);
       this._dialog = dlg;
       dlg.showModal();

@@ -1793,6 +1793,15 @@ html[data-nav-dir="prev"]::view-transition-new(root) {
   color: var(--color-text);
   box-shadow: 0 25px 60px rgb(0 0 0 / 0.55);
 }
+.eco-modal.eco-studio {
+  width: 100vw;
+  height: 100vh;
+  border: 0;
+  border-radius: 0;
+}
+.eco-studio .eco-panel {
+  border-radius: 0.6rem;
+}
 .eco-modal::backdrop {
   background: rgb(5 8 15 / 0.78);
   backdrop-filter: blur(4px);
