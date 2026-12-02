@@ -22,7 +22,7 @@ const DISPLAY_ENVS =
 function parseDelims(value) {
   let m
   if ((m = /^\$\$([\s\S]+?)\$\$$/.exec(value))) return { tex: m[1], display: true }
-  if ((m = /^\$([^$\n]+?)\$$/.exec(value))) return { tex: m[1], display: false }
+  if ((m = /^\$(?:((?:\\.|[^$\\\n])+?))\$$/.exec(value))) return { tex: m[1], display: false }
   if ((m = /^\\\(([\s\S]+?)\\\)$/.exec(value))) return { tex: m[1], display: false }
   if ((m = /^\\\[([\s\S]+?)\\\]$/.exec(value))) return { tex: m[1], display: true }
   return null
@@ -135,7 +135,7 @@ function hasLanguageMath(node) {
   return Array.isArray(node.children) && node.children.some(hasLanguageMath)
 }
 
-const SPLIT_RE = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^$\n]+?\$)/g
+const SPLIT_RE = /(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?:\\.|[^$\\\n])+?\$)/g
 
 function splitText(value) {
   // Fragmentos con etiquetas HTML reales: no tocar (podría partir un tag).
