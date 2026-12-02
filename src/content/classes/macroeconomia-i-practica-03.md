@@ -76,9 +76,9 @@ math: true
   \ln y_t = \ln A_t + \alpha \ln k_t \implies \frac{\dot{y}_t}{y_t} = \frac{\dot{A}_t}{A_t} + \alpha \frac{\dot{k}_t}{k_t}
   $$
   En la senda de crecimiento balanceado (estado estacionario), `$y_t$` y `$k_t$` crecen a la misma tasa constante `$(\gamma_y = \gamma_k = \gamma)$` para mantener constante la relación capital/producto `$(K/Y)$`. Sustituyendo `$\frac{\dot{A}_t}{A_t} = x$` y `$\gamma_y = \gamma_k$` (con `$\alpha \in (0, 1)$`):
-$$
-\gamma = x + \alpha \gamma \implies (1 - \alpha)\gamma = x \implies \gamma_y = \frac{x}{1-\alpha}
-$$
+  $$
+  \gamma = x + \alpha \gamma \implies (1 - \alpha)\gamma = x \implies \gamma_y = \frac{x}{1-\alpha}
+  $$
   *(Nota: si el progreso técnico es aumentador de trabajo `$Y_t = K_t^\alpha (A_t L_t)^{1-\alpha}$`, se obtiene directamente `$\gamma_y = x$`.)* En ambos casos, **el crecimiento per cápita de largo plazo depende única y exclusivamente de la tasa de progreso técnico `$x$`** (si `$x = 0$`, `$\gamma_y = 0$`).
 - **b. Crecimiento del producto agregado `$(Y_t)$`:**
   Como `$Y_t = y_t L_t$`, tomando logaritmos y derivando respecto a `$t$`:

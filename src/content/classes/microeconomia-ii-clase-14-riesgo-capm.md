@@ -165,11 +165,11 @@ $$
 
    * De forma análoga, `$E\tilde{U}(2) = \alpha EU(2) + \gamma$`. Como `$\alpha > 0$`, se cumple que:
 
-$$
-\begin{align*}
-EU(1) > EU(2) \iff \alpha EU(1) + \gamma > \alpha EU(2) + \gamma \iff E\tilde{U}(1) > E\tilde{U}(2)
-\end{align*}
-$$
+   $$
+   \begin{align*}
+   EU(1) > EU(2) \iff \alpha EU(1) + \gamma > \alpha EU(2) + \gamma \iff E\tilde{U}(1) > E\tilde{U}(2)
+   \end{align*}
+   $$
 
    * Cualquier transformación **no afín** —por ejemplo, `$\ln(U)$` o `$U^2$`— altera la curvatura de `$U$` y, con ello, cambia las preferencias frente al riesgo.
 3. **Axioma de continuidad:** pequeños cambios en las probabilidades no alteran la naturaleza del orden estricto entre dos loterías.
