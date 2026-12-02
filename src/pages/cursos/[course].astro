@@ -98,7 +98,7 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent-soft text-accent border border-accent/25 mb-3">
             {course.data.category}
           </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-text mb-2 tracking-tight">{course.data.title}</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold text-text mb-2 tracking-tight" style={`view-transition-name: course-title-${courseId}`}>{course.data.title}</h1>
           <p class="text-text-muted text-sm sm:text-base leading-relaxed">{course.data.description}</p>
           {course.data.author && (
             <p class="text-xs text-text-muted mt-2">Material de {course.data.author} · conservado con crédito del autor</p>

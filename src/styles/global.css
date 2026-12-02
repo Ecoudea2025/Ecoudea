@@ -102,15 +102,20 @@
     background: linear-gradient(135deg, var(--color-accent-soft), var(--color-secondary-soft));
   }
   .card-hover {
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.28s ease;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease;
   }
-  .card-hover:hover {
-    transform: translateY(-3px);
-    border-color: oklch(from var(--color-accent) l c h / 0.45);
-    box-shadow: inset 0 1px 0 oklch(from var(--color-text) l c h / 0.08),
-                0 12px 28px -10px oklch(from var(--color-accent) l c h / 0.22);
+  @media (hover: hover) {
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: oklch(from var(--color-accent) l c h / 0.45);
+      box-shadow: inset 0 1px 0 oklch(from var(--color-text) l c h / 0.08),
+                  0 10px 24px -10px oklch(from var(--color-accent) l c h / 0.2);
+    }
+  }
+  .card-hover:active {
+    transform: scale(0.985);
   }
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -458,16 +463,19 @@
     white-space: nowrap;
   }
 
-  /* ── Barra de progreso de scroll (estilo GSAP ScrollTrigger) ── */
+  /* ── Barra de progreso de scroll (GPU scaleX, sin relayout) ── */
   .scroll-progress {
     position: fixed;
     top: 0;
     left: 0;
-    height: 3px;
-    width: 0%;
-    background: linear-gradient(90deg, #6c9a06, #0e7774);
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-secondary-hover));
     z-index: 100;
-    box-shadow: 0 0 8px oklch(from #6c9a06 l c h / 0.4);
+    pointer-events: none;
   }
 
   /* ── Parallax flotante para blobs del hero ── */
@@ -1605,6 +1613,109 @@ dialog.toc-sheet[open] {
   }
   #mq-app .mq-opt {
     min-height: 48px;
+  }
+}
+
+/* ── Micro-animaciones premium y livianas ─────────────────────────── */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  transition: block-size 0.24s ease, opacity 0.2s ease, content-visibility 0.24s allow-discrete;
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+}
+details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+.btn:active,
+.btn-ghost:active,
+button[data-offline-class]:active,
+button[data-offline-course]:active,
+#copy-class-link:active,
+#progress-btn:active {
+  transform: scale(0.97);
+}
+
+#progress-btn.is-done #progress-check path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 0;
+  animation: check-draw 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+.ecoudea-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--fab-bottom, 20px) + 6px);
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 95;
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  background: var(--color-elevated);
+  border: 1px solid oklch(from var(--color-accent) l c h / 0.4);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.ecoudea-toast.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+html[data-nav-dir="next"]::view-transition-old(root) {
+  animation: vt-slide-out-left 0.22s ease both;
+}
+html[data-nav-dir="next"]::view-transition-new(root) {
+  animation: vt-slide-in-right 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html[data-nav-dir="prev"]::view-transition-old(root) {
+  animation: vt-slide-out-right 0.22s ease both;
+}
+html[data-nav-dir="prev"]::view-transition-new(root) {
+  animation: vt-slide-in-left 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes vt-slide-out-left {
+  to { opacity: 0; transform: translateX(-18px); }
+}
+@keyframes vt-slide-in-right {
+  from { opacity: 0; transform: translateX(18px); }
+}
+@keyframes vt-slide-out-right {
+  to { opacity: 0; transform: translateX(18px); }
+}
+@keyframes vt-slide-in-left {
+  from { opacity: 0; transform: translateX(-18px); }
+}
+
+.prose-class figure,
+.prose-class pre {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details::details-content,
+  .ecoudea-toast,
+  #progress-btn.is-done #progress-check path {
+    transition: none;
+    animation: none;
+  }
+  html[data-nav-dir]::view-transition-old(root),
+  html[data-nav-dir]::view-transition-new(root) {
+    animation: none;
   }
 }
 

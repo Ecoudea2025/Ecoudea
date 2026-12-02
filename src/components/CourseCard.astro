@@ -52,7 +52,7 @@ const badgeColor = catBadgeColors[course.data.category] || catBadgeColors['Curso
     </div>
   )}
   <div class="p-4 sm:p-5 space-y-2">
-    <h3 class="text-base sm:text-lg font-bold text-text group-hover:text-accent transition-colors leading-snug">
+    <h3 class="text-base sm:text-lg font-bold text-text group-hover:text-accent transition-colors leading-snug" style={`view-transition-name: course-title-${slug}`}>
       {course.data.title}
     </h3>
     <p class="text-xs sm:text-sm text-text-muted line-clamp-2 leading-relaxed">

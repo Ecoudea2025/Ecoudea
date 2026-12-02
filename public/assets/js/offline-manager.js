@@ -117,6 +117,9 @@
       if (msg.type === 'OFFLINE_DONE' || msg.type === 'OFFLINE_DELETED') {
         listeners.delete(msg.id);
         window.dispatchEvent(new CustomEvent('ecoudea:offline-updated', { detail: msg }));
+        if (msg.type === 'OFFLINE_DONE') {
+          window.dispatchEvent(new CustomEvent('ecoudea:toast', { detail: { message: 'Disponible sin conexión' } }));
+        }
       }
     });
   }

@@ -8,22 +8,29 @@
   // tilt y parallax quedan desactivados; el reveal muestra todo).
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ── 1. Barra de progreso de scroll (ScrollTrigger) ────────────────
+  // ── 1. Barra de progreso de scroll (GPU scaleX, singleton) ─────────
   function initScrollProgress() {
-    var bar = document.createElement('div');
-    bar.className = 'scroll-progress';
-    document.body.appendChild(bar);
-    var ticking = false;
-    function update() {
-      var h = document.documentElement;
-      var max = h.scrollHeight - h.clientHeight;
-      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-      ticking = false;
+    var bar = document.getElementById('scroll-progress-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'scroll-progress-bar';
+      bar.className = 'scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+      var ticking = false;
+      var update = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+        bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        ticking = false;
+      };
+      window.__ecoudeaScrollUpdate = update;
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
     }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
+    if (window.__ecoudeaScrollUpdate) window.__ecoudeaScrollUpdate();
   }
 
   // ── 2. Scroll reveal + stagger (ScrollTrigger + stagger) ───────────
@@ -105,11 +112,13 @@
     } else { type(); }
   }
 
-  // ── 5. 3D Tilt en tarjetas (hover, estilo GSAP) ────────────────────
+  // ── 5. 3D Tilt en tarjetas (solo desktop hover) ──────────────────
   function initTilt() {
-    if (reduceMotion) return;
+    if (reduceMotion || !window.matchMedia('(hover: hover)').matches) return;
     var cards = document.querySelectorAll('.tilt-card');
     cards.forEach(function (card) {
+      if (card.dataset.tiltReady) return;
+      card.dataset.tiltReady = '1';
       var inner = card.querySelector('.tilt-inner') || card;
       var raf = null;
       function onMove(e) {
@@ -119,7 +128,7 @@
           var x = (e.clientX - r.left) / r.width - 0.5;
           var y = (e.clientY - r.top) / r.height - 0.5;
           inner.style.transform =
-            'perspective(800px) rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 10).toFixed(2) + 'deg) translateY(-4px)';
+            'perspective(800px) rotateY(' + (x * 8).toFixed(2) + 'deg) rotateX(' + (-y * 8).toFixed(2) + 'deg) translateY(-3px)';
           raf = null;
         });
       }
@@ -151,6 +160,49 @@
     update();
   }
 
+  // ── 7. Transición direccional entre clases (Anterior / Siguiente) ──
+  function initDirectionalNav() {
+    if (window.__ecoudeaDirBound) return;
+    window.__ecoudeaDirBound = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[data-nav-dir]') : null;
+      if (a) {
+        document.documentElement.dataset.navDir = a.dataset.navDir;
+      } else if (e.target && e.target.closest && e.target.closest('a')) {
+        delete document.documentElement.dataset.navDir;
+      }
+    });
+    document.addEventListener('astro:page-load', function () {
+      setTimeout(function () { delete document.documentElement.dataset.navDir; }, 350);
+    });
+  }
+
+  // ── 8. Toast global liviano (ecoudea:toast) ────────────────────────
+  function initToast() {
+    if (window.__ecoudeaToastBound) return;
+    window.__ecoudeaToastBound = true;
+    var timer = null;
+    window.addEventListener('ecoudea:toast', function (e) {
+      var msg = e && e.detail && e.detail.message;
+      if (!msg) return;
+      var el = document.getElementById('ecoudea-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'ecoudea-toast';
+        el.className = 'ecoudea-toast';
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        el.classList.remove('is-visible');
+      }, 2400);
+    });
+  }
+
   // ── Init ────────────────────────────────────────────────────────────
   function runAll() {
     initScrollProgress();
@@ -159,6 +211,8 @@
     initTypewriter(document.querySelector('[data-typewriter]'));
     initTilt();
     initParallax();
+    initDirectionalNav();
+    initToast();
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', runAll);
