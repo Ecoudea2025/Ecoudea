@@ -32,8 +32,8 @@ def draw(theme):
     # punto sobre la cuerda (utilidad promedio): etiqueta abajo-izquierda,
     # bien separada de la cuerda para que se lea
     ax.plot(cb, chord, "o", ms=8, color=t["muted"], zorder=5)
-    ax.text(4.95, 1.30, "ū", fontsize=12, fontweight="bold",
-            color=t["muted"], ha="right", va="top",
+    ax.text(cb + 0.45, chord - 0.28, "ū", fontsize=12, fontweight="bold",
+            color=t["muted"], ha="left", va="top",
             bbox=dict(facecolor=bg, edgecolor="none", pad=1.6, alpha=0.9))
     # punto sobre la curva (utilidad del promedio) con etiqueta arriba desahogada
     ax.plot(cb, u(cb), "o", ms=10, color=accent(theme), zorder=5)

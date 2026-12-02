@@ -26,12 +26,12 @@ def draw(theme):
             color=ROLES["budget"],
             bbox=dict(facecolor=bg, edgecolor="none", pad=1.6, alpha=0.9))
 
-    end_label(ax, 6.4, 0.75, "−(1+r)", ROLES["budget"])
+    end_label(ax, 6.75, 0.35, "−(1+r)", ROLES["budget"], ha="left")
 
     # I₁ por el First Best E* (inalcanzable con prima)
     xi = np.linspace(2.2, 7.6, 200)
     ax.plot(xi, -0.9 + 16.8 / (xi - 1), color=ROLES["c1"], lw=2.2)
-    end_label(ax, 7.7, 1.45, "I₁", ROLES["c1"])
+    end_label(ax, 7.75, 1.65, "I₁", ROLES["c1"], ha="left")
     ax.plot(4.91, 3.4, "o", ms=9, mfc="none", mec=t["muted"], mew=2.0,
             zorder=5)
     ax.text(5.3, 3.62, "E*", fontsize=12, fontweight="bold",
@@ -41,7 +41,7 @@ def draw(theme):
     # I₂ por el Second Best E** (tangencia sobre el tramo empinado)
     xj = np.linspace(2.0, 6.6, 200)
     ax.plot(xj, -0.9 + 14.7 / (xj - 1), color=ROLES["alt"], lw=2.2)
-    end_label(ax, 6.7, 1.72, "I₂", ROLES["alt"], ha="left")
+    end_label(ax, 6.72, 1.38, "I₂", ROLES["alt"], ha="left")
 
     ax.plot(4.13, 3.8, "o", ms=10, color=accent(theme), zorder=5)
     ax.text(3.35, 3.45, "E**", fontsize=12, fontweight="bold",

@@ -21,15 +21,15 @@ def draw(theme):
         beta = 1.0 / (1.0 + c["rho"])
         traj = beta ** t_vals
         ax.plot(t_vals, traj, color=c["color"], lw=2.6)
-        # Etiquetado al extremo derecho con ha="left" explícito y suficiente aire
-        end_label(ax, 20.4, float(traj[-1]), c["tag"], c["color"], ha="left", fontsize=11)
+        # Etiquetado al extremo derecho con suficiente aire
+        end_label(ax, 20.35, float(traj[-1]), c["tag"], c["color"], ha="left", fontsize=11)
 
     # Punto común de origen en t=0, D_0 = 1.0
     ax.axhline(1.0, color=THEMES[theme]["muted"], ls=":", lw=1.1, alpha=0.5, zorder=1)
     ax.plot(0, 1.0, "o", ms=9, color=accent(theme), zorder=6)
     label(ax, 0.65, 1.04, "D₀ = 1.0", accent(theme), theme, fontsize=11, pad=1.4)
 
-    ax.set_xlim(-0.3, 34.5)
+    ax.set_xlim(-0.3, 33.5)
     ax.set_ylim(-0.05, 1.15)
     pure_axes(ax, [0, 5, 10, 15, 20], ["0", "5", "10", "15", "20"],
               [0, 0.5, 1.0], ["0", "0.5", "1.0"],

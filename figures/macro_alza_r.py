@@ -17,7 +17,7 @@ def draw(theme):
     ax.plot(x, 10.4 - 1.5 * x, color=ROLES["budget"], lw=2.8)
 
     # Etiqueta de la nueva restricción al extremo inferior con end_label
-    end_label(ax, 6.6, 10.4 - 1.5 * 6.6 + 0.35, "r′ > r", ROLES["budget"])
+    end_label(ax, 6.9, 0.35, "r′ > r", ROLES["budget"], ha="left")
 
     # dotación (pivote) y óptimos
     ax.plot(4, 4.4, "o", ms=10, color=ROLES["endow"], zorder=5)
@@ -35,7 +35,7 @@ def draw(theme):
     ax.annotate("", xy=(2.2, 7.05), xytext=(1.35, 7.3),
                 arrowprops=dict(arrowstyle="->", color=accent(theme), lw=2.0,
                                 connectionstyle="arc3,rad=0.35"))
-    ax.set_xlim(0, 8.5)
+    ax.set_xlim(0, 9.2)
     ax.set_ylim(0, 11)
     pure_axes(ax, [], [], [], [], xlabel="C₁", ylabel="C₂")
     return fig

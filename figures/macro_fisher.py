@@ -19,7 +19,7 @@ def draw(theme):
     ax.axhline(1.0, color=t["muted"], lw=1.6, linestyle=(0, (5, 4)))
     end_label(ax, 0.305, 1.018, "r=0", t["muted"])
     # cruce exacto en π=i
-    ax.plot([inom, inom], [0, 1.0], color=t["muted"], lw=1.2,
+    ax.plot([inom, inom], [0.805, 1.0], color=t["muted"], lw=1.2,
             linestyle=(0, (3, 3)), alpha=0.8)
     ax.plot(inom, 1.0, "o", ms=10, color=accent(theme), zorder=5)
     ax.text(inom + 0.012, 1.035, "π=i", fontsize=12, fontweight="bold",

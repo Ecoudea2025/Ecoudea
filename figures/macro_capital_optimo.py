@@ -26,7 +26,7 @@ def draw(theme):
     ax.text(32.4, 3.4, "P·PMgK", fontsize=12, fontweight="bold",
             color=ROLES["c1"], ha="left", va="center")
     ax.axhline(R, color=t["muted"], lw=2.0, linestyle=(0, (5, 4)))
-    ax.text(32.4, R, "R", fontsize=12, fontweight="bold",
+    ax.text(32.4, R + 0.45, "R", fontsize=12, fontweight="bold",
             color=t["muted"], ha="left", va="center")
     ax.plot(Ks, R, "o", ms=10, color=accent(theme), zorder=5)
     ax.text(6.0, 5.95, "ganancias", fontsize=9.5, fontstyle="italic",

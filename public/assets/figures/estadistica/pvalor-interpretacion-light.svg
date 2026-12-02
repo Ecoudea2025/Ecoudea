@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-22T21:16:58.474612</dc:date>
+    <dc:date>2026-12-02T04:24:44.653079</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -303,17 +303,17 @@ z
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="m096bc9ec4f" d="M 0 0 
+       <path id="m55cbca0a5d" d="M 0 0 
 L 0 3.5 
-" style="stroke: #5c6656; stroke-width: 0.8"/>
+" style="stroke: #1d241a; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m096bc9ec4f" x="205.471169" y="233.208" style="fill: #5c6656; stroke: #5c6656; stroke-width: 0.8"/>
+       <use xlink:href="#m55cbca0a5d" x="205.471169" y="233.208" style="fill: #1d241a; stroke: #1d241a; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 0 -->
-      <g style="fill: #5c6656" transform="translate(201.644372 248.565422) scale(0.11 -0.11)">
+      <g style="fill: #1d241a" transform="translate(201.644372 248.565422) scale(0.11 -0.11)">
        <defs>
         <path id="DejaVuSans-Bold-13" d="M 2944 2338 
 Q 2944 3213 2780 3570 
@@ -344,12 +344,12 @@ z
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m096bc9ec4f" x="296.070078" y="233.208" style="fill: #5c6656; stroke: #5c6656; stroke-width: 0.8"/>
+       <use xlink:href="#m55cbca0a5d" x="296.070078" y="233.208" style="fill: #1d241a; stroke: #1d241a; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- $Z_{\alpha}$ -->
-      <g style="fill: #5c6656" transform="translate(289.580078 248.565422) scale(0.11 -0.11)">
+      <g style="fill: #1d241a" transform="translate(289.580078 248.565422) scale(0.11 -0.11)">
        <defs>
         <path id="DejaVuSans-Oblique-3d" d="M 838 4666 
 L 4500 4666 
@@ -404,12 +404,12 @@ z
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m096bc9ec4f" x="323.883117" y="233.208" style="fill: #5c6656; stroke: #5c6656; stroke-width: 0.8"/>
+       <use xlink:href="#m55cbca0a5d" x="323.883117" y="233.208" style="fill: #1d241a; stroke: #1d241a; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- $Z_c$ -->
-      <g style="fill: #5c6656" transform="translate(317.833117 248.565422) scale(0.11 -0.11)">
+      <g style="fill: #1d241a" transform="translate(317.833117 248.565422) scale(0.11 -0.11)">
        <defs>
         <path id="DejaVuSans-Oblique-46" d="M 3431 3366 
 L 3316 2797 
@@ -447,12 +447,12 @@ z
    <g id="patch_3">
     <path d="M 7.2 233.208 
 L 7.2 7.2 
-" style="fill: none; stroke: #5c6656; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #4b5548; stroke-width: 1.4; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 7.2 233.208 
 L 431.28 233.208 
-" style="fill: none; stroke: #5c6656; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #4b5548; stroke-width: 1.4; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 296.070078 233.208 
@@ -1079,9 +1079,9 @@ z
     <path d="M 319.812975 82.501842 
 Q 309.013393 94.835055 299.171312 106.074791 
 " style="fill: none; stroke: #d97706; stroke-width: 1.3; stroke-linecap: round"/>
-    <path d="M 303.725087 104.213841 
+    <path d="M 304.139067 104.044664 
 L 299.171312 106.074791 
-L 300.414817 101.315201 
+L 300.527863 100.882511 
 " style="fill: none; stroke: #d97706; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_6">
@@ -1296,9 +1296,9 @@ z
     <path d="M 337.55843 133.336301 
 Q 331.869366 140.959399 327.049602 147.417672 
 " style="fill: none; stroke: #e11d48; stroke-width: 1.3; stroke-linecap: round"/>
-    <path d="M 331.444361 145.20722 
+    <path d="M 331.843884 145.00627 
 L 327.049602 147.417672 
-L 327.918096 142.575594 
+L 327.99705 142.135405 
 " style="fill: none; stroke: #e11d48; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="text_7">
@@ -1447,9 +1447,9 @@ z
     <path d="M 366.508003 202.315563 
 Q 354.175373 214.296323 342.885247 225.264323 
 " style="fill: none; stroke: #e11d48; stroke-width: 1.3; stroke-linecap: round"/>
-    <path d="M 347.574174 223.776384 
+    <path d="M 348.00044 223.641117 
 L 342.885247 225.264323 
-L 344.508253 220.620418 
+L 344.655799 220.198245 
 " style="fill: none; stroke: #e11d48; stroke-width: 1.3; stroke-linecap: round"/>
    </g>
    <g id="line2d_6">

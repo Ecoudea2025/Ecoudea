@@ -13,7 +13,7 @@ def draw(theme, r=0.25, alpha=0.5):
     m = (1 - alpha) / alpha * (1 + r)  # 1.25
     x = np.linspace(0, 8, 200)
     ax.plot(x, m * x, color=ROLES["budget"], lw=2.6)
-    end_label(ax, 8.15, m * 8 + 0.15, "senda", ROLES["budget"])
+    end_label(ax, 8.15, m * 8, "senda", ROLES["budget"], ha="left")
     pts = [(2.0, "E₁"), (4.0, "E₂"), (6.0, "E₃")]
     for i, (c1, tag) in enumerate(pts):
         c2 = m * c1
@@ -24,8 +24,8 @@ def draw(theme, r=0.25, alpha=0.5):
         ax.plot(c1, c2, "o", ms=9, color=accent(theme), zorder=5)
         # Etiqueta desahogada en la vertical superior del óptimo
         label(ax, c1 - 0.15, c2 + 0.95, tag, accent(theme), theme, ha="center", pad=1.4)
-    ax.set_xlim(0, 9.2)
-    ax.set_ylim(0, 10)
+    ax.set_xlim(0, 9.6)
+    ax.set_ylim(0, 11.2)
     pure_axes(ax, [], [], [], [], xlabel="C₁", ylabel="C₂")
     return fig
 

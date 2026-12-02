@@ -57,32 +57,32 @@ PALETTE = {
 }
 
 THEMES = {
-    "light": {"fg": PALETTE["ink_light"], "muted": PALETTE["muted_light"], "grid": "#e2dccb"},
-    "dark": {"fg": PALETTE["ink_dark"], "muted": PALETTE["muted_dark"], "grid": "#2a3a2a"},
+    "light": {"fg": PALETTE["ink_light"], "muted": "#4b5548", "edge": "#4b5548", "grid": "#dcd4bf"},
+    "dark": {"fg": PALETTE["ink_dark"], "muted": "#b4c2c7", "edge": "#7b8c96", "grid": "#243242"},
 }
 
 
-def setup(theme="light", figsize=(6.4, 4.2)):
+def setup(theme="light", figsize=(6.8, 4.4)):
     t = THEMES[theme]
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Inter", "DejaVu Sans"],
-        "font.size": 11,
-        "axes.edgecolor": t["muted"],
+        "font.size": 12,
+        "axes.edgecolor": t["edge"],
         "axes.labelcolor": t["fg"],
         "text.color": t["fg"],
-        "xtick.color": t["muted"],
-        "ytick.color": t["muted"],
+        "xtick.color": t["fg"],
+        "ytick.color": t["fg"],
         "grid.color": t["grid"],
-        "grid.alpha": 0.6,
+        "grid.alpha": 0.65,
         "axes.spines.top": False,
         "axes.spines.right": False,
-        "axes.linewidth": 1.1,
+        "axes.linewidth": 1.4,
     })
     fig, ax = plt.subplots(figsize=figsize)
     fig.patch.set_alpha(0.0)
     ax.set_facecolor("none")
-    ax.grid(True, linestyle="--", linewidth=0.7)
+    ax.grid(True, linestyle="--", linewidth=0.75)
     return fig, ax
 
 
