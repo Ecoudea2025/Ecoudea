@@ -57,6 +57,30 @@ referencias `\label`).
 **En `.astro`:** escapa las llaves de `\begin{...}` como `&#123;` / `&#125;`
 (Astro interpreta `{...}` como expresión). Ejemplo: `\begin&#123;pmatrix&#125;`.
 
+### Notación perfecta para notas (`.md`) y errores comunes a evitar
+
+Para evitar errores de renderizado en notas y prácticas:
+
+1. **Nunca envuelvas en backticks (`` `...` ``) espacios para completar, números sueltos ni fórmulas nuevas:**
+   - `.prose-class code` estiliza todo `<code>` como una píldora verde con borde. Escribir `` `___` `` o `` `1` `` genera recuadros verdes confusos en medio de la prosa.
+   - **Fórmulas inline:** escribe `$x$` directamente (sin backticks). La sintaxis `` `$x$` `` solo existe por compatibilidad heredada de R Markdown.
+   - **Espacios para completar en prácticas:** usa texto claro sin backticks y con pista semántica, p. ej. `**[ ___ (aumento / caída) ]**` o `[ ______ ]` (nunca `___` suelto al inicio de una línea porque CommonMark lo convierte en `<hr>`).
+2. **Delimitadores display `$$` siempre solos en su propia línea:**
+   - Correcto: `$$` en una línea, el contenido LaTeX en las siguientes, y `$$` en su propia línea. Nunca `$$\begin{align*}` ni `\end{align*}$$` pegados en la misma línea (`remark-math` los parsea como inline y rompe el bloque).
+3. **Indentación de `$$` dentro de listas:**
+   - Si un bloque `$$...$$` pertenece a un ítem (`1.` o `-`), debe mantener la indentación del ítem (3–4 espacios); si queda en columna 0, CommonMark cierra la lista y rompe el formato siguiente.
+4. **Línea en blanco antes de listas numeradas tras HTML crudo o `$$`:**
+   - Deja una línea vacía después de `</ol>`, `</div>` o `$$` antes de continuar con `2.` para que CommonMark no absorba el número del ítem.
+5. **Símbolo `$` literal:**
+   - En prosa usa `\$` (dos `$` sin escapar en el mismo párrafo abren modo matemático); dentro de `<pre>...</pre>` usa `&#36;` (p. ej. `datos&#36;col`).
+6. **KaTeX y `\text{...}`:**
+   - Usa las macros globales de `src/lib/katex-macros.mjs` (`\E`, `\Var`, `\Cov`, `\Corr`, `\Prob`, `\R`, `\N`, `\Z`, `\iid`, `\dd`, `\argmax`, `\argmin`, `\given`, `\xb`).
+   - No uses `\label`, `\nonumber` ni `\notag`; para ecuaciones referenciables usa `\tag{id}` + `$\ref{id}$`. Dentro de `\text{...}` escapa `_` y `#` (`\_`, `\#`).
+7. **Bloques didácticos:**
+   - Usa `:::definicion Título` … `:::` (soportados por `src/lib/remark-blocks.mjs`), no etiquetas JSX/HTML inventadas.
+8. **Validación obligatoria antes de commit:**
+   - `npm run content:fix && npm run build && npm run check:math` (exige 0 errores de KaTeX y 0 bloques `$$` sin convertir).
+
 ## Commit Convention
 
 Conventional Commits, one logical change per commit:
