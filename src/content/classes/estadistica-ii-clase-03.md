@@ -435,6 +435,12 @@ conocido como el **cuadrado medio del error** (`$CME$`), en donde
 `$n-k-1$` son los grados de libertad asociados al error, ya que se
 estiman `$k+1$` parámetros a partir de las `$n$` observaciones.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/rlm-proyeccion-ortogonal-light.svg" alt="Proyección ortogonal del vector y sobre el subespacio col(X), formando el vector ajustado y_hat y el residual perpendicular e." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/rlm-proyeccion-ortogonal-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: geometría algebraica de MCO en regresión múltiple: $\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol{\beta}}$ es la proyección ortogonal de $\mathbf{y}$ sobre el subespacio columna $\text{col}(\mathbf{X})$, garantizando que $\mathbf{e} \perp \text{col}(\mathbf{X})$.</figcaption>
+</figure>
+
 ### Propiedades de `$\hat{\boldsymbol{\beta}}$`
 
 A continuación se presentan algunas propiedades que cumple el estimador

@@ -490,6 +490,12 @@ por el investigador.
     \begin{align*}y_i\sim N(\beta_0+\beta_1x_i, \sigma^2)\end{align*}
     $$
 
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/rls-normalidad-condicional-light.svg" alt="Recta poblacional E(Y|X) atravesando tres distribuciones normales condicionales con varianza constante." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/rls-normalidad-condicional-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: interpretación geométrica del supuesto clásico: para cada nivel de $X$, las observaciones $Y|X$ siguen una distribución normal centrada en la recta $\beta_0 + \beta_1 X$ con varianza constante $\sigma^2$ (homocedasticidad).</figcaption>
+</figure>
+
 
 ### Estimación de parámetros
 
@@ -789,6 +795,12 @@ estará dado por
 $$
 \begin{align*}\sigma^2_e &=\frac{1}{n-2}\sum_{i=1}^n e^2_i \\             &= \frac{1}{n-2}\sum_{i=1}^n (y_i - \hat{y}_i)^2 \\              &= \frac{S_{yy} - \hat{\beta}_1 S_{xy}}{n-2}\end{align*}
 $$
+
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/rls-ajuste-residuales-light.svg" alt="Nube de puntos con recta ajustada por MCO pasando por el centroide (X barra, Y barra) y segmentos verticales representando los residuales." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/rls-ajuste-residuales-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: ajuste por Mínimos Cuadrados Ordinarios (MCO): la recta $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ pasa siempre por el centroide $(\bar{X}, \bar{Y})$ y minimiza la suma de los cuadrados de las distancias verticales $e_i = y_i - \hat{y}_i$.</figcaption>
+</figure>
 
 
 ### Propiedades de `$\hat{\beta}_0, \hat{\beta}_1$`

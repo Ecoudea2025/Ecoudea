@@ -441,6 +441,12 @@ del `$100(1-\alpha)\%$` para la predicción individual. En <tt>R</tt>,
 este intervalo puede obtenerse mediante la función <tt>predict(modelo,
 newdata, interval = “prediction”)</tt>.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-light.svg" alt="Recta de regresión con banda estrecha para el intervalo de confianza de la media y banda más ancha para el intervalo de predicción, ambas mínimas en X barra." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: contraste entre el intervalo de confianza para la respuesta media $\mathbb{E}(Y|x_0)$ (banda interior) y el intervalo de predicción para una nueva observación $Y_0$ (banda exterior). La incertidumbre crece al alejarse del centroide $\bar{X}$.</figcaption>
+</figure>
+
 ### Respuesta media en regresión lineal múltiple
 
 Para el caso del modelo de regresión lineal múltiple, suponga que se

@@ -221,7 +221,15 @@ que el modelo de regresión lineal esté correctamente desarrollado. Es de
 anotar que estos supuestos aplican **tanto para el modelo de regresión
 lineal simple como para el modelo de regresión lineal múltiple**, y su
 verificación se realiza de la misma forma en ambos casos, ya que ésta se
-efectúa sobre los residuales del modelo ajustado. Entre los supuestos a
+efectúa sobre los residuales del modelo ajustado.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/supuestos-residuales-light.svg" alt="Tres gráficos de residuales contra valores ajustados comparando modelo válido, no linealidad parabólica y heterocedasticidad en abanico." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/supuestos-residuales-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: diagnóstico visual de residuales ($e_i$ vs. $\hat{y}_i$): (A) dispersión aleatoria constante en un modelo válido, (B) patrón sistemático por falta de linealidad y (C) abanico creciente por heterocedasticidad.</figcaption>
+</figure>
+
+Entre los supuestos a
 verificar tenemos:
 
 ### Linealidad
