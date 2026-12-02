@@ -141,7 +141,7 @@ Explora cómo cambia el equilibrio laboral ante choques de productividad (`$z_1$
 
 Finalmente, conectamos el mercado laboral con la función de producción `$Y_1 = z_1 K_1^\alpha N_1^{1-\alpha}$` mediante dos gráficas apiladas verticalmente:
 
-1. **Choques de demanda laboral `($\Delta z_1$ o $\Delta K_1$)`:** Un aumento en `$z_1$` o `$K_1$` desplaza `$N^d$` hacia la derecha en el panel superior y eleva la función de producción en el panel inferior. En el nuevo equilibrio suben simultáneamente el empleo `$(N^* \to N_1^*)$`, el salario real `$(w^*)$` y el producto `$(Y_1)$`. Si ocurre una caída `($\nabla z_1$ o $\nabla K_1$)`, ambas curvas se contraen y caen `$N, w$` e `$Y$`.
+1. **Choques de demanda laboral ($\Delta z_1$ o $\Delta K_1$):** Un aumento en `$z_1$` o `$K_1$` desplaza `$N^d$` hacia la derecha en el panel superior y eleva la función de producción en el panel inferior. En el nuevo equilibrio suben simultáneamente el empleo `$(N^* \to N_1^*)$`, el salario real `$(w^*)$` y el producto `$(Y_1)$`. Si ocurre una caída ($\nabla z_1$ o $\nabla K_1$), ambas curvas se contraen y caen `$N, w$` e `$Y$`.
 2. **Choques de oferta laboral por tasa de interés `$(\Delta r)$`:** Un alza de `$r$` desplaza `$N^s$` a la derecha sin mover `$N^d$` ni la función de producción: el salario real cae, el empleo aumenta y nos movemos a lo largo de la función de producción hacia un mayor producto. Este mecanismo es precisamente la base para trazar la curva de oferta agregada **`$Y^s$`** estudiada en la Clase 21.
 
 <figure class="eco-figure">
