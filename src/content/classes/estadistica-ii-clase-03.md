@@ -1,533 +1,1416 @@
 ---
-title: "Clase 18"
+title: "Clase 03"
 course: "estadistica-ii"
-order: 22
+order: 4
 classType: "clase"
-description: "Análisis de Regresión - Regresión lineal múltiple - Notación matricial - Estimación de parámetros"
+description: "Transformación para el cálculo de probabilidades basadas en datos muestrales: - Transformaciones para una media. - Transformación para una varianza - Transformación para una proporción - Transformaciones para diferencia de medias - Transformación para diferencia de proporciones - Transformación para razón de varianzas"
 math: true
 ---
 
-## Introducción
+## Transformación para el cálculo de probabilidades basadas en datos muestrales
 
-En la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase17.html" target="\_blank">Clase
-17</a> se estudió el modelo de regresión lineal simple, en el cual la
-variable respuesta `$Y$` se explica en función de **una única** variable
-explicativa `$X$`. Sin embargo, en la mayoría de los problemas
-prácticos, la variable de interés no depende de una sola variable, sino
-que **es explicada de forma simultánea por dos o más variables
-independientes**.
+Entre los principales usos que tienen las distribuciones muestrales es
+permitirnos el cálculo de probabilidades para realizar inferencia sobre
+los diferentes parámetros desconocidos que puede tener una población,
+como la proporción real de un evento o su media y varianza.
 
-Por ejemplo, retomando el Caso 2 de la clase anterior, es razonable
-pensar que las donaciones recibidas para la construcción de parques y
-bibliotecas no dependen únicamente del gasto en publicidad, sino también
-de otras variables como el número de eventos de recaudación realizados
-durante el mes, el número de voluntarios, la época del año, entre otras.
+Por ello se tendrá que dependiendo de un conjunto de situaciones
+determinadas, es posible realizar transformaciones a los parámetros
+poblacionales desconocidos, que nos permitirán realizar el cálculo de
+probabilidades usando distribuciones muestrales específicas. Dichas
+condiciones y transformaciones se irán listando a lo largo de la clase.
 
-Cuando la relación entre la variable respuesta y las `$k$` variables
-explicativas se supone lineal, el modelo que permite estudiar dicha
-relación se conoce como **modelo de regresión lineal múltiple**.
+### Transformación muestrales para una medias `$\mu$`
 
-### Regresión Lineal Múltiple
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
+`$n$` de una población con media `$\mu$` y varianza `$\sigma^2$`
+conocida o desconocida, se tendrá que dependiendo de las condiciones de
+la muestra y sobre la población, se tendrán las siguientes
+transformaciones para hacer inferencia sobre `$\mu$`.
 
-Suponga que se tiene una variable respuesta `$Y$` y un conjunto de `$k$`
-variables explicativas `$X_1, X_2, \ldots, X_k$`. El modelo de regresión
-lineal múltiple está dado por
-
-$$
-\begin{align*}Y=\beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_k X_k + \varepsilon \quad \quad (I)\end{align*}
-$$
-
-
-donde
-
-- `$\beta_0, \beta_1, \ldots, \beta_k$`: son `$k+1$` constantes
-  desconocidas denominadas parámetros del modelo o coeficientes de
-  regresión, estimados a partir de los datos.
-- `$\beta_0$` representa el intercepto, es decir, el valor medio de
-  `$Y$` cuando todas las variables explicativas toman el valor de cero.
-- `$\beta_j$` para `$j=1,2,\ldots,k$`, representa el cambio esperado en
-  la variable respuesta `$Y$` por cada unidad de cambio en `$X_j$`,
-  **cuando las demás variables explicativas permanecen constantes**,
-  razón por la cual los `$\beta_j$` se conocen como coeficientes de
-  regresión parciales.
-- `$\varepsilon$` representa al componente de error aleatorio, el cual
-  recoge los efectos de todas las variables no consideradas en el
-  modelo, errores de medición u otras consideraciones no tenidas en
-  cuenta por el investigador.
-
-**Nota:** El término “lineal” hace referencia a que el modelo es lineal
-**en los parámetros** `$\beta_0, \beta_1, \ldots, \beta_k$`, y no
-necesariamente en las variables explicativas. Por ejemplo, el modelo
-polinomial
-
-$$
-\begin{align*}Y=\beta_0 + \beta_1 X + \beta_2 X^2 + \varepsilon\end{align*}
-$$
-
-es un modelo de regresión lineal múltiple, ya que puede reescribirse
-tomando `$X_1 = X$` y `$X_2=X^2$`.
-
-#### Supuestos del modelo de regresión lineal múltiple
-
-1.  Se tiene una muestra aleatoria de `$n$` observaciones
-    `$(y_i, x_{i1}, x_{i2}, \ldots, x_{ik})$` para `$i=1,2,\ldots,n$`,
-    con `$n > k+1$`, las cuales se supone que satisfacen el modelo
-    `$(I)$`, tal que
-    
-    $$
-    \begin{align*}y_i=\beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_k x_{ik} + \varepsilon_i \quad \text{ para } i =1,2, \ldots, n \quad \quad (II)\end{align*}
-    $$
-
-    donde `$y_i$` es la i-ésima observación de la variable `$Y$`, y
-    `$x_{ij}$` es la i-ésima observación de la j-ésima variable
-    explicativa.
-
-2.  Del modelo `$(II)$` suponga que los `$\varepsilon_i$` son variables
-    aleatorias independientes con media `$\mathbb{E}(\varepsilon_i)=0$`
-    y varianza `$Var(\varepsilon_i)=\sigma^2$`, de tal forma que
-    
-    $$
-    \begin{align*}\mathbb{E}(y_i)=\beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \cdots + \beta_k x_{ik}\end{align*}
-    $$
-
-    y
-    
-    $$
-    \begin{align*}Var(y_i)=Var(\varepsilon_i) = \sigma^2\end{align*}
-    $$
-
-    en donde, si además se cumple que
-    `$\varepsilon_i\sim N(0,\sigma^2)$`, entonces se tendrá que
-    
-    $$
-    \begin{align*}y_i\sim N(\beta_0 + \beta_1 x_{i1} + \cdots + \beta_k x_{ik}, \; \sigma^2)\end{align*}
-    $$
-
-3.  Las variables explicativas `$X_1, X_2, \ldots, X_k$` no presentan
-    una relación lineal exacta entre ellas (ausencia de
-    multicolinealidad perfecta).
-
-### Notación matricial
-
-Dado que el modelo de regresión lineal múltiple involucra `$n$`
-ecuaciones (una por cada observación), resulta mucho más conveniente
-expresar el modelo empleando notación matricial. Así, el conjunto de
-ecuaciones dado en `$(II)$` puede reescribirse como
-
-$$
-\begin{align*}\mathbf{Y}=\mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}\end{align*}
-$$
-
-
-donde
-
-
-$$
-\begin{align*}\mathbf{Y}=\begin{bmatrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{bmatrix}, \qquad \mathbf{X}=\begin{bmatrix}  1 & x_{11} & x_{12} & \cdots & x_{1k}\\  1 & x_{21} & x_{22} & \cdots & x_{2k}\\  \vdots & \vdots & \vdots & \ddots & \vdots\\  1 & x_{n1} & x_{n2} & \cdots & x_{nk} \end{bmatrix}, \qquad \boldsymbol{\beta}=\begin{bmatrix} \beta_0 \\ \beta_1 \\ \vdots \\ \beta_k \end{bmatrix}, \qquad \boldsymbol{\varepsilon}=\begin{bmatrix} \varepsilon_1 \\ \varepsilon_2 \\ \vdots \\ \varepsilon_n \end{bmatrix}\end{align*}
-$$
-
-
-- `$\mathbf{Y}$` es el vector de observaciones de dimensión
-  `$n\times 1$`.
-- `$\mathbf{X}$` es la matriz de diseño de dimensión `$n\times (k+1)$`,
-  cuya primera columna es un vector de unos asociado al intercepto.
-- `$\boldsymbol{\beta}$` es el vector de parámetros de dimensión
-  `$(k+1)\times 1$`.
-- `$\boldsymbol{\varepsilon}$` es el vector de errores aleatorios de
-  dimensión `$n\times 1$`, con
-  `$\mathbb{E}(\boldsymbol{\varepsilon})=\mathbf{0}$` y
-  `$Var(\boldsymbol{\varepsilon})=\sigma^2\mathbf{I}_n$`, siendo
-  `$\mathbf{I}_n$` la matriz identidad de dimensión `$n \times n$`.
-
-De esta forma, los supuestos del modelo pueden resumirse como
-
-$$
-\begin{align*}\mathbb{E}(\mathbf{Y})=\mathbf{X}\boldsymbol{\beta} \qquad \text{y} \qquad Var(\mathbf{Y})=\sigma^2\mathbf{I}_n\end{align*}
-$$
-
-
-### Estimación de parámetros
-
-Al igual que en el caso de la regresión lineal simple, el objetivo será
-estimar el vector de parámetros `$\boldsymbol{\beta}$` y la varianza
-`$\sigma^2$`, para lo cual puede emplearse el método de mínimos
-cuadrados o el método de máxima verosimilitud.
-
-#### Método de Máxima Verosimilitud
-
-Bajo el supuesto de que
-`$\boldsymbol{\varepsilon} \sim N_n(\mathbf{0},\sigma^2\mathbf{I}_n)$`,
-entonces
-`$\mathbf{Y} \sim N_n(\mathbf{X}\boldsymbol{\beta}, \sigma^2\mathbf{I}_n)$`,
-luego la función de verosimilitud está dada por
-
-$$
-\begin{align*}L(\boldsymbol{\beta}, \sigma^2; \mathbf{Y}) = \frac{1}{(2\pi\sigma^2)^{n/2}}e^{-\frac{1}{2\sigma^2}(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})}\end{align*}
-$$
-
-
-Al maximizar la función de verosimilitud respecto a
-`$\boldsymbol{\beta}$` y `$\sigma^2$`, se encuentra que los estimadores
-de máxima verosimilitud están dados por
-
-$$
-\begin{align*}\hat{\boldsymbol{\beta}} &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}\\ \hat{\sigma}^2 &= \frac{(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})}{n}\end{align*}
-$$
-
-
-observando nuevamente que el EMV para `$\boldsymbol{\beta}$` coincide
-con el estimador de mínimos cuadrados.
+![](/assets/images/Transformacion1.jpg)
 
 <button id="Show1" class="btn btn-secondary">
-Mostrar Demostración
+Mostrar Ejercicio 1
 </button>
 <button id="Hide1" class="btn btn-info">
-Ocultar Demostración
+Ocultar Ejercicio 1
 </button>
 <main id="botoncito1">
 <h3 data-toc-skip>
-Demostración
+Ejercicio
 </h3>
 <p>
 
-Dado que resulta más sencillo maximizar el logaritmo natural de la
-función de verosimilitud que la función de verosimilitud misma, y que
-ambas funciones alcanzan su máximo en el mismo punto por ser el
-logaritmo una función monótona creciente, se procede a calcular la
-función de log-verosimilitud, tal que
-
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
 $$
 \begin{align*}
-  \ell(\boldsymbol{\beta}, \sigma^2) &= \ln L(\boldsymbol{\beta}, \sigma^2; \mathbf{Y})\\
-  &= -\frac{n}{2}\ln(2\pi) - \frac{n}{2}\ln(\sigma^2) - \frac{1}{2\sigma^2}(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
 \end{align*}
 $$
 
-Ahora, para derivar respecto al vector $\boldsymbol{\beta}$, se
-expande inicialmente la forma cuadrática
+Basados e la información anterior, calcule la probabilidad de que el
+salario promedio de todos los egresados del programa de ingeniería
+industrial sea a lo más de $2$ millones de pesos, si se sabe, que los
+salarios se distribuyen normalmente con desviación estándar de $0.5$
+millones de pesos.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este caso, estamos interesados en calcular la probabilidad de que la
+media poblacional del salario de los egresados, sea como máximo de $2$
+millones de pesos, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\mu\leq 2)
+\end{align*}
+$$
+ Ahora, dado que para encontrar la probabilidad asociada a
+la media poblacional, requeriríamos conocer la distribución de
+probabilidad de $\mu$, y ésta, no es una distribución conocida,
+entonces podemos emplear la distribución muestral de los salarios, la
+cual se distribuye normalmente.<br> <br> Y para ello, debemos realizar
+operaciones matemáticas, de tal forma que la probabilidad planteada
+tenga la estructura de una distribución de probabilidad conocida, tal
+como lo es la distribución normal estándar, tal que
 
 $$
 \begin{align*}
-  (\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta}) &= \mathbf{Y}^\top\mathbf{Y} - \mathbf{Y}^\top\mathbf{X}\boldsymbol{\beta} - \boldsymbol{\beta}^\top\mathbf{X}^\top\mathbf{Y} + \boldsymbol{\beta}^\top\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta}\\
-  &= \mathbf{Y}^\top\mathbf{Y} - 2\boldsymbol{\beta}^\top\mathbf{X}^\top\mathbf{Y} + \boldsymbol{\beta}^\top\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta}
+Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1)
 \end{align*}
 $$
 
-en donde el segundo y tercer término se agrupan ya que
-$\mathbf{Y}^\top\mathbf{X}\boldsymbol{\beta}$ es un escalar, y por
-tanto es igual a su transpuesta
-$\boldsymbol{\beta}^\top\mathbf{X}^\top\mathbf{Y}$. Luego, empleando
-las reglas de derivación matricial
-$\frac{\partial (\mathbf{a}^\top\mathbf{b})}{\partial \mathbf{b}} = \mathbf{a}$
-y
-$\frac{\partial (\mathbf{b}^\top\mathbf{A}\mathbf{b})}{\partial \mathbf{b}} = 2\mathbf{A}\mathbf{b}$
-para $\mathbf{A}$ simétrica, se tiene
+Con esta estructura en mente, y con el valor de la desviación estándar
+poblacional conocida e igual a $\sigma=0.5$ y habiendo calculado
+previamente la media de la muestra de las $n=15$ observaciones, la
+cual dió un resultado igual a $\bar{X} = 1.659333$, realizamos las
+siguientes operaciones matemáticas para llevar la probabilidad original,
+a una forma conocida, tal que 
+$$
+\begin{align*}
+\mathbb{P}(\mu\leq 2) &= \mathbb{P}(-\mu\geq -2) \\
+                      &= \mathbb{P}(\bar{X}-\mu\geq 1.659333-2) \\
+                      &= \mathbb{P}\left(\frac{\bar{X} - \mu}{\sigma/ \ \sqrt{n}} \geq \frac{1.659333-2}{0.5/\sqrt{15}}\right) \\
+                      &= \mathbb{P}\left(Z \geq -2.638793\right) \\
+\end{align*}
+$$
+
+Y como $Z \sim N(0,1)$, entonces podemos encontrar la probabilidad de
+interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que
 
 $$
 \begin{align*}
-  \frac{\partial \ell}{\partial \boldsymbol{\beta}} = -\frac{1}{2\sigma^2}\left(- 2\mathbf{X}^\top\mathbf{Y} + 2\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta}\right) = \frac{1}{\sigma^2}\left(\mathbf{X}^\top\mathbf{Y} - \mathbf{X}^\top\mathbf{X}\boldsymbol{\beta}\right)
+\mathbb{P}\left(Z \geq -2.638793\right) = 0.9958399
 \end{align*}
 $$
 
-e igualando a cero se obtiene
-
+lo cual, dada la equivalencia de la igualdad anterior, significará que
 $$
 \begin{align*}
-  \mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top\mathbf{Y}
+\mathbb{P}(\mu\leq 2) = 0.9958399
 \end{align*}
 $$
 
-y dado que la matriz $\mathbf{X}^\top\mathbf{X}$ es invertible por el
-supuesto de ausencia de multicolinealidad perfecta, se concluye que
-
-$$
-\begin{align*}
-  \hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}
-\end{align*}
-$$
-
-Derivando ahora la función de log-verosimilitud respecto a $\sigma^2$
-se tiene
-
-$$
-\begin{align*}
-  \frac{\partial \ell}{\partial \sigma^2} = -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})^\top(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta}) = 0
-\end{align*}
-$$
-
-y al multiplicar ambos lados de la igualdad por $2\hat{\sigma}^4$ y
-evaluar en $\hat{\boldsymbol{\beta}}$ se obtiene
-
-$$
-\begin{align*}
-  -n\hat{\sigma}^2 + (\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}}) = 0
-\end{align*}
-$$
-
-concluyendo entonces que
-
-$$
-\begin{align*}
-  \hat{\sigma}^2 = \frac{(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})}{n} 
-\end{align*}
-$$
+es decir que la probabilidad de que el salario promedio de todos los
+egresados del programa de ingeniería industrial sea como máximo de $2$
+millones de pesos, es del $99.58\%$.
 </p>
 </main>
-
-#### Método de Mínimos Cuadrados
-
-Si denotamos por
-`$\hat{\boldsymbol{\beta}}=(\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_k)^\top$`
-al estimador del vector de parámetros `$\boldsymbol{\beta}$`, entonces
-el vector de valores ajustados estará dado por
-
-$$
-\begin{align*}\hat{\mathbf{Y}}=\mathbf{X}\hat{\boldsymbol{\beta}}\end{align*}
-$$
-
-
-y el vector de errores de estimación del ajuste será
-
-$$
-\begin{align*}\mathbf{e} = \mathbf{Y} - \hat{\mathbf{Y}} = \mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}}\end{align*}
-$$
-
-
-El método de mínimos cuadrados consiste en encontrar el vector
-`$\hat{\boldsymbol{\beta}}$` que minimiza la suma de los cuadrados de
-los errores, la cual en notación matricial está dada por
-
-$$
-\begin{align*}SCE=\sum_{i=1}^n e_i^2 = \mathbf{e}^\top\mathbf{e} &= (\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})\\ &= \mathbf{Y}^\top\mathbf{Y} - 2\hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y} + \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}}\end{align*}
-$$
-
-
-Derivando la expresión anterior respecto a `$\hat{\boldsymbol{\beta}}$`
-e igualando a cero
-
-$$
-\begin{align*}\frac{\partial SCE}{\partial \hat{\boldsymbol{\beta}}} = -2\mathbf{X}^\top\mathbf{Y} + 2\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{0}\end{align*}
-$$
-
-
-se obtiene el sistema de **ecuaciones normales**
-
-$$
-\begin{align*}\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top\mathbf{Y}\end{align*}
-$$
-
-
-y dado que por el supuesto de ausencia de multicolinealidad perfecta la
-matriz `$\mathbf{X}^\top\mathbf{X}$` es invertible, el estimador de
-mínimos cuadrados de `$\boldsymbol{\beta}$` estará dado por
-
-$$
-\begin{align*}\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}\end{align*}
-$$
-
-
 <button id="Show2" class="btn btn-secondary">
-Mostrar Demostración
+Mostrar Ejercicio 2
 </button>
 <button id="Hide2" class="btn btn-info">
-Ocultar Demostración
+Ocultar Ejercicio 2
 </button>
 <main id="botoncito2">
 <h3 data-toc-skip>
-Demostración
+Ejercicio
+</h3>
+<p>
+Suponga que Postobon desarrolla una nueva máquina de bebidas para servir
+de forma automática gaseosas en los cines, de tal forma que la cantidad
+servida, en mililitros, se distribuya Weibull con parámetro de forma
+$\alpha = 1/5$ y parámetro de escala $\beta = 3$.<br> <br> Entonces,
+si se decide tomar una muestra aleatoria de $40$ vasos de gaseosa
+servidos por una de las nuevas máquinas de bebidas, cuál es la
+probabilidad de quela cantidad promedio de bebida obtenida sea como
+máximo de $340_{ml}$?.
+</p>
+<h3 data-toc-skip>
+Solución
 </h3>
 <p>
 
-Se presenta con mayor detalle el desarrollo de la minimización de la
-suma de los cuadrados de los errores. Partiendo de la forma cuadrática,
-se tiene
-
+En este caso tenemos que la cantidad servida de gaseosa por la nueva
+máquina no se distribuye normalmente, si no que tiene una distribución
+Weibull, con parámetros $\alpha = 1/5$ y $\beta = 3$.
+Adicionalmente, nos piden calcular la probabilidad de que una muestra de
+$40$ vasos de gaseosa se obtenga como máximo un promedio muestral de
+$340_{ml}$, es decir 
 $$
 \begin{align*}
-  SCE &= (\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})\\
-  &= \mathbf{Y}^\top\mathbf{Y} - \mathbf{Y}^\top\mathbf{X}\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y} + \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}}\\
-  &= \mathbf{Y}^\top\mathbf{Y} - 2\hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y} + \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}}
+\mathbb{P}(\bar{X} \leq 340)
 \end{align*}
 $$
 
-en donde el segundo y tercer término se agrupan ya que
-$\mathbf{Y}^\top\mathbf{X}\hat{\boldsymbol{\beta}}$ es un escalar de
-dimensión $1\times 1$, y por tanto es igual a su transpuesta
-$\hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y}$.<br> <br>
-Ahora, empleando las reglas de derivación matricial
-
+Entonces, dado que los datos no se distribuyen normalmente, pero el
+tamaño de la muestra $n\geq30$, podemos aplicar el teorema del límite
+central el cual nos dice que, mediante la aplicación de la
+estandarización 
 $$
 \begin{align*}
-  \frac{\partial (\mathbf{a}^\top\mathbf{b})}{\partial \mathbf{b}} = \mathbf{a} \qquad \text{y} \qquad \frac{\partial (\mathbf{b}^\top\mathbf{A}\mathbf{b})}{\partial \mathbf{b}} = 2\mathbf{A}\mathbf{b} \quad \text{ para } \mathbf{A} \text{ simétrica}
+Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+ podemos obtener una distribución aproximadamente normal,
+lo cual nos permitirá realizar el cálculo de la probabilidad de
+interés.<br> <br> Ahora, para poder aplicar la estandarización, debemos
+calcular primero el valor de la media y desviación estandar
+poblacionales, y para ello empleamos podemos emplear la definición de
+esperanza matemática y varianza de la distribución Weibull, tal que la
+media poblacional será igual a 
+$$
+\begin{align*}
+\mathbb{E}(X) = \mu = &= \beta\;\Gamma\left(1 + \frac{1}{\alpha}\right)\\
+                      &= 3 \Gamma\left(1 + \frac{1}{(1/5)}\right) \\
+                      &= 3 \Gamma\left(1 + 5\right) \\
+                      &= 3 \Gamma\left(6\right) \\
+                      &= 3 (6-1)!\\
+                      &= 3 (120) \\
+                      &= 360
+\end{align*}
+$$
+ mientras que, la varianza poblacional será igual a
+$$
+\begin{align*}
+Var(X) = \sigma^2 &= \beta^2\left[\Gamma\left(1 + \frac{2}{\alpha}\right) - \Gamma\left(1 + \frac{1}{\alpha}\right)^2\right] \\
+                  &= 3^2\left[\Gamma\left(1 + \frac{2}{(1/5)}\right) - \Gamma\left(1 + \frac{1}{(1/5)}\right)^2\right] \\
+                  &= 9\left[\Gamma\left(1 + 10\right) - \Gamma\left(1 + 5\right)^2\right] \\
+                  &= 9\left[\Gamma\left(11\right) - \Gamma\left(6\right)^2\right] \\
+                  &= 9\left[(11 - 1)! - ((6 - 1)!)^2\right] \\
+                  &= 9\left[3628800 - (120)^2\right] \\
+                  &= 9\left[3628800 - 14400\right] \\
+                  &= 9\left[3628800 - 14400\right] \\
+                  &= 9\left[3614400\right] \\
+                  &= 32529600
+\end{align*}
+$$
+ es decir que, la desviación estándar poblacional será
+igual a 
+$$
+\begin{align*}
+Sd(X) = \sigma &= \sqrt{Var(X)} \\
+               &= \sqrt{32529600} \\
+               &= 5703.473
 \end{align*}
 $$
 
-y notando que la matriz $\mathbf{X}^\top\mathbf{X}$ es simétrica, ya
-que $(\mathbf{X}^\top\mathbf{X})^\top = \mathbf{X}^\top\mathbf{X}$, se
-deriva la $SCE$ respecto al vector $\hat{\boldsymbol{\beta}}$, tal
-que
-
+Ahora, con los valores ya calculados para $\mu=360$ y
+$\sigma=5703.473$, se realiza la estandarización de la probabilidad,
+para poder realizar su cálculo, tal que 
 $$
 \begin{align*}
-  \frac{\partial SCE}{\partial \hat{\boldsymbol{\beta}}} = -2\mathbf{X}^\top\mathbf{Y} + 2\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}}
+\mathbb{P}(\bar{X} \leq 340) &= \mathbb{P}(\bar{X} - \mu \leq 340 - 360)\\
+                             &= \mathbb{P}\left(\frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \leq \frac{340 - 360}{5703.473/\sqrt{40}}\right)\\
+                             &= \mathbb{P}\left(Z \leq -0.02217791\right)\\
 \end{align*}
 $$
 
-e igualando a cero se obtiene el sistema de ecuaciones normales
-
+Y como $Z \stackrel{a}{\sim} N(0,1)$, podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
 $$
 \begin{align*}
-  \mathbf{X}^\top\mathbf{X}\hat{\boldsymbol{\beta}} = \mathbf{X}^\top\mathbf{Y}
+\mathbb{P}\left(Z \leq -0.02217791\right) = 0.491153
 \end{align*}
 $$
 
-Dado que por el supuesto de ausencia de multicolinealidad perfecta la
-matriz $\mathbf{X}$ tiene rango columna completo, la matriz
-$\mathbf{X}^\top\mathbf{X}$ es invertible, y al premultiplicar ambos
-lados del sistema por $(\mathbf{X}^\top\mathbf{X})^{-1}$ se concluye
-que
-
+lo cual, dada la equivalencia de la igualdad anterior, significará que
 $$
 \begin{align*}
-  \hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}
+\mathbb{P}(\bar{X} \leq 340) = 0.491153
 \end{align*}
 $$
 
-Finalmente, note que la solución encontrada corresponde en efecto a un
-mínimo de la función $SCE$, ya que la matriz de segundas derivadas
-(matriz Hessiana) está dada por
-
-$$
-\begin{align*}
-  \frac{\partial^2 SCE}{\partial \hat{\boldsymbol{\beta}} \, \partial \hat{\boldsymbol{\beta}}^\top} = 2\mathbf{X}^\top\mathbf{X}
-\end{align*}
-$$
-
-la cual es definida positiva, dado que para cualquier vector
-$\mathbf{v}\neq\mathbf{0}$ de dimensión $(k+1)\times 1$ se cumple
-que
-
-$$
-\begin{align*}
-  \mathbf{v}^\top(2\mathbf{X}^\top\mathbf{X})\mathbf{v} = 2(\mathbf{X}\mathbf{v})^\top(\mathbf{X}\mathbf{v}) = 2\|\mathbf{X}\mathbf{v}\|^2 > 0
-\end{align*}
-$$
-
-en donde la desigualdad es estricta ya que, al tener $\mathbf{X}$
-rango columna completo, $\mathbf{X}\mathbf{v}=\mathbf{0}$ si y solo si
-$\mathbf{v}=\mathbf{0}$.
+es decir que la probabilidad de que la cantidad promedio de bebida
+obtenida en la muestra de $40$ vasos sea como máximo de $340_{ml}$
+es de $49.11\%$.
 </p>
 </main>
-
-**Nota sobre estimador** `$\sigma^2$`
-
-Dado que el estimador de máxima verosimilitud de la varianza
-`$\sigma^2$` es sesgado, se emplea entonces un estimador insesgado el
-cual estará dado por
-
-$$
-\begin{align*}\hat{\sigma}^2_e &=\frac{SCE}{n-(k+1)} = \frac{\sum_{i=1}^n e^2_i}{n-k-1} \\             &= \frac{(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})^\top(\mathbf{Y} - \mathbf{X}\hat{\boldsymbol{\beta}})}{n-k-1}\end{align*}
-$$
-
-
-conocido como el **cuadrado medio del error** (`$CME$`), en donde
-`$n-k-1$` son los grados de libertad asociados al error, ya que se
-estiman `$k+1$` parámetros a partir de las `$n$` observaciones.
-
-<figure class="eco-figure">
-  <img src="/assets/figures/estadistica/rlm-proyeccion-ortogonal-light.svg" alt="Proyección ortogonal del vector y sobre el subespacio col(X), formando el vector ajustado y_hat y el residual perpendicular e." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/estadistica/rlm-proyeccion-ortogonal-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: geometría algebraica de MCO en regresión múltiple: $\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol{\beta}}$ es la proyección ortogonal de $\mathbf{y}$ sobre el subespacio columna $\text{col}(\mathbf{X})$, garantizando que $\mathbf{e} \perp \text{col}(\mathbf{X})$.</figcaption>
-</figure>
-
-### Propiedades de `$\hat{\boldsymbol{\beta}}$`
-
-A continuación se presentan algunas propiedades que cumple el estimador
-`$\hat{\boldsymbol{\beta}}$`.
-
-- `$\mathbb{E}(\hat{\boldsymbol{\beta}}) = \boldsymbol{\beta}$`, es
-  decir, `$\hat{\boldsymbol{\beta}}$` es un estimador insesgado de
-  `$\boldsymbol{\beta}$`.
-- `$Var(\hat{\boldsymbol{\beta}}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}$`,
-  en donde la varianza del estimador `$\hat{\beta}_j$` corresponde al
-  j-ésimo elemento de la diagonal de dicha matriz, tal que
-  `$Var(\hat{\beta}_j)=\sigma^2 C_{jj}$`, siendo `$C_{jj}$` el j-ésimo
-  elemento de la diagonal de `$(\mathbf{X}^\top\mathbf{X})^{-1}$`.
-- Si
-  `$\boldsymbol{\varepsilon} \sim N_n(\mathbf{0},\sigma^2\mathbf{I}_n)$`,
-  entonces
-  `$\hat{\boldsymbol{\beta}} \sim N_{k+1}(\boldsymbol{\beta}, \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1})$`.
-
 <button id="Show3" class="btn btn-secondary">
-Mostrar Demostración
+Mostrar Ejercicio 3
 </button>
 <button id="Hide3" class="btn btn-info">
-Ocultar Demostración
+Ocultar Ejercicio 3
 </button>
 <main id="botoncito3">
 <h3 data-toc-skip>
-Demostración
+Ejercicio
+</h3>
+<p>
+Suponga que la marca de cigarrillo Malboro, asegura que el contenido
+promedio de nicotina de sus cigarrillos es de $1.1$ miligramos. Un
+estudio realizado por un grupo de investigación de la Universidad de
+Antioquia mide el contenido de nicotina de una muestra aleatoria de
+$25$ cigarrillos y encuentra que la nicotina promedio y desviación
+estándar de la muestra fue de $1.02$ y $0.23$ miligramos de
+nicotina, respectivamente. <br> <br> Si se supone que la cantidad de
+nicotina en los cigarrillos Malboro se distribuye normalmente, cuál es
+la probabilidad de que el promedio muestral sea como máximo el
+encontrado por el grupo de investigación de la Universidad de Antioquia,
+si se asume como cierta la afirmación de Malboro?
+</p>
+<h3 data-toc-skip>
+Solución
 </h3>
 <p>
 
-Para la demostración de las propiedades resulta conveniente reescribir
-el estimador $\hat{\boldsymbol{\beta}}$ en función del vector de
-errores $\boldsymbol{\varepsilon}$, tal que al reemplazar el modelo
-$\mathbf{Y}=\mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$
-en el estimador se tiene
+En este punto, nos preguntan sobre la probabilidad de que el promedio
+muestral $\bar{X}$ sea como máximo el encontrado por el grupo de
+investigación, es decir que se desea calcular la siguiente probabilidad
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02)
+\end{align*}
+$$
+ En donde sabemos que la distribución de probabilidad de
+la media muestral $\bar{X} \sim N(\mu, \sigma^2/n)$, por lo cual
+podríamos calcular directamente la probabilidad de interés, en caso de
+que conocieramos la varianza poblacional, pero al no ser nuestro caso,
+debemos realizar operaciones matemáticas con el fin de llevar la
+probabilidad de interés, a una forma conocida, tal como lo es la
+estructura de una distribución $t$ con $n-1$ grados de libertad, tal
+que 
+$$
+\begin{align*}
+t_c = \frac{\bar{X}-\mu}{S/\sqrt{n}} \sim t_{n-1}
+\end{align*}
+$$
+
+En donde tenemos que la distribución de la nicotina de los cigarrillos
+se distribuye normalmente con una media poblacional $\mu = 1.1$, la
+cual es la asegurada por la compañia Malboro, Además de la muestra,
+encontramos que la desviación estándar muestral para las $n=25$
+cigarrillos muestreados es igual a $S=0.23$ miligramos de nicotina.
+Basados en estas variables realizamos las siguientes operaciones
+matemáticas para llevar la probabilidad original, a la estructura
+planteada, tal que 
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02) &= \mathbb{P}(\bar{X} - \mu \leq 0.82 - 1.1) \\
+                              &= \mathbb{P}\left(\frac{\bar{X} - \mu}{S/\sqrt{n}} \leq \frac{1.02 - 1.1}{0.23/\sqrt{25}}\right) \\
+                              &= \mathbb{P}\left(t_{25-1} \leq -1.73913\right)
+\end{align*}
+$$
+
+entonces podemos encontrar la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistTStudent.pdf">Tabla
+de la Distribución t de Student</a>, la función <tt>pt()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.T.N()</tt> o
+<tt>DISTR.T.CD()</tt> de Excel, tal que
 
 $$
 \begin{align*}
-  \hat{\boldsymbol{\beta}} &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}\\
-  &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top(\mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon})\\
-  &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\boldsymbol{\beta} + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\boldsymbol{\varepsilon}\\
-  &= \boldsymbol{\beta} + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\boldsymbol{\varepsilon} \quad \quad (III)
+\mathbb{P}\left(t_{25-1} \leq -1.73913\right) = 0.04741239
 \end{align*}
 $$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02) = 0.04741239
+\end{align*}
+$$
+
+es decir que la probabilidad de obtener una media muestral inferior a
+$1.02$ miligramos de nicotina en una muestra de $25$, es de
+$4.74\%$, si el verdadero valor de la media de nicotina de todos los
+cigarrillos producidos por la empresa Malboro es de $1.1$. Por lo cual
+parecería poco probable que la afirmación de la compañía sea poco
+creíble.
 </p>
-<h4 data-toc-skip>
-Demostración Esperanza de $\hat{\boldsymbol{\beta}}$
-</h4>
+</main>
+
+### Transformación muestrales para una varianza `$\sigma^2$`
+
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
+`$n$` de una población normal con media `$\mu$` y varianza `$\sigma^2$`
+conocida o desconocida, se tendrá la siguiente transformación para hacer
+inferencia sobre `$\sigma^2$`.
+
+![](/assets/images/Transformacion2.jpg)
+
+<button id="Show4" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Durante los últimos cinco años se ha realizado en la facultad de
+ingeniería un exámen a estudiantes de primer y segundo semestre para
+observar la finidad de éstos con la carrera que se encuentran cursando.
+Los directivos creen por estudios anteriores, que la calificación
+obtenida por los estudiantes es aproximadamente normal con media de
+$72$ y varianza de $5$ puntos. <br> <br> Si estre semestre se
+realiza el examen a $26$ estudiantes ¿Encuentre la probabilidad de que
+se obtenga una la desviación estándar muestral superior a $2.828427$
+puntos?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
 <p>
 
-Dado que la matriz $\mathbf{X}$ es fija (no aleatoria), al aplicar el
-operador esperanza sobre la expresión $(III)$ y emplear el supuesto
-$\mathbb{E}(\boldsymbol{\varepsilon})=\mathbf{0}$, se tiene
+En este punto estamos interesados en calcular la probabilidad de que la
+desviación estándar de la calificación obtenida por una muestra de
+$26$ estudiantes de primero y segundo semestre de la facultad de
+ingeniería, en el exámen, sea superior a $2.828427$ puntos, esto es
+$$
+\begin{align*}
+\mathbb{P}(S > 2.828427)
+\end{align*}
+$$
+
+Pero al no conocer la distribución de probabilidad de la desviación
+estándar, debemos realizar operaciones matemáticas de tal forma que
+llevemos la probabilidad planteada, a una estructura en la cual tengamos
+conocimiento de cuál es la distribución de probabilidad asociada, para
+el cálculo de la probabilidad, la cual en este caso, sería una
+distribución chi-cuadrado, tal que 
+$$
+\begin{align*}
+\chi^2_c = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
+\end{align*}
+$$
+
+Con esto en mente, desarrollamos las siguienteso operaciones matemáticas
 
 $$
 \begin{align*}
-  \mathbb{E}(\hat{\boldsymbol{\beta}}) &= \mathbb{E}\left[\boldsymbol{\beta} + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\boldsymbol{\varepsilon}\right]\\
-  &= \boldsymbol{\beta} + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbb{E}(\boldsymbol{\varepsilon})\\
-  &= \boldsymbol{\beta} + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{0}\\
-  &= \boldsymbol{\beta} 
+\mathbb{P}(S > 2.828427) &= \mathbb{P}(S^2 > 2.828427^2)\\
+                         &= \mathbb{P}((n-1) S^2 > (26-1)2.828427^2)\\
+                         &= \mathbb{P}\left(\frac{(n-1) S^2}{\sigma^2} > \frac{(25)2.828427^2}{5}\right) \\
+                         &= \mathbb{P}(\chi^2_{25} > 40) \\
 \end{align*}
 $$
+
+Entonces, como la distribución asociada es una chi cuadrado con $25$
+grados de libertad, $\chi^2_{25}$, entonces podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistChiSquare.pdf">Tabla
+de la Distribución Chi-Cuadrado</a>, la función <tt>pchisq()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.CHICUAD()</tt> o
+<tt>DISTR.CHICUAD.CD()</tt> de Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{25} > 40) = 0.0291644
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(S > 2.828427) = 0.0291644
+\end{align*}
+$$
+ es decir, se tendrá un $2.92\%$ de probabilidad de que
+la desviación estándar de la calificación obtenida por una muestra de
+$26$ estudiantes de primero y segundo semestre de la facultad de
+ingeniería, en el exámen, sea superior a $2.828427$ puntos.
 </p>
-<h4 data-toc-skip>
-Demostración Varianza de $\hat{\boldsymbol{\beta}}$
-</h4>
+</main>
+
+### Transformación muestrales para una proporción `$p$`
+
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
+`$n$`, tal que `$X\sim b(n,p)$`. Entonces si `$n$` es suficientemente
+grande, se tendrá la siguiente transformación para hacer inferencia
+sobre una proporción `$p$`
+
+![](/assets/images/Transformacion3.jpg)
+
+<button id="Show5" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide5" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito5">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
 <p>
 
-Empleando la propiedad de la matriz de varianzas y covarianzas de una
-transformación lineal,
-$Var(\mathbf{A}\mathbf{Z}) = \mathbf{A}Var(\mathbf{Z})\mathbf{A}^\top$
-para $\mathbf{A}$ una matriz de constantes, y tomando
-$\mathbf{A} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top$, se
-tiene
-
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
 $$
 \begin{align*}
-  Var(\hat{\boldsymbol{\beta}}) &= Var\left[(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}\right]\\
-  &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top \, Var(\mathbf{Y}) \, \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\\
-  &= (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top \, \sigma^2\mathbf{I}_n \, \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\\
-  &= \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\\
-  &= \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1} 
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
 \end{align*}
 $$
 
-en donde se emplea el hecho de que la matriz
-$(\mathbf{X}^\top\mathbf{X})^{-1}$ es simétrica, por ser la inversa de
-una matriz simétrica.
+Basados en la información anterior, calcule la probabilidad de que la
+proporción de egresados que tienen un salario superior a $2$ millones
+de pesos sea mayor al $40\%$.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto, nos preguntan por la proporción de egresados que tienen
+un salario superior a $2$ millones de pesos sea mayor al $40\%$, es
+decir 
+$$
+\begin{align*}
+  \mathbb{P}(p > 0.4)
+\end{align*}
+$$
+
+Pero al observar la información recolectada por los $15$ egresados,
+apreciamos que nos dan el salario que devengan, y no la proporción
+muestral, de quienes tienen un salario superior a $2$ millones de
+pesos, por lo cual, será necesario calcular la proporción muestral, y
+para ello, denotaremos como $1$ aquellas observaciones que sean
+superiores a $2$ millones de pesos, y $0$ aquellas observaciones que
+no cumplan la condición, tal que 
+$$
+\begin{align*}
+ \underset{0}{1.78} \quad \underset{1}{2.93} \quad \underset{0}{1.22} \quad \underset{0}{1.27} \quad \underset{0}{1.17} \\
+\underset{0}{1.03} \quad \underset{0}{1.24} \quad \underset{1}{2.07} \quad \underset{1}{2.04} \quad \underset{0}{1.28} \\
+\underset{0}{1.53} \quad \underset{0}{0.98} \quad \underset{0}{1.73} \quad \underset{0}{1.38} \quad \underset{1}{3.24}
+\end{align*}
+$$
+
+Entonces, si los $1$ representa los éxitos, tendremos un total de
+$x=4$ éxitos en las $n=15$ muestras, entonces podemos aplicar la
+fórmula de frecuencia relativa para calcular la proporción muestral de
+egresados que poseen salarios superiores a $2$ millones.
+$$
+\begin{align*}
+  \hat{p} &= \frac{\text{# éxitos}}{\text{Total ensayos}} \\
+          &= \frac{x}{n} \\
+          &= \frac{4}{15} \\
+          &= 0.2666667
+\end{align*}
+$$
+
+Una vez calculada la proporción muestral, podemos emplear ésta para
+calcular la probabilidad de interés, mediante el empleo de operaciones
+matemáticas, de tal forma que la probabilidad planteada tenga la
+estructura de una distribución de probabilidad conocida, lo cual, en
+este caso, será una distribución aproximadamente normal, tal que
+
+$$
+\begin{align*}
+Z_c = \frac{\hat{p}-p}{\sqrt{\frac{p(1-p)}{n}}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+
+Con esta estructura en mente, se procede a realizar la operaciones
+correspondientes para llevar la probabilidad original, a la forma
+conocida, tal que 
+$$
+\begin{align*}
+  \mathbb{P}(p > 0.4) &= \mathbb{P}(- p < - 0.4) \\
+                      &= \mathbb{P}(\hat{p}- p < 0.2666667 - 0.4) \\
+                      &= \mathbb{P}\left(\frac{\hat{p}- p}{\sqrt{\frac{p(1-p)}{n}}} < \frac{0.2666667 - 0.4}{\sqrt{\frac{0.4(1-0.4)}{15}}}\right) \\
+                      &= \mathbb{P}\left(Z < -1.054092\right)
+\end{align*}
+$$
+
+Y como $Z \sim N(0,1)$, entonces podemos encontrar la probabilidad de
+interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(Z < -1.054092) = 0.1459204
+\end{align*}
+$$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(p > 0.4) = 0.1459204
+\end{align*}
+$$
+
+Y por tanto, se tendrá un $14.59\%$ de probabilidad de que la
+proporción de egresados que tienen un salario superior a $2$ millones
+de pesos, sea mayor al $40\%$.
+</p>
+</main>
+
+### Transformación muestrales para diferencia de medias `$\mu_1 - \mu_2$`
+
+Sea `$X_{11}, X_{12}, \ldots, X_{1n_1}$` y
+`$X_{21}, X_{22}, \ldots, X_{2n_1}$` dos muestras aleatorias *iid* con
+medias `$\mathbb{E}(X_{1i})=\mu_1$` y `$\mathbb{E}(X_{2j})=\mu_2$`, y
+varianzas `$Var(X_{1i})=\sigma_1^2<\infty$` y
+`$Var(X_{2j})=\sigma_2^2<\infty$`, para `$i=1,2,\ldots,n_1$` y
+`$j=1,2,\ldots,n_2$`, entonces dependiendo de la distribución de donde
+provengan las muestras aleatorias, los tamaños muestrales `$n_1$` y
+`$n_2$`, y de si se conocen o no las varianzas `$\sigma^2_1$` y
+`$\sigma^2_2$`, se tendrán las siguientes transformaciones para hacer
+inferencia sobre la diferencia de medias `$\mu_1 - \mu_2$`.
+
+![](/assets/images/Transformacion4.jpg)
+
+<button id="Show6" class="btn btn-secondary">
+Mostrar Ejercicio 1
+</button>
+<button id="Hide6" class="btn btn-info">
+Ocultar Ejercicio 1
+</button>
+<main id="botoncito6">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Una empresa envía a $12$ de sus agentes de ventas a un curso diseñado
+para incrementar la motivación, y por tanto, presuntamente su
+efectividad. Un año después, estos agentes generan unas ventas con un
+valor promedio de $43.5$ millones de pesos y una desviación estándar
+de $5.6$ millones de pesos.<br> <br> Durante el mismo periodo, se
+extrajo una muestra aleatoria independiente de $15$ personas que no
+habían asistido al curso y las ventas medias generadas y su desviación
+estándar fueron de $40.8$ y $4.3$ millones de pesos respectivamente.
+<br> <br> Si es posible suponer que las poblaciones se distribuyen
+normalmente con varianzas iguales a $28$ millones de pesos$^2$ para
+quienes se capacitaron y a $20$ millones de pesos$^2$ para quienes
+no se capacitaron, Cuál es la probabilidad que el promedio de ventas de
+personas que reciben capacitación sea superior al promedio de ventas de
+quienes no reciben capacitación por almenos $3$ millones de pesos?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este caso se desea calcular la probabilidad de que la diferencia
+entre los promedios de ventas entre personas que reciben capacitación
+$\mu_C$ y quienes no reciben capacitación $\mu_S$, sea superior a
+$3$ millones de pesos, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\mu_C - \mu_S > 3)
+\end{align*}
+$$
+
+Es de anotar que, no conocemos la distribución de probabilidad de la
+diferencia de medias, y en consecuencia no podemos calcular la
+probabilidad de forma directa, y por tanto, dado que nos dicen que las
+poblaciones se distribuyen normalmente con varianzas conocidas, debemos
+realizar operaciones matemáticas de tal forma que llevemos la
+probabilidad de interés a una estructura conocida, tal como lo es la
+distribución normal estándar, que posee la forma 
+$$
+\begin{align*}
+Z_c=\frac{(\bar{X}_C - \bar{X}_S) - (\mu_C - \mu_S)}{\sqrt{\frac{\sigma^2_C}{n_C} + \frac{\sigma^2_S}{n_S}}} \sim N(0,1)
+\end{align*}
+$$
+
+En donde apreciamos que requerimos de las varianzas poblacionales
+$\sigma^2_C$ y $\sigma^2_S$, los cuales nos dicen que son iguales a
+$\sigma^2_C=20$ y $\sigma^2_S=28$. Entonces al realizar las
+operaciones matemáticas correspondientes, tendremos que
+
+$$
+\begin{align*}
+\mathbb{P}(\mu_C - \mu_S > 3) &= \mathbb{P}(- (\mu_C - \mu_S) < -3) \\
+                              &= \mathbb{P}((\bar{X}_C - \bar{X}_S) - (\mu_C - \mu_S) < (43.5 - 40.8) - 3) \\
+                              &= \mathbb{P}\left(\frac{(\bar{X}_C - \bar{X}_S) - (\mu_C - \mu_S)}{\sqrt{\frac{\sigma^2_C}{n_C} + \frac{\sigma^2_S}{n_S}}} < \frac{(43.5 - 40.8) - 3}{\sqrt{\frac{20}{12} + \frac{28}{15}}}\right) \\
+                              &= \mathbb{P}\left(Z < \frac{-0.3 }{1.825742}\right) \\
+                              &= \mathbb{P}\left(Z < -0.1595986\right) \\
+\end{align*}
+$$
+ Y como $Z \sim N(0,1)$, podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(Z < -0.1595986\right) = 0.4365986
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_C - \mu_S > 3) = 0.4365986
+\end{align*}
+$$
+
+y consecuencia, se tendrá una probabilidad del $43.66\%$ de que la
+diferencia entre los promedios de ventas entre personas que reciben
+capacitación $\mu_C$ y quienes no reciben capacitación $\mu_S$, sea
+superior a $3$ millones de pesos.
+</p>
+</main>
+<button id="Show7" class="btn btn-secondary">
+Mostrar Ejercicio 2
+</button>
+<button id="Hide7" class="btn btn-info">
+Ocultar Ejercicio 2
+</button>
+<main id="botoncito7">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que la Universidad de Antioquia adelanta un estudio sobre el
+salario de sus egresados y desea comparar si es cierta la creencia que
+las mujeres ganan en promedio menos dinero que los hombres. <br> <br>
+Para comprobar si las creencias son ciertas, un grupo de investigación
+de la Universidad toma una muestra representativa de $250$ mujeres y
+$270$ hombres egresados de la Universidad y se les pregunta sobre cuál
+es el salario que ganan actualmente, obteniendo en su invesgicación que
+las mujeres ganan en promedio $2.3$ millones de pesos con una
+desviación estándar de $0.7$ millones de pesos, mientras que los
+hombres ganan en promedio $2.6$ millones de pesos con una desviación
+estándar de $1.2$ millones de pesos. Si el grupo de investigación
+encuentra que los salarios se distribuyen normalmente, cuál es la
+probabilidad de que la creencia de que las mujeres ganan en promedio
+menos dinero que los hombres?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este caso se desea calcular la probabilidad de que el salario
+promedio que ganan los hombres sea mayor que el salario promedio que
+ganan las mujeres, esto es, 
+$$
+\begin{align*}
+\mathbb{P}(\mu_H > \mu_M)
+\end{align*}
+$$
+
+Como para poder encontrar la probabilidad, debemos llevar la
+probabilidad planteada a una estructura conocida, tal como lo es la
+estructura de una distribución normal estándar de forma aproximada, dado
+que el grupo de investigación encontró que los datos se distribuyen
+normalmente con varianzas desconocidas, tal que 
+$$
+\begin{align*}
+Z_c=\frac{(\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M)}{\sqrt{\frac{S^2_H}{n_H} + \frac{S^2_M}{n_M}}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+
+En donde el grupo de investigación encontró que a partir de las muestras
+$n_H=270$ y $n_M=250$ se encontró que $\bar{X}_H=2.6$,
+$S_H=1.2$, $\bar{X}_M=2.3$ y $S_M=0.7$. Entonces al realizar las
+operaciones matemáticas correspondientes, tendremos que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_H > \mu_M) &= \mathbb{P}(\mu_H - \mu_M > 0) \\
+                          &= \mathbb{P}(- (\mu_H - \mu_M) < - 0) \\
+                          &= \mathbb{P}((\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M) < (2.6 - 2.3) - 0) \\
+                          &= \mathbb{P}\left(\frac{(\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M)}{\sqrt{\frac{S^2_H}{n_H} + \frac{S^2_M}{n_M}}} < \frac{(2.6 - 2.3) - 0}{\sqrt{\frac{1.2^2}{270} + \frac{0.7^2}{250}}}\right) \\
+                          &= \mathbb{P}\left(Z < \frac{0.3}{0.08540101}\right) \\
+                          &= \mathbb{P}\left(Z < 3.512839\right) \\
+\end{align*}
+$$
+ Y como $Z \stackrel{a}{\sim} N(0,1)$, podemos encontrar
+la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(Z < 3.512839\right) = 0.9997783
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_H > \mu_M) = 0.9997783
+\end{align*}
+$$
+
+y consecuencia, el grupo de investigación deberá concluir con una
+probabilidad $99.97\%$ de que el salario promedio de sus egresados
+hombres es superior que el salario promedio de sus egresados mujeres, lo
+cual corrobora la creencia de que las mujeres ganan en promedio menos
+dinero que los hombres.
+</p>
+</main>
+<button id="Show8" class="btn btn-secondary">
+Mostrar Ejercicio 3
+</button>
+<button id="Hide8" class="btn btn-info">
+Ocultar Ejercicio 3
+</button>
+<main id="botoncito8">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+La gobernación de Antioquia, desea realizar un estudio sobre el peso de
+los niños y las niñas que se encuentran cursando su primaria en los
+colegios ubicados en las regiones del departamento, y decide contratar a
+un grupo de investigación la Universidad de Antioquia para llevar a cabo
+dicho estudio.<br> <br> El grupo de investigación decide tomar una
+muestra aleatoria de $22$ niños y $28$ niñas que se encuentran
+realizando sus estudios de primaria entre los colegios que hay en la
+región antioqueña, encontrando que el peso promedio y desviación
+estándar de los niños fue de $52$ kilos con una desviación estándar de
+$8$ kilos, mientras que el peso promedio y desviación estándar de las
+niñas fue de $46$ kilos con una desviación estándar de $6.2$ kilos.
+Si el peso de los niños y niñas se distribuye normalmente, calcule la
+probabilidad de que el peso promedio de los niños sea a lo más el peso
+promedio de las niñas más $3$ kilogramos. Suponga que la variabilidad
+de los pesos de los niños y las niñas son iguales.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto estamos interesados en calcular la probabilidad de que el
+peso promedio de los niños sea a lo más el peso promedio de las niñas
+más $3$ kilogramos, lo cual es equivalente a que, la diferencia entre
+los pesos promedio de niños y niñas sea como máximo de $3$, esto es
+$$
+\begin{align*}
+\mathbb{P}(\mu_H \leq \mu_M + 3) = \mathbb{P}(\mu_H - \mu_M \leq 3) 
+\end{align*}
+$$
+
+Similar a puntos anteriores, debemos realizar operaciones matemáticas
+para llevar la estructura de la probabilidad de interés a una estructura
+conocida, dependiendo de la información que poseemos. En este caso,
+tenemos que el peso de los niños y las niñas se distruye normalmente con
+varianzas desconocidas pero iguales, y además poseemos que los tamaños
+muestrales son pequeños ($n_H, n_M \leq 30$) y por tanto podemos
+llevar la estructura a la forma de una distribución $t$ de
+$n_H+n_M-2$ grados de libertad, tal que
+
+$$
+\begin{align*}
+t_c=\frac{(\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M)}{Sp\sqrt{\frac{1}{n_H} + \frac{1}{n_M}}} \sim t_{n_H+n_M-2}
+\end{align*}
+$$
+
+En donde observamos que entre otros valores, requerimos calcular el
+valor de la desviación estándar conjunta $Sp$, la cual está dada por
+
+$$
+\begin{align*}
+Sp^2 &= \frac{(n_H-1)S^2_H + (n_M-1)S^2_M}{n_H+n_M-2} \\
+     &= \frac{(22-1)8^2 + (28-1)6.2^2}{22 + 28 - 2} \\
+     &= 49.6225
+\end{align*}
+$$
+ y por tanto 
+$$
+\begin{align*}
+Sp &= \sqrt{Sp^2} \\
+   &= \sqrt{49.6225} \\
+   &= 7.044324
+\end{align*}
+$$
+
+Ahora, al usar los valores encontrados en la investigación $n_H=22$ y
+$n_M=28$, $\bar{X}_H=52$, $S_H=8$, $\bar{X}_M=46$ y $S_M=6.2$,
+tendremos que la probabilidad de interés será igual a 
+$$
+\begin{align*}
+\mathbb{P}(\mu_H - \mu_M \leq 3) &= \mathbb{P}(-(\mu_H - \mu_M) \geq - 3) \\
+                                 &= \mathbb{P}((\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M) \geq (52 - 46) - 3) \\
+                                 &= \mathbb{P}\left(\frac{(\bar{X}_H - \bar{X}_M) - (\mu_H - \mu_M)}{Sp\sqrt{\frac{1}{n_H} + \frac{1}{n_M}}} \geq \frac{(52 - 46) - 3}{7.044324\sqrt{\frac{1}{22} + \frac{1}{28}}}\right) \\
+                                 &= \mathbb{P}\left(t_{28+22-2} \geq \frac{3}{2.006938}\right) \\
+                                 &= \mathbb{P}\left(t_{48} \geq 1.494814\right) \\
+\end{align*}
+$$
+ Y como $t \sim t_{48}$, podemos entonces podemos
+encontrar la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistTStudent.pdf">Tabla
+de la Distribución t de Student</a>, la función <tt>pt()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.T.N()</tt> o
+<tt>DISTR.T.CD()</tt> de Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(t_{48} > 1.494814\right) = 0.07075437
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_H - \mu_M \leq 3) = 0.07075437
+\end{align*}
+$$
+
+y consecuencia, se tendrá que la probabilidad de que la diferencia entre
+los pesos promedio de niños y niñas sea como máximo de $3$ kilos, es
+del $7.07\%$, lo cual parece poco probable, y por tanto podría
+pensarse que la diferencia entre los pesos promedio debería ser mayor a
+$3$ kilos.
+</p>
+</main>
+<button id="Show9" class="btn btn-secondary">
+Mostrar Ejercicio 4
+</button>
+<button id="Hide9" class="btn btn-info">
+Ocultar Ejercicio 4
+</button>
+<main id="botoncito9">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que se contrata a un grupo de investigación de la Universidad de
+Antioquia para que realice un análisis de tensión sobre la unión pegada
+con una resina experimental a dos clases diferentes de madera. Para
+realizar el estudio, el grupo de investigación toma una muestra
+aleatoria de $18$ uniones pegadas con la resina especial a la madera
+$A$ y encontró que la tensión promedio de corte y desviación estándar
+fueron de $1130_{psi}$ y $420_{psi}$, respectivamente. Por su parte,
+toman una muestra aleatoria de $12$ uniones pegadas con la resina
+especial a la madera $B$, encontrando que la tensión promedio de corte
+y desviación estándar fueron de $1010_{psi}$ y $380_{psi}$.<br> <br>
+Si se asume que la tensión sobre la unión pegada con la resina
+experimental en cada clase de madera se distribuye aproximadamente
+normal con varianzas diferentes. Calcule la probabilidad de que la
+tensión promedio de corte de la madera $B$ sea menor a la tensión
+promedio de corte de la madera $A$.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este ejercicio estamos interesados en calcular la probabilidad de que
+la tesión promedio de la madera $B$ sea menor a la tensión promedio de
+corte de la madera $A$, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A)
+\end{align*}
+$$
+
+Dado que no conocemos la distribución de $\mu_B - \mu_A$ para realizar
+el cálculo de la probabilidad de interés, debemos realizar operaciones
+matemáticas para llevar dicha estructura a una forma conocida, en donde,
+para este caso tenemos que la unión pegada con la resina experimental en
+cada clase de madera se distribuye aproximadamente normal con varianzas
+diferentes pero desconocidas, y además poseemos que los tamaños
+muestrales son pequeños ($n_A, n_B \leq 30$) y por tanto podemos
+llevar la estructura a la forma de una distribución $t$ de $\nu$
+grados de libertad, tal que
+
+$$
+\begin{align*}
+t_c=\frac{(\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A)}{\sqrt{\frac{S^2_B}{n_B} + \frac{S^2_A}{n_A}}} \sim t_\nu
+\end{align*}
+$$
+
+siendo el valor de los grados de libertad $\nu$ iguales a
+$$
+\begin{align*}
+\lceil\nu\rceil &= \frac{\left(\frac{S_B^2}{n_B} + \frac{S_A^2}{n_A}\right)^2}{\left[\frac{(S_B^2/n_B)^2}{n_B-1}\right] + \left[\frac{(S_A^2/n_A)^2}{12-1}\right]}\\
+                &= \frac{\left(\frac{380^2}{12} + \frac{420^2}{18}\right)^2}{\left[\frac{(380^2/12)^2}{12-1}\right] + \left[\frac{(420^2/18)^2}{18-1}\right]}\\
+                &= \frac{476694444}{18813149} \\
+                &= 25.33837 \\
+                &= 26
+\end{align*}
+$$
+
+Ahora al emplear los valores muestrales encontrados previamente por el
+grupo de investigación, tendremos que la probabilidad de interés es
+igual a 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A) &= \mathbb{P}(\mu_B - \mu_A < 0) \\
+                          &= \mathbb{P}(-(\mu_B - \mu_A) > - 0) \\
+                          &= \mathbb{P}((\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A) > (1010 - 1130) - 0) \\
+                          &= \mathbb{P}\left(\frac{(\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A)}{\sqrt{\frac{S^2_B}{n_B} + \frac{S^2_A}{n_A}}} > \frac{(1010 - 1130) - 0}{\sqrt{\frac{380^2}{12} + \frac{420^2}{18}}}\right) \\
+                          &= \mathbb{P}\left(t_{26} > \frac{-120}{147.7611}\right) \\
+                          &= \mathbb{P}\left(t_{26} > -0.8121217\right) \\
+\end{align*}
+$$
+ Y como $t \sim t_{26}$, podemos entonces podemos
+encontrar la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistTStudent.pdf">Tabla
+de la Distribución t de Student</a>, la función <tt>pt()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.T.N()</tt> o
+<tt>DISTR.T.CD()</tt> de Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(t_{26} > -0.8121217\right)= 0.7879523
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A) = 0.7879523
+\end{align*}
+$$
+
+y consecuencia, se tendrá que la probabilidad de que la tesión promedio
+de la madera $B$ sea menor a la tensión promedio de corte de la madera
+$A$ es del $78.79\%$, lo cual parece muy probable.
+</p>
+</main>
+<button id="Show10" class="btn btn-secondary">
+Mostrar Ejercicio 5
+</button>
+<button id="Hide10" class="btn btn-info">
+Ocultar Ejercicio 5
+</button>
+<main id="botoncito10">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Se realiza un estudio con el fin de comparar el rendimiento de
+combustible en kilómetros por galón para dos tipos de motores $A$ y
+$B$. Suponga que se decide realizar un total de $47$ experimentos
+con el motor $A$ y $56$ expermientos con el motor $B$, encontrando
+para cada caso, un rendimiento promedio de gasolina de $44$ y $48$
+kilómetros, respectivamente, con desviaciones estándar de $6.2$ y
+$7.6$, respectivamente. <br> <br> Calcule la probabilidad de que el
+rendimiento promedio de combustible en kilómetro por galón de gasolina
+sea inferior para el motor $B$ que para el motor $A$. Suponga que
+los rendimientos no poseen una distribución normal.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+Para resolver este ejercicio es necesario tener en cuenta que nos
+mencionan que la distribución de los rendimientos no se distribuye
+normalmente, y por tanto para poder calcular la probabilidad de interés,
+es necesario verificar si los tamaños de muestra son mayores a $30$
+para ambos motores, ya que, de ser menores, no será posible realizar el
+cálculo.<br> <br> Dado que los tamaños de muestra son para los motores
+$A$ y $B$, de $47$ y $56$, respectivamente, podremos llevar la
+probabilidad de que el rendimiento promedio de combustible en kilómetro
+por galón de gasolina sea inferior para el motor $B$ que para el motor
+$A$, la cual se define como 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A)
+\end{align*}
+$$
+
+Como no se conoce la distribución de $\mu_B - \mu_A$ para realizar el
+cálculo de la probabilidad de interés, podemos llevar la estructura de
+la probabilidad a una conocida, como lo es la forma aproximada de la
+distribución normal estándar, dado que nos encontramos en un caso en el
+cual, los datos no poseen una distribución normal, ni conocemos las
+varianzas poblacionales, pero que tenemos tamaños muestrales mayores a
+$30$, tal que 
+$$
+\begin{align*}
+Z_c=\frac{(\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A)}{\sqrt{\frac{S^2_B}{n_B} + \frac{S^2_A}{n_A}}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+
+Entonces, si llevamos la probabilidad de interés a la estructura que se
+acaba de presentar, tendremos que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A) &= \mathbb{P}(\mu_B - \mu_A < 0) \\
+                          &= \mathbb{P}(-(\mu_B - \mu_A) > - 0) \\
+                          &= \mathbb{P}((\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A) > (48 - 44) - 0) \\
+                          &= \mathbb{P}\left(\frac{(\bar{X}_B - \bar{X}_A) - (\mu_B - \mu_A)}{\sqrt{\frac{S^2_B}{n_B} + \frac{S^2_A}{n_A}}} > \frac{(48 - 44) - 0}{\sqrt{\frac{7.6^2}{56} + \frac{6.2^2}{47}}}\right) \\
+                          &= \mathbb{P}\left(Z > \frac{4}{1.35989}\right) \\
+                          &= \mathbb{P}\left(Z > 2.941414\right) \\
+\end{align*}
+$$
+ Y como $Z \stackrel{a}{\sim} N(0,1)$, podemos encontrar
+la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(Z > 2.941414\right)= 0.001633588
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(\mu_B < \mu_A) = 0.001633588
+\end{align*}
+$$
+
+y consecuencia, se tendrá que la probabilidad de que el rendimiento
+promedio de combustible en kilómetro por galón de gasolina sea inferior
+para el motor $B$ que para el motor $A$, es menor al $1\%$, lo
+cual quiere decir que, basados en los datos muestrales, es improbable
+que el rendimiento del motor B sea inferior al del motor $A$.
+</p>
+</main>
+
+### Distribución muestral para diferencia de proporciones `$p_1 - p_2$`
+
+Sea `$X_{11}, X_{12}, \ldots, X_{1n_1}$` y
+`$X_{21}, X_{22}, \ldots, X_{2n_1}$` dos muestras aleatorias *iid* de
+tamaño `$n_1$` y `$n_2$`, tal que `$X_{1i}\sim b(n_1,p_1)$` y
+`$X_{2i}\sim b(n_2,p_2)$`. Entonces si `$n_1$` y `$n_2$` son
+suficientemente grandes, se tendrá la siguiente transformación para
+hacer inferencia sobre la diferencia de proporciones `$\mu_1 - \mu_2$`.
+
+![](/assets/images/Transformacion5.jpg)
+
+<button id="Show11" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide11" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito11">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Una empresa de computación dedice realizar un cambio en el proceso de
+fabricación de uno de los componentes que requiere en sus portátiles, y
+está en interesado en saber si dicho cambio ofrece una mejora
+significativa en la rendimiento que sus equipos ofrecen.<br> <br> Para
+determinar si el cambio en el proceso de fabricación mejora el
+rendimiento que sus equipos ofrecen, deciden tomar una muestra de
+equipos antes y después de la implementación del nuevo proceso de
+fabricación y se evalúa la velocidad de procesamiento para la ejecución
+de un programa determinado. Suponga que se encuentra que $120$ de
+$500$ computadores fabricados con el método actual ofrece un
+rendimiento superior al promedio, mientras que, $220$ de $700$
+computadores fabricados con el nuevo método ofrece un rendimiento
+superior al promedio.<br> <br> Basados en la información presentada,
+calcule la probabilidad de que la proporción de equipos de computo
+fabricados con el nuevo proceso de fabricación ofrezca un rendimiento
+promedio superior a la proporción de equipos de computo fabricados
+mediante el proceso actual.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este caso, nos preguntan por la probabilidad de que la proporción de
+equipos de computo fabricados con el nuevo proceso de fabricación
+ofrezca un rendimiento promedio superior a la propoción de equipos de
+computo fabricados mediante el proceso actual, esto es 
+$$
+\begin{align*}
+\mathbb{P}(p_N > p_A)
+\end{align*}
+$$
+
+en donde, para poder calcular la proporción, será necesario llevar la
+estructura actual, a la forma de una distribución aproximadamente
+normal, aprovechando que se cumple la condición de que los tamaños
+muestrales $n_N$ y $n_A\geq 30$, y por tanto, podemos llevar la
+estructura de la probabilidad a la forma 
+$$
+\begin{align*}
+Z_c=\frac{(\hat{p}_N - \hat{p}_A) - (p_N - p_A)}{\sqrt{\frac{p_N(1-p_N)}{n_N} + \frac{p_A(1-p_A)}{n_A}}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+
+Ahora, antes de llevar la estructura de la probabilidad de interés, a la
+forma planteada para la distribución normal estándar, observamos que
+requerimos del cálculo de las proporciones muestrales para aquellos
+equipos que presentan un rendimiento superior al promedio, lo cual
+podemos hacer mediante el empleo de la ecuación de frecuencia relativa,
+tal que para el caso de los equipos que fueron construidos con el nuevo
+procedimiento tenemos que 
+$$
+\begin{align*}
+\hat{p}_N &= \frac{\text{# de equipos nuevos con rendimiento superior}}{\text{Total equipos nuevos evaluados}} \\
+          &= \frac{x_N}{n_N} \\
+          &= \frac{220}{700} \\
+          &= 0.3142857
+\end{align*}
+$$
+ mientras que, para los equipos que fueron construidos con
+el procedimiento actual tenemos que 
+$$
+\begin{align*}
+\hat{p}_A &= \frac{\text{# de equipos actuales con rendimiento superior}}{\text{Total equipos actuales evaluados}} \\
+          &= \frac{x_A}{n_A} \\
+          &= \frac{120}{500} \\
+          &= 0.24
+\end{align*}
+$$
+
+finalmente, la proporción conjunta estará dada por 
+$$
+\begin{align*}
+\hat{p}^* &= \frac{x_N + x_A}{n_N + n_N} \\
+          &= \frac{220 + 120}{700 + 500} \\
+          &= \frac{340}{1200} \\
+          &= 0.2833333
+\end{align*}
+$$
+
+Conocidas las proporciones muestrales, podemos llevar la probabilidad de
+interés a la estructura de la distribución normal estándar, tal que
+$$
+\begin{align*}
+\mathbb{P}(p_N > p_A) &= \mathbb{P}(p_N - p_A > 0) \\
+                      &= \mathbb{P}(-(p_N - p_A) < - 0) \\
+                      &= \mathbb{P}((\hat{p}_N - \hat{p}_A) - (p_N - p_A) < (0.3142857 - 0.24) - 0) \\
+                      &= \mathbb{P}\left(\frac{(\hat{p}_N - \hat{p}_A) - (p_N - p_A)}{\sqrt{\frac{p^*(1-p^*)}{n_N} + \frac{p^*(1-p^*)}{n_A}}} < \frac{(0.3142857 - 0.24) - 0}{\sqrt{\frac{0.2833333(1-0.2833333)}{700} + \frac{0.2833333(1-0.2833333)}{500}}}\right) \\
+                      &= \mathbb{P}\left(Z < \frac{0.0742857}{\sqrt{0.0002901 + 0.0004061}}\right) \\
+                      &= \mathbb{P}\left(Z < 2.815407\right)
+\end{align*}
+$$
+
+Y como $Z \stackrel{a}{\sim} N(0,1)$, podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(Z < 2.815407\right)= 0.9975642
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(p_N > p_A) = 0.9975642
+\end{align*}
+$$
+
+y consecuencia, se tendrá que la probabilidad de que la proporción de
+equipos de computo fabricados con el nuevo proceso de fabricación
+ofrezca un rendimiento promedio superior a la propoción de equipos de
+computo fabricados mediante el proceso actual es del $99.76\%$.
+Entonces, como la probabilidad es tan alta, podría pensarse con una alta
+seguridad, de que el proceso nuevo ofrece una mejora signiticativa
+respecto a la mejora promedio de rendimiento respecto al proceso actual.
+</p>
+</main>
+
+### Distribución muestral para razón de varianzas `$\sigma^2_1/\sigma^2_2$`
+
+Sea `$X_{11}, X_{12}, \ldots, X_{1n_1}$` y
+`$X_{21}, X_{22}, \ldots, X_{2n_1}$` dos muestras aleatorias *iid* de
+una distribución normal con medias `$\mathbb{E}(X_{1})=\mu_1$` y
+`$\mathbb{E}(X_{2})=\mu_2$`, y varianzas
+`$Var(X_{1})=\sigma_1^2<\infty$` y `$Var(X_{2})=\sigma_2^2<\infty$`
+desconocidas, entonces se tendrá la siguiente transformaciones para
+hacer inferencia sobre la razón de varianzas `$\sigma^2_1/\sigma^2_2$`.
+
+![](/assets/images/Transformacion6.jpg)
+
+<button id="Show12" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide12" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito12">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Se aplican pruebas a $10$ cables conductores soldados a un dispositivo
+semiconductor con el fin de determinar su resistencia a la tracción. Las
+pruebas demostraron que para romper la unión se requiere las libras de
+fuerza que se listan a continuación.
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Sin Encapsulado
+</td>
+<td>
+19.8
+</td>
+<td>
+12.7
+</td>
+<td>
+13.2
+</td>
+<td>
+16.9
+</td>
+<td>
+10.6
+</td>
+<td>
+18.8
+</td>
+<td>
+11.1
+</td>
+<td>
+14.3
+</td>
+<td>
+17.0
+</td>
+<td>
+12.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Otra conjunto de $8$ cables conductores que forman otro dispositivo,
+se encapsulan y se prueban para determinar si el encapsulado aumenta la
+resistencia a la tracción, obteniendo para este caso se requirieron las
+siguientes libras de fuerza para romper la unión
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Con Encapsulado
+</td>
+<td>
+24.9
+</td>
+<td>
+22.9
+</td>
+<td>
+23.6
+</td>
+<td>
+22.1
+</td>
+<td>
+20.3
+</td>
+<td>
+21.6
+</td>
+<td>
+21.9
+</td>
+<td>
+22.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Cuál es la probabilidad de que la variabilidad de los cables sin
+encapsulado sea mayor a la variabilidad de los cables con encapsulado?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto, nos preguntan sobre la probabilidad de que la varianza de
+los cables sin encapsulado, $\sigma^2_S$, sea mayor a la varianza de
+los cables con encapsulado, $\sigma^2_C$, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) = \mathbb{P}\left(\frac{\sigma^2_S}{\sigma^2_C} > 1\right)
+\end{align*}
+$$
+
+Es de anotar que, al no conocer la distribución de probabilidad del
+cocience de las varianzas, debemos realizar operaciones matemáticas para
+llevar la probabilidad planteada a una forma conocida, tal como lo es la
+estructura de una distribución $F$ con $n_C-1$ grados de libertad en
+el numerador y $n_S-1$ grados de libertad en el denominador, tal que
+$$
+\begin{align*}
+F_c  = \frac{S^2_C\sigma^2_S}{S^2_S\sigma^2_C} \sim F_{n_C-1, n_S-1}
+\end{align*}
+$$
+
+En donde apreciamos que requerimos de las varianzas muestrales $S^2_C$
+y $S^2_S$, los cuales podemos calcular a partir de los datos
+muestrales y los tamaños de muestra $n_C=8$ y $n_S=10$, tal que al
+realizar el cálculo obtenemos
+
+$$
+\begin{align*}
+S^2_C = 1.899286 \quad \text{ y } \quad S^2_S = 10.441
+\end{align*}
+$$
+
+y con estos valores podemos hacer las operaciones matemáticas
+correspondientes para llevar la probabilidad de interés a la estructura
+deseada, tal que 
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) &= \mathbb{P}\left(\frac{\sigma^2_S}{\sigma^2_C} > 1\right) \\
+                                       &= \mathbb{P}\left(\frac{S^2_C\sigma^2_S}{S^2_S\sigma^2_C} > \frac{1.899286}{10.441}(1)\right) \\
+                                       &= \mathbb{P}\left(F_{8-1, 10-1} > 0.1819065\right)
+\end{align*}
+$$
+
+entonces podemos encontrar la probabilidad de interés de forma
+aproximada, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistFSnedecor.pdf">Tabla
+de la Distribución F de Fisher-Snedecor</a>, o la probabilidad exacta
+empleando la función <tt>pf()</tt> del software <tt>R</tt> o las
+funciones <tt>DISTR.F.N()</tt> o <tt>DISTR.F.CD()</tt> de Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}\left(F_{7, 9} > 0.1819065\right) = 0.9824406
+\end{align*}
+$$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) = 0.9824406
+\end{align*}
+$$
+
+por tanto, se tiene una probabilidad del $98.24\%$ de que la
+variabilidad de los cables sin encapsulado sea mayor a la variabilidad
+de los cables con encapsulado, es decir, que es muy probable que el
+encapsulado disminuya la variabilidad de la resistencia a la tracción.
 </p>
 </main>

@@ -1,522 +1,574 @@
 ---
-title: "Clase 04"
+title: "Clase 20"
 course: "estadistica-ii"
-order: 5
+order: 24
 classType: "clase"
-description: "Estadísticos de orden Convergencia de variables aleatorias: - Convergencia en probabilidad - Convergencia en distribución - Convergencia en media - Convergencia casi segura"
+description: "Análisis de Regresión Lineal Simple - Análisis de varianza - Coeficiente de determinación Análisis de Regresión Lineal Múltiple - Análisis de varianza - Coeficiente de determinación Respuesta media y predicción de nuevas observaciones - Respuesta media en regresión lineal simple - Predicción de nuevas observaciones en regresión lineal simple - Respuesta media en regresión lineal múltiple - Predicción de nuevas observaciones en regresión lineal múltiple"
 math: true
+conceptos: ["Regresión lineal simple", "Análisis de varianza", "Coeficiente de determinación"]
 ---
 
-## Estadísticos de orden
+## Análisis de Regresión Lineal Simple
 
-Los estadísticos de orden de una muestra aleatoria
-`$X_{1}, X_{2}, \ldots, X_{n}$` son los valores muestrales puestos en
-orden ascendente, los cuales se denotan como
-`$X_{(1)}, X_{(2)}, \ldots, X_{(n)}$` tal que
-`$X_{(1)} \leq X_{(2)} \leq \ldots \leq X_{(n)}$`.
+### Análisis de varianza
 
-Ahora si `$X_{(1)}, X_{(2)}, \ldots, X_{(n)}$` son los estadísticos de
-orden de una muestra aleatoria `$X_{1}, X_{2}, \ldots, X_{n}$` de una
-población continua con función de densidad de probabilidad `$f(x)$` y
-función de distribución acumulada `$F(x)$`, entonces la función de
-densidad de probabilidad del j-ésimo estadístico de orden `$x_{(j)}$`
-está dada por
+Una forma equivalente de hacer la prueba de significancia de la
+regresión
 
 $$
-\begin{align*}f_{j}(x_j) = \frac{n!}{(j-1)!(n-j)!} f(x_j) [F(x_j)]^{j-1}[1-F(x_j)]^{n-j} \quad \text{ para } -\infty < x_j < \infty\end{align*}
+\begin{align*}H_0:\beta_1=0 \text{ vs } H_1:\beta_1\neq0\end{align*}
 $$
 
 
-<button id="Show1" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide1" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito1">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
+es a partir del análisis de varianza, donde se descompone la varianza
+total de `$Y$` (`$SCT$`) en dos fuentes, la variabilidad explicada por
+el modelo (`$SCR$`) y la variabilidad no explicada por el modelo
+(`$SCE$`).
 
-Sea $X_1, X_2, \ldots, X_8$ una muestra aleatoria iid de una
-distribución uniforme continua, definida en el intervalo $(0,4)$ tal
-que 
+- `$SCT = \sum_{i=1}^n (y_i-\bar{Y})^2$`
+- `$SCR = \sum_{i=1}^n (\hat{y}_i-\bar{Y})^2$`
+- `$SCE = \sum_{i=1}^n (y_i-\hat{y}_i)^2$`
+
+Observe que las diferencias de las `$y_i$` con respecto a su media
+`$\bar{Y}$` pueden escribirse como
+
+
 $$
-\begin{align*}
-f(x) = \frac{1}{4} \quad \text{ para } 0\leq x \leq 4
-\end{align*}
+\begin{align*}(y_i - \bar{Y}) = (\hat{y}_i - \bar{Y}) + (\underbrace{y_i - \hat{y_i}}_{e_i})\end{align*}
 $$
 
-Encuentre la función de densidad para el séptimo estadístico de orden, y
-con éste calcule la probabilidad de que el valor de este estadístico de
-orden sea lo más de $3.2$.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
 
-Con el fin de encontrar la función de densidad del séptimo estadístico
-de prueba, es necesario encontrar primero la función de distribución
-acumulada de la distribución uniforme definida en el intervalo
-$(0,4)$, tal que 
+lo cual puede reescribirse como
+
 $$
-\begin{align*}
-F(x) &= \int_{0}^x f(t) dt\\
-     &= \int_{0}^x\frac{1}{4} dt\\
-     &= \frac{t}{4} \Bigg|_{0}^x\\
-     &= \frac{x}{4} \quad \text{ para } 0 \leq x \leq 4
-\end{align*}
+\begin{align*}SCT = SCR + SCE\end{align*}
 $$
 
-Conocido el tamaño de la muestra $n = 8$, la función de densidad de
-probabilidad y la función de distribución acumulada de la distribución
-uniforme continua definida en el intervalo $(0,4)$, se procede al
-cálculo de la función de probabilidad del séptimo estadístico de orden
-$(j=7)$, tal que
+
+al elevar al cuadrado y aplicar la función de sumatoria a ambos lados de
+la ecuación.
+
+**Nota**
+<ol>
+<li>
+Para llegar a la ecuación anterior se puede verificar que el término
+cruzado se anula, tal que
+</li>
 
 $$
 \begin{align*}
-f_{7}(x_7) &= \frac{8!}{(7-1)!(8-7)!} f(x_7) [F(x_7)]^{7-1}[1-F(x_7)]^{8-7} \\
-               &= 56 \left(\frac{1}{4}\right) \left[\frac{x_7}{4}\right]^{6}\left[1-\frac{x_7}{4}\right]^{1}\\ 
-               &= 56 \left(\frac{1}{4}\right)^8x_7^6\left(4-x_7\right)\\                &= \frac{7}{8192}x_7^6\left(4-x_7\right) \quad \text{ para } \quad 0 < x_7 < 4 \\ 
+ \sum_{i=1}^{n}(\hat{y}_i - \bar{Y})e_i = \sum_{i=1}^{n}(\hat{y}_i - \bar{Y}) (y_i - \hat{y_i}) = 0
 \end{align*}
 $$
 
-Y ya con esta función de probabilidad se procede a realizar el cálculo
-de la probabilidad del séptimo estadístico de orden sea a lo más de
-$3.2$, tal que 
+<li>
+Las expresiones de $SCT$, $SCR$ y $SCE$ pueden ser reescritas como
 $$
 \begin{align*}
-\mathbb{P}(x_7 \leq 3.2) &= \int_{0}^{3.2} f_{7}(x_7) dx_7\\
-                         &= \int_{0}^{3.2} \frac{7}{8192}x_7^6\left(4-x_7\right) dx_7\\
-                         &= \frac{7}{8192} \left(\frac{4x_7^7}{7} - \frac{x_7^8}{8}\right) \Bigg|_{0}^{3.2} \\
-                         &=\frac{7}{8192} \left(\frac{4(3.2 - 0)^7}{7} - \frac{(3.2 - 0)^8}{8}\right) \\
-                         &=\frac{7}{8192} \left(\frac{4(3.2)^7}{7} - \frac{(3.2)^8}{8}\right) \\
-                         &= 0.50331648 \\
+ &SCT = \sum_{i=1}^{n}y_i^2 - n\bar{Y}^2\\
+ &SCR = \hat{\beta}_1S_{xy} = \hat{\beta}_1^2 S_{xx}\\
 \end{align*}
 $$
-
-Y por tanto se tendrá una probabilidad del $50.33\%$ de que el séptimo
-estadístico de prueba de una variable aleatoria uniforme definida en el
-intervalo $(0,4)$ sea a lo más de $3.2$.
-</p>
-</main>
-
-## Convergencia de variables aleatorias
-
-El término convergencia hace referencia a que a medida que el tamaño de
-una secuencia de variables aleatorias `$X_1, X_2, X_3, \ldots$` es más y
-más grande, se espera que el valor de `$X_n$` se acerque cada vez más a
-una variable aleatoria `$X$` a medida que `$n\to\infty$`
-
-**Para entender el concepto de convergencia**, suponga una variable
-aleatoria desconocida `$X$` la cual deseamos conocer su valor. Como la
-variable aleatoria no puede observarse directamente, se decide realizar
-algún tipo de medición y obtener una estimación de `$X$` la cual podemos
-llamar `$X_1$`. Luego se realiza otra medición y se actualiza la
-estimación que se tenía de `$X$`, la cual llamamos `$X_2$`. Entonces si
-se continúa este proceso, para obtener las estimaciones
-`$X_1, X_2, X_3, \ldots$`, se espera entonces que a medida que `$n$`
-aumenta, la estimación `$X_n$` para `$X$` se acercará cada vez más al
-valor real, es decir, se espera que `$X_n$` converja a `$X$` cuando
-`$n\to\infty$`.
-
-Aunque el supuesto de que el tamaño de una muestra se acerque a infinito
-es un supuesto poco realista y se usa meramente como un concepto
-teórico, a menudo este tipo de supuestos puede proporcionar algunas
-aproximaciones útiles para el caso en el cual la muestra sea finita, ya
-que las expresiones suelen simplificarse en el límite.
-
-Existen varios tipos de convergencia en la teoría de probabilidad, y el
-objetivo será conocer la forma en que éstos se relacionan unos con
-otros, debido a que existe una jerarquía entre los tipos de convergencia
-que hace que algunos tipos sean más fuertes que otros, lo cual genera
-que una secuencia pueda converger en un sentido pero no otro.
-
-<h4 align="center">
-Tipos de Convergencia
-</h4>
-
-<img src="/assets/images/TiposdeConvergencia.jpg"
-style="width:100.0%" />
-
-### Convergencia en Distribución
-
-Sea `$X_1, X_2, X_3, \ldots$` una secuencia de variables aleatorias, y
-sea `$X$` una variable aleatoria definida en el espacio muestral,
-entonces, si `$F_{X_{n}}$` y `$F_{X}$` son las funciones de distribución
-acumulada de `$X_n$` y `$X$` respectivamente, se tendrá que `$X_n$`
-converge en distribución a `$X$`, si
-
-$$
-\begin{align*}\lim_{n\to\infty} F_{X_{n}}(x) = F_{X}(x)\end{align*}
-$$
-
-para todos los puntos `$x$` donde `$F_{X}(x)$` está definida. En tal
-caso se escribirá que `$X_n\stackrel{d}{\to}X$`.
-
-<button id="Show2" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide2" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito2">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Sea $X_2, X_3, x_4, \ldots$ una secuencia de variables aleatorias
-distribuidas, tal que 
+ y luego se podrá calcular $SCE$ como 
 $$
 \begin{align*}
-  F_{X_i}(x)=1-\left(1-\frac{1}{i}\right)^{ix} \text{ para } x>0
+ &SCE = SCT - SCR
 \end{align*}
 $$
- muestre que $X_n$ converge a una distribución
-$Exp(1)$.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
-Sea $X\sim Exp(1)$, entonces si aplicamos límite a $F_{X_n}(x)$ se
-tendrá que para $x\geq 0$ 
+</li>
+<li>
+Cada suma de cuadrados tiene asociado un número de grados de libertad
+diferentes, tal que 
 $$
 \begin{align*}
-  \lim_{n\to\infty}F_{X_n}(x)&=\lim_{n\to\infty}\left[1-\left(1-\frac{1}{n}\right)^{nx}\right] \\
-  &=1-\lim_{n\to\infty}\left(1-\frac{1}{n}\right)^{nx} \\
-  &=1-e^{-x} \\
-  &=F_{X}(x) \text{ para todo } x
+ \underbrace{SCT}_{n-1} = \underbrace{SCR}_{1} + \underbrace{SCE}_{n-2}
 \end{align*}
 $$
- concluyendo que $X_{n}\stackrel{d}{\to}X$.
-</p>
-</main>
-<!-- #### Propiedades euler -->
-<!-- 
-$$
-\begin{align*} -->
-<!-- &1. \lim_{n\to\infty} \left(1 + \frac{1}{n}\right)^n = e^{1} \\ -->
-<!-- &2. \lim_{n\to\infty} \left(1 - \frac{1}{n}\right)^n = e^{-1}\\ -->
-<!-- &3. \lim_{n\to\infty} \left(1 + \frac{k}{n}\right)^n = e^{k}\\ -->
-<!-- &4. \lim_{n\to\infty} \left(1 + \frac{k}{n+m}\right)^{n+m} = e^{k}\\ -->
-<!-- &5. \lim_{n\to\infty} \left(1 + \frac{1}{n}\right)^{nx} = e^{x}\\ -->
-<!-- &6. \lim_{n\to\infty} \left(1 + \frac{k}{n}\right)^{nx} = e^{xk}\\ -->
-<!-- \end{align*}
-$$
- -->
+</li>
+</ol>
 
-### Convergencia en Probabilidad
+con base en lo anterior es posible construir estimadores independientes
+de `$\sigma^2$`, usando la respectiva suma de cuadrados dividida entre
+sus grados de libertad, denominados cuadrados medios, tal que
 
-Sea `$X_1, X_2, \ldots$` una secuencia de variables aleatorias, y sea
-`$X$` una variable aleatoria definida en el espacio muestral, entonces,
-se tendrá que `$X_1, X_2, \ldots$` convergen en probabilidad a `$X$`, si
-para todo `$\varepsilon>0$`
 
 $$
-\begin{align*}\lim_{n\to\infty} \mathbb{P}(|X_n - X| \geq \varepsilon) = 0\end{align*}
+\begin{align*}CMR = \frac{SCR}{1} \quad \quad CME = \frac{SCE}{n-2}\end{align*}
 $$
 
 
-o equivalentemente
+finalmente se establece el estadístico de prueba bajo el supuesto de
+normalidad
 
 $$
-\begin{align*}\lim_{n\to\infty} \mathbb{P}(|X_n - X| < \varepsilon) = 1\end{align*}
-$$
-
-
-En tal caso se escribirá que `$X_n\stackrel{p}{\to}X$`.
-
-<button id="Show3" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide3" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito3">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Sea $X_1, X_2, \ldots$ una secuencia de variables aleatorias
-distribuidas exponencialmente de la forma $X_i \sim Exp(\lambda=i)$,
-entonces demuestre que $X_n \stackrel{p}{\to} 0$, es decir, demuestre
-que la secuencia $X_1, X_2, \ldots$ converge en probabilidad a la
-variable aleatoria $X=0$.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
-Como tenemos que $X_n \sim Exp(\lambda=n)$ y $X_n \geq 0$ entonces
-$$
-\begin{align*}
-  \lim_{n\to\infty}\mathbb{P}(|X_n - 0| \geq \varepsilon) &= \lim_{n\to\infty}\mathbb{P}(X_n \geq \varepsilon) \\
-  &= \lim_{n\to\infty}e^{-n\varepsilon} \\
-  &= 0 \quad \text{ para todo } \varepsilon >0\\
-\end{align*}
-$$
- concluyendo que $X_n\stackrel{p}{\to}X$.
-</p>
-</main>
-
-#### Ley de los grandes números
-
-La ley de los grandes números tiene un papel muy central en la
-probabilidad y la estadística, puesto que éste establece que si repite
-un experimento de forma independiente una gran cantidad de veces y
-promedia el resultado, lo que obtenga debe estar cerca del valor
-esperado.
-
-Existen dos versiones principales de la ley de los grandes números, a
-saber, la ley débiles de los grandes números y la ley fuertes de los
-grandes números, en donde la diferencia de ambas leyes es principalmente
-teórica.
-
-#### Teorema: Ley débil de los grandes números
-
-Sea `$X_1, X_2, \ldots, X_n$` una secuencia de variables aleatorias iid
-con media y varianza finita tal que `$\mathbb{E}(X_i) = \mu<\infty$`,
-`$Var(X_i) = \sigma^2 <\infty$` entonces para todo `$\varepsilon > 0$`
-se tendrá que
-
-$$
-\begin{align*}\lim_{n\to \infty} \mathbb{P}(|\bar{X} - \mu| \geq \varepsilon) =0\end{align*}
-$$
-
-en donde `$\bar{X}$` representa a la media muestral, con media y
-varianza dadas por
-
-$$
-\begin{align*}\mathbb{E}(\bar{X}) =\mu \quad \quad Var(\bar{X}) = \frac{\sigma^2}{n}\end{align*}
+\begin{align*}F_c= \frac{CMR}{CME} = \frac{SCR / 1}{SCE / (n-2)} \sim F_{1, n-2}\end{align*}
 $$
 
 
-En tal caso se escribirá que `$\bar{X}\stackrel{p}{\to}\mu$`.
-
-<button id="Show4" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide4" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito4">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Sea $X_1, X_2, \ldots, X_n$ una secuencia de variables aleatorias iid
-con media dada por $\mathbb{E}(X_i) = \mu$ y varianza dada por
-$Var(X_i) = \sigma^2$, demuestre que $\bar{X} \stackrel{p}{\to}\mu$.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
-Como tenemos que $\bar{X}$ posee una media de
-$\mathbb{E}(\bar{X}) =\mu$ y una varianza de
-$Var(\bar{X}) = \frac{\sigma^2}{n}$, entonces se tendrá que para todo
-$\varepsilon \gt  0$ 
-$$
-\begin{align*}
-  \mathbb{P}(|\bar{X} - \mu| \geq \varepsilon) &= \mathbb{P}((\bar{X} - \mu)^2 \geq \varepsilon^2) \\
-  &\leq \frac{\mathbb{E}[(\bar{X} - \mu)^2]}{\varepsilon^2} \quad \text{ (Por teorema de Chebyshev)} \\
-  &\leq \frac{Var(\bar{X})}{\varepsilon^2} \\
-  &\leq \frac{\sigma^2}{n\varepsilon^2}
-\end{align*}
-$$
- y por tanto al aplicar límite cuando $n\to\infty$ se
-tendrá que 
-$$
-\begin{align*}
-  \lim_{n\to\infty}\mathbb{P}(|\bar{X} - \mu| \geq \varepsilon) &\leq \lim_{n\to\infty}\frac{\sigma^2}{n\varepsilon^2} \\
-  \lim_{n\to\infty}\mathbb{P}(|\bar{X} - \mu| \geq \varepsilon) &=0 \quad \text{ para todo } \varepsilon>0
-\end{align*}
-$$
- concluyendo que $\bar{X}\stackrel{p}{\to} \mu$
-</p>
-</main>
-
-### Convergencia en Media
-
-Sea `$r\geq 1$` un número fijo, entonces la secuencia de variables
-aleatorias `$X_1, X_2, X_3, \ldots$` convergen en la `$r$`-ésima media o
-en la `$L^r$` forma a la variable aleatoria `$X$`, si
-`$\mathbb{E}(|X_n|^r)<\infty$` y
+En donde el criterio de decisión estará dado por la región crítica, la
+cual está dada por
 
 $$
-\begin{align*}\lim_{n\to \infty} \mathbb{E}(|X_n - X|^r) =0\end{align*}
+\begin{align*}RC:\{F|F>F_{\alpha, 1, n-2}\}\end{align*}
 $$
 
 
-En tal caso se escribirá que `$X_n\stackrel{L^r}{\to}X$`. Si `$r=2$` se
-llama convegencia de media cuadrática y se escribiría
-`$X_n\stackrel{m.c}{\to}X$`
-
-**Nota:** Si una sucesión de variables aleatorias converge en media de
-orden `$r$`, entonces también converge en media en ordenes menores a
-`$r$`.
-
-<button id="Show5" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide5" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito5">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Sea $X_1, X_2, \ldots$ una secuencia de variables aleatorias
-distribuidas exponencialmente de la forma
-$X_i\sim Unif(0,\frac{1}{i})$, muestre que
-$X_{n}\stackrel{L^r}{\to}0$ para cualquier $r\geq1$, es decir,
-demuestre que la secuencia $X_1, X_2, \ldots$ converge en la
-`$r$`-ésima media a la variable aleatoria $X=0$
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
-
-Para demostrar esto, defina la función de probabilidad de $X_{n}$ tal
-que 
-$$
-\begin{align*}
-  f_{X_n}(x)= n \text{ para } 0\leq x \leq \frac{1}{n}
-\end{align*}
-$$
-
-entonces se tendrá que 
-$$
-\begin{align*}
-  \mathbb{E}(|X_n - 0|^r) &= \mathbb{E}(X_n^r)\\
-                          &= \int_{0}^{\frac{1}{n}} x^r f_{X_n}(x)\ dx\\
-                          &= \int_{0}^{\frac{1}{n}} x^r n\ dx\\
-                          &= \frac{1}{(r+1)n^r} \\
-\end{align*}
-$$
- y por tanto al aplicar límite cuando $n\to\infty$ se
-tendrá que 
-$$
-\begin{align*}
-  \lim_{n\to \infty} \mathbb{E}(|X_n - 0|^r) &= \lim_{n\to \infty} \frac{1}{(r+1)n^r} \\
-  &= 0 \quad \text{ para todo }  r\geq 1 \\
-\end{align*}
-$$
- concluyendo que $X_n\stackrel{L^r}{\to} 0$
-</p>
-</main>
-
-### Convergencia Casi Segura
-
-Sea `$X_1, X_2, \ldots$` una secuencia de variables aleatorias definidas
-en el espacio muestral `$S = \{s_1, s_2,\ldots, s_k\}$`, y sea `$X$` una
-variable aleatoria definida en el espacio muestral, entonces, se tendrá
-que `$X_1, X_2, \ldots$` convergen casi seguramente a `$X$`, si para
-todo `$\varepsilon>0$`
+o por el P-valor, el cual está dado por
 
 $$
-\begin{align*}\mathbb{P}\left(\{s\in S:\lim_{n\to \infty}|X_n(s) - X(s)|^r < \varepsilon\} \right) = 1\end{align*}
+\begin{align*}\text{P-valor} =  \mathbb{P}(F_{1,n-2} > F_c)\end{align*}
 $$
 
 
-o equivalentemente
+donde si P-valor es menor al nivel de significancia `$\alpha$` se
+rechaza la hipótesis nula y se concluye que el modelo lineal propuesto
+es significativo para explicar el comportamiento de `$Y$`.
+
+Estos resultados suelen resumirse en la denominada **tabla ANOVA**, dada
+por
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<th>
+Fuente de variación
+</th>
+<th>
+Grados de libertad
+</th>
+<th>
+Suma de cuadrados
+</th>
+<th>
+Cuadrado medio
+</th>
+<th>
+Estadístico F
+</th>
+<th>
+P-valor
+</th>
+</thead>
+<tbody>
+<tr>
+<td>
+Regresión
+</td>
+<td>
+<script type="math/tex">1</script>
+</td>
+<td>
+<script type="math/tex">SCR</script>
+</td>
+<td>
+<script type="math/tex">CMR = \frac{SCR}{1}</script>
+</td>
+<td>
+<script type="math/tex">F_c = \frac{CMR}{CME}</script>
+</td>
+<td>
+<script type="math/tex">\mathbb{P}(F_{1,n-2} > F_c)</script>
+</td>
+</tr>
+<tr>
+<td>
+Error
+</td>
+<td>
+<script type="math/tex">n-2</script>
+</td>
+<td>
+<script type="math/tex">SCE</script>
+</td>
+<td>
+<script type="math/tex">CME = \frac{SCE}{n-2}</script>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+Total
+</td>
+<td>
+<script type="math/tex">n-1</script>
+</td>
+<td>
+<script type="math/tex">SCT</script>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+
+**Nota:** En el caso de la regresión lineal simple, la prueba F del
+análisis de varianza es equivalente a la prueba de significancia
+individual `$H_0:\beta_1=0$` vista en la
+<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
+19</a>, ya que se cumple que `$F_c = t^2_{\hat{\beta}_1}$`.
+
+### Coeficiente de determinación
+
+Una forma de medir la bondad del ajuste del modelo de regresión es
+mediante el coeficiente de determinación `$R^2$`, el cual se define como
 
 $$
-\begin{align*}\mathbb{P}\left(\{s\in S:\lim_{n\to \infty}X_n(s) = X(s)\}\right) = 1\end{align*}
+\begin{align*}R^2=\frac{SCR}{SCT} = 1 - \frac{SCE}{SCT}\end{align*}
 $$
 
 
-En tal caso se escribirá que `$X_n\stackrel{cs}{\to}X$`.
+y representa la proporción de variación total de `$Y$`, explicada por su
+relación lineal con `$X$`.
 
-<button id="Show6" class="btn btn-secondary">
-Mostrar Ejercicio
-</button>
-<button id="Hide6" class="btn btn-info">
-Ocultar Ejercicio
-</button>
-<main id="botoncito6">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Sea el espacio muestral $S$ definido en el intervalo $[0,1]$ y sea
-$X_1, X_2, \ldots$ una secuencia de variables aleatorias distribuidas
-de la forma $X_i(s)=s^{i}$, muestre que $X_{n}\stackrel{cs}{\to}0$,
-es decir, demuestre que la secuencia $X_1, X_2, \ldots$ converge casi
-seguramente a la variable aleatoria $X(s)=0$
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
+Dado que `$R^2$` se encuentra entre `$0$` y `$1$`, entonces valores
+cercanos a cero indican que la relación entre `$X$` y `$Y$` es muy
+pobre, mientras que, valores cercanos a uno, indican que la recta
+ajustada se aproxima relativamente bien a los puntos.
 
-Para demostrar esto defina un punto muestral fijo $s\in[0,1)$,
-entonces la secuencia de variables aleatoria $X_n(s)$ tendrá límite
-igual a 
-$$
-\begin{align*}
-  \lim_{n\to \infty} X_n(s)=\lim_{n\to \infty} s^{n} = 0
-\end{align*}
-$$
- sin embargo, si $s=1$, la secuencia de variables
-aleatorias $X_n(s)$ tendrá límite igual a 
-$$
-\begin{align*}
-  \lim_{n\to \infty} X_n(1)=\lim_{n\to \infty} 1^{n} = 1
-\end{align*}
-$$
+**Nota**: Un `$R^2$` alto no garantiza necesariamente que el modelo
+regresión lineal ajustado sea adecuado para los datos, debido a que hay
+factores que afectan a este valor, como lo es el número de datos usados.
 
-Lo cual significa que la secuencia de variables aleatorias $X_n$ no
-convergerá puntualmente a $X$ cuando $s=1$ porque 
-$$
-\begin{align*}
-  \lim_{n\to \infty} X_n(1)=1 \neq X(1)=0
-\end{align*}
-$$
+## Análisis de Regresión Lineal Múltiple
 
-Ahora, como la probabilidad puntual para la igualdad de este límite
-cuando $s=1$ es igual a $0$, 
-$$
-\begin{align*}
-  \mathbb{P}\left(\{s=1:\lim_{n\to \infty}X_n(1) = X(1)\}\right) = 0
-\end{align*}
-$$
+### Análisis de varianza
 
-significa que para $s\in [0,1)$, $X_n(s)$ convergerá casi
-seguramente a $X(s)$ ya que
+Para el caso del modelo de regresión lineal múltiple, el análisis de
+varianza permite realizar la **prueba de significancia global de la
+regresión** mencionada en la
+<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
+19</a>, la cual determina si existe una relación lineal entre la
+variable respuesta `$Y$` y **al menos una** de las variables
+explicativas `$X_1, X_2, \ldots, X_k$`, mediante el siguiente juego de
+hipótesis
 
 $$
-\begin{align*}
-  \mathbb{P}\left(\{s\in[0,1):\lim_{n\to \infty}X_n(s) = X(s)\}\right) = 1
-\end{align*}
-$$
- concluyendo que $X_n\stackrel{cs}{\to} 0$
-</p>
-</main>
-
-#### Teorema: Ley fuerte de los grandes números
-
-Sea `$X_1, X_2, \ldots, X_n$` una secuencia de variables aleatorias iid
-con media y varianza finita tal que `$\mathbb{E}(X_i) = \mu<\infty$`,
-`$Var(X_i) = \sigma^2 <\infty$` entonces para todo `$\varepsilon > 0$`
-se tendrá que
-
-$$
-\begin{align*}\mathbb{P}\left(\lim_{n\to \infty}|\bar{X} - \mu| < \varepsilon \right) = 1\end{align*}
-$$
-
-en donde `$\bar{X}$` representa a la media muestral, con media y
-varianza dadas por
-
-$$
-\begin{align*}\mathbb{E}(\bar{X}) =\mu \quad \quad Var(\bar{X}) = \frac{\sigma^2}{n}\end{align*}
+\begin{align*}H_0&: \beta_1 = \beta_2 = \cdots = \beta_k = 0\\  H_1&: \beta_j \neq 0 \quad \text{ para al menos un } j\end{align*}
 $$
 
 
-En tal caso se escribirá que `$\bar{X}\stackrel{cs}{\to}\mu$`.
+La descomposición de la variabilidad total es exactamente la misma del
+caso simple, `$SCT = SCR + SCE$`, en donde las sumas de cuadrados pueden
+calcularse empleando la notación matricial de la
+<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
+18</a>, tal que
+
+- `$SCT = \mathbf{Y}^\top\mathbf{Y} - n\bar{Y}^2$`, con `$n-1$` grados
+  de libertad.
+- `$SCR = \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y} - n\bar{Y}^2$`,
+  con `$k$` grados de libertad, ya que el modelo posee `$k$` variables
+  explicativas.
+- `$SCE = \mathbf{Y}^\top\mathbf{Y} - \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y}$`,
+  con `$n-k-1$` grados de libertad.
+
+en donde, bajo la hipótesis nula, el estadístico de prueba sigue una
+distribución F con `$k$` y `$n-k-1$` grados de libertad, tal que
+
+$$
+\begin{align*}F_c = \frac{CMR}{CME} = \frac{SCR/k}{SCE/(n-k-1)} \sim F_{k, \, n-k-1}\end{align*}
+$$
+
+
+Dado que valores grandes del estadístico `$F_c$` indican que la
+variabilidad explicada por el modelo es grande en comparación con la
+variabilidad no explicada, la región crítica de la prueba es de una sola
+cola y está dada por
+
+$$
+\begin{align*}RC:\{F|F > F_{\alpha, \, k, \, n-k-1}\}\end{align*}
+$$
+
+
+mientras que el P-valor está dado por
+
+$$
+\begin{align*}\text{P-valor}= \mathbb{P}(F_{k, \, n-k-1} > F_c)\end{align*}
+$$
+
+
+en donde si `$F_c \in RC$`, o de forma equivalente, si el P-valor es
+menor al nivel de significancia `$\alpha$`, se rechaza `$H_0$`.
+
+**Nota**
+
+- Rechazar `$H_0$` en la prueba de significancia global permite concluir
+  que **al menos una** de las variables explicativas aporta
+  significativamente a la explicación de `$Y$`, es decir, que el modelo
+  es globalmente significativo. Sin embargo, la prueba no indica
+  **cuáles** son las variables significativas, por lo cual, una vez
+  rechazada la hipótesis nula global, se debe recurrir a las pruebas de
+  significancia individual vistas en la
+  <a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
+  19</a> para identificarlas.
+- No rechazar `$H_0$` indica que ninguna de las variables explicativas
+  del modelo tiene una relación lineal significativa con la variable
+  respuesta, y por tanto el modelo planteado no es adecuado.
+- Note que la tabla ANOVA del caso simple corresponde al caso particular
+  en que `$k=1$`.
+- En <tt>R</tt>, esta prueba corresponde al <tt>F-statistic</tt> y su
+  respectivo P-valor reportados en la última línea de la salida de la
+  función <tt>summary()</tt>, mientras que la tabla ANOVA puede
+  obtenerse mediante la función <tt>anova(modelo)</tt>.
+
+### Coeficiente de determinación ajustado
+
+En el modelo de regresión lineal múltiple, el coeficiente de
+determinación `$R^2 = \frac{SCR}{SCT}$` presenta el inconveniente de que
+**siempre aumenta al agregar variables al modelo**, sean éstas
+relevantes o no, por lo cual no resulta adecuado para comparar modelos
+con diferente número de variables explicativas.
+
+Por tal razón, se prefiere el **coeficiente de determinación ajustado**,
+el cual está dado por
+
+$$
+\begin{align*}R^2_{adj} = 1 - \frac{SCE/(n-k-1)}{SCT/(n-1)} = 1 - (1-R^2)\frac{n-1}{n-k-1}\end{align*}
+$$
+
+
+el cual penaliza la inclusión de variables que no aportan a la
+explicación de `$Y$`, ya que al agregar una variable irrelevante al
+modelo, la disminución de la `$SCE$` no compensa la pérdida de un grado
+de libertad, y por tanto el `$R^2_{adj}$` disminuye. De esta forma, el
+`$R^2_{adj}$` sí permite comparar modelos con diferente número de
+variables explicativas.
+
+Ambos coeficientes son reportados por la función <tt>summary()</tt> de
+<tt>R</tt> como <tt>Multiple R-squared</tt> y <tt>Adjusted
+R-squared</tt> respectivamente.
+
+## Respuesta media y predicción de nuevas observaciones
+
+Una importante utilidad del modelo de regresión es que nos permite la
+estimación de la media de la distribución de `$Y$` para un valor dado de
+`$X$`, y además nos permite realizar predicciones sobre una nueva
+variable `$y_0$` correspondiente a un nivel especificado de variables
+`$x_0$`.
+
+### Respuesta media en regresión lineal simple
+
+Considere un valor determinado `$x = x_0$`, y el objetivo será estimar
+su respuesta media `$\mathbb{E}(Y|x_0)$`. La estimación puede ser
+puntual o por intervalo, y donde, **la estimación es válida solo para
+valores de `$x_0$` dentro del rango de valores originales de `$X$`, que
+se usaron para ajustar el modelo**.
+
+Entonces el estimador puntual de la respuesta media de `$Y$` dado
+`$x_0$`
+
+$$
+\begin{align*}\hat{y_0}= \hat{\mathbb{E}}(Y|x_0)= \hat{\beta}_0 + \hat{\beta}_1 x_0\end{align*}
+$$
+
+
+donde se puede probar que
+
+$$
+\begin{align*}\mathbb{E}(\hat{y_0}) &= \beta_0 + \beta_1 x_0 \\  Var(\hat{y_0}) &= \sigma^2\left[\frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]\end{align*}
+$$
+
+
+en donde la varianza `$\sigma^2$`, al ser desconocida, se estima
+mediante `$\hat{\sigma}^2_e$`.
+
+Además, para un nivel de confianza del `$100(1-\alpha)\%$` un intervalo
+de confianza para la respuesta media será de la forma
+
+
+$$
+\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-2} \sqrt{\hat{\sigma}^2_e\left[\frac{1}{n}+ \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]}\end{align*}
+$$
+
+
+Es de anotar que si se decide construir un intervalo de confianza para
+todos los posibles valores de X, se obtendrán las bandas de confianza
+del `$100(1-\alpha)\%$` para la respuesta media `$\beta_0+\beta_1x_i$`.
+En <tt>R</tt>, este intervalo puede obtenerse mediante la función
+<tt>predict(modelo, newdata, interval = “confidence”)</tt>.
+
+### Predicción de nuevas observaciones en regresión lineal simple
+
+Suponga que `$x_0$` es un valor de interés para el cual se desea
+predecir una nueva observación, entonces para obtener un valor único
+`$y_0$`, podremos utilizar la fórmula de la recta de regresión tal que,
+al igual que en el caso de la respuesta media, la estimación puntual de
+`$Y$` dado `$x_0$` será
+
+$$
+\begin{align*}\hat{y_0}= \hat{\beta}_0 + \hat{\beta}_1 x_0\end{align*}
+$$
+
+
+Pero en este caso, al ser un valor predicho, tendremos que estimar la
+varianza de la diferencia `$\hat{y}_0 - y_0$`, la cual tiene media
+
+$$
+\begin{align*}\mathbb{E}(\hat{y_0} - y_0) &=\mathbb{E}[\hat{\beta}_0+\hat{\beta}_1x_0 - (\beta_0 + \beta_1 x_0 +\varepsilon)] = 0\end{align*}
+$$
+
+y varianza
+
+$$
+\begin{align*}Var(\hat{y_0} - y_0) &= \sigma^2\left[\frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right] + \sigma^2\\   &=\sigma^2\left[1 + \frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]\end{align*}
+$$
+
+
+ya que la nueva observación `$y_0$` es independiente de las
+observaciones empleadas para ajustar el modelo, y por tanto la varianza
+total corresponde a la suma de la varianza de la respuesta media y la
+varianza del error de la nueva observación. Nuevamente, al ser
+`$\sigma^2$` desconocida, ésta se estima mediante `$\hat{\sigma}^2_e$`.
+
+Entonces, un intervalo de confianza del `$100(1-\alpha)\%$` para un
+valor predicho `$y_0$`, denominado **intervalo de predicción**, se puede
+construir de la forma
+
+
+$$
+\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-2} \sqrt{\hat{\sigma}^2_e\left[1+\frac{1}{n}+ \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]}\end{align*}
+$$
+
+
+Es de anotar que si se decide construir un intervalo de confianza para
+todos los posibles valores de X, se obtendrán las bandas de confianza
+del `$100(1-\alpha)\%$` para la predicción individual. En <tt>R</tt>,
+este intervalo puede obtenerse mediante la función <tt>predict(modelo,
+newdata, interval = “prediction”)</tt>.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-light.svg" alt="Recta de regresión con banda estrecha para el intervalo de confianza de la media y banda más ancha para el intervalo de predicción, ambas mínimas en X barra." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: contraste entre el intervalo de confianza para la respuesta media $\mathbb{E}(Y|x_0)$ (banda interior) y el intervalo de predicción para una nueva observación $Y_0$ (banda exterior). La incertidumbre crece al alejarse del centroide $\bar{X}$.</figcaption>
+</figure>
+
+### Respuesta media en regresión lineal múltiple
+
+Para el caso del modelo de regresión lineal múltiple, suponga que se
+desea estimar la respuesta media de `$Y$` en un punto determinado de las
+variables explicativas `$x_{01}, x_{02}, \ldots, x_{0k}$`, el cual puede
+escribirse en forma vectorial como
+
+$$
+\begin{align*}\mathbf{x}_0 = \begin{bmatrix} 1 \\ x_{01} \\ x_{02} \\ \vdots \\ x_{0k} \end{bmatrix}\end{align*}
+$$
+
+
+en donde el primer elemento igual a `$1$` está asociado al intercepto
+del modelo. Entonces, el estimador puntual de la respuesta media de
+`$Y$` dado `$\mathbf{x}_0$` estará dado por
+
+$$
+\begin{align*}\hat{y}_0= \hat{\mathbb{E}}(Y|\mathbf{x}_0)= \mathbf{x}_0^\top\hat{\boldsymbol{\beta}} = \hat{\beta}_0 + \hat{\beta}_1 x_{01} + \hat{\beta}_2 x_{02} + \cdots + \hat{\beta}_k x_{0k}\end{align*}
+$$
+
+
+donde, empleando las propiedades de `$\hat{\boldsymbol{\beta}}$` vistas
+en la
+<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
+18</a>, se puede probar que
+
+$$
+\begin{align*}\mathbb{E}(\hat{y}_0) &= \mathbf{x}_0^\top\mathbb{E}(\hat{\boldsymbol{\beta}}) = \mathbf{x}_0^\top\boldsymbol{\beta} \\  Var(\hat{y}_0) &= \mathbf{x}_0^\top Var(\hat{\boldsymbol{\beta}})\mathbf{x}_0 = \sigma^2\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\end{align*}
+$$
+
+
+en donde la varianza `$\sigma^2$`, al ser desconocida, se estima
+mediante `$\hat{\sigma}^2_e = \frac{SCE}{n-k-1}$`.
+
+Además, para un nivel de confianza del `$100(1-\alpha)\%$` un intervalo
+de confianza para la respuesta media será de la forma
+
+
+$$
+\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_e \, \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0}\end{align*}
+$$
+
+
+**Note que** en el caso particular en que `$k=1$`, se puede probar que
+`$\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0 = \frac{1}{n} + \frac{(x_0-\bar{X})^2}{S_{xx}}$`,
+y por tanto la expresión anterior se reduce al intervalo de confianza de
+la respuesta media del modelo de regresión lineal simple.
+
+En <tt>R</tt>, el intervalo de confianza para la respuesta media se
+obtienen de la misma forma que en el caso simple, mediante la función
+<tt>predict()</tt>, especificando en el argumento <tt>newdata</tt> un
+<tt>data.frame</tt> con el valor de cada una de las variables
+explicativas del modelo, por ejemplo, <tt>predict(modelo, newdata =
+data.frame(x1 = 42, x2 = 4), interval = “confidence”)</tt>.
+
+### Predicción de nuevas observaciones en regresión lineal múltiple
+
+De forma análoga al caso simple, si se desea predecir una nueva
+observación `$y_0$` en el punto `$\mathbf{x}_0$`, la estimación puntual
+coincide con la de la respuesta media, tal que
+
+$$
+\begin{align*}\hat{y}_0= \mathbf{x}_0^\top\hat{\boldsymbol{\beta}}\end{align*}
+$$
+
+
+Pero en este caso, al ser un valor predicho, se debe considerar la
+varianza de la diferencia `$\hat{y}_0 - y_0$`, la cual tiene media
+
+$$
+\begin{align*}\mathbb{E}(\hat{y}_0 - y_0) =\mathbb{E}[\mathbf{x}_0^\top\hat{\boldsymbol{\beta}} - (\mathbf{x}_0^\top\boldsymbol{\beta} +\varepsilon)] = \mathbf{x}_0^\top\boldsymbol{\beta} - \mathbf{x}_0^\top\boldsymbol{\beta} - \mathbb{E}(\varepsilon) = 0\end{align*}
+$$
+
+y varianza
+
+$$
+\begin{align*}Var(\hat{y}_0 - y_0) &= \sigma^2\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0 + \sigma^2\\   &=\sigma^2\left[1 + \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\right]\end{align*}
+$$
+
+
+ya que la nueva observación `$y_0$` es independiente de las
+observaciones empleadas para ajustar el modelo, y por tanto la varianza
+total corresponde a la suma de la varianza de la respuesta media y la
+varianza del error de la nueva observación.
+
+Entonces, un intervalo de predicción del `$100(1-\alpha)\%$` para una
+nueva observación `$y_0$` se puede construir de la forma
+
+
+$$
+\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_e\left[1 + \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\right]}\end{align*}
+$$
+
+
+En <tt>R</tt>, el intervalo de predicción se obtienen de forma similar
+que en el caso simple, mediante la función <tt>predict()</tt>,
+especificando en el argumento <tt>newdata</tt> un <tt>data.frame</tt>
+con el valor de cada una de las variables explicativas del modelo, por
+ejemplo, <tt>predict(modelo, newdata = data.frame(x1 = 42, x2 = 4),
+interval = “prediction”)</tt>.
+
+**Nota**
+
+- Observe que, tanto en el caso simple como en el múltiple, el intervalo
+  de predicción para una nueva observación siempre será más amplio que
+  el intervalo de confianza para la respuesta media en el mismo punto
+  `$\mathbf{x}_0$`, ya que además de la incertidumbre asociada a la
+  estimación del modelo, incorpora la variabilidad propia del error
+  aleatorio `$\varepsilon$` de la nueva observación.
+- Ambos intervalos alcanzan su menor amplitud en el centro de los datos
+  (en el caso simple, cuando `$x_0 = \bar{X}$`), y se hacen más amplios
+  a medida que el punto `$\mathbf{x}_0$` se aleja del centro de las
+  observaciones, razón por la cual no se recomienda realizar
+  estimaciones ni predicciones por fuera del rango de valores originales
+  de las variables explicativas (extrapolación).
+- En el caso de la regresión lineal múltiple se debe tener especial
+  cuidado con la denominada **extrapolación oculta**, la cual ocurre
+  cuando cada una de las coordenadas del punto `$\mathbf{x}_0$` se
+  encuentra dentro del rango de su respectiva variable explicativa, pero
+  el punto en conjunto se encuentra por fuera de la región que cubren
+  las observaciones originales. Por ejemplo, si en los datos originales
+  los valores altos de `$X_1$` siempre ocurren junto con valores altos
+  de `$X_2$`, predecir en un punto con `$X_1$` alto y `$X_2$` bajo
+  constituye una extrapolación, aun cuando ambos valores estén
+  individualmente dentro de sus rangos.

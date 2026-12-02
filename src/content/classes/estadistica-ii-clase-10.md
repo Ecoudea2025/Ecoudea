@@ -1,237 +1,536 @@
 ---
-title: "Clase 12"
+title: "Clase 10"
 course: "estadistica-ii"
-order: 15
+order: 13
 classType: "clase"
-description: "Estimación por intervalos. - Intervalos de confianza para razón de varianzas."
+description: "Estimación por intervalos. - Intervalos de confianza para diferencia de medias."
 math: true
 ---
 
-## Intervalos de confianza para razón de varianzas `$\sigma^2_1/\sigma^2_2$`
+## Intervalos de confianza para diferencia de medias `$\mu_1 - \mu_2$`
 
 Sea `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
-`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$` dos muestras aleatorias normales
-de tamaños `$n_1$`, y `$n_2$` con medias `$\mathbb{E}(X_{1})=\mu_1$` y
-`$\mathbb{E}(X_{2})=\mu_2$`, y varianzas desconocidas
+`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_2}$` dos muestras aleatorias *iid* de
+tamaños `$n_1$`, y `$n_2$` con medias desconocidas
+`$\mathbb{E}(X_{1})=\mu_1$` y `$\mathbb{E}(X_{2})=\mu_2$`, y varianzas
 `$Var(X_{1})=\sigma_1^2<\infty$` y `$Var(X_{2})=\sigma^2_2<\infty$`,
-respectivamente, entonces un intervalo de confianza del
-`$100(1-\alpha)\%$` para `$\sigma^2_1/\sigma^2_2$` estará dada por
+respectivamente, entonces dependiendo de las condiciones, se tendrán los
+siguientes intervalos de confianza para la diferencia de medias
+`$\mu_1 - \mu_2$`.
 
-$$
-\begin{align*}
-\frac{S_1^2}{S_2^2} \cdot \frac{1}{F_{\alpha/2,\, n_1-1,\, n_2-1}} < \frac{\sigma_1^2}{\sigma_2^2} < \frac{S_1^2}{S_2^2} \cdot F_{\alpha/2,\, n_2-1,\, n_1-1}
-\end{align*}
-$$
+| Condición sobre varianzas y tamaños muestrales | Intervalo de Confianza `$100(1-\alpha)\%$` para `$\mu_1 - \mu_2$` |
+| :--- | :---: |
+| `$\sigma_1^2, \sigma_2^2$` conocidas, normales o `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$` |
+| `$\sigma_1^2, \sigma_2^2$` desconocidas, `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
+| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, n_1+n_2-2}\sqrt{S_p^2\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$` |
+| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, \nu}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
+| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`, `$n_d$` pares) | `$\bar{d} \pm t_{\alpha/2,\, n_d - 1} \dfrac{S_d}{\sqrt{n_d}}$` |
 
-<button id="Show9" class="btn btn-secondary">
-Mostrar Ejercicio
+<button id="Show1" class="btn btn-secondary">
+Mostrar Ejercicio 1
 </button>
-<button id="Hide9" class="btn btn-info">
-Ocultar Ejercicio
+<button id="Hide1" class="btn btn-info">
+Ocultar Ejercicio 1
 </button>
-<main id="botoncito9">
+<main id="botoncito1">
 <h3 data-toc-skip>
 Ejercicio
 </h3>
 <p>
-Se aplican pruebas a $10$ cables conductores soldados a un dispositivo
-semiconductor con el fin de determinar su resistencia a la tracción. Las
-pruebas demostraron que para romper la unión se requiere las libras de
-fuerza que se listan a continuación.
-</p>
-<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
-<thead>
-<tr>
-<td style="font-weight: bold">
-Sin Encapsulado
-</td>
-<td>
-19.8
-</td>
-<td>
-12.7
-</td>
-<td>
-13.2
-</td>
-<td>
-16.9
-</td>
-<td>
-10.6
-</td>
-<td>
-18.8
-</td>
-<td>
-11.1
-</td>
-<td>
-14.3
-</td>
-<td>
-17.0
-</td>
-<td>
-12.5
-</td>
-</tr>
-</thead>
-</table>
-<p>
-Otra conjunto de $8$ cables conductores que forman otro dispositivo,
-se encapsulan y se prueban para determinar si el encapsulado aumenta la
-resistencia a la tracción, obteniendo para este caso se requirieron las
-siguientes libras de fuerza para romper la unión
-</p>
-<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
-<thead>
-<tr>
-<td style="font-weight: bold">
-Con Encapsulado
-</td>
-<td>
-24.9
-</td>
-<td>
-22.9
-</td>
-<td>
-23.6
-</td>
-<td>
-22.1
-</td>
-<td>
-20.3
-</td>
-<td>
-21.6
-</td>
-<td>
-21.9
-</td>
-<td>
-22.5
-</td>
-</tr>
-</thead>
-</table>
-<p>
-Si se supone que las resistencias a la tracción se distribuyen
-normalmente, construya un intervalo del $90\%$ para la razón de
-varianzas entre la variabilidad de los cables sin encapsulado y la
-variabilidad de los cables con encapsulado. Es posible afirmar que la
-variabilidad de los cables con encapsulado es superior a los cables
-sin encapsulado?
+Una empresa envía a $12$ de sus agentes de ventas a un curso diseñado
+para incrementar la motivación, y por tanto, presuntamente su
+efectividad. Un año después, estos agentes generan unas ventas con un
+valor promedio de $43.5$ millones de pesos y una desviación estándar
+de $5.6$ millones de pesos.<br> <br> Durante el mismo periodo, se
+extrajo una muestra aleatoria independiente de $15$ personas que no
+habían asistido al curso y las ventas medias generadas y su desviación
+estándar fueron de $40.8$ y $4.3$ millones de pesos respectivamente.
+<br> <br> Si es posible suponer que las poblaciones se distribuyen
+normalmente con varianzas iguales a $28$ millones de pesos$^2$ para
+quienes se capacitaron y a $20$ millones de pesos$^2$ para quienes
+no se capacitaron, construya un intervalo de confianza del $90\%$ para
+la diferencia entre los promedios de ventas de los dos grupos. Es
+posible pensar que los cursos de motivación mejoran el promedio de
+ventas sobre quienes no recibieron estos cursos?
 </p>
 <h3 data-toc-skip>
 Solución
 </h3>
 <p>
 
-En este punto nos mencionan que se tiene interés en calcular un
-intervalo de confianza para el cociente de las varianzas asociadas a la
-resistencia a la tracción para cables sin encapsulado y cables con
-encapsulado. Además nos mencionan que la resistencia a la tracción hasta
-la ruptura se distribuye normalmente, y por tanto deberemos calcular el
-siguiente intervalo <br><br>
+En este ejercicio estamos interesados en construir un intervalo de
+confianza bilateral para la diferencia entre el promedio de ventas de
+las personas que asisten a un curso de capacitación, respecto a las
+personas que no asisten a dicho curso, y para ello debemos revisar la
+información presentada en el enunciado. <br> <br> En donde, se observa
+que nos dan el valor de las medias y desviaciones estándar muestrales
+para cada uno de los grupos, además nos menciona que las poblaciones se
+distribuyen normalmente con varianzas poblacionales conocidas e iguales
+a $28$ millones de pesos$^2$ para quienes se capacitaron y a $20$
+millones de pesos$^2$ para quienes no se capacitaron, y por tanto
+estamos en la situación <br><br>
 
-<img src="/assets/images/Intervalos6a.jpg" alt="" style="max-width: 80%;">
-<br> en donde se aprecia que el intervalo bilateral para la razón de
-varianzas posee la estructura 
+<img src="/assets/images/Intervalos2a.jpg" alt="" style="max-width: 80%;">
+<br> y por tanto como el intervalo es bilateral, el calculo que debemos
+hacer tendrá la forma 
 $$
 \begin{align*}
-   \frac{S^2_C}{S^2_S}\frac{1}{f_{\alpha/2, n_C-1, n_S-1}} < \frac{\sigma^2_C}{\sigma^2_S} < \frac{S^2_C}{S^2_S}f_{\alpha/2, n_S-1, n_C-1}
+  (\bar{X}_C-\bar{X}_S) \pm Z_{\frac{\alpha}{2}}\sqrt{\frac{\sigma^2_C}{n_C}+\frac{\sigma^2_S}{n_S}}
 \end{align*}
 $$
 
-En donde se observa que para realizar el cálculo del intervalo, se
-requiere de los varianzas muestrales $S^2_S$ y $S^2_C$, el nivel de
-confianza $1-\alpha$ y los valores críticos
-$f_{\alpha/2, n_C-1, n_S-1}$ y $f_{\alpha/2, n_S-1, n_C-1}$. <br>
-<br> Para realizar el cálculo de las varianzas muestrales, se emplean
-los datos muestrales y los tamaños de muestra $n_C=8$ y $n_S=10$,
-tal que al realizar el cálculo obtenemos
-
+Para realizar el cálculo requerimos de las media muestrales
+$\bar{X}_C=43.5$ y $\bar{X}_S=40.8$, las varianzas poblacionales
+$\sigma^2_C=28$ y $\sigma^2_S=20$, los tamaños de muestrales
+$n_C=12$ y $n_S=15$, el nivel de confianza $1-\alpha=0.90$ y el
+valor crítico $Z_{\frac{\alpha}{2}=0.05}=1.644854$ calculado a partir
+del nivel de confianza. Al reemplazar en el intervalo tenemos que
 $$
 \begin{align*}
-S^2_C &= 1.899286 \\
-S^2_S &= 10.441
+  &(43.5-40.8) \pm 1.644854\sqrt{\frac{28}{12}+\frac{20}{15}} \\
+  &2.7 \pm 1.644854(1.914854) \\
+  &2.7 \pm 3.149656 \\
+  &-0.449656 < \mu_C - \mu_S < 5.849656
 \end{align*}
 $$
 
-Por su parte, al buscar los valores críticos para un nivel de
-significancia $1-\alpha=0.90$ y tamaños muestrales $n_C=8$ y
-$n_S=10$ tenemos que
+Entonces podremos afirmar con un nivel de confianza del $90\%$, de que
+la diferencia entre el promedio de ventas de las personas que asisten a
+un curso de capacitación, respecto a las personas que no asisten a dicho
+curso de capacitación, se encuentra entre $-0.449656$ y $5.849656$
+millones de pesos. <br> <br> Ahora, para saber si la capacitación mejora
+o no las ventas hay que tener en cuenta la posición en la que se
+encuentre el intervalo para la diferencia entre
+$\mu_C - \mu_S$.<br><br>
 
+<img src="/assets/images/Intervalos2b.jpg" alt="" style="max-width: 80%;">
+<br> En donde se observa que la totalidad del intervalo se encuentra
+localizado en la sección que contiene el $0$, lo cual indica que para
+todo el intervalo de confianza del $90\%$ el promedio de ventas del
+grupo que recibió un curso de capacitación $\mu_C$ no es
+necesariamente mayor o menor al promedio de quienes no recibieron
+capacitación $mu_S$, y por tanto, se podrá concluir que la
+capacitación no mejora el promedio de ventas, por lo cual no hay
+evidencia de que sea beneficioso para la empresa enviar al resto de
+empleados a capacitación.
+</p>
+</main>
+<button id="Show2" class="btn btn-secondary">
+Mostrar Ejercicio 2
+</button>
+<button id="Hide2" class="btn btn-info">
+Ocultar Ejercicio 2
+</button>
+<main id="botoncito2">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+La gobernación de Antioquia, desea realizar un estudio sobre el peso de
+los niños y las niñas que se encuentran cursando su primaria en los
+colegios ubicados en las regiones del departamento, y decide contratar a
+un grupo de investigación la Universidad de Antioquia para llevar a cabo
+dicho estudio.<br> <br> El grupo de investigación decide tomar una
+muestra aleatoria de $22$ niños y $28$ niñas que se encuentran
+realizando sus estudios de primaria entre los colegios que hay en la
+región antioqueña, encontrando que el peso promedio y desviación
+estándar de los niños fue de $52$ kilos con una desviación estándar de
+$8$ kilos, mientras que el peso promedio y desviación estándar de las
+niñas fue de $46$ kilos con una desviación estándar de $6.2$ kilos.
+<br> <br> Si el peso de los niños y niñas puede asumirse como una normal
+con varianzas iguales, construya un intervalo de confianza del $90\%$
+para la diferencia promedio que hay entre el peso de los niños y las
+niñas. Es posible pensar que hay diferencias significativas entre los
+pesos promedio de los dos grupos?.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este enunciado estamos interesados en construir un intervalo de
+confianza del $90\%$ para la diferencia promedio entre el peso de los
+niños y las niñas. En donde, el intervalo de confianza será bilateral
+debido a que no especifican que se debe calcular el límite superior o
+inferior solamente. Para saber cuál es el intervalo de interés, debemos
+revisar la información presentada en el enunciado. <br> <br> En el
+enunciado se aprecia que nos dan las medias y desviaciones estándar
+muestrales para cada uno de los grupos, obtenidos a partir de muestras
+de tamaños $22$ y $28$, respectivamente. Además, se menciona que el
+peso de los niños y las niñas se distribuye normalmente con varianzas
+desconocidas pero iguales, y por tanto estaremos en la siguiente
+situación<br><br>
+
+<img src="/assets/images/Intervalos2c.jpg" alt="" style="max-width: 80%;">
+<br> y por tanto como el intervalo es bilateral, el calculo que debemos
+hacer tendrá la forma 
 $$
 \begin{align*}
-f_{\alpha/2 = 0.05, n_C-1 = 7, n_S-1 = 9} &= 3.292746\\ 
-f_{\alpha/2 = 0.05, n_S-1 = 9, n_C-1 = 7} &= 3.676675
+  (\bar{X}_H-\bar{X}_M) \pm t_{\frac{\alpha}{2}, n_H+n_M-2}S_p\sqrt{\frac{1}{n_H}+\frac{1}{n_M}}
 \end{align*}
 $$
 
-Una vez calculados los valores necesarios para calcular el intervalo de
-confianza, se procede a su cálculo, tal que 
+En donde observamos que entre otros valores, requerimos calcular el
+valor de la desviación estándar conjunta $Sp$, la cual está dada por
+
 $$
 \begin{align*}
-   \frac{1.899286}{10.441}\frac{1}{3.292746} &< \frac{\sigma^2_C}{\sigma^2_S} < \frac{1.899286}{10.441}3.676675 \\
-   0.05524463 &< \frac{\sigma^2_C}{\sigma^2_S} < 0.6688112
+Sp^2 &= \frac{(n_H-1)S^2_H + (n_M-1)S^2_M}{n_H+n_M-2} \\
+     &= \frac{(22-1)8^2 + (28-1)6.2^2}{22 + 28 - 2} \\
+     &= 49.6225
+\end{align*}
+$$
+ y por tanto 
+$$
+\begin{align*}
+Sp &= \sqrt{Sp^2} \\
+   &= \sqrt{49.6225} \\
+   &= 7.044324
 \end{align*}
 $$
 
-Por tanto, se podrá concluir con un nivel de confianza del $90\%$ que
-el verdadero valor para el cociente de varianzas entre la variabilidad
-de los cables sin encapsulado y la variabilidad de los cables con
-encapsulado, se encontrará entre $0.05524463$ y $0.6688112$.<br>
-<br> Ahora, para verificar si existen o no diferencias significativas
-entre las varianzas de resistencia a la tracción de los cables
-encapsulados o sin encapsular, debemos verificar la posición en la que
-se encuentra el intervalo de confianza para la razón de varianzas
-$\sigma^2_C/\sigma^2_S$. <br><br>
-
-<img src="/assets/images/Intervalos6b.jpg" alt="" style="max-width: 80%;">
-<br> En donde se observa que el intervalo calculado no contiene el valor
-de $1$, el cual representa la igualdad entre la varianza de los dos
-tipos de cable, tal que 
+Ahora, los valores adicionales que se requieren para realizar el cálculo
+del intervalo de confianza serán, las medias muestrales
+$\bar{X}_H=52$, y $\bar{X}_M=46$, los tamaños muestrales $n_H=22$
+y $n_M=28$, el nivel de confianza $1-\alpha=0.90$ y el valor crítico
+$t_{\frac{\alpha}{2}=0.05, n_H+n_M-2 = 48}=1.677224$. Al reemplazar
+estos valores en el intervalo de interés obtenemos que 
 $$
 \begin{align*}
-  \sigma^2_C = \sigma^2_S \quad =>\quad \frac{\sigma^2_C}{\sigma^2_S} = 1
+  &(52-46) \pm 1.677224(7.044324)\sqrt{\frac{1}{22}+\frac{1}{28}} \\
+  &6 \pm 1.677224(7.044324)(0.2849014)\\
+  &2.7 \pm 3.366084 \\
+  &-0.6660842 < \mu_H - \mu_M < 6.066084
 \end{align*}
 $$
 
-y por tanto, con un nivel de confianza del $90\%$ será posible afirmar
-que la variabilidad de la resistencia a la tracción de los cables
-encapsulados o sin encapsular son diferentes, y por tanto, debe asumirse
-que NO son iguales.
+Por tanto, con un nivel de confianza del $90\%$ se tendrá que la
+diferencia entre el peso promedio de los niños y el peso promedio de las
+niñas se encontrará entre $-0.6660842$ y $6.066084$ kilogramos. <br>
+<br> Ahora, para saber si existe diferencias significativas entre los
+pesos promedio de niños y niñas debemos tener en cuenta la posición en
+la que se encuentre el intervalo para la diferencia entre
+$\mu_H - \mu_M$.<br><br>
+
+<img src="/assets/images/Intervalos2d.jpg" alt="" style="max-width: 80%;">
+<br> En donde se observa que el intervalo encontrado contiene el valor
+$0$, el cual simboliza la igualdad entre los pesos promedio de niños y
+niñas, tal que 
+$$
+\begin{align*}
+  \mu_H = \mu_M \quad =>\quad \mu_H - \mu_M = 0
+\end{align*}
+$$
+
+y por tanto, con un nivel de confianza del $90\%$ no será posible
+afirmar que existen diferencias significativas entre los pesos promedio
+de niños y niñas.
+</p>
+</main>
+<button id="Show3" class="btn btn-secondary">
+Mostrar Ejercicio 3
+</button>
+<button id="Hide3" class="btn btn-info">
+Ocultar Ejercicio 3
+</button>
+<main id="botoncito3">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que la Universidad de Antioquia adelanta un estudio sobre el
+salario de sus egresados y desea comparar si es cierta la creencia que
+las mujeres ganan en promedio menos dinero que los hombres. <br> <br>
+Para comprobar si las creencias son ciertas, un grupo de investigación
+de la Universidad toma una muestra representativa de $250$ mujeres y
+$270$ hombres egresados de la Universidad y se les pregunta sobre cuál
+es el salario que ganan actualmente, obteniendo en su investigación que
+las mujeres ganan en promedio $2.3$ millones de pesos con una
+desviación estándar de $0.7$ millones de pesos, mientras que los
+hombres ganan en promedio $2.6$ millones de pesos con una desviación
+estándar de $1.2$ millones de pesos.<br> <br> Si el grupo de
+investigación encuentra que los salarios no se distribuyen normalmente,
+calcule el límite superior para la diferencia promedio del salario de
+sus egresados hombres y egresados mujeres. Emplee un nivel de confianza
+de $80\%$.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este enunciado estamos interesados en calcular el límite superior
+para la diferencia promedio entre el salario de hombres y mujeres que
+egresaron de la Universidad, la cual está dada por $\mu_H - \mu_M$,
+empleando para ello un nivel de confianza del $80\%$. Ahora, para
+identificar el intervalo de interés, debemos revisar la información
+presentada por el grupo de investigación de la Universidad. <br> <br> El
+cual a partir de una muestra de $250$ mujeres y $270$ hombres,
+encontró unos salarios promedios iguales a $2.3$ y $2.6$, con
+desviaciones estándar de $0.7$ y $1.2$, respectivamente. Además
+encuentra que los salarios no se distribuyen normalmente, y al no
+mencionar cuales son las varianzas poblacionales, se asume que éstas no
+son conocidas, y por tanto estaremos en la siguiente situación dado que
+los tamaños muestrales son mayores a $30$.<br><br>
+
+<img src="/assets/images/Intervalos2e.jpg" alt="" style="max-width: 80%;">
+<br> y por tanto al ser un intervalo unilateral derecho (límite
+superior), el calculo que debemos hacer tendrá la forma 
+$$
+\begin{align*}
+  \mu_H - \mu_M < (\bar{X}_H-\bar{X}_M) + Z_{\alpha}\sqrt{\frac{S^2_H}{n_H}+\frac{S^2_M}{n_M}}
+\end{align*}
+$$
+
+en donde se observa que al ser unilateral derecho, el intervalo solo
+cuenta con la suma de la resta de medias muestrales y el término de
+error, además de que, el valor crítico solo será para el valor
+$\alpha$, y no $\alpha/2$ como es el caso de los intervalos
+bilaterales. <br> <br> Ahora, al reemplazar los valores encontrados por
+el grupo de investigación $n_H=270$, $\bar{X}_H=2.6$, $S_H=1.2$
+para los hombres, $n_M=250$, $\bar{X}_M=2.3$, $S_M=0.7$ para las
+mujeres, el nivel de confianza $1-\alpha = 0.80$ y el valor crítico
+$Z_{\alpha=0.2}=0.8416212$, tendremos que 
+$$
+\begin{align*}
+  &\mu_H - \mu_M < (2.6-2.3) + 0.8416212\sqrt{\frac{1.2^2}{270}+\frac{0.7^2}{250}} \\
+  &\mu_H - \mu_M < 0.3 + 0.8416212(0.08540101)\\
+  &\mu_H - \mu_M < 0.3 + 0.0718753 \\
+  &\mu_H - \mu_M < 0.3718753
+\end{align*}
+$$
+
+Por tanto, se tendrá que el valor máximo que se espera tener parar la
+diferencia entre los salarios promedio de hombres y mujeres es de
+$0.3718753$ millones de pesos, lo anterior con un nivel de confianza
+del $80\%$.
+</p>
+</main>
+<button id="Show4" class="btn btn-secondary">
+Mostrar Ejercicio 4
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Ejercicio 4
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Se realiza un estudio con el fin de comparar el rendimiento de
+combustible en kilómetros por galón para dos tipos de motores $A$ y
+$B$. Suponga que se decide realizar un total de $47$ experimentos
+con el motor $A$ y $56$ experimentos con el motor $B$, encontrando
+para cada caso, un rendimiento promedio de gasolina de $44$ y $48$
+kilómetros, respectivamente, con desviaciones estándar de $8.3$ y
+$6.6$, respectivamente. <br> <br> Basados en la información anterior,
+calcule el límite inferior para la diferencia promedio entre los
+rendimiento de combustible en kilómetro por galón de gasolina para los
+motores $B$ y $A$, empleando un nivel de confianza del $88\%$.
+Suponga que los rendimientos de los combustibles no poseen una
+distribución normal, pero se tiene que las varianzas son conocidas e
+iguales a $38.44$ y $57.76$ para las maderas $A$ y $B$
+respectivamente.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este caso estamos interesados en calcular el límite inferior de un
+intervalo de confianza del $88\%$ para la diferencia promedio entre el
+rendimiento de combustible en kilómetros por galón de gasolina que
+ofrecen dos tipos de motores $B$ y $A$, tal que , $\mu_B - \mu_A$,
+y para calcular este límite inferior debemos revisar la información que
+poseemos.<br> <br> Del enunciado se menciona que los rendimientos de
+combustible no poseen una distribución normal, pero se menciona que las
+varianzas poblacionales son conocidas e iguales a $\sigma^2_A=38.44$ y
+$\sigma^2_B=57.76$ para las maderas $A$ y $B$. En consecuencia,
+tendremos que el intervalo de interés será el siguiente<br><br>
+
+<img src="/assets/images/Intervalos2f.jpg" alt="" style="max-width: 80%;">
+<br> y como estamos interesados en el límite inferior, el calculo que
+debemos hacer tendrá la forma 
+$$
+\begin{align*}
+  (\bar{X}_B-\bar{X}_A) - Z_{\alpha}\sqrt{\frac{\sigma^2_B}{n_B}+\frac{\sigma^2_A}{n_A}}
+\end{align*}
+$$
+
+Para realizar el cálculo del intervalo, se aprecia que requerimos de los
+tamaños muestrales $n_A=47$ y $n_B=56$, las medias muestrales
+$\bar{X}_A=44$, y $\bar{X}_B=48$, las varianzas poblacionales
+$\sigma^2_A=38.44$ y $\sigma^2_B=57.76$, el nivel de confianza
+$1-\alpha=0.88$ y el valor crítico $Z_{\alpha=0.12}=1.174987$. Al
+reemplazar estos valores en el intervalo de interés obtenemos que
+$$
+\begin{align*}
+  & (48-44) - 1.174987\sqrt{\frac{57.76}{56}+\frac{38.44}{47}} \\
+  & 4 - 1.174987(1.35989)\\
+  & 4 - 1.597853 \\
+  & 2.402147 < \mu_B - \mu_A 
+\end{align*}
+$$
+
+y por tanto, se tendrá un con un nivel de confianza del $88\%$, que el
+límite inferior para la diferencia promedio entre los rendimiento de
+combustible en kilómetro por galón de gasolina para los motores $B$ y
+$A$ será de $2.402147$ kilómetros.
+</p>
+</main>
+<button id="Show5" class="btn btn-secondary">
+Mostrar Ejercicio 5
+</button>
+<button id="Hide5" class="btn btn-info">
+Ocultar Ejercicio 5
+</button>
+<main id="botoncito5">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que se contrata a un grupo de investigación de la Universidad de
+Antioquia para que realice un análisis de tensión sobre la unión pegada
+con una resina experimental a dos clases diferentes de madera. Para
+realizar el estudio, el grupo de investigación toma una muestra
+aleatoria de $18$ uniones pegadas con la resina especial a la madera
+$A$ y encontró que la tensión promedio de corte y desviación estándar
+fueron de $1130_{psi}$ y $420_{psi}$, respectivamente. Por su parte,
+toman una muestra aleatoria de $12$ uniones pegadas con la resina
+especial a la madera $B$, encontrando que la tensión promedio de corte
+y desviación estándar fueron de $1010_{psi}$ y $380_{psi}$.<br> <br>
+Si se asume que la tensión sobre la unión pegada con la resina
+experimental en cada clase de madera se distribuye aproximadamente
+normal con varianzas diferentes. Construya un intervalo de confianza del
+$92\%$ para la diferencia de tensión promedio de corte para las dos
+marcas de madera.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este enunciado estamos interesados en construir un intervalo de
+confianza del $92\%$ para la diferencia entre los promedio a la
+tensión sobre la unión pegada con una resina experimental para dos
+clases de madera $A$ y $B$. En este caso, el intervalo de confianza
+que se empleará será bilateral dado que no nos mencionan que se realice
+el cálculo del límite superior o inferior para la diferencia. Para saber
+cuál es el intervalo de interés, debemos revisar la información
+calculada por el grupo de investigación. <br> <br> De los datos
+calculados por el grupo de investigación, encontramos que se realizó una
+selección de $18$ y $12$ uniones para las maderas $A$ y $B$
+respectivamente, para las cuales se encontró de forma respectiva unas
+medias muestrales de $1130_{psi}$ y $1010_{psi}$ junto a unas
+desviaciones estándar de $420_{psi}$ y $380_{psi}$. Además, se
+menciona de que las dos poblaciones se distribuyen de forma
+aproximadamente normal con varianzas diferentes y en consecuencia se
+tendrá el siguiente caso<br><br>
+
+<img src="/assets/images/Intervalos2g.jpg" alt="" style="max-width: 80%;">
+<br> y por tanto como el intervalo es bilateral, el calculo que debemos
+hacer tendrá la forma 
+$$
+\begin{align*}
+  (\bar{X}_A-\bar{X}_B) \pm t_{\frac{\alpha}{2}, \nu}\sqrt{\frac{S^2_A}{n_A}+\frac{S^2_B}{n_B}}
+\end{align*}
+$$
+
+En donde se observa que entre otros valores, requerimos calcular el
+valor de los grados de libertad $\nu$, tal que
+
+$$
+\begin{align*}
+\nu &= \frac{\left(\frac{S^2_A}{n_A} + \frac{S^2_B}{n_B}\right)^2}{\frac{(S^2_A/n_A)^2}{n_A-1} + \frac{(S^2_B/n_B)^2}{n_B-1}} \\
+    &= \frac{\left(\frac{420^2}{18} + \frac{380^2}{12}\right)^2}{\frac{(480^2/18)^2}{18-1} + \frac{(380^2/12)^2}{12-1}} \\
+    &= \frac{476694444}{18813149} \\
+    &= 25.33837
+\end{align*}
+$$
+
+Al calcular el valor techo de $\nu$ tendremos que 
+$$
+\begin{align*}
+\nu               &= 25.33837 \\
+\lceil \nu \rceil &= \lceil25.33837\rceil \\
+\lceil \nu \rceil &= 26
+\end{align*}
+$$
+
+y por tanto. se tendrá que los grados de libertad asociados a la
+distribución $t$ serán iguales a $\nu= 26$. Ahora, los valores
+adicionales que se requieren para realizar el cálculo del intervalo de
+interés serán los tamaños muestrales $n_A=12$ y $n_B=18$, las medias
+muestrales $\bar{X}_A=1130$, y $\bar{X}_B=1010$, las desviaciones
+estándar muestrales $S_A=420$ y $S_B=380$, el nivel de confianza
+$1-\alpha=0.92$ y el valor crítico
+$t_{\frac{\alpha}{2}=0.04, \nu = 26}=1.821863$. Al reemplazar estos
+valores en el intervalo de interés obtenemos que 
+$$
+\begin{align*}
+  & (1130-1010) \pm 1.821863\sqrt{\frac{420^2}{18}+\frac{380^2}{12}} \\
+  & 120 \pm 1.821863(147.7611)\\
+  & 120 \pm 269.2004 \\
+  & -149.2004 < \mu_A - \mu_B < 389.2004
+\end{align*}
+$$
+
+De lo anterior, se concluye que con una confianza del $92\%$, la
+diferencia promedio entre la tensión promedio de corte entre las maderas
+$A$ y $B$ se encontrará entre $-149.2004_{psi}$ y
+$389.2004_{psi}$. <br> <br> Ahora, como el intervalo es bilateral,
+podemos verificar si existen o no diferencias significativas entre la
+tensión promedio de corte de dos tipos de madera, y para ello debemos
+verificar la posición en la que se encuentra el intervalo de confianza
+para la diferencia entre $\mu_A - \mu_B$.<br><br>
+
+<img src="/assets/images/Intervalos2h.jpg" alt="" style="max-width: 80%;">
+<br> En donde se observa que el intervalo calculado contiene el valor de
+$0$, el cual representa la igualdad entre la tensión promedio de corte
+de dos tipos de madera, tal que 
+$$
+\begin{align*}
+  \mu_A = \mu_B \quad =>\quad \mu_A - \mu_B = 0
+\end{align*}
+$$
+
+y por tanto, con un nivel de confianza del $92\%$ no será posible
+afirmar que existen diferencias significativas entre la tensión promedio
+de corte de dos tipos de madera.
 </p>
 </main>
 
 
-## Implementación en R: Razón de Varianzas (`$F$` de Fisher)
+## Implementación en R: Diferencia de Medias y Datos Pareados
 
-En R, la función `var.test()` calcula tanto el estadístico `$F = S_1^2 / S_2^2$` como el intervalo de confianza exacto para el cociente de varianzas `$\sigma_1^2 / \sigma_2^2$`:
+En R, los intervalos de confianza para `$\mu_1 - \mu_2$` se calculan directamente con `t.test()`, controlando si las varianzas son iguales (`var.equal = TRUE`) o distintas (Welch, por defecto), o bien si las muestras son pareadas (`paired = TRUE`):
 
 ```r
 # ==============================================================================
-# Ecoudea - Estadística II (Clase 12): IC para Razón de Varianzas en R
+# Ecoudea - Estadística II (Clase 10): Diferencia de Medias en R
 # ==============================================================================
 
-sin_encapsulado <- c(19.8, 12.7, 13.2, 16.9, 10.6, 18.8, 11.1, 14.3, 17.0, 12.5)
-con_encapsulado <- c(24.9, 22.8, 23.6, 22.1, 20.4, 21.6, 21.8, 22.5)
+# Caso A: Muestras independientes (rendimiento antes vs después)
+set.seed(2025)
+grupo_A <- rnorm(25, mean = 78.4, sd = 6.2)
+grupo_B <- rnorm(28, mean = 82.9, sd = 6.5)
 
-# 1. Cálculo con la función nativa var.test() (IC del 95%)
-res_f <- var.test(sin_encapsulado, con_encapsulado, conf.level = 0.95)
-print(res_f$conf.int)
+# 1. Prueba previa de igualdad de varianzas (F de Fisher)
+var.test(grupo_A, grupo_B)
 
-# 2. Verificación analítica manual
-S2_1 <- var(sin_encapsulado); n1 <- length(sin_encapsulado)
-S2_2 <- var(con_encapsulado); n2 <- length(con_encapsulado)
-razon <- S2_1 / S2_2
+# 2. IC del 95% asumiendo varianzas iguales (varianza combinada Sp^2)
+t.test(grupo_A, grupo_B, var.equal = TRUE, conf.level = 0.95)$conf.int
 
-F_1 <- qf(0.025, df1 = n1 - 1, df2 = n2 - 1, lower.tail = FALSE)
-F_2 <- qf(0.025, df1 = n2 - 1, df2 = n1 - 1, lower.tail = FALSE)
+# 3. IC del 95% con varianzas desiguales (aproximación de Welch-Satterthwaite)
+t.test(grupo_A, grupo_B, var.equal = FALSE, conf.level = 0.95)$conf.int
 
-c(Linf = razon / F_1, Lsup = razon * F_2)
+# Caso B: Muestras pareadas (ej. Esperanza de vida Hombres vs Mujeres por país)
+hombres <- c(72.1, 75.4, 68.9, 79.2, 74.0, 71.5, 76.8, 73.3)
+mujeres <- c(77.8, 80.5, 73.2, 83.9, 79.1, 76.4, 81.2, 78.0)
+
+dif <- hombres - mujeres
+shapiro.test(dif)  # Verificar normalidad de las diferencias
+
+# IC del 96% para la diferencia media pareada (alpha = 0.04)
+t.test(hombres, mujeres, paired = TRUE, conf.level = 0.96)$conf.int
 ```

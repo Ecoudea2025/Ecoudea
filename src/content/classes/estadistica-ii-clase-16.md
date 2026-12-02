@@ -1,232 +1,1598 @@
 ---
-title: "Clase 07"
+title: "Clase 16"
 course: "estadistica-ii"
-order: 9
+order: 19
 classType: "clase"
-description: "Consistencia Suficiencia"
+description: "Prueba de hipótesis. - Prueba de bondad de ajuste - Tablas de contingencia"
 math: true
 ---
 
-## Consistencia
+## Prueba de bondad de ajuste
 
-### Estimador Consistente
+Las pruebas de bondad de ajuste **son un contraste de hipótesis para
+determinar el grado o nivel de ajuste de nuestros datos a una
+distribución teórica**.
 
-Es razonable pensar que **un buen estimador es aquel que mejore** en su
-estimación a medida que va **aumentando el tamaño de la muestra**. Esto
-es lo que se conoce como consistencia de un estimador.
+Estas pruebas se basan en la comparación de las frecuencias de
+ocurrencia observadas en una muestra empírica y las frecuencias
+esperadas de una distribución teórica. En donde, el objetivo será si
+existe o no discrepancia entre los valores observados y los valores
+esperados de la distribución de interés.
 
-Si `$\hat{\theta}$` es un estimador del parámetro `$\theta$`, tal que
+La hipótesis a probar de interés estará dada por
 
-1.  `$\hat{\theta}$` es un estimador insesgado o asintóticamente
-    insesgado tal que
-    
-    $$
-    \begin{align*}\lim_{n\to \infty}\mathbb{E}(\hat{\theta}) = \theta \quad \text{ ó }\quad \lim_{n\to \infty}\mathbb{B}(\hat{\theta}) = 0\end{align*}
-    $$
-
-2.  A medida que aumenta el tamaño de muestra, las estimaciones de
-    `$\hat{\theta}$` se aproximan cada vez más al parámetro `$\theta$`,
-    tal que
-    
-    $$
-    \begin{align*}\lim_{n\to \infty}Var(\hat{\theta}) = 0\end{align*}
-    $$
+$$
+\begin{align*}H_0: X \sim F_0(x) \quad \text{vs} \quad H_1: X \nsim F_0(x)\end{align*}
+$$
 
 
-entonces de cumplirse estas dos condiciones se dice que el estimador
-`$\hat{\theta}$` del parámetro `$\theta$` es un estimador consistente.
+Siendo `$F_0(x)$` la distribución de probabilidad hipótetica que se
+quiere probar.
+
+Entre las pruebas de bondad de ajuste más usadas se tiene:
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+Prueba
+</th>
+<th style="text-align:left;">
+Librería
+</th>
+<th style="text-align:left;">
+Función
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Kolmogorov–Smirnov
+</td>
+<td style="text-align:left;">
+stats
+</td>
+<td style="text-align:left;">
+ks.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cramer–von Mises
+</td>
+<td style="text-align:left;">
+goftest
+</td>
+<td style="text-align:left;">
+cvm.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Anderson–Darling
+</td>
+<td style="text-align:left;">
+goftest
+</td>
+<td style="text-align:left;">
+ad.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+QQPlot
+</td>
+<td style="text-align:left;">
+car
+</td>
+<td style="text-align:left;">
+qqPlot()
+</td>
+</tr>
+</tbody>
+</table>
+
+Donde éstas pruebas, **requieren de los parámetros de la distribución
+que se quiere probar**, y para encontrarlos, es posible emplear
+**métodos de optimización** que nos permitan observar cuales son los
+parámetros ajustados para un conjunto de datos determinado. Para emplear
+estos método de optimización es posible usar la función
+<tt>fitdistr()</tt> de la librería <tt>MASS</tt>.
 
 <button id="Show1" class="btn btn-secondary">
-Mostrar Ejercicio
+Mostrar Ejemplo
 </button>
 <button id="Hide1" class="btn btn-info">
-Ocultar Ejercicio
+Ocultar Ejemplo
 </button>
 <main id="botoncito1">
 <h3 data-toc-skip>
 Ejercicio
 </h3>
 <p>
-
-Sea una muestra aleatoria $X_1, X_2, \ldots, X_n$ con media
-desconocida $\mathbb{E}(X)=\mu$ y varianza $Var(X) =\sigma^2$,
-entonces si se define el estimador $\bar{X}_1$ como
-
-$$
-\begin{align*}
-  \bar{X}_{2}=\frac{1}{n}\sum_{i=1}^{n-5}X_i
-\end{align*}
-$$
-
-Muestre si este estimador es consistente para el parámetro $\mu$.
+Suponga que el grupo de Economía de la Salud ha realizado un estudio
+sobre los contagios que se han presentado durante las últimas semanas
+por el COVID-19, ya que tienen la hipótesis de la tasa de contagios
+posee una distribución Weibull. <br> <br> Para probar si dicha hipótesis
+se encuentra apoyada o no por la información empírica, el grupo de
+Economía de la Salud, ha decidido tomar como una muestra de los últimos
+2 meses (61 días) sobre el número de contagios que se han presentado la
+región antioqueña, encontrado los siguientes registros (en miles)
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td>
+714
+</td>
+<td>
+754
+</td>
+<td>
+679
+</td>
+<td>
+735
+</td>
+<td>
+684
+</td>
+<td>
+759
+</td>
+<td>
+759
+</td>
+<td>
+741
+</td>
+<td>
+713
+</td>
+<td>
+722
+</td>
+</tr>
+<tr>
+<td>
+739
+</td>
+<td>
+710
+</td>
+<td>
+737
+</td>
+<td>
+708
+</td>
+<td>
+711
+</td>
+<td>
+744
+</td>
+<td>
+733
+</td>
+<td>
+739
+</td>
+<td>
+681
+</td>
+<td>
+741
+</td>
+</tr>
+<tr>
+<td>
+723
+</td>
+<td>
+689
+</td>
+<td>
+699
+</td>
+<td>
+680
+</td>
+<td>
+690
+</td>
+<td>
+678
+</td>
+<td>
+694
+</td>
+<td>
+710
+</td>
+<td>
+690
+</td>
+<td>
+694
+</td>
+</tr>
+<tr>
+<td>
+722
+</td>
+<td>
+725
+</td>
+<td>
+747
+</td>
+<td>
+693
+</td>
+<td>
+701
+</td>
+<td>
+724
+</td>
+<td>
+713
+</td>
+<td>
+720
+</td>
+<td>
+696
+</td>
+<td>
+682
+</td>
+</tr>
+<tr>
+<td>
+713
+</td>
+<td>
+657
+</td>
+<td>
+714
+</td>
+<td>
+717
+</td>
+<td>
+695
+</td>
+<td>
+724
+</td>
+<td>
+735
+</td>
+<td>
+700
+</td>
+<td>
+713
+</td>
+<td>
+739
+</td>
+</tr>
+<tr>
+<td>
+737
+</td>
+<td>
+721
+</td>
+<td>
+744
+</td>
+<td>
+668
+</td>
+<td>
+728
+</td>
+<td>
+727
+</td>
+<td>
+695
+</td>
+<td>
+725
+</td>
+<td>
+705
+</td>
+<td>
+678
+</td>
+</tr>
+<tr>
+<td>
+713
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+Si se decide emplear un nivel de significancia del $5\%$, pruebe si
+las hipótesis planteadas por el grupo de la economía de la salud se
+encuentran o no apoyadas por la información empírica.
 </p>
 <h3 data-toc-skip>
 Solución
 </h3>
 <p>
 
-Para probar si el estimador propuesto es consistente, debemos calcular
-inicialmente si el estimador es insesgado o asintóticamente insesgado, y
-para ello debemos calcular inicialmente el valor esperado del estimador,
+En este caso estamos interesados en emplear un nivel de significancia
+$\alpha=0.05$ para probar si la información obtenida en $61$ días
+apoya o no la hipótesis sobre que los contagios que se han presentado
+durante las últimas semanas por el COVID-19 poseen una distribución
+Weibull, esto es
+
+$$
+\begin{align*}
+  H_0:X \sim Wei(\alpha,\beta)\\
+  H_1:X \not\sim Wei(\alpha,\beta)
+\end{align*}
+$$
+
+y para ello debemos inicialmente ajustar los parámetros de una
+distribución Weibull que mejor ajustan los datos, mediante la función
+<tt>fitdistr</tt> de la librería <tt>MASS</tt>, tal que
+</p>
+<section class="language-r highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code><span class="c1">## Se cargan los datos</span><span class="w">
+</span><span class="n">datos</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">714</span><span class="p">,</span><span class="w"> </span><span class="m">754</span><span class="p">,</span><span class="w"> </span><span class="m">679</span><span class="p">,</span><span class="w"> </span><span class="m">735</span><span class="p">,</span><span class="w"> </span><span class="m">684</span><span class="p">,</span><span class="w"> </span><span class="m">759</span><span class="p">,</span><span class="w"> </span><span class="m">759</span><span class="p">,</span><span class="w"> </span><span class="m">741</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">722</span><span class="p">,</span><span class="w">
+           </span><span class="m">739</span><span class="p">,</span><span class="w"> </span><span class="m">710</span><span class="p">,</span><span class="w"> </span><span class="m">737</span><span class="p">,</span><span class="w"> </span><span class="m">708</span><span class="p">,</span><span class="w"> </span><span class="m">711</span><span class="p">,</span><span class="w"> </span><span class="m">744</span><span class="p">,</span><span class="w"> </span><span class="m">733</span><span class="p">,</span><span class="w"> </span><span class="m">739</span><span class="p">,</span><span class="w"> </span><span class="m">681</span><span class="p">,</span><span class="w"> </span><span class="m">741</span><span class="p">,</span><span class="w">
+           </span><span class="m">723</span><span class="p">,</span><span class="w"> </span><span class="m">689</span><span class="p">,</span><span class="w"> </span><span class="m">699</span><span class="p">,</span><span class="w"> </span><span class="m">680</span><span class="p">,</span><span class="w"> </span><span class="m">690</span><span class="p">,</span><span class="w"> </span><span class="m">678</span><span class="p">,</span><span class="w"> </span><span class="m">694</span><span class="p">,</span><span class="w"> </span><span class="m">710</span><span class="p">,</span><span class="w"> </span><span class="m">690</span><span class="p">,</span><span class="w"> </span><span class="m">694</span><span class="p">,</span><span class="w">
+           </span><span class="m">722</span><span class="p">,</span><span class="w"> </span><span class="m">725</span><span class="p">,</span><span class="w"> </span><span class="m">747</span><span class="p">,</span><span class="w"> </span><span class="m">693</span><span class="p">,</span><span class="w"> </span><span class="m">701</span><span class="p">,</span><span class="w"> </span><span class="m">724</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">720</span><span class="p">,</span><span class="w"> </span><span class="m">696</span><span class="p">,</span><span class="w"> </span><span class="m">682</span><span class="p">,</span><span class="w">
+           </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">657</span><span class="p">,</span><span class="w"> </span><span class="m">714</span><span class="p">,</span><span class="w"> </span><span class="m">717</span><span class="p">,</span><span class="w"> </span><span class="m">695</span><span class="p">,</span><span class="w"> </span><span class="m">724</span><span class="p">,</span><span class="w"> </span><span class="m">735</span><span class="p">,</span><span class="w"> </span><span class="m">700</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">739</span><span class="p">,</span><span class="w">
+           </span><span class="m">737</span><span class="p">,</span><span class="w"> </span><span class="m">721</span><span class="p">,</span><span class="w"> </span><span class="m">744</span><span class="p">,</span><span class="w"> </span><span class="m">668</span><span class="p">,</span><span class="w"> </span><span class="m">728</span><span class="p">,</span><span class="w"> </span><span class="m">727</span><span class="p">,</span><span class="w"> </span><span class="m">695</span><span class="p">,</span><span class="w"> </span><span class="m">725</span><span class="p">,</span><span class="w"> </span><span class="m">705</span><span class="p">,</span><span class="w"> </span><span class="m">678</span><span class="p">,</span><span class="w">
+           </span><span class="m">713</span><span class="p">)</span><span class="w">
+
+
+</span><span class="c1">## Se realiza el ajuste de los parámetros a una distribución Weibull</span><span class="w">
+</span><span class="nf">library</span><span class="p">(</span><span class="n">MASS</span><span class="p">)</span><span class="w">
+</span><span class="n">parametros</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">fitdistr</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="n">densfun</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"weibull"</span><span class="p">)</span><span class="w">
+</span><span class="n">parametros</span><span class="w">
+</span></code></pre>
+</section>
+</section>
+<section class="highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code>     shape        scale   
+   33.781908   724.649562 
+ (  3.286809) (  2.906706)
+</code></pre>
+</section>
+</section>
+<p>
+Una vez conocidos el valor de los parámetros de la distribución Weibull
+que ofrecen un mejor ajuste a los datos muestrales, tal que
+$\alpha = 33.781908$ y $\beta = 724.649562$, se procede al ajuste de
+la distribución mediante el empleo de la prueba Cramer-Von Mises,
+mediante la función <tt>cvm.test</tt> de la librería <tt>goftest</tt>
+</p>
+<section class="language-r highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code><span class="c1">## Se hace el ajuste de los datos a la distribución Weibull</span><span class="w">
+</span><span class="nf">library</span><span class="p">(</span><span class="n">goftest</span><span class="p">)</span><span class="w">
+</span><span class="nf">cvm.test</span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="n">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"pweibull"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parametros</span><span class="o">&#36;</span><span class="n">estimate</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w">
+    </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parametros</span><span class="o">&#36;</span><span class="n">estimate</span><span class="p">[</span><span class="m">2</span><span class="p">])</span><span class="w">
+</span></code></pre>
+</section>
+</section>
+<section class="highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code> Cramer-von Mises test of goodness-of-fit
+    Null hypothesis: Weibull distribution
+    with parameters shape = 33.781908, scale =
+    724.649562
+    Parameters assumed to be fixed
+
+data:  datos
+omega2 = 0.067026, p-value = 0.7718
+</code></pre>
+</section>
+</section>
+<p>
+Donde se observa que la prueba de bondad de ajuste arrojó un
+P-valor$=0.7718$, por lo cual al ser mayor que al nivel de
+significancia $\alpha=0.05$, se concluirá que no hay evidencia en
+contra de rechazar la hipótesis nula de que los datos poseen una
+distribución Weibull con parámetro de forma $\alpha = 33.781908$ y
+parámetro de escala $\beta = 724.649562$. <br> <br> Adicionalmente,
+podemos ver el ajuste que tiene la distribución Weibull de parámetros
+$\alpha = 33.781908$ y $\beta = 724.649562$, mediante un QQ-plot,
 tal que
-
-$$
-\begin{align*}
-  \mathbb{E}(\bar{X}_{2}) &= \mathbb{E}\left(\frac{1}{n}\sum_{i=1}^{n-5}X_i\right)\\
-                 &= \frac{1}{n}\mathbb{E}\left(\sum_{i=1}^{n-5}X_i\right)\\
-                 &= \frac{1}{n}\sum_{i=1}^{n-5}\mathbb{E}\left(X_i\right)\\
-                 &= \frac{1}{n}\sum_{i=1}^{n-5}\mu\\
-                 &= \frac{1}{n}\left(\underbrace{\mu + \mu + \mu + \ldots + \mu}_{n-5 \; veces} \right)\\
-                 &= \frac{1}{n}\left(n-5\right)\mu\\
-                 &= \left(1 - \frac{5}{n}\right)\mu
-\end{align*}
-$$
-
-Y por tanto como el valor esperado del estimador no es igual a $\mu$,
-entonces se tendrá que el estimador es sesgado con un sesgo igual a
-$$
-\begin{align*}
-  \mathbb{B}(\bar{X}_{2}) &= \mathbb{E}(\bar{X}_{2}) - \mu\\
-                          &= \left(1 - \frac{5}{n}\right)\mu - \mu\\
-                          &= \mu - \frac{5\mu}{n} - \mu\\
-                          &= -\frac{5\mu}{n}
-\end{align*}
-$$
-
-Entonces, al emplear el sesgo del estimador, se procede a probar si el
-estimador es asintóticamente insesgado, tal que 
-$$
-\begin{align*}
-  \lim_{n\to\infty}\mathbb{B}(\bar{X}_{2}) &= \lim_{n\to\infty} -\frac{5\mu}{n}\\
-                          &= -\frac{5\mu}{\infty}\\
-                          &= 0
-\end{align*}
-$$
-
-Encontrando con ésto, que el estimador $\bar{X}_2$ es un estimador
-asintóticamente insesgado, probando con ello la primera parte que se
-requiere para que un estimador sea consistente. <br> <br> Ahora bien,
-para probar la segunda parte que se requiere para que un estimador sea
-consistente, es necesario inicialmente calcular la varianza del
-estimador, la cual es igual a
-
-$$
-\begin{align*}
-  Var(\bar{X}_{2}) &= Var\left(\frac{1}{n}\sum_{i=1}^{n-5}X_i\right)\\
-                 &= \left(\frac{1}{n}\right)^2Var\left(\sum_{i=1}^{n-5}X_i\right)\\
-                 &= \frac{1}{n^2}\sum_{i=1}^{n-5}Var\left(X_i\right)\\
-                 &= \frac{1}{n^2}\sum_{i=1}^{n-5}\sigma^2\\
-                 &= \frac{1}{n^2}\left(\underbrace{\sigma^2 + \sigma^2 + \sigma^2 + \ldots + \sigma^2}_{n-5 \; veces} \right)\\
-                 &= \frac{1}{n^2}\left(n-5\right)\sigma^2\\
-                 &= \frac{n-5}{n^2}\sigma^2
-\end{align*}
-$$
-
-Y ahora, al aplicarle límite cuando $n\to\infty$ a la varianza del
-estimador, se tiene que
-
-$$
-\begin{align*}
-  \lim_{n\to\infty}Var(\bar{X}_{2}) &= \lim_{n\to\infty} \frac{n-5}{n^2}\sigma^2\\
-                 &=\lim_{n\to\infty} \left(\frac{n}{n^2}- \frac{5}{n^2}\right)\sigma^2\\
-                 &=\lim_{n\to\infty} \left(\frac{1}{n}- \frac{5}{n^2}\right)\sigma^2\\
-                 &=\left(\frac{1}{\infty}- \frac{5}{\infty^2}\right)\sigma^2\\
-                 &= \left(0-0\right)\sigma^2\\
-                 &=0
-\end{align*}
-$$
- Encontrando que al cumplir también la segunda condición
-que se requiere para que el estimador sea consistente, se concluirá que
-el estimador $\bar{X}_{2}$ es un estimador consistente para el
-parámetro $\mu$.
+</p>
+<section class="language-r highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code><span class="c1">## Se muestra el ajuste de la distribución Weibull de forma gráfica</span><span class="w">
+</span><span class="nf">library</span><span class="p">(</span><span class="n">car</span><span class="p">)</span><span class="w">
+</span><span class="nf">qqPlot</span><span class="p">(</span><span class="n">datos</span><span class="p">,</span><span class="w"> </span><span class="n">dist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"weibull"</span><span class="p">,</span><span class="w"> </span><span class="n">shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parametros</span><span class="o">&#36;</span><span class="n">estimate</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="n">scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parametros</span><span class="o">&#36;</span><span class="n">estimate</span><span class="p">[</span><span class="m">2</span><span class="p">],</span><span class="w">
+    </span><span class="n">envelope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.95</span><span class="p">)</span><span class="w">
+</span></code></pre>
+</section>
+</section>
+<p>
+<img src="/assets/images/Clase16unnamed-chunk-4-1.png" alt="">
+</p>
+<p>
+en donde se observa que todos los puntos asociados a la distirbución
+empírica caen dentro de los límites de confianza del $95\%$ del
+QQ-plot, y por tanto se tendrá con un nivel de significancia
+$\alpha=0.05$, que el número de contagios que se han presentado
+durante las últimas semanas por el COVID-19, posee una distribución
+Weibull con parámetro de forma $\alpha = 33.781908$ y parámetro de
+escala $\beta = 724.649562$.
 </p>
 </main>
 
-## Suficiencia
+### Pruebas de normalidad
 
-### Estimador Suficiente
+Un caso particular de las pruebas de bondad de ajuste son las pruebas
+específicas que permiten probar si un conjunto de datos se distribuyen o
+no normalmente, en donde el juego de hipótesis de interés estará dado
+por
 
-Se dice que un estimador `$\hat{\theta}$` es suficiente para el
-parámetro `$\theta$`, cuando éste tiene tanta información sobre el
-parámetro como al propia muestra, es decir, cuando es capaz de recoger o
-resumir toda la información de la muestra aleatoria sin depender del
-parámetro que está intentando estimar.
-
-#### Teorema de Factorización Neyman
-
-Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria de tamaño `$n$` de
-una distribución `$f(X;\theta)$`, entonces un estadístico
-`$\hat{\theta}$` basado en una muestra aleatoria es suficiente para la
-estimación de `$\theta$` si y solo si se puede factorizar en dos
-funciones no negativas.
 
 $$
-\begin{align*}L(X_1, X_2, \ldots, X_n|\theta) = g(\hat{\theta}, \theta)h(X_1, X_2,\ldots, X_n)\end{align*}
+\begin{align*}H_0: X \sim N(\mu,\sigma^2) \quad \text{vs} \quad H_1: X \nsim N(\mu,\sigma^2)\end{align*}
 $$
 
 
-donde `$L(X_1, X_2, \ldots, X_n|\theta)=\prod_{i=1}^{n}f(x_i;\theta)$`
-es la función de verosimilitud de la muestra aleatoria,
-`$g(\hat{\theta}, \theta)$` es una función solo de `$\hat{\theta}$` y
-`$\theta$`, y `$h(X_1, X_2,\ldots, X_n)$` es una función que depende
-solo de la muestra y no depende del parámetro `$\theta$`.
+A saber, las funciones más usadas de bondad de ajuste para probar
+normalidad son:
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th style="text-align:left;">
+Prueba
+</th>
+<th style="text-align:left;">
+Librería
+</th>
+<th style="text-align:left;">
+Función
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Shapiro-Wilk
+</td>
+<td style="text-align:left;">
+stats
+</td>
+<td style="text-align:left;">
+shapiro.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Lilliefors
+</td>
+<td style="text-align:left;">
+nortest
+</td>
+<td style="text-align:left;">
+lillie.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Shapiro-Francia
+</td>
+<td style="text-align:left;">
+nortest
+</td>
+<td style="text-align:left;">
+sf.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Cramer Von-Mises
+</td>
+<td style="text-align:left;">
+nortest
+</td>
+<td style="text-align:left;">
+cvm.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Anderson-Darling
+</td>
+<td style="text-align:left;">
+nortest
+</td>
+<td style="text-align:left;">
+ad.test()
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+QQPlot
+</td>
+<td style="text-align:left;">
+car
+</td>
+<td style="text-align:left;">
+qqPlot()
+</td>
+</tr>
+</tbody>
+</table>
+
+en donde, a diferencia de las pruebas de bondad de ajuste anteriormente
+presentadas, éstas pruebas no requieren ajustar con anterioridad los
+parámetros de la distribución normal, ya que dicho procedimiento se
+realiza de forma interna dentro de las funciones de ajuste.
 
 <button id="Show2" class="btn btn-secondary">
-Mostrar Ejercicio
+Mostrar Ejemplo
 </button>
 <button id="Hide2" class="btn btn-info">
-Ocultar Ejercicio
+Ocultar Ejemplo
 </button>
 <main id="botoncito2">
 <h3 data-toc-skip>
 Ejercicio
 </h3>
 <p>
-Sea $X_1, X_2, ,X_n$ una muestra aleatoria $iid$ de una distribución
-Chi-Cuadrado con parámetros desconocido $\nu$. Muestre que
-$\sum_{i=1}^{n} x_i$ es un estimador suficiente para el parámetro
-$\nu$.
+Suponga que el grupo de Economía de la Salud ha realizado un estudio
+sobre los contagios que se han presentado durante las últimas semanas
+por el COVID-19, ya que tienen la hipótesis de la tasa de contagios
+posee una distribución Normal. <br> <br> Para probar si dicha hipótesis
+se encuentra apoyada o no por la información empírica, el grupo de
+Economía de la Salud, ha decidido tomar como una muestra de los últimos
+2 meses (61 días) sobre el número de contagios que se han presentado la
+región antioqueña, encontrado los siguientes registros (en miles)
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td>
+714
+</td>
+<td>
+754
+</td>
+<td>
+679
+</td>
+<td>
+735
+</td>
+<td>
+684
+</td>
+<td>
+759
+</td>
+<td>
+759
+</td>
+<td>
+741
+</td>
+<td>
+713
+</td>
+<td>
+722
+</td>
+</tr>
+<tr>
+<td>
+739
+</td>
+<td>
+710
+</td>
+<td>
+737
+</td>
+<td>
+708
+</td>
+<td>
+711
+</td>
+<td>
+744
+</td>
+<td>
+733
+</td>
+<td>
+739
+</td>
+<td>
+681
+</td>
+<td>
+741
+</td>
+</tr>
+<tr>
+<td>
+723
+</td>
+<td>
+689
+</td>
+<td>
+699
+</td>
+<td>
+680
+</td>
+<td>
+690
+</td>
+<td>
+678
+</td>
+<td>
+694
+</td>
+<td>
+710
+</td>
+<td>
+690
+</td>
+<td>
+694
+</td>
+</tr>
+<tr>
+<td>
+722
+</td>
+<td>
+725
+</td>
+<td>
+747
+</td>
+<td>
+693
+</td>
+<td>
+701
+</td>
+<td>
+724
+</td>
+<td>
+713
+</td>
+<td>
+720
+</td>
+<td>
+696
+</td>
+<td>
+682
+</td>
+</tr>
+<tr>
+<td>
+713
+</td>
+<td>
+657
+</td>
+<td>
+714
+</td>
+<td>
+717
+</td>
+<td>
+695
+</td>
+<td>
+724
+</td>
+<td>
+735
+</td>
+<td>
+700
+</td>
+<td>
+713
+</td>
+<td>
+739
+</td>
+</tr>
+<tr>
+<td>
+737
+</td>
+<td>
+721
+</td>
+<td>
+744
+</td>
+<td>
+668
+</td>
+<td>
+728
+</td>
+<td>
+727
+</td>
+<td>
+695
+</td>
+<td>
+725
+</td>
+<td>
+705
+</td>
+<td>
+678
+</td>
+</tr>
+<tr>
+<td>
+713
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+Si se decide emplear un nivel de significancia del $5\%$, pruebe si
+las hipótesis planteadas por el grupo de la economía de la salud se
+encuentran o no apoyadas por la información empírica.
+</p>
+<section class="language-r highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code><span class="c1">## Se cargan los datos</span><span class="w">
+</span><span class="n">datos</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">714</span><span class="p">,</span><span class="w"> </span><span class="m">754</span><span class="p">,</span><span class="w"> </span><span class="m">679</span><span class="p">,</span><span class="w"> </span><span class="m">735</span><span class="p">,</span><span class="w"> </span><span class="m">684</span><span class="p">,</span><span class="w"> </span><span class="m">759</span><span class="p">,</span><span class="w"> </span><span class="m">759</span><span class="p">,</span><span class="w"> </span><span class="m">741</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">722</span><span class="p">,</span><span class="w"> </span><span class="m">739</span><span class="p">,</span><span class="w"> </span><span class="m">710</span><span class="p">,</span><span class="w"> </span><span class="m">737</span><span class="p">,</span><span class="w"> </span><span class="m">708</span><span class="p">,</span><span class="w">
+    </span><span class="m">711</span><span class="p">,</span><span class="w"> </span><span class="m">744</span><span class="p">,</span><span class="w"> </span><span class="m">733</span><span class="p">,</span><span class="w"> </span><span class="m">739</span><span class="p">,</span><span class="w"> </span><span class="m">681</span><span class="p">,</span><span class="w"> </span><span class="m">741</span><span class="p">,</span><span class="w"> </span><span class="m">723</span><span class="p">,</span><span class="w"> </span><span class="m">689</span><span class="p">,</span><span class="w"> </span><span class="m">699</span><span class="p">,</span><span class="w"> </span><span class="m">680</span><span class="p">,</span><span class="w"> </span><span class="m">690</span><span class="p">,</span><span class="w"> </span><span class="m">678</span><span class="p">,</span><span class="w"> </span><span class="m">694</span><span class="p">,</span><span class="w"> </span><span class="m">710</span><span class="p">,</span><span class="w"> </span><span class="m">690</span><span class="p">,</span><span class="w"> </span><span class="m">694</span><span class="p">,</span><span class="w">
+    </span><span class="m">722</span><span class="p">,</span><span class="w"> </span><span class="m">725</span><span class="p">,</span><span class="w"> </span><span class="m">747</span><span class="p">,</span><span class="w"> </span><span class="m">693</span><span class="p">,</span><span class="w"> </span><span class="m">701</span><span class="p">,</span><span class="w"> </span><span class="m">724</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">720</span><span class="p">,</span><span class="w"> </span><span class="m">696</span><span class="p">,</span><span class="w"> </span><span class="m">682</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">657</span><span class="p">,</span><span class="w"> </span><span class="m">714</span><span class="p">,</span><span class="w"> </span><span class="m">717</span><span class="p">,</span><span class="w"> </span><span class="m">695</span><span class="p">,</span><span class="w"> </span><span class="m">724</span><span class="p">,</span><span class="w">
+    </span><span class="m">735</span><span class="p">,</span><span class="w"> </span><span class="m">700</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">,</span><span class="w"> </span><span class="m">739</span><span class="p">,</span><span class="w"> </span><span class="m">737</span><span class="p">,</span><span class="w"> </span><span class="m">721</span><span class="p">,</span><span class="w"> </span><span class="m">744</span><span class="p">,</span><span class="w"> </span><span class="m">668</span><span class="p">,</span><span class="w"> </span><span class="m">728</span><span class="p">,</span><span class="w"> </span><span class="m">727</span><span class="p">,</span><span class="w"> </span><span class="m">695</span><span class="p">,</span><span class="w"> </span><span class="m">725</span><span class="p">,</span><span class="w"> </span><span class="m">705</span><span class="p">,</span><span class="w"> </span><span class="m">678</span><span class="p">,</span><span class="w"> </span><span class="m">713</span><span class="p">)</span><span class="w">
+
+</span><span class="c1">## Se hace el ajuste de los datos a la distribución Normal</span><span class="w">
+</span><span class="nf">library</span><span class="p">(</span><span class="n">nortest</span><span class="p">)</span><span class="w">
+</span><span class="nf">lillie.test</span><span class="p">(</span><span class="n">datos</span><span class="p">)</span><span class="w">
+</span></code></pre>
+</section>
+</section>
+<section class="highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code>    Lilliefors (Kolmogorov-Smirnov) normality test
+
+data:  datos
+D = 0.066013, p-value = 0.7321
+</code></pre>
+</section>
+</section>
+<p>
+Observando que al obtener un P-valor$=0.7321$ se tendrá que no hay
+evidencia en contra de la hipótesis nula, ya que el P-valor obtenido en
+la prueba de normalidad es superior al nivel de significancia
+$\alpha=0.05$, concluyendo entonces que el número de contagios que se
+han presentado durante las últimas semanas por el COVID-19, posee una
+distribución Normal.<br> <br> Además, si realizamos el QQ-plot para
+observar el ajuste de las observaciones a la distribución normal se
+tiene que
+</p>
+<section class="language-r highlighter-rouge">
+<section class="highlight">
+<pre class="highlight"><code><span class="c1">## Se muestra el ajuste de la distribución Normal de forma gráfica</span><span class="w">
+</span><span class="nf">library</span><span class="p">(</span><span class="n">car</span><span class="p">)</span><span class="w">
+</span><span class="nf">qqPlot</span><span class="p">(</span><span class="n">datos,</span> <span class="n">envelope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.95</span><span class="p">)</span>
+</code></pre>
+</section>
+</section>
+<p>
+<img src="/assets/images/Clase16unnamed-chunk-7-1.png" alt="">
+</p>
+<p>
+En donde se aprecia que la totalidad de los puntos asociados a los datos
+muestrales caen dentro de las bandas de confianza del $95\%$ de la
+distribución normal, por lo cual se concluye con un nivel de
+significancia del $5\%$ que el número de contagios que se han
+presentado durante las últimas semanas por el COVID-19, si posee una
+distribución Normal.
+</p>
+</main>
+
+## Tablas de contingencia
+
+Las tablas de contingencia se emplean para probar si uno o más atributos
+de una población son o no independientes. Para ello se plantea el
+siguiente juego de hipótesis
+
+
+$$
+\begin{align*}H_0&: \text{Los atributos de la población son independientes}\\ H_1&: \text{Los atributos de la población son dependientes}\end{align*}
+$$
+
+
+Suponga que en una población se clasifica según los atributos `$A$` y
+`$B$`, y además suponga que existen `$r$` categorías en el atributo
+`$A$` y `$c$` categorías en el atributo `$B$`, de forma que hay un total
+de `$r\times c$` posibles combinaciones entre los atributos, tal que
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td rowspan="1" colspan="1" style="text-align:center; vertical-align: middle;">
+<script type="math/tex">\mathbf{\text{F. Observadas}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" colspan="5">
+<script type="math/tex">\mathbf{\text{Atributo B}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="2">
+<script type="math/tex">\mathbf{Total}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="5">
+<script type="math/tex">\mathbf{\text{Atributo A}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{\text{Categoría}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\boldsymbol{\ldots}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{c}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{11}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{12}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{1c}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">R_{1}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{21}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{22}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{2c}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">R_{2}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\boldsymbol{\vdots}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\ddots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{r}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{r1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{r2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">O_{rc}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">R_{r}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;" colspan="2">
+<script type="math/tex">\mathbf{\text{Total}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">C_{1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">C_{2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">C_{c}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">n</script>
+</td>
+</tr>
+</tbody>
+</table>
+
+Donde `$O_{ij}$`: es el número de observaciones entre la i-ésima
+categoría de `$A$` y la j-ésima categoría de `$B$`, `$R_{i}$`: es la
+suma de las observaciones por fila, y `$C_{j}$`: es la suma de las
+observaciones por columnas, tal que
+
+$$
+\begin{align*}R_{i}=\sum_{j=1}^{c}O_{ij} \qquad \qquad C_{j}=\sum_{i=1}^{r}O_{ij}\end{align*}
+$$
+
+
+Ahora, con el fin de probar si hay o no independencia entre las
+categorías, es necesario calcular `$E_{ij}$` el número de observaciones
+esperadas en la casilla `$ij$`, tal que
+
+$$
+\begin{align*}E_{ij}=np_{ij}\end{align*}
+$$
+
+
+donde `$pij$` es la probabilidad conjunta bajo el supuesto de
+independiencia, entonces
+
+$$
+\begin{align*}p_{ij} = \frac{R_{i}}{n}\times \frac{C_{j}}{n} =\frac{R_{i}C_{j}}{n^2}\end{align*}
+$$
+
+
+y por tanto 
+$$
+\begin{align*}E_{ij} = \frac{R_{i}C_{j}}{n}\end{align*}
+$$
+
+
+Una vez calculados cada uno de los `$E_{ij}$`, es posible reescribir
+dichos valores de forma en forma de matríz de la forma
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td rowspan="1" colspan="1" style="text-align:center; vertical-align: middle;">
+<script type="math/tex">\mathbf{\text{F. Esperadas}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" colspan="5">
+<script type="math/tex">\mathbf{\text{Atributo B}}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="5">
+<script type="math/tex">\mathbf{\text{Atributo A}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{\text{Categoría}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\boldsymbol{\ldots}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{c}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{11}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{12}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{1c}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{21}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{22}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{2c}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\boldsymbol{\vdots}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\ddots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\vdots</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{r}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{r1}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{r2}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\cdots</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">E_{rc}</script>
+</td>
+</tr>
+</tbody>
+</table>
+
+Finalmente, al comparar las frecuencias observadas `$O_{ij}$` con las
+frecuencias esperadas `$E_{ij}$`, se tendrá que el estadístico de prueba
+para probar la independencia, será de la forma
+
+$$
+\begin{align*}\chi^2_{c}=\sum_{i=1}^{r}\sum_{j=1}^{c} \frac{(O_{ij}- E_{ij})^2}{E_{ij}} \sim \chi^2_{(r-1)(c-1)}\end{align*}
+$$
+
+
+la región crítica
+
+$$
+\begin{align*}RC:\{\chi^2|\chi^2>\chi^2_{\alpha,(r-1)(c-1)}\}\end{align*}
+$$
+
+
+y el P-valor
+
+$$
+\begin{align*}\text{P-valor}=\mathbb{P}(\chi^2_{(r-1)(c-1)}>\chi^2_c)\end{align*}
+$$
+
+
+<button id="Show3" class="btn btn-secondary">
+Mostrar Ejemplo
+</button>
+<button id="Hide3" class="btn btn-info">
+Ocultar Ejemplo
+</button>
+<main id="botoncito3">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que se desea clasificar los defectos de fabricación en una
+empresa manufacturera de acuerdo al tipo de defecto y la jornada en la
+cual fueron producidas.<br> <br> Suponga que se obtienen los siguientes
+resultados de una muestra aleatoria de $350$ productos defectuosos
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td rowspan="1" colspan="1" style="text-align:center; vertical-align: middle;">
+<script type="math/tex">\mathbf{\text{F. Observadas}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" colspan="5">
+<script type="math/tex">\mathbf{\text{Tipo de Defecto}}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="4">
+<script type="math/tex">\mathbf{\text{Turno}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{\text{Categoría}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{A}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{B}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{C}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{D}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Mañana}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">16</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">27</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">50</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">17</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Tarde}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">31</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">34</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">38</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">7</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Noche}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">38</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">17</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">52</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">23</script>
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+Contrastar a un nivel de significancia del $5%$, si existe
+independencia entre el tipo de defecto y el turno de producción en el
+cual fue manufacturado el producto.
 </p>
 <h3 data-toc-skip>
 Solución
 </h3>
 <p>
+Con el fin de probar si existe o no independencia entre el tipo de
+defecto y el turno de producción en el cual fue manufacturado el
+producto, es necesario calcular inicialmente las sumas marginales por
+filas y columnas de la varible observada, tal que
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td rowspan="1" colspan="1" style="text-align:center; vertical-align: middle;">
+<script type="math/tex">\mathbf{\text{F. Observadas}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" colspan="5">
+<script type="math/tex">\mathbf{\text{Tipo de Defecto}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="2">
+<script type="math/tex">\mathbf{Total}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="4">
+<script type="math/tex">\mathbf{\text{Turno}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{\text{Categoría}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{A}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{B}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{C}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{D}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Mañana}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">16</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">27</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">50</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">17</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">110</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Tarde}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">31</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">34</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">38</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">7</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">110</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Noche}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">38</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">17</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">52</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">23</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">130</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;" colspan="2">
+<script type="math/tex">\mathbf{\text{Total}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">85</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">78</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">140</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">47</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">350</script>
+</td>
+</tr>
+</tbody>
+</table>
+<p>
 
-Para probar si $\sum_{i=1}^{n} x_i$ es un estimador suficiente para el
-parámetro $\nu$, debemos primer establecer la función de probabilidad
-de una distribución Chi-Cuadrado, la cual es de la forma
+Una vez calculadas las sumas marginales por fila y por columna, se
+procede a calcular las frecuencias esperadas, mediante la ecuación
+
 $$
 \begin{align*}
-  f(x)=\frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}}x^{\frac{\nu}{2}} e^{-\frac{x}{2}} \quad \text{ para } x>0; \nu >0
+  E_{ij} = \frac{R_{i}C_{j}}{n}
 \end{align*}
 $$
 
-Entonces, para poder probar si es un estimador suficiente, es necesario
-calcular la función de verosimilitud de la distribución de probabilidad,
-tal que 
+para obtener la siguiente tabla de frecuencias esperadas, de la forma
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td rowspan="1" colspan="1" style="text-align:center; vertical-align: middle;">
+<script type="math/tex">\mathbf{\text{F. Esperadas}}</script>
+</td>
+<td style="text-align:center;vertical-align: middle !important;" colspan="5">
+<script type="math/tex">\mathbf{\text{Tipo de Defecto}}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;vertical-align: middle !important;" rowspan="5">
+<script type="math/tex">\mathbf{\text{Turno}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{\text{Categoría}}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{A}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{B}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{C}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{D}</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Mañana}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">26.71429</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">24.51429</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">44</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">14.77143</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Tarde}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">26.71429</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">24.51429</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">44</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">14.77143</script>
+</td>
+</tr>
+<tr>
+<td style="text-align:center;">
+<script type="math/tex">\mathbf{Noche}</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">31.57143</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">28.97143</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">52</script>
+</td>
+<td style="text-align:center;">
+<script type="math/tex">17.45714</script>
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+
+Y ahora, al emplear los valores observados con los esperados, se realiza
+el cálculo del estadístico de prueba, tal que
+
 $$
 \begin{align*}
-  L(x,\nu)&=\prod_{i=1}^{n} f(x_i)\\
-          &=\prod_{i=1}^{n}\left[\frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}}x_i^{\frac{\nu}{2}} e^{-\frac{x_i}{2}} \right]\\
-          &= \left[\prod_{i=1}^{n}\frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}}\right]\left[\prod_{i=1}^{n}x_i^{\frac{\nu}{2}}\right] \left[\prod_{i=1}^{n}e^{-\frac{x_i}{2}} \right]\\
-          &= \left[\prod_{i=1}^{n}\frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}}\right]\left[\prod_{i=1}^{n}x_i^{\frac{\nu}{2}}\right] \left[\prod_{i=1}^{n}e^{-\frac{x_i}{2}} \right]\\
-          &= \frac{1}{\left[\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}\right]^n}\left[\prod_{i=1}^{n}x_i^{\frac{\nu}{2}}\right] e^{-\frac{\sum_{i=1}^{n}x_i}{2}}
+  \chi^2_{c}&=\sum_{i=1}^{r}\sum_{j=1}^{c} \frac{(O_{ij}- E_{ij})^2}{E_{ij}} \sim \chi^2_{(r-1)(c-1)}\\
+  &=\frac{(16 - 26.71429)^2}{26.71429} + \frac{(27 - 24.51429)^2}{24.51429} + \ldots + \frac{(23 - 17.45714)^2}{17.45714}\\
+  &=22.98415
 \end{align*}
 $$
 
-Una vez calculada la función de verosimilitud, es necesario dividir la
-función de probabilidad en dos términos, uno que dependa del parámetro
-$\nu$ y de $\sum_{i=1}^{n}x_i$ y otro que dependa solo de la muestra
-$X_1, X_2, \ldots, X_n$, tal que
-
+Finalmente se plantea el criterio de decisión, en donde la región
+crítica asociada para un nivel de significancia del $5\%$ está dada
+por 
 $$
 \begin{align*}
-  g\left(\nu,\sum_{i=1}^{n}x_i\right)&= \frac{1}{\left[\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}\right]^n}\left[\prod_{i=1}^{n}x_i^{\frac{\nu}{2}}\right] e^{-\frac{\sum_{i=1}^{n}x_i}{2}}\\
-  h(x_1,x_2,\ldots, x_n)&=1
+  RC&:\{\chi^2|\chi^2>\chi^2_{\alpha,(r-1)(c-1)}\}\\
+  RC&:\{\chi^2|\chi^2>\chi^2_{0.05,(3-1)(4-1)}\}\\
+  RC&:\{\chi^2|\chi^2>\chi^2_{0.05,6}\}\\
+  RC&:\{\chi^2|\chi^2>12.5915872\}\\
 \end{align*}
 $$
 
-Y por tanto se tendrá que el $\sum_{i=1}^{n}x_i$ es un estimador
-suficiente para el parámetro $\nu$.
+mientras que el P-valor asociado al estadístico de prueba es igual a
+
+$$
+\begin{align*}
+  \text{P-valor}&=\mathbb{P}(\chi^2_{(r-1)(c-1)} > \chi^2_c)\\
+                &=\mathbb{P}(\chi^2_{(3-1)(4-1)} > 22.98415)\\
+                &=\mathbb{P}(\chi^2_{6} > 22.98415)\\
+                &=0.0008018046
+\end{align*}
+$$
+
+Encontrando con un nivel de significancia del $5\%$ que se rechaza la
+hipótesis nula de que el tipo de defecto y el turno sean categorías
+independiente, lo cual quiere decir que el turno laboral si influye en
+el tipo de defecto que tienen los productos producidos por la empresa
+manufacturera, debido a que el estadístico de prueba cae dentro de la
+región crítica, y el P-valor es menor al nivel de significancia
+$\alpha = 0.05$.
 </p>
 </main>
+
+
+## Implementación en R: Tablas de Contingencia y Prueba `$\chi^2$`
+
+El siguiente script en R simula una encuesta sobre medio de transporte y estado emocional (caso `Clase15WV.R`), construye la tabla de frecuencias observadas `$O_{ij}$`, calcula los totales marginales, obtiene las frecuencias esperadas `$E_{ij}$` y ejecuta la prueba de independencia con `chisq.test()`:
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 16): Tablas de Contingencia y Prueba Chi2
+# ==============================================================================
+
+set.seed(6754)
+tipo <- sample(c("Moto", "Carro", "Bus", "Bicicleta", "Metro"),
+               size = 892, replace = TRUE, prob = c(8, 3, 4, 2, 5))
+
+emocion <- ifelse(tipo == "Moto",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Moto"), replace = TRUE,
+                         prob = c(0.15, 0.15, 0.40, 0.30)),
+           ifelse(tipo == "Carro",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Carro"), replace = TRUE,
+                         prob = c(0.10, 0.30, 0.30, 0.30)),
+           ifelse(tipo == "Bus",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Bus"), replace = TRUE,
+                         prob = c(0.10, 0.10, 0.20, 0.60)),
+           ifelse(tipo == "Bicicleta",
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Bicicleta"), replace = TRUE,
+                         prob = c(0.35, 0.25, 0.20, 0.20)),
+                  sample(c("Alegre", "Triste", "Enojado", "Ansioso"),
+                         size = sum(tipo == "Metro"), replace = TRUE,
+                         prob = c(0.30, 0.35, 0.10, 0.25))))))
+
+BD <- data.frame(tipo, emocion)
+
+# 1. Tabla de frecuencias observadas Oij y sumas marginales
+Oij <- table(BD$emocion, BD$tipo)
+addmargins(Oij)
+
+# 2. Cálculo manual de frecuencias esperadas Eij = (Ri * Cj) / n
+Ri <- rowSums(Oij)
+Cj <- colSums(Oij)
+n  <- sum(Oij)
+Eij <- outer(Ri, Cj) / n
+
+# 3. Estadístico Chi-cuadrado y verificación con chisq.test()
+chi2_c <- sum((Oij - Eij)^2 / Eij)
+gl     <- (nrow(Oij) - 1) * (ncol(Oij) - 1)
+p_val  <- pchisq(chi2_c, df = gl, lower.tail = FALSE)
+
+cat(sprintf("Chi2_c = %.4f (gl = %d) | P-valor = %.6e\n", chi2_c, gl, p_val))
+chisq.test(Oij)
+```

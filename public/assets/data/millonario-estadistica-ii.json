@@ -17,8 +17,8 @@
       "5": 2
     },
     "sources": [
-      "estadistica-ii-clase-01.md",
-      "estadistica-ii-clase-09.md"
+      "estadistica-ii-clase-20.md",
+      "estadistica-ii-clase-13.md"
     ]
   },
   "config": {
@@ -58,7 +58,7 @@
       "correct": 0,
       "explanation": "La variación total se separa en la explicada por el modelo ($SCR$) y la no explicada ($SCE$): $SCT = SCR + SCE$.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-001"
     },
     {
@@ -73,7 +73,7 @@
       "correct": 0,
       "explanation": "Un P-valor pequeño indica que el valor observado del estadístico es poco probable bajo $H_0$, y si es menor que $\\alpha$ se rechaza la hipótesis nula.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-09.md",
+      "source": "estadistica-ii-clase-13.md",
       "id": "estadistica-ii-002"
     },
     {
@@ -88,7 +88,7 @@
       "correct": 0,
       "explanation": "$\\underbrace{SCT}_{n-1} = \\underbrace{SCR}_{1} + \\underbrace{SCE}_{n-2}$; el caso simple es particular del múltiple con $k = 1$.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-003"
     },
     {
@@ -103,7 +103,7 @@
       "correct": 0,
       "explanation": "La alternativa es el complemento lógico de la nula y no contiene la igualdad; en las pruebas unilaterales es $\\theta < \\theta_0$ (izquierda) o $\\theta > \\theta_0$ (derecha).",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-09.md",
+      "source": "estadistica-ii-clase-13.md",
       "id": "estadistica-ii-004"
     },
     {
@@ -118,7 +118,7 @@
       "correct": 0,
       "explanation": "$R^2 = SCR/SCT = 1 - SCE/SCT = 1 - 30/100 = 0.7$: el $70\\%$ de la variación de $Y$ queda explicado por la relación lineal con $X$.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-005"
     },
     {
@@ -133,7 +133,7 @@
       "correct": 0,
       "explanation": "Error tipo I = rechazar $H_0$ verdadera (probabilidad $\\alpha$); error tipo II = no rechazar una $H_0$ falsa.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-09.md",
+      "source": "estadistica-ii-clase-13.md",
       "id": "estadistica-ii-006"
     },
     {
@@ -148,7 +148,7 @@
       "correct": 0,
       "explanation": "$R^2_{adj} = 1 - \\frac{SCE/(n-k-1)}{SCT/(n-1)}$; la variable irrelevante baja $SCE$ muy poco y sube $k$, con lo que el ajustado cae. Esa es la razón por la que se prefiere el $R^2$ ajustado para comparar modelos.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-007"
     },
     {
@@ -163,7 +163,7 @@
       "correct": 0,
       "explanation": "$F_c = \\frac{CMR}{CME} = \\frac{SCR/k}{SCE/(n-k-1)} \\sim F_{k,\\, n-k-1}$; valores grandes del estadístico llevan a rechazar $H_0$.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-008"
     },
     {
@@ -178,7 +178,7 @@
       "correct": 0,
       "explanation": "$Var(\\hat{y}_0 - y_0) = \\sigma^2\\left[1 + \\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$ frente a $Var(\\hat{y}_0) = \\sigma^2\\left[\\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$: la predicción añade $\\sigma^2$, el error aleatorio de la nueva observación.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-01.md",
+      "source": "estadistica-ii-clase-20.md",
       "id": "estadistica-ii-009"
     },
     {
@@ -193,7 +193,7 @@
       "correct": 0,
       "explanation": "La potencia es la probabilidad de detectar correctamente que $H_0$ es falsa: rechazar cuando $H_1$ es verdadera, el complemento del error tipo II.",
       "category": "estadistica",
-      "source": "estadistica-ii-clase-09.md",
+      "source": "estadistica-ii-clase-13.md",
       "id": "estadistica-ii-010"
     }
   ]

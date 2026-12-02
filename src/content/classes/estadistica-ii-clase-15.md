@@ -1,262 +1,561 @@
 ---
-title: "Clase 08"
+title: "Clase 15"
 course: "estadistica-ii"
-order: 10
+order: 18
 classType: "clase"
-description: "Método de estimación puntual - Método de momentos - Método de máxima verosimilitud"
+description: "Prueba de hipótesis. - Prueba de hipótesis para diferencia de proporciones - Prueba de hipótesis para una varianza. - Prueba de hipótesis para razón de varianzas."
 math: true
 ---
 
-## Métodos de Estimación Puntual
+## Prueba de hipótesis para diferencia de proporciones `$p_1 - p_2$`
 
-### Método de momentos
+Sean `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
+`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$` dos muestras aleatorias *iid* de
+tamaño `$n_1$` y `$n_2$`, tal que `$X_{i}\sim b(n_i,p_i)$`, para
+`$i=1,2$`, entonces si `$n_1$` y `$n_2$` son suficientemente grandes tal
+que `$n_1, n_2\geq30$`, y si las proporciones desconocidas `$p_1$` y
+`$p_2$` no se encuentran cercanas a `$0$` o `$1$`, tal que `$n_ip_i>5$`
+y `$n_i(1-p_i)>5$`, para `$i=1,2$`, entonces un una prueba de hipótesis
+para la diferencia de las proporciones `$p_1-p_2$` será de la forma
 
-Es un procedimiento que se usa para hallar un estimador para uno o más
-parámetros poblacionales a partir de los momentos muestrales.
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba (`$\hat{p}^* = \frac{x_1+x_2}{n_1+n_2}$`) | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: p_1 - p_2 \neq d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` |
+| `$H_1: p_1 - p_2 > d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c > Z_{\alpha}$` |
+| `$H_1: p_1 - p_2 < d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c < -Z_{\alpha}$` |
 
-Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria de una distribución
-`$X_i;\theta_1, \theta_2, \ldots \theta_k$`, y sea el `$k$`-ésimo
-momento alrededor del origen dado por
-
-$$
-\begin{align*}\mu_k' = \mathbb{E}(X^k)\end{align*}
-$$
-
-
-y sea el `$k$`-ésimo momento muestral dado por
-
-$$
-\begin{align*}m_k' = \frac{1}{n}\sum_{i=1}^{n} x_i^k\end{align*}
-$$
-
-
-entonces, los estimadores
-`$(\hat{\theta}_1, \hat{\theta}_2, \ldots \hat{\theta}_k)$` para
-`$(\theta_1, \theta_2, \ldots \theta_k)$` se obtiene al igualas los
-correspondientes momentos poblacionales y muestrales para despejar los
-estimadores deseados.
-
-<button id="Show1" class="btn btn-secondary">
+<button id="Show10" class="btn btn-secondary">
 Mostrar Ejercicio
 </button>
-<button id="Hide1" class="btn btn-info">
+<button id="Hide10" class="btn btn-info">
 Ocultar Ejercicio
 </button>
-<main id="botoncito1">
+<main id="botoncito10">
 <h3 data-toc-skip>
 Ejercicio
 </h3>
 <p>
-
-Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria de una distribución
-chi-cuadrado con parámetro desconocido $\nu$ y función de distribución
-dada por 
-$$
-\begin{align*}
-  f(x) = \frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}} x^{\frac{\nu}{2} - 1} e^{-\frac{x}{2}} \quad \text{ para } \quad x > 0; \nu > 0
-\end{align*}
-$$
-
-Encuentre el estimador del parámetro $\nu$ por el método de momentos.
+Una empresa de computación decide realizar un cambio en el proceso de
+fabricación de uno de los componentes que requiere en sus portátiles, y
+está en interesado en saber si dicho cambio ofrece una mejora
+significativa en la rendimiento que sus equipos ofrecen.<br> <br> Para
+determinar si el cambio en el proceso de fabricación mejora el
+rendimiento que sus equipos ofrecen, deciden tomar una muestra de
+equipos antes y después de la implementación del nuevo proceso de
+fabricación y se evalúa la velocidad de procesamiento para la ejecución
+de un programa determinado. Suponga que se encuentra que $120$ de
+$500$ computadores fabricados con el método actual ofrece un
+rendimiento superior al promedio, mientras que, $220$ de $700$
+computadores fabricados con el nuevo método ofrece un rendimiento
+superior al promedio.<br> <br> Basados en la información obtenida,
+emplee un nivel de confianza del $2\%$ para probar si la proporción de
+nuevos equipos que ofrecen un rendimiento superior al promedio, es igual
+o superior a la proporción de equipos actuales que ofrecen un
+rendimiento superior al promedio.
 </p>
 <h3 data-toc-skip>
 Solución
 </h3>
 <p>
 
-Para poder encontrar el estimador del parámetro $\nu$ por el método de
-los momentos, es necesario en primer lugar calcular el primer momento
-poblacional asociado a la distribución chi-cuadrado, tal que
+Como estamos interesado en comparar la proporción de rendimiento
+superior al promedio entre los nuevos equipos y los actuales, para saber
+si los nuevos equipo son iguales o superiores a los actuales, tendremos
+que la hipótesis de interés está dada por 
 $$
 \begin{align*}
-  \mu_1' &= \mathbb{E}(X) \\
-         &= \int_{0}^{\infty} x f(x) dx\\
-         &= \int_{0}^{\infty} x \frac{1}{\Gamma\left(\frac{\nu}{2}\right)2^{\frac{\nu}{2}}} x^{\frac{\nu}{2} - 1} e^{-\frac{x}{2}} dx\\ 
-         &=\frac{1}{\Gamma\left( \frac{\nu}{2} \right)2^{\frac{\nu}{2}}} \int_{0}^{\infty} x^{\frac{\nu}{2}} e^{-\frac{x}{2}} dx
-\end{align*}
-$$
- En donde, al realizar un cambio de variable para
-facilitar la integral se tiene que 
-$$
-\begin{align*}
-  u=\frac{x}{2} &=>2u =x\\
-  du= \frac{1}{2} dx&=> 2du = dx
+  H_0:p_N - p_A \geq 0\\
+  H_1:p_N - p_A < 0
 \end{align*}
 $$
 
-obteniendo entonces que 
+Entonces como estamos interesados en hacer inferencia sobre una
+diferencia de proporciones, y nos encontramos frente a una hipótesis
+unilateral, tendremos que estamos ante la siguiente situación
+
+<img src="/assets/images/Hipotesis6a.jpg" alt="" style="max-width: 100%;">
+
+En donde se observa que el estadístico de prueba está dado por
 $$
 \begin{align*}
-  \mu_1' &=\frac{1}{\Gamma\left( \frac{\nu}{2} \right)2^{\frac{\nu}{2}}} \int_{0}^{\infty} x^{\frac{\nu}{2}} e^{-\frac{x}{2}} dx\\
-         &=\frac{1}{\Gamma\left( \frac{\nu}{2} \right)2^{\frac{\nu}{2}}} \int_{0}^{\infty} (2u)^{\frac{\nu}{2}} e^{-u} 2du\\
-         &=\frac{2^{\frac{\nu}{2}+1}}{ \Gamma\left( \frac{\nu}{2} \right)2^{\frac{\nu}{2}}} \int_{0}^{\infty} u^{\frac{\nu}{2}} e^{-u} du\\
-         &=\frac{2}{\Gamma\left( \frac{\nu}{2} \right)} \int_{0}^{\infty} u^{\frac{\nu}{2}} e^{-u} du\\
-         &=\frac{2}{\Gamma\left( \frac{\nu}{2} \right)} \int_{0}^{\infty} u^{(\frac{\nu}{2} + 1)-1} e^{-u} du
+  Z_c = \frac{(\hat{p}_N - \hat{p}_A) - d_0}{\sqrt{\frac{p^*(1-p^*)}{n_N} + \frac{p^*(1-p^*)}{n_A}}} \stackrel{a}{\sim} N(0,1)
 \end{align*}
 $$
 
-En donde se observa que la integral tiene la forma de una función gamma
-y por tanto se tendrá que 
+De lo anterior se observa que para el cálculo se requiere de las
+proporciones muestrales $\hat{p}_{N}$ y $\hat{p}_{A}$, y
+proporciones conjuntas $p^*$, las cuales se pueden obtener a partir
+del tamaño de muestra y del número de éxitos obtenidos, tal que para el
+caso de los equipos construidos con el nuevos procedimiento se tendrá
+que 
 $$
 \begin{align*}
-  \mu_1' &= \frac{2}{\Gamma\left( \frac{\nu}{2} \right)} \int_{0}^{\infty} u^{(\frac{\nu}{2} + 1)-1} e^{-u} du\\
-         &= \frac{2}{\Gamma\left( \frac{\nu}{2} \right)} \Gamma\left(\frac{\nu}{2} + 1\right)\\
-         &=\frac{2}{\Gamma\left( \frac{\nu}{2} \right)} \left(\frac{\nu}{2}\right)\Gamma\left(\frac{\nu}{2}\right)\\
-         &=\nu
+\hat{p}_N &= \frac{\text{# de equipos nuevos con rendimiento superior}}{\text{Total equipos nuevos evaluados}} \\
+          &= \frac{x_N}{n_N} \\
+          &= \frac{220}{700} \\
+          &= 0.3142857
 \end{align*}
 $$
 
-En segundo lugar, será necesario definir el primer momento muestral, el
-cual está dado por 
+mientras que para los equipos que se construyen con el procedimiento
+actual, se tendrá que
+
 $$
 \begin{align*}
-  m_1 &= \frac{1}{n} \sum_{i=1}^{n} x_i\\
-      &= \bar{X}
+\hat{p}_A &= \frac{\text{# de equipos actuales con rendimiento superior}}{\text{Total equipos actuales evaluados}} \\
+          &= \frac{x_A}{n_A} \\
+          &= \frac{120}{500} \\
+          &= 0.24
 \end{align*}
 $$
 
-Finalmente, será cuestión de igualar el primer momento muestral al
-primer momento poblacional, tal que 
+Ahora, la proporción conjunta es igual a 
 $$
 \begin{align*}
-  \mu_1' &= m_1 \\
-  \nu    &= \bar{X}
+p^* &= \frac{x_N + x_A}{n_N + n_A} \\
+    &= \frac{220 + 120}{700 + 500} \\
+    &= 0.2833333
 \end{align*}
 $$
 
-Encontrando que el estimador por el método de momentos para el parámetro
-desconocido $\nu$ es igual a 
+Una vez calculados todos los valores asociados al estadístico de prueba,
+se procede a su cálculo, el cual está dado por 
 $$
 \begin{align*}
-  \hat{\nu} &= \bar{X}
+  Z_c &= \frac{(0.3142857 - 0.24) - d_0}{\sqrt{\frac{0.2833333(1-0.2833333)}{700} + \frac{0.2833333(1-0.2833333)}{500}}} \\
+      &= 2.815407
 \end{align*}
 $$
+
+Ahora, con el fin de decidir si el estadístico de prueba apoya o no la
+hipótesis establecida, se emplea en esta ocasión la región crítica la
+cual estará dada por 
+$$
+\begin{align*}
+  RC:\{Z|Z<-Z_{\alpha}\}
+\end{align*}
+$$
+
+en donde el valor crítico $Z_{\alpha=0.02}=2.053749$ y por tanto la
+región crítica será 
+$$
+\begin{align*}
+  RC:\{Z|Z<-2.053749\}
+\end{align*}
+$$
+
+Entonces como el estadístico de prueba no cae dentro de la región
+crítica, no hay evidencia significativa en contra de la hipótesis nula,
+y por tanto se tendrá que la proporción de nuevos equipos que ofrecen un
+rendimiento superior al promedio no es inferior a la proporción de
+equipos fabricados con el actual proceso que ofrecen rendimientos
+superiores al promedio.
 </p>
 </main>
 
-### Método de máxima verosimilitud
+## Prueba de hipótesis para una varianza `$\sigma^2$`
 
-Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria iid de una
-distribución `$f(x; \theta_1, \theta_2, \ldots, \theta_k)$`, con función
-de verosimilitud dada por
+Sea `$X_{1}, X_{2}, \ldots, X_{n}$` una muestra aleatoria de una
+población normal de tamaño `$n$` con medias `$\mathbb{E}(X)=\mu$` y
+varianza desconocidas `$Var(X)=\sigma_1^2<\infty$`, entonces un
+contraste de hipótesis para la varianza real `$\sigma^2$`, a un nivel de
+significancia `$\alpha$` será de la forma
 
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: \sigma^2 \neq \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha/2,\, n-1}$` o `$\chi^2_c > \chi^2_{\alpha/2,\, n-1}$` |
+| `$H_1: \sigma^2 > \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c > \chi^2_{\alpha,\, n-1}$` |
+| `$H_1: \sigma^2 < \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha,\, n-1}$` |
 
-$$
-\begin{align*}L(\theta|x_i) &= L(\theta_1, \theta_2, \ldots, \theta_k| X_1, X_2, \ldots, X_k)\\                 &= \prod_{i=1}^{n} f(x_i, \theta_1, \theta_2, \ldots, \theta_k)\end{align*}
-$$
-
-
-Entonces el estimador de máxima verosimilitud de `$\hat{\theta}_{MV}$`
-para el parámetro `$\theta$`, es el valor que maximiza
-`$L(\theta| x_i)$`, es decir,
-
-
-$$
-\begin{align*}L(\hat{\theta}_{MV}| X_1, X_2, \ldots, X_k) = \max_{\theta} L(\theta_1, \theta_2, \ldots, \theta_k| X_1, X_2, \ldots, X_k)\end{align*}
-$$
-
-
-#### Observación
-
-Cómo `$L(\theta| X)$` es el producto de `$n$` funciones, es recomendable
-usar la función monótona creciente `$Ln(\cdot)$` antes de maximizar
-`$L(\theta|X)$`, debido a que es más sencillo hallar la derivada de
-`$\ell(\theta|X)=Ln(L(\theta|X))$` que hallar la derivada de la
-multiplicación de `$n$` funciones.
-
-<button id="Show2" class="btn btn-secondary">
+<button id="Show11" class="btn btn-secondary">
 Mostrar Ejercicio
 </button>
-<button id="Hide2" class="btn btn-info">
+<button id="Hide11" class="btn btn-info">
 Ocultar Ejercicio
 </button>
-<main id="botoncito2">
+<main id="botoncito11">
 <h3 data-toc-skip>
 Ejercicio
 </h3>
 <p>
-
-Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria de una distribución
-Uniforme en el intervalo ($a$, $10$) con parámetro desconocido $a$
-y función de distribución dada por 
-$$
-\begin{align*}
-  f(x) = \frac{1}{10-a} \quad \text{ para } \quad a < x < 10
-\end{align*}
-$$
-
-Encuentre el estimador del parámetro $a$ por el método de mínimos
-cuadrados.
+Suponga que se realiza un estudio sobre los costos que han tenido
+proyectos de renovación de parques en la ciudad de Medellín, encontrando
+que los costos asociados a $20$ proyectos que se han a cabo en le
+ciudad, en millones de pesos, fueron de
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr>
+<td>
+1780
+</td>
+<td>
+2933
+</td>
+<td>
+1220
+</td>
+<td>
+1278
+</td>
+<td>
+1170
+</td>
+<td>
+1032
+</td>
+<td>
+1245
+</td>
+<td>
+2070
+</td>
+<td>
+2040
+</td>
+<td>
+1289
+</td>
+</tr>
+<tr>
+<td>
+1531
+</td>
+<td>
+980
+</td>
+<td>
+1730
+</td>
+<td>
+1380
+</td>
+<td>
+2243
+</td>
+<td>
+1687
+</td>
+<td>
+1422
+</td>
+<td>
+1731
+</td>
+<td>
+1435
+</td>
+<td>
+2080
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+Si es posible supone que el costo de construir cualquier parque se
+distribuyen aproximadamente normal, emplee un nivel de significancia del
+$5\%$ para observar si la variabilidad de los costos de cualquier
+construcción es de al menos $300000$ millones de pesos$^2$.
 </p>
 <h3 data-toc-skip>
 Solución
 </h3>
 <p>
-Para encontrar el estimador del parámetro $a$ de mínimos cuadrados
-debemos seguir una serie de pasos los cuales se presentan a continuación
-<ol>
-<li>
-Calcular la función de verosimilitud. <br> Para ello debemos calcular el
-productorio de la función de probabilidad para $i=1, 2, \ldots, n$,
-tal que 
+
+Como estamos interesados en este punto de observar si la variabilidad de
+los costos de cualquier construcción es de al menos $300000$ millones
+de pesos$^2$ y por tanto la hipótesis de interés está dada por
 $$
 \begin{align*}
-  L(x_i|a) &= \prod_{i=1}^{n} f(x_i) \\
-           &= \prod_{i=1}^{n} \frac{1}{10-a} \\
-           &= \left[\frac{1}{10-a}\right]^n \\
-           &= \frac{1}{\left[10-a\right]^n}
+  H_0:\sigma^2 \geq 300000\\
+  H_1:\sigma^2 < 300000
 \end{align*}
 $$
-</li>
-<li>
-Calcular la función de log-verosimilitud. <br> Para ello debemos
-calcular el logaritmo natural de la función de verosimilitud que
-calculamos en el punto anterior, tal que 
+
+En donde, se evidencia que en este caso estaremos bajo la siguiente
+situación
+<img src="/assets/images/Hipotesis7a.jpg" alt="" style="max-width: 100%;">
+
+la cual muestra que el estadístico de prueba en esta ocasión está dada
+por 
 $$
 \begin{align*}
-  \ln[L(x_i|a)] &= \ln\left( \frac{1}{\left[10-a\right]^n}\right)\\
-  \ell(x_i|a)   &= \ln\left(\left[10-a\right]^{-n}\right)\\
-                &= -n\ln\left(10-a\right)
+   \chi^2_c = \frac{(n-1)S^2}{\sigma^2_0} \sim \chi^2_{n-1}
 \end{align*}
 $$
-</li>
-<li>
-Calcular la primera derivada de cada uno de los parámetros de interés.
-<br> Para ello será cuestión de calcular la primera derivada de la
-función de log-verosimilitud respecto a cada uno de los parámetro de
-interés, en donde en este caso será cuestión solamente de derivar
-respecto al parámetro $a$, tal que 
+
+De lo anterior, se observa que para el cálculo del estadístico de
+prueba, se requiere de la varianza muestral $S^2 = 230541.2$, el
+tamaño de muestra $n=20$ y el valor de la hipótesis nula, en donde, al
+reemplazar dichos valores en el estadístico de prueba se tendrá que
 $$
 \begin{align*}
-  \frac{\partial\ell(x_i|a)}{\partial a} &= \frac{\partial -n\ln(10-a)}{\partial a} \\                
-  &= -n\frac{\partial \ln(10-a)}{\partial a}\\
-  &= -n \left(\frac{1}{10-a} (-1)\right) \\
-  &= \frac{n}{10-a}
+   \chi^2_c &= \frac{(20-1)230541.2}{300000} \\
+            &= 14.60094
 \end{align*}
 $$
-</li>
-<li>
-Igualar la primera derivada a cero y despejar el parámetro de interés
+
+en donde, al estar frente a una situación unilateral izquierda, se
+tendrá que el P-valor para este caso está dado por 
 $$
 \begin{align*}
-  \frac{\partial\ell(x_i|a)}{\partial a} &= 0 \\     \frac{n}{10-a} &= 0 \\
-  n &= 0 (10 - a)\\
-  n &= 0
+  P-valor &= \mathbb{P}(\chi^2_{n-1}<\chi^2_c) \\
+          &= 0.216856934
 \end{align*}
 $$
- Encontrando que no hay forma de despejar en este caso el
-parámetro $a$ de la derivada de la función de log-verosimilitud, y por
-tanto no es posible encontrar un estimador por el método de máxima
-verosimilitud para el parámetro $a$.
-</li>
-<li>
-En caso de que hubiera un estimador en el paso anterior, se debería
-calcular la segunda derivada de la función de log-verosimilitud y probar
-si el estimador encontrado era un máximo, tratando de probar si la
-segunda derivada era menor a $0$, pero dado que no existe un estimador
-para el parámetro, no se realiza este paso en el caso de esta
-distribución.
-</li>
-</ol>
+
+Entonces, como el P-valor obtenido es superior al nivel de significancia
+preestablecido del $5\%$, se concluye que no hay evidencia suficiente
+para rechazar la hipótesis nula, y por tanto, se tendrá que la
+variabilidad de los costos de cualquier construcción es de al menos
+$300000$ millones de pesos$^2$.
 </p>
 </main>
+
+## Prueba de hipótesis para cociente de varianzas `$\sigma^2_1/\sigma^2_2$`
+
+Sea `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
+`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$` dos muestras aleatorias normales
+de tamaños `$n_1$`, y `$n_2$` con medias `$\mathbb{E}(X_{1})=\mu_1$` y
+`$\mathbb{E}(X_{2})=\mu_2$`, y varianzas desconocidas
+`$Var(X_{1})=\sigma_1^2<\infty$` y `$Var(X_{2})=\sigma^2_2<\infty$`,
+respectivamente, entonces un contraste de hipótesis para el cociente de
+varianzas `$\sigma^2_1/\sigma^2_2$`, a un nivel de significancia
+`$\alpha$` será de la forma
+
+| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| :--- | :---: | :---: |
+| `$H_1: \sigma_1^2 / \sigma_2^2 \neq 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha/2,\, n_1-1,\, n_2-1}$` o `$F_c > F_{\alpha/2,\, n_1-1,\, n_2-1}$` |
+| `$H_1: \sigma_1^2 / \sigma_2^2 > 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c > F_{\alpha,\, n_1-1,\, n_2-1}$` |
+| `$H_1: \sigma_1^2 / \sigma_2^2 < 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha,\, n_1-1,\, n_2-1}$` |
+
+<button id="Show12" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide12" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito12">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Se aplican pruebas a $10$ cables conductores soldados a un dispositivo
+semiconductor con el fin de determinar su resistencia a la tracción. Las
+pruebas demostraron que para romper la unión se requiere las libras de
+fuerza que se listan a continuación.
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Sin Encapsulado
+</td>
+<td>
+19.8
+</td>
+<td>
+12.7
+</td>
+<td>
+13.2
+</td>
+<td>
+16.9
+</td>
+<td>
+10.6
+</td>
+<td>
+18.8
+</td>
+<td>
+11.1
+</td>
+<td>
+14.3
+</td>
+<td>
+17.0
+</td>
+<td>
+12.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Otra conjunto de $8$ cables conductores que forman otro dispositivo,
+se encapsulan y se prueban para determinar si el encapsulado aumenta la
+resistencia a la tracción, obteniendo para este caso se requirieron las
+siguientes libras de fuerza para romper la unión
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Con Encapsulado
+</td>
+<td>
+24.9
+</td>
+<td>
+22.9
+</td>
+<td>
+23.6
+</td>
+<td>
+22.1
+</td>
+<td>
+20.3
+</td>
+<td>
+21.6
+</td>
+<td>
+21.9
+</td>
+<td>
+22.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Si se supone que las resistencias a la tracción se distribuyen
+normalmente, pruebe con un nivel de significancia del $10%$ su la
+variabilidad de los cables sin encapsulado es menor a la variabilidad de
+los cables con encapsulado.?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto estamos interesados en probar si la variabilidad que
+tienen los cables sin encapsulado es menor a la variabilidad de los
+cables con encapsulado, y por tanto, tendremos que probar la siguiente
+hipótesis 
+$$
+\begin{align*}
+  H_0:\sigma^2_{S} \geq \sigma^2_{C} &=> H_0:\frac{\sigma^2_{S}}{\sigma^2_{C}} \geq 1\\
+  H_1:\sigma^2_{S} < \sigma^2_{C} &=> H_1:\frac{\sigma^2_{S}}{\sigma^2_{C}} < 1
+\end{align*}
+$$
+
+Entonces como el interés es probar que una de las varianzas sea mayor a
+la otra, significa que estaremos bajo la siguientes situación
+
+<img src="/assets/images/Hipotesis8a.jpg" alt="" style="max-width: 100%;">
+
+en donde se aprecia que el estadístico de prueba para esta ocasión
+estará dado por 
+$$
+\begin{align*}
+   F_c=\frac{S^2_{S}}{S^2_{C}}\sim F_{n_S-1, n_C-1}
+\end{align*}
+$$
+ En donde se observa que para realizar el cálculo del
+estadístico, se requiere de las varianzas muestrales $S^2_S$ y
+$S^2_C$, las cuales son iguales a
+
+$$
+\begin{align*}
+S^2_S &= 3.231254\\
+S^2_C &= 1.378146
+\end{align*}
+$$
+
+encontrando entonces que el valor del estadístico de prueba es igual a
+
+$$
+\begin{align*}
+   F_c &= \frac{3.231254}{1.378146}\\
+       &= 2.344638
+\end{align*}
+$$
+
+Ahora, para poder decidir si la hipótesis de interés se encuentra o no
+apoyada por la información muestral, se realiza el cálculo de la región
+crítica, la cual está dada por
+
+$$
+\begin{align*}
+  RC:\left\{F\Bigg|F< \frac{1}{F_{\alpha, n_C -1, n_S - 1}}\right\}
+\end{align*}
+$$
+
+En donde se tiene que al reemplazar el valor $\alpha = 0.10$,
+$n_C=8$ y $n_S=10$ en el valor crítico de interés, se tendrá que
+$$
+\begin{align*}
+  F_{\alpha, n_C -1, n_S - 1} &= F_{0.10, 8 - 1, 10 - 1}\\
+  F_{\alpha, n_C -1, n_S - 1} &= F_{0.10, 7, 9}\\
+  F_{\alpha, n_C -1, n_S - 1} &= 2.5053132
+\end{align*}
+$$
+
+En donde si se reemplaza dicho valor en el área de la región crítica, se
+tendrá que 
+$$
+\begin{align*}
+  RC&:\left\{F\Bigg|F< \frac{1}{F_{\alpha, n_C -1, n_S - 1}}\right\}\\
+  RC&:\left\{F\Bigg|F< \frac{1}{F_{0.10, 7, 9}}\right\}\\
+  RC&:\left\{F\Bigg|F< \frac{1}{2.5053132}\right\}\\
+  RC&:\left\{F\Bigg|F< 0.3992\right\}
+\end{align*}
+$$
+
+mientras que el P-valor asociado al estadístico de prueba está dado por
+$$
+\begin{align*}
+  \text{P-valor}&= \mathbb{P}(F_{n_S-1, n_C-1} < F_c)\\
+  \text{P-valor}&= \mathbb{P}(F_{10-1, 8-1} < 2.344638)\\
+  \text{P-valor}&= \mathbb{P}(F_{9, 7} < 2.344638)\\
+  \text{P-valor}&= 0.8629449
+\end{align*}
+$$
+
+Encontrando con ello que al caer el estadístico de prueba por fuera de
+la región crítica, y al ser el P-valor mayor al nivel de significancia
+$\alpha = 0.10$, no se encuentra evidencia muestral suficiente para
+rechazar la hipótesis nula, lo cual quiere decir que con un nivel de
+significancia del $10%$ se concluye que la variabilidad de los cables
+sin encapsulado no es menor a la variabilidad de los cables con
+encapsulado.
+</p>
+</main>
+
+
+## Implementación en R: Diferencia de Proporciones y Pruebas de Varianza
+
+El siguiente script implementa la prueba de hipótesis para una varianza poblacional (`$\chi^2$`, caso `Clase13WV.R`) y el contraste de diferencia de proporciones (`$p_1 - p_2$`):
+
+```r
+# ==============================================================================
+# Ecoudea - Estadística II (Clase 15): Prueba para Varianza y Dos Proporciones
+# ==============================================================================
+
+# 1. Prueba de hipótesis para una varianza (H0: sigma^2 <= 400^2 vs H1: > 400^2)
+set.seed(63345)
+precio <- round(rnorm(n = 52, mean = 4500, sd = 200), 2)
+
+S2       <- var(precio)
+n        <- length(precio)
+alpha    <- 0.08
+sigma2_0 <- 400^2
+
+chi2_crit <- qchisq(alpha, df = n - 1, lower.tail = FALSE)
+chi2_c    <- (n - 1) * S2 / sigma2_0
+p_valor   <- pchisq(chi2_c, df = n - 1, lower.tail = FALSE)
+
+cat(sprintf("Chi2_c = %.4f | Chi2_crit = %.4f | P-valor = %.6f\n",
+            chi2_c, chi2_crit, p_valor))
+ifelse(p_valor < alpha, "Rechaza H0", "No Rechaza H0")
+
+# 2. Prueba para diferencia de proporciones (computadores nuevos vs actuales)
+prop.test(x = c(220, 120), n = c(700, 500),
+          alternative = "less", conf.level = 0.98, correct = FALSE)
+```

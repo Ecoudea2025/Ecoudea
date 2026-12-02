@@ -6,32 +6,41 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
 import 'katex/dist/katex.min.css';
 import { getCollection, render } from 'astro:content';
 import manifest from '../../../../archive/manifest.json';
+import legacySlugs from '../../../lib/legacy-slugs.json';
 import { url } from '../../../lib/url';
 
 const base = import.meta.env.BASE_URL;
 
 export async function getStaticPaths() {
   const classes = (await getCollection('classes')).filter((c) => !c.data.draft);
+  const activeIds = new Set(classes.map((c) => c.id));
   const active = classes.map((cls) => ({
     params: { course: cls.data.course, class: cls.id },
-    props: { courseId: cls.data.course, classId: cls.id, archivedCourse: null },
+    props: { courseId: cls.data.course, classId: cls.id, archivedCourse: null, redirectTo: null },
   }));
   // Stubs para URLs viejas de clases archivadas (mismo path, aviso, noindex).
   const stubs = manifest.classes.map((c) => ({
     params: { course: c.course, class: c.id },
-    props: { courseId: c.course, classId: c.id, archivedCourse: c.course },
+    props: { courseId: c.course, classId: c.id, archivedCourse: c.course, redirectTo: null },
   }));
-  return [...active, ...stubs];
+  // Redirecciones de slugs antiguos (que no colisionan con slugs actuales).
+  const legacyRedirects = Object.entries(legacySlugs)
+    .filter(([oldSlug]) => !activeIds.has(oldSlug))
+    .map(([oldSlug, newSlug]) => ({
+      params: { course: 'estadistica-ii', class: oldSlug },
+      props: { courseId: 'estadistica-ii', classId: oldSlug, archivedCourse: null, redirectTo: newSlug },
+    }));
+  return [...active, ...stubs, ...legacyRedirects];
 }
 
-const { courseId, classId, archivedCourse } = Astro.props;
+const { courseId, classId, archivedCourse, redirectTo } = Astro.props;
 
 const allClasses = (await getCollection('classes')).filter((c) => !c.data.draft);
 const courses = await getCollection('courses');
 const course = courses.find((c) => c.id === courseId);
-const classEntry = allClasses.find((c) => c.id === classId);
+const classEntry = !redirectTo ? allClasses.find((c) => c.id === classId) : null;
 
-if ((!course || !classEntry) && !archivedCourse) { return Astro.redirect('/404'); }
+if ((!course || !classEntry) && !archivedCourse && !redirectTo) { return Astro.redirect('/404'); }
 
 const { Content } = classEntry ? await render(classEntry) : { Content: null };
 const sorted = classEntry ? allClasses.filter((c) => c.data.course === courseId).sort((a, b) => a.data.order - b.data.order) : [];
@@ -50,7 +59,7 @@ const typeColors = {
 const typeLabels = { clase: 'Clase', practica: 'Práctica', presentacion: 'Presentación', guia: 'Guía' };
 const tc = classEntry ? (typeColors[classEntry.data.classType] || typeColors.clase) : typeColors.clase;
 const tl = classEntry ? (typeLabels[classEntry.data.classType] || 'Clase') : 'Clase';
-const pageTitle = classEntry ? `${classEntry.data.title} - ${course.data.title} - Ecoudea` : `Clase archivada - Ecoudea`;
+const pageTitle = classEntry ? `${classEntry.data.title} - ${course.data.title} - Ecoudea` : redirectTo ? `Redirigiendo… - Ecoudea` : `Clase archivada - Ecoudea`;
 const learningJsonLd = classEntry ? JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
@@ -61,10 +70,21 @@ const learningJsonLd = classEntry ? JSON.stringify({
 }) : '';
 ---
 
-<BaseLayout title={pageTitle} description={classEntry?.data.description} showTools={!!classEntry} enhance={!!classEntry} interactive={!!classEntry?.data.interactive} jsonLd={classEntry ? learningJsonLd : undefined} noindex={archivedCourse ? true : undefined}>
+<BaseLayout title={pageTitle} description={classEntry?.data.description} showTools={!!classEntry} enhance={!!classEntry} interactive={!!classEntry?.data.interactive} jsonLd={classEntry ? learningJsonLd : undefined} noindex={archivedCourse || redirectTo ? true : undefined}>
   <Fragment slot="header"><Navbar currentPath={url(`/cursos/${courseId}/${classId}`)} /></Fragment>
 
-  {archivedCourse ? (
+  {redirectTo ? (
+    <div class="max-w-xl mx-auto px-4 py-20 text-center" data-pagefind-ignore>
+      <meta http-equiv="refresh" content={`0;url=${url(`/cursos/${courseId}/${redirectTo}`)}`} />
+      <p class="text-xs font-bold uppercase tracking-[0.14em] text-accent mb-2">Enlace actualizado</p>
+      <h1 class="text-xl sm:text-2xl font-bold text-text mb-3">Redirigiendo a la clase…</h1>
+      <p class="text-sm text-text-muted mb-6">Esta dirección se actualizó para coincidir con el número de la clase.</p>
+      <a href={url(`/cursos/${courseId}/${redirectTo}`)} class="btn no-underline">Ir a la clase</a>
+      <script is:inline define:vars={{ target: url(`/cursos/${courseId}/${redirectTo}`) }}>
+        window.location.replace(target);
+      </script>
+    </div>
+  ) : archivedCourse ? (
     <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center" data-pagefind-ignore>
       <p class="text-xs font-bold uppercase tracking-[0.14em] text-amber-400 mb-3">Clase archivada</p>
       <h1 class="text-2xl sm:text-3xl font-bold text-text mb-3">Este material se archivó</h1>
@@ -106,15 +126,27 @@ const learningJsonLd = classEntry ? JSON.stringify({
                 <div class="h-full rounded-full bg-accent" style={`width: ${(classNum / totalInCourse) * 100}%`} />
               </div>
             </div>
-            <button
-              type="button"
-              data-offline-class={classId}
-              data-offline-course-id={courseId}
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-border-subtle bg-surface text-text-muted hover:text-accent hover:border-accent/40 transition-colors cursor-pointer"
-            >
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-              <span data-offline-label>Guardar clase offline</span>
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-offline-class={classId}
+                data-offline-course-id={courseId}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-border-subtle bg-surface text-text-muted hover:text-accent hover:border-accent/40 transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                <span data-offline-label>Guardar clase offline</span>
+              </button>
+              <button
+                type="button"
+                id="copy-class-link"
+                data-share-title={`${classEntry.data.title} · ${course.data.title}`}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-border-subtle bg-surface text-text-muted hover:text-accent hover:border-accent/40 transition-colors cursor-pointer"
+                title="Copiar enlace de la clase"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                <span data-copy-label>Copiar enlace</span>
+              </button>
+            </div>
           </div>
         </div>
         <button id="progress-btn" data-course={courseId} data-class={classId} class="shrink-0 w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border border-border-subtle bg-surface text-text-muted hover:border-accent/60 hover:text-accent flex items-center justify-center transition-all cursor-pointer" aria-label="Marcar como completado" title="Marcar como completada">
@@ -205,6 +237,37 @@ const learningJsonLd = classEntry ? JSON.stringify({
       window.dispatchEvent(new CustomEvent('ecoudea:progress', { detail: { courseId: btn.dataset.course } }));
     });
   }
+  function initCopyLink() {
+    const btn = document.getElementById('copy-class-link');
+    if (!btn || btn.dataset.copyReady) return;
+    btn.dataset.copyReady = '1';
+    const label = btn.querySelector('[data-copy-label]');
+    btn.addEventListener('click', async () => {
+      const shareTitle = btn.dataset.shareTitle || document.title;
+      const href = window.location.href;
+      try {
+        if (navigator.share && window.matchMedia('(max-width: 767px)').matches) {
+          await navigator.share({ title: shareTitle, text: shareTitle, url: href });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+      try {
+        await navigator.clipboard.writeText(`${shareTitle} — ${href}`);
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = '¡Copiado!';
+          setTimeout(() => { label.textContent = prev; }, 1800);
+        }
+        window.dispatchEvent(new CustomEvent('ecoudea:toast', { detail: { message: 'Enlace copiado al portapapeles' } }));
+      } catch {}
+    });
+  }
   initClassProgress();
-  document.addEventListener('astro:page-load', initClassProgress);
+  initCopyLink();
+  document.addEventListener('astro:page-load', () => {
+    initClassProgress();
+    initCopyLink();
+  });
 </script>

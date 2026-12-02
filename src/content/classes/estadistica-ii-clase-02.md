@@ -1,403 +1,1734 @@
 ---
-title: "Clase 19"
+title: "Clase 02"
 course: "estadistica-ii"
-order: 23
+order: 3
 classType: "clase"
-description: "Análisis de Regresión Lineal Simple - Prueba de hipótesis - Intervalos de confianza Análisis de Regresión Lineal Múltiple - Prueba de hipótesis - Intervalos de confianza Revisión de supuestos del modelo - Linealidad - Normalidad - Homocedasticidad - Independencia - Multicolinealidad"
+description: "Teorema del límite central Distribuciones muestrales: - Distribución para combinaciones lineales - Distribución muestral chi-cuadrado. - Distribución muestral t de Student. - Distribución muestral F de Fisher. - Distribución muestral para una proporción."
+math: true
 ---
 
-## Análisis de Regresión Lineal Simple
+## Teorema del límite central
 
-### Prueba de hipótesis
-
-Note que `$\hat{\beta}_0$` y `$\hat{\beta}_1$` son combinaciones
-lineales de `$y_i$`, que son normales e independientes, entonces por
-propiedades de la distribución normal se obtiene que
-
-$$
-\begin{align*}\hat{\beta}_0 &\sim N\left(\beta_0, \left[\frac{1}{n} + \frac{\bar{X}^2}{S_{xx}}\right]\sigma^2\right)  \\  \hat{\beta}_1 &\sim N\left(\beta_1, \frac{\sigma^2}{S_{xx}}\right)\end{align*}
-$$
-
-
-en donde, dado que la varianza `$\sigma^2$` es desconocida, se reemplaza
-por su estimador insesgado `$\sigma^2_e$`, y por tanto los estadísticos
-asociados dejarán de seguir una distribución normal para seguir una
-distribución t-student con `$n-2$` grados de libertad.
-
-Entonces, para realizar el contraste de hipótesis `$\beta_0$` y
-`$\beta_1$` de la forma
+Sean `$X_1, X_2, \ldots, X_n$` variables aleatoria *iid* con media
+`$\mathbb{E}(X_i) = \mu$` y varianza `$Var(X_i)=\sigma^2<\infty$`
+entonces, si se define a `$\bar{X}$` la media muestral con media
+`$\mathbb{E}(\bar{X}) =\mu$` y varianza
+`$Var(\bar{X}) = \frac{\sigma^2}{n}$`, se tendrá que la variable
+aleatoria normalizada
 
 $$
-\begin{align*}H_0: \beta_0 = \beta_{00} \quad & \quad H_0: \beta_1 = \beta_{10}\\  H_1: \beta_0 \neq \beta_{00} \quad & \quad H_1: \beta_1 \neq \beta_{10}\\\end{align*}
+\begin{align*}Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \stackrel{a}{\sim} N(0,1)\end{align*}
 $$
 
+convergerá en distribución a una variable aleatoria normal estándar
+cuando `$n\to \infty$` (usualmente, se usa como valor de referencia a
+`$n\geq 30$`).
 
-se tendrá que los estadísticos de prueba serían de la forma
+<button id="Show17" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide17" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito17">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que Postobon desarrolla una nueva máquina de bebidas para servir
+de forma automática gaseosas en los cines, de tal forma que la cantidad
+servida, en mililitros, se distribuya Weibull con parámetro de forma
+$\alpha = 1/5$ y parámetro de escala $\beta = 3$.<br> <br> Entonces,
+si se decide tomar una muestra aleatoria de $40$ vasos de gaseosa
+servidos por una de las nuevas máquinas de bebidas, cuál es la
+probabilidad de que la cantidad promedio de bebida obtenida sea como
+máximo de $340_{ml}$?.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
 
+En este caso tenemos que la cantidad servida de gaseosa por la nueva
+máquina no se distribuye normalmente, si no que tiene una distribución
+Weibull, con parámetros $\alpha = 1/5$ y $\beta = 3$.
+Adicionalmente, nos piden calcular la probabilidad de que una muestra de
+$40$ vasos de gaseosa se obtenga como máximo un promedio muestral de
+$340_{ml}$, es decir 
 $$
-\begin{align*}t_{\hat{\beta}_{0}}= \frac{\hat{\beta}_0 - \beta_{00}}{\sqrt{\left[\frac{1}{n} + \frac{\bar{X}^2}{S_{xx}}\right]\sigma^2_e}} \quad & \quad t_{\hat{\beta}_{1}}= \frac{\hat{\beta}_1 - \beta_{10}}{\sqrt{\frac{\sigma^2_e}{S_{xx}}}}\end{align*}
-$$
-
-
-y para tomar la decisión si se rechaza o no la hipótesis se emplea la
-región crítica la cual está dada por
-
-$$
-\begin{align*}RC:\{t|t < -t_{\frac{\alpha}{2}, n-2} \quad ó \quad t > t_{\frac{\alpha}{2}, n-2}\}\end{align*}
-$$
-
-en donde si `$t_{\hat{\beta}_{i}} \in RC$` para `$i=0,1$`, se rechaza
-`$H_0$`. Mientras que el P-valor está dado por
-
-$$
-\begin{align*}\text{P-valor}= 2\mathbb{P}(t_{n-2}\geq |t_{\hat{\beta}_i}|) \quad \text{ para } i = 0,1\end{align*}
-$$
-
-
-en donde si P-valor es menor al nivel de significancia `$\alpha$`,
-entonces se rechaza `$H_0$`.
-
-**Nota**
-
-- Usualmente se quiere probar si `$\beta_{0}=0$` y `$\beta_{1}=0$`, ya
-  que se quiere probar la significancia de los parámetros.
-- Observe que rechazar `$H_0:\beta_{1}=0$`, en la prueba de
-  significancia, permite afirmar que la relación entre las variables
-  `$Y$` y `$X$` se pueden aproximar mediante una linea recta.
-- Si no se rechaza `$H_0:\beta_{1}=0$`, significa que independiente del
-  valor de `$X$`, el valor de `$Y$` será el mismo, y por tanto, no habrá
-  una relación lineal entre `$Y$` y `$X$`.
-- Estas pruebas son las que reporta la función <tt>summary()</tt> de
-  <tt>R</tt> en las columnas <tt>t value</tt> y <tt>Pr(&gt;|t|)</tt>
-  para cada uno de los coeficientes del modelo ajustado mediante la
-  función <tt>lm()</tt>.
-
-### Intervalo de confianza
-
-El intervalo de confianza para `$\beta_0$` está dado por
-
-$$
-\begin{align*}\hat{\beta}_0 - t_{\frac{\alpha}{2}, n-2} \sqrt{\left(\frac{1}{n}+\frac{\bar{X}^2}{S_{xx}}\right)\sigma^2_{e}} < \beta_0 < \hat{\beta}_0 + t_{\frac{\alpha}{2}, n-2} \sqrt{\left(\frac{1}{n}+\frac{\bar{X}^2}{S_{xx}}\right)\sigma^2_{e}}\end{align*}
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 340)
+\end{align*}
 $$
 
-
-para el caso de `$\beta_1$`, el intervalo de confianza está dado por
-
+Entonces, dado que los datos no se distribuyen normalmente, pero el
+tamaño de la muestra $n\geq30$, podemos aplicar el teorema del límite
+central el cual nos dice que, mediante la aplicación de la
+estandarización 
 $$
-\begin{align*}\hat{\beta}_1 - t_{\frac{\alpha}{2}, n-2} \sqrt{\frac{\sigma^2_{e}}{S_{xx}}} < \beta_1 < \hat{\beta}_1 + t_{\frac{\alpha}{2}, n-2} \sqrt{\frac{\sigma^2_{e}}{S_{xx}}}\end{align*}
+\begin{align*}
+Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+ podemos obtener una distribución aproximadamente normal,
+lo cual nos permitirá realizar el cálculo de la probabilidad de
+interés.<br> <br> Ahora, para poder aplicar la estandarización, debemos
+calcular primero el valor de la media y desviación estandar
+poblacionales, y para ello empleamos podemos emplear la definición de
+esperanza matemática y varianza de la distribución Weibull, tal que la
+media poblacional será igual a 
+$$
+\begin{align*}
+\mathbb{E}(X) = \mu = &= \beta\;\Gamma\left(1 + \frac{1}{\alpha}\right)\\
+                      &= 3 \Gamma\left(1 + \frac{1}{(1/5)}\right) \\
+                      &= 3 \Gamma\left(1 + 5\right) \\
+                      &= 3 \Gamma\left(6\right) \\
+                      &= 3 (6-1)!\\
+                      &= 3 (120) \\
+                      &= 360
+\end{align*}
+$$
+ mientras que, la varianza poblacional será igual a
+$$
+\begin{align*}
+Var(X) = \sigma^2 &= \beta^2\left[\Gamma\left(1 + \frac{2}{\alpha}\right) - \Gamma\left(1 + \frac{1}{\alpha}\right)^2\right] \\
+                  &= 3^2\left[\Gamma\left(1 + \frac{2}{(1/5)}\right) - \Gamma\left(1 + \frac{1}{(1/5)}\right)^2\right] \\
+                  &= 9\left[\Gamma\left(1 + 10\right) - \Gamma\left(1 + 5\right)^2\right] \\
+                  &= 9\left[\Gamma\left(11\right) - \Gamma\left(6\right)^2\right] \\
+                  &= 9\left[(11 - 1)! - ((6 - 1)!)^2\right] \\
+                  &= 9\left[3628800 - (120)^2\right] \\
+                  &= 9\left[3628800 - 14400\right] \\
+                  &= 9\left[3628800 - 14400\right] \\
+                  &= 9\left[3614400\right] \\
+                  &= 32529600
+\end{align*}
+$$
+ es decir que, la desviación estándar poblacional será
+igual a 
+$$
+\begin{align*}
+Sd(X) = \sigma &= \sqrt{Var(X)} \\
+               &= \sqrt{32529600} \\
+               &= 5703.473
+\end{align*}
 $$
 
-
-**Nota**
-
-- Si el Intervalo de Confianza de `$\beta_1$` no contiene el cero, se
-  puede afirmar que la variable `$Y$` está relacionada linealmente con
-  la variable independiente `$X$`. En caso contrario, no existe relación
-  lineal entre `$X$` y `$Y$`, es decir, la variable `$X$` no es adecuada
-  para predecir el comportamiento de `$Y$`.
-- En <tt>R</tt>, los intervalos de confianza para todos los coeficientes
-  del modelo pueden obtenerse mediante la función <tt>confint(modelo,
-  level = 0.95)</tt>.
-
-## Análisis de Regresión Lineal Múltiple
-
-### Prueba de hipótesis
-
-Para el caso del modelo de regresión lineal múltiple estudiado en la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
-18</a>, se presentan a continuación las **pruebas de significancia
-individual**, las cuales evalúan el aporte de cada una de las variables
-explicativas por separado. Adicional a estas pruebas, existe la prueba
-de significancia global de la regresión, la cual evalúa el aporte
-conjunto de todas las variables explicativas del modelo mediante el
-análisis de varianza, y la cual será estudiada en la siguiente clase.
-
-#### Prueba de significancia individual
-
-Recordando de la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
-18</a> que si
-`$\boldsymbol{\varepsilon} \sim N_n(\mathbf{0},\sigma^2\mathbf{I}_n)$`,
-entonces
-`$\hat{\boldsymbol{\beta}} \sim N_{k+1}(\boldsymbol{\beta}, \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1})$`,
-se tendrá que cada coeficiente estimado de forma individual se
-distribuye
-
+Ahora, con los valores ya calculados para $\mu=360$ y
+$\sigma=5703.473$, se realiza la estandarización de la probabilidad,
+para poder realizar su cálculo, tal que 
 $$
-\begin{align*}\hat{\beta}_j \sim N\left(\beta_j, \sigma^2 C_{jj}\right) \quad \text{ para } j = 0,1,\ldots,k\end{align*}
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 340) &= \mathbb{P}(\bar{X} - \mu \leq 340 - 360)\\
+                             &= \mathbb{P}\left(\frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \leq \frac{340 - 360}{5703.473/\sqrt{40}}\right)\\
+                             &= \mathbb{P}\left(Z \leq -0.02217791\right)\\
+\end{align*}
 $$
 
+Y como $Z \stackrel{a}{\sim} N(0,1)$, podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que 
+$$
+\begin{align*}
+\mathbb{P}\left(Z \leq -0.02217791\right) = 0.491153
+\end{align*}
+$$
 
-donde `$C_{jj}$` es el j-ésimo elemento de la diagonal de la matriz
-`$(\mathbf{X}^\top\mathbf{X})^{-1}$`. Nuevamente, dado que la varianza
-`$\sigma^2$` es desconocida, se reemplaza por su estimador insesgado
-`$\hat{\sigma}^2_e = \frac{SCE}{n-k-1}$`, y los estadísticos asociados
-seguirán una distribución t-student, ahora con `$n-k-1$` grados de
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 340) = 0.491153
+\end{align*}
+$$
+
+es decir que la probabilidad de que la cantidad promedio de bebida
+obtenida en la muestra de $40$ vasos sea como máximo de $340_{ml}$
+es de $49.11\%$.
+</p>
+</main>
+
+## Distribuciones muestrales
+
+### Distribución para combinaciones lineales
+
+En estadística aplicada a menudo se necesita conocer la distribución de
+probabilidad de una combinación lineal de variables aleatorias
+independientes. Y Por ello se presentan a continuación `$4$` teoremas
+que pueden ser de utilidad
+
+<button id="Show1" class="btn btn-secondary">
+Mostrar Teorema 1
+</button>
+<button id="Hide1" class="btn btn-info">
+Ocultar Teorema 1
+</button>
+<main id="botoncito1">
+<h3 data-toc-skip>
+Teorema 1
+</h3>
+<p>
+
+Sean $X_1$ y $X_2$ dos variables aleatorias normalmente distribuidas
+con media $\mu$ y varianza $\sigma^2$. Y si $Y$ es una combinación
+lineal de $X_1$ y $X_2$, tal que 
+$$
+\begin{align*}
+Y = X_1 + X_2
+\end{align*}
+$$
+ entonces, la media de $Y$ estará dada por
+$$
+\begin{align*}
+\mathbb{E}(Y) = \mu_1 + \mu_2
+\end{align*}
+$$
+
+y la varianza de $Y$ estará dada por 
+$$
+\begin{align*}
+Var(Y) = \sigma_{x_1}^2 + \sigma_{x_2}^2 + 2 \sigma_{x_1x_2}
+\end{align*}
+$$
+
+o en caso de que $X_1$ y $X_2$ sean variables aleatorias
+independientes, entonces se tendrá que la varianza de $Y$ estará dada
+por 
+$$
+\begin{align*}
+Var(Y) = \sigma_{x_1}^2 + \sigma_{x_2}^2
+\end{align*}
+$$
+</p>
+</main>
+<button id="Show2" class="btn btn-secondary">
+Mostrar Teorema 2
+</button>
+<button id="Hide2" class="btn btn-info">
+Ocultar Teorema 2
+</button>
+<main id="botoncito2">
+<h3 data-toc-skip>
+Teorema 2
+</h3>
+<p>
+
+Sea $X_1, X_2, \ldots, X_n$ variables aleatorias independientes,
+distribuidas normalmente con medias $\mu_1, \mu_2, \ldots, \mu_n$ y
+varianzas $\sigma_1^2, \sigma_2^2, \ldots, \sigma_n^2$, entonces la
+variable aleatorias 
+$$
+\begin{align*}
+Y = a_1 X_1 + a_2 X_2 + \ldots + a_n X_n
+\end{align*}
+$$
+
+tendrá una distribución Normal, con media 
+$$
+\begin{align*}
+\mu_Y = a_1 \mu_1 + a_2 \mu_2 + \ldots + a_n \mu_n
+\end{align*}
+$$
+
+y varianza 
+$$
+\begin{align*}
+\sigma^2_Y = a_1 \sigma^2_1 + a_2 \sigma^2_2 + \ldots + a_n \sigma^2_n
+\end{align*}
+$$
+
+es decir, $Y\sim N(\mu_Y, \sigma^2_Y)$.
+</p>
+</main>
+<button id="Show3" class="btn btn-secondary">
+Mostrar Teorema 3
+</button>
+<button id="Hide3" class="btn btn-info">
+Ocultar Teorema 3
+</button>
+<main id="botoncito3">
+<h3 data-toc-skip>
+Teorema 3
+</h3>
+<p>
+
+Sea $X_1, X_2, \ldots, X_n$ variables aleatorias mutuamente
+independientes, que tienen una distribución chi-cuadrado con
+$\nu_1, \nu_2, \ldots, \nu_n$ grados de libertad, entonces la variable
+aleatoria 
+$$
+\begin{align*}
+Y = X_1 + X_2 + \ldots + X_n
+\end{align*}
+$$
+
+tiene una distribución chi-cuadrado con
+$\nu = \nu_1 + \nu_2 + \ldots + \nu_n$ grados de libertad, es decir,
+$Y\sim \chi^2(\nu)$
+</p>
+<h3 data-toc-skip>
+Teorema 3.1
+</h3>
+<p>
+Si $Y\sim \chi^2_\nu$ entonces se puede probar que la media y varianza
+de la variable aleatoria $X$ están dadas por 
+$$
+\begin{align*}
+\mathbb{E}(X)=\nu \quad \quad Var(X)=2\nu
+\end{align*}
+$$
+</p>
+</main>
+<button id="Show4" class="btn btn-secondary">
+Mostrar Teorema 4
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Teorema 4
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Teorema 4
+</h3>
+<p>
+
+Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria *iid* de tamaño
+$n$, que poseen una distribución $N(\mu,\sigma^2)$, entonces
+$$
+\begin{align*}
+Z_i = \frac{X_i - \mu}{\sigma} \sim N(0,1)
+\end{align*}
+$$
+
+para $i =1,2,\ldots,n$ serán variables aleatorias independientes con
+distribuciones normales estándar. Además, se tendrá que 
+$$
+\begin{align*}
+Z_i^2 = \frac{(X_i - \mu)^2}{\sigma^2} \sim \chi^2_{1}
+\end{align*}
+$$
+
+serán variables aleatorias independientes con distribuciones
+chi-cuadrado con $1$ grado de libertad. Entonces, basados en el
+Teorema 3 se obtiene que 
+$$
+\begin{align*}
+Y = \sum_{i=1}^n Z_i^2 = \sum_{i=1}^n\frac{(X_i-\mu)^2}{\sigma^2} \sim \chi^2_n
+\end{align*}
+$$
+ tendrá una distribución chi-cuadrado con $n$ grados de
 libertad.
+</p>
+</main>
 
-Entonces, para realizar el contraste de hipótesis sobre el coeficiente
-`$\beta_j$` de la forma
+### Distribución muestral de `$\chi^2$`
 
-$$
-\begin{align*}H_0&: \beta_j = \beta_{j0}\\  H_1&: \beta_j \neq \beta_{j0}\end{align*}
-$$
-
-
-se tendrá que el estadístico de prueba será de la forma
-
-$$
-\begin{align*}t_{\hat{\beta}_{j}}= \frac{\hat{\beta}_j - \beta_{j0}}{\sqrt{\hat{\sigma}^2_e C_{jj}}}\end{align*}
-$$
-
-
-y para tomar la decisión si se rechaza o no la hipótesis se emplea la
-región crítica la cual está dada por
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de una
+distribución `$N(\mu,\sigma^2)$` de tamaño `$n$`, entonces partiendo del
+<a href="../../EstadisticaII/EstIIClase02.html#distribución-para-combinaciones-lineales">Teorema
+4</a> se tendrá que
 
 $$
-\begin{align*}RC:\{t|t < -t_{\frac{\alpha}{2}, n-k-1} \quad ó \quad t > t_{\frac{\alpha}{2}, n-k-1}\}\end{align*}
+\begin{align*}\sum_{i=1}^n\frac{(X_i-\mu)^2}{\sigma^2} \sim \chi^2_n\end{align*}
 $$
 
 
-en donde si `$t_{\hat{\beta}_{j}} \in RC$`, se rechaza `$H_0$`. Mientras
-que el P-valor está dado por
+En donde, al sumar y restar `$\bar{X}$` dentro de `$(X_i-\mu)^2$`
+tendremos que
 
 $$
-\begin{align*}\text{P-valor}= 2\mathbb{P}(t_{n-k-1}\geq |t_{\hat{\beta}_j}|)\end{align*}
-$$
-
-
-en donde si P-valor es menor al nivel de significancia `$\alpha$`,
-entonces se rechaza `$H_0$`.
-
-**Nota**
-
-- Usualmente se quiere probar si `$\beta_{j}=0$`, es decir, la
-  significancia individual del parámetro. Rechazar `$H_0:\beta_{j}=0$`
-  permite afirmar que la variable `$X_j$` aporta significativamente a la
-  explicación de `$Y$`, **dado que las demás variables ya se encuentran
-  incluidas en el modelo**.
-- Lo anterior implica que la prueba de significancia individual es una
-  **prueba de aporte marginal o parcial**, ya que evalúa la contribución
-  de `$X_j$` en presencia de las demás variables explicativas. Por
-  tanto, si no se rechaza `$H_0:\beta_{j}=0$`, no significa
-  necesariamente que `$X_j$` no esté relacionada con `$Y$`, sino que
-  dicha variable no aporta información adicional una vez las demás
-  variables se encuentran en el modelo.
-- Estas pruebas son las que reporta la función <tt>summary()</tt> de
-  <tt>R</tt> en las columnas <tt>t value</tt> y <tt>Pr(&gt;|t|)</tt>
-  para cada uno de los coeficientes del modelo ajustado mediante la
-  función <tt>lm()</tt>.
-
-### Intervalos de confianza
-
-De forma análoga al caso de la regresión lineal simple, y empleando la
-distribución t-student con `$n-k-1$` grados de libertad, el intervalo de
-confianza del `$(1-\alpha)100\%$` para el coeficiente `$\beta_j$` está
-dado por
-
-$$
-\begin{align*}\hat{\beta}_j - t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_{e} C_{jj}} < \beta_j < \hat{\beta}_j + t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_{e} C_{jj}} \quad \text{ para } j = 0,1,\ldots,k\end{align*}
+\begin{align*}\sum_{i=1}^n\frac{(X_i-\mu)^2}{\sigma^2} &= \sum_{i=1}^n\frac{(X_i - \bar{X} + \bar{X} - \mu)^2}{\sigma^2} \\                                          &= \sum_{i=1}^n\frac{[(X_i - \bar{X}) + (\bar{X} - \mu)]^2}{\sigma^2} \\                                          &= \sum_{i=1}^n\frac{(X_i - \bar{X})^2 + 2(X_i - \bar{X})(\bar{X} - \mu) + (\bar{X} - \mu)^2}{\sigma^2} \\                                          &= \sum_{i=1}^n\frac{(X_i - \bar{X})^2 + 2(X_i - \bar{X})(\bar{X} - \mu) + (\bar{X} - \mu)^2}{\sigma^2} \\                                          &= \sum_{i=1}^n\frac{(X_i - \bar{X})^2}{\sigma^2} + \sum_{i=1}^n\frac{2(X_i - \bar{X})(\bar{X} - \mu)}{\sigma^2} + \sum_{i=1}^n\frac{(\bar{X} - \mu)^2}{\sigma^2} \\                                          &= \frac{1}{\sigma^2}\sum_{i=1}^n(X_i - \bar{X})^2 + \frac{2(\bar{X} - \mu)}{\sigma^2}\sum_{i=1}^n(X_i - \bar{X}) + \frac{1}{\sigma^2}\sum_{i=1}^n(\bar{X} - \mu)^2\end{align*}
 $$
 
 
-donde `$C_{jj}$` es el j-ésimo elemento de la diagonal de la matriz
-`$(\mathbf{X}^\top\mathbf{X})^{-1}$`.
+De lo anterior se puede demostrar que
+`$\sum_{i=1}^n(X_i - \bar{X})^2=(n-1)S^2$`,
+`$\sum_{i=1}^n(X_i - \bar{X})=0$` y
+`$\sum_{i=1}^n(\bar{X} - \mu)^2 = n(\bar{X} - \mu)^2$`, lo cual al
+reemplazar estos valores en la ecuación anterior, se obtendrá que
 
-**Nota**
 
-- Si el intervalo de confianza de `$\beta_j$` no contiene el cero, se
-  puede afirmar que la variable `$X_j$` aporta significativamente a la
-  explicación de `$Y$`, dado que las demás variables se encuentran en el
-  modelo. En caso contrario, la variable `$X_j$` no aporta información
-  adicional en presencia de las demás variables explicativas.
-- En <tt>R</tt>, los intervalos de confianza para todos los coeficientes
-  del modelo pueden obtenerse mediante la función <tt>confint(modelo,
-  level = 0.95)</tt>.
+$$
+\begin{align*}\sum_{i=1}^n\frac{(X_i-\mu)^2}{\sigma^2} &= \frac{(n-1)S^2}{\sigma^2} + \frac{n(\bar{X} - \mu)^2}{\sigma^2}\end{align*}
+$$
 
-## Revisión de supuestos del modelo
 
-Existe una serie de supuestos que deben ser corroborados para asegurar
-que el modelo de regresión lineal esté correctamente desarrollado. Es de
-anotar que estos supuestos aplican **tanto para el modelo de regresión
-lineal simple como para el modelo de regresión lineal múltiple**, y su
-verificación se realiza de la misma forma en ambos casos, ya que ésta se
-efectúa sobre los residuales del modelo ajustado.
+Entonces, del
+<a href="../../EstadisticaII/EstIIClase02.html#distribución-para-combinaciones-lineales">Teorema
+4</a> se tiene que
 
-<figure class="eco-figure">
-  <img src="/assets/figures/estadistica/supuestos-residuales-light.svg" alt="Tres gráficos de residuales contra valores ajustados comparando modelo válido, no linealidad parabólica y heterocedasticidad en abanico." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/estadistica/supuestos-residuales-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: diagnóstico visual de residuales ($e_i$ vs. $\hat{y}_i$): (A) dispersión aleatoria constante en un modelo válido, (B) patrón sistemático por falta de linealidad y (C) abanico creciente por heterocedasticidad.</figcaption>
-</figure>
+$$
+\begin{align*}\sum_{i=1}^n\frac{(X_i-\mu)^2}{\sigma^2}\sim \chi^2_n \quad \quad \text{ y } \quad \quad \frac{(\bar{X} - \mu)^2}{\sigma^2}\sim \chi^2_1\end{align*}
+$$
 
-Entre los supuestos a
-verificar tenemos:
 
-### Linealidad
+Por tanto basados en el
+<a href="../../EstadisticaII/EstIIClase02.html#distribución-para-combinaciones-lineales">Teorema
+3</a> se tendrá que
 
-Uno de los primeros supuestos que se debe probar es que haya una
-relación lineal entre la variable dependiente y las independientes, y
-para ello se debe examinar la relación entre los términos de error
-(residuales) y los valores ajustados, en donde:
 
+$$
+\begin{align*}\chi^2_c = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}\end{align*}
+$$
+
+tiene una distribución chi-cuadrado con `$n-1$` grados de libertad.
+
+#### Propiedades
+
+Si `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de una
+distribución `$N(\mu,\sigma^2)$` de tamaño `$n$`, y se tiene que
+`$\bar{X}$` y `$S^2$` son la media y varianza muestrales, entonces
+
+1.  Las variables aleatorias `$\bar{X}$` y `$S^2$` son independientes.
+
+2.  la esperanza y la varianza de la variable aleatoria `$S^2$` estarán
+    dadas por
+    
+    $$
+    \begin{align*}\mathbb{E}(S^2)= \sigma^2 \quad \text{ y } \quad Var(S^2) = \frac{2(\sigma^2)^2}{n-1}\end{align*}
+    $$
+
+
+<button id="Show5" class="btn btn-secondary">
+Mostrar Ejercicio Manejo de Tabla `$\chi^2$`
+</button>
+<button id="Hide5" class="btn btn-info">
+Ocultar Ejercicio Manejo de Tabla `$\chi^2$`
+</button>
+<main id="botoncito5">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que poseemos una distribución chi-cuadrado con $\nu$ grados de
+libertad. Entonces, a partir de esta distribución y empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistChiSquare.pdf">Tabla
+de la Distribución Chi-Cuadrado</a>, calcule
+</p>
 <ol>
 <li>
-Se verifica que la media de los residuales tenga media 0, y se
-distribuya de forma aleatoria a lo largo de la línea horizontal.
+$\mathbb{P}(\chi^2_5 \gt  3)$
 </li>
 <li>
-No debe exhibirse en el diagrama de dispersión una tendencia clara o
-forma sistemática.
+$\mathbb{P}(\chi^2_{20} \leq 37.566)$
 </li>
 <li>
-La dispersión de los residuos debe ser aproximadamente constante a lo
-largo de los valores ajustados.
+$\mathbb{P}(9.034 \lt  \chi^2_{12} \leq 15.812)$
+</li>
+<li>
+$\mathbb{P}(\chi^2_{8} \lt  x) = 0.10$
 </li>
 </ol>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+Para calcular probabilidades con la tabla de la distribución
+chi-cuadrado, es necesario tener en cuenta el funcionamiento de la tabla
+misma. Y para ello se presenta la siguiente imagen.
+</p>
 
-Para probar en <tt>R</tt> el supuesto de linealidad, es posible
-calcularle la relación entre los residuales y los valores ajustados
-mediante la función <tt>plot(modelo,1)</tt>.
+<img src="/assets/images/TablaChiSquare.jpg" alt="" style="max-width: 80%;">
 
-Una forma alternativa sería generando el gráfico entre la variable
-dependiente e independiente con la función <tt>plot(x,y)</tt> (útil
-únicamente en el caso de la regresión lineal simple), o usando la prueba
-RESET de Ramsey que permite validar si un modelo lineal tiene la forma
-funcional correcta o si se han omitido términos no lineales o
-interacciones entre las variables.
+<p>
+En donde, se aprecia que, <strong>el cuadro azul representan los valores
+críticos</strong> $x$ que se emplea para calcular probabilidades.
+<strong>El cuadro rojo representa las probabilidades</strong> $\alpha$
+que se desean calcular a partir de los valores críticos. <strong>El
+cuadro verde representa los grados de libertad</strong> $\nu$ que se
+emplean para calcular probabilidades junto al empleo de los valores
+críticos. Finalmente, <strong>el cuadro azul claro representa el
+funcionamiento de la tabla </strong>, la cual muestra las probabilidades
+que poseen la forma $\mathbb{P}(\chi_\nu^2\geq x)=\alpha$.
+</p>
+<ol>
+<li>
 
-El juego de hipótesis de la prueba RESET de Ramsey está dada por
+Con la explicación de la tabla en mente, la primera probabilidad a
+calcular es $\mathbb{P}(\chi^2_5 \gt  3)$. Entonces como esta
+probabilidad tiene la estructura establecida por la tabla
+$\mathbb{P}(\chi_\nu^2\geq x)$, será cuestión de buscar para $5$
+grados de libertad, el valor crítico $3$ para localizar la
+probabilidad asociada, tal que se busca en la parte izquierda, los
+grados de libertad $5$, y en la parte central (siguiendo la misma fila
+en la cual se encontraron los grados de libertad) se busca el valor
+crítico $3$. Una vez ubicado el valor crítico, se busca cuál es la
+probabilidad de interés asociada al valor crítico y grados de libertad,
+en la parte superior. Dicho procedimiento se muestra en la siguiente
+imagen
 
+<img src="/assets/images/TablaChiSquare2.jpg" alt="" style="max-width: 80%;">
 
-$$
-\begin{align*}&H_0: \text{El modelo lineal está bien especificado}\\  &H_1: \text{El modelo lineal está mal especificado}\end{align*}
-$$
-
-
-Esta prueba puede realizarse en <tt>R</tt> mediante la función
-<tt>resettest(modelo)</tt> de la librería <tt>lmtest</tt>.
-
-### Normalidad
-
-El segundo supuesto que se debe considerar es que los términos de error
-(residuales) de la regresión se distribuyan normalmente, debido a que si
-éstos se distribuyen normalmente, se tendrá que la variable respuesta
-`$Y$` también se distribuya normalmente, habilitando que las ecuaciones
-del cálculo de los estimadores sean correctas.
-
-Para probar la normalidad del los residuales es cuestión de usar alguna
-de las pruebas de normalidad vistas en pruebas de bondad de ajuste,
-tales como la Shapiro-Wilk, Anderson Darling, Cramer-Von Mises
-(<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase16.html#prueba-de-bondad-de-ajuste" target="\_blank">Ver
-Clase 16</a>), donde el juego de hipótesis a probar está dada por
-
-
-$$
-\begin{align*}&H_0: \text{Los errores de estimación de la regresión se distribuyen normalmente}\\  &H_1: \text{Los errores de estimación de la regresión NO se distribuyen normalmente}\end{align*}
-$$
-
-
-Una alternativa, es hacer una validación de forma gráfica mediante la
-construcción de un QQ-Plot que puede generarse con la función
-<tt>plot(modelo, 2)</tt>.
-
-### Homocedasticidad
-
-El tercer supuesto busca probar que la variabilidad de los residuales
-estudentizados sea constante a lo largo de las observaciones, es decir,
-que no vaya aumentando (disminuyendo) a medida que aumentan (disminuyen)
-los valores ajustados.
-
-Para probar este supuesto, es posible plantearse un gráfico de diagrama
-de dispersión de los residuos estudentizados frente a los valores
-ajustados usando la función <tt>plot(modelo, 3)</tt>.
-
-Otra alternativa es mediante el uso de la prueba Breusch-Pagan, la cual
-busca probar la hipótesis de que los términos de error son
-homocedásticos, contra la alternativa, de que los términos de error son
-heterocedásticos.
-
-El juego de hipótesis de la prueba Breusch-Pagan está dada por
-
+Donde se aprecia que
 
 $$
-\begin{align*}&H_0: \text{La varianza de los errores es constante para todas las observaciones (Existe homocedasticidad)}\\  &H_1: \text{La varianza de los errores no es constante y depende de una o más variables independientes (Existe heterocedasticidad)}\end{align*}
+\begin{align*}\mathbb{P}(\chi^2_5 > 3)=0.70\end{align*}
+$$
+
+</li>
+<li>
+
+A diferencia del punto anterior, observamos que la probabilidad
+propuesta $\mathbb{P}(\chi^2_{20} \leq 37.566)$ tiene una estructura
+diferente a la establecida por la tabla
+$\mathbb{P}(\chi_\nu^2\geq x)$, y por tanto, será necesario emplear el
+complemento de la probabilidad propuesta para obtener una estructura
+similar a la propuesta por la tabla, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{20} \leq 37.566) = 1 - \mathbb{P}(\chi^2_{20} > 37.566)
+\end{align*}
+$$
+ En donde, se aprecia que ahora podemos calcular la
+$\mathbb{P}(\chi^2_{20} \leq 37.566)$, mediante el empleo de la
+$\mathbb{P}(\chi^2_{20} \gt  37.566)$, la cual podemos buscar en la tabla
+directamente. Para localizar $\mathbb{P}(\chi^2_{20} \gt  37.566)$, se
+buscan los grados de libertad $20$ en la parte izquierda de la tabla,
+y el valor crítico en la parte central de la tabla (siguiendo la misma
+fila en la cual se encontraron los grados de libertad). Una vez ubicado
+el valor crítico, se busca en la parte superior cuál es la probabilidad
+de interés asociada al valor crítico y grados de libertad.
+
+<img src="/assets/images/TablaChiSquare3.jpg" alt="" style="max-width: 80%;">
+
+Donde se aprecia que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{20} > 37.566) = 0.01
+\end{align*}
+$$
+
+y por tanto, se tendrá que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{20} \leq 37.566) &= 1 - \mathbb{P}(\chi^2_{20} > 37.566)\\
+                                    &= 1 - 0.01 \\
+                                    &= 0.99
+\end{align*}
+$$
+
+</li>
+<li>
+
+En este caso, se desea calcular la
+$\mathbb{P}(9.034 \lt  \chi^2_{12} \leq 15.812)$, y se observa que la
+estructura de dicha probabilidad es diferente a la establecida por la
+tabla $\mathbb{P}(\chi_\nu^2\geq x)$, pero también podemos apreciar
+que si aplicamos las propiedades de la función de distribución acumulada
+para el caso continuo, ya presentadas en la
+<a href="../../EstadisticaI/EstIClase08.html#función-de-distribución-acumulada-caso-continuo">Clase
+08</a>, y posteriormente calculamos el complemento de las
+probabilidades, podemos llevar la probabilidad de interés a la forma
+
+$$
+\begin{align*}
+\mathbb{P}(9.034 < \chi^2_{12} \leq 15.812) &= \mathbb{P}(\chi^2_{12} \leq 15.812) - \mathbb{P}(\chi^2_{12} \leq 9.034) \\
+                                            &= [1 - \mathbb{P}(\chi^2_{12} > 15.812)] - [1- \mathbb{P}(\chi^2_{12} > 9.034)] \\
+                                            &= \mathbb{P}(\chi^2_{12} > 9.034) - \mathbb{P}(\chi^2_{12} > 15.812)
+\end{align*}
+$$
+ obteniendo que la probabilidad
+$\mathbb{P}(9.034 \lt  \chi^2_{12} \leq 15.812)$, puede calcularse
+mediante el empleo de las probabilidades
+$\mathbb{P}(\chi^2_{12} \gt  9.034)$ y
+$\mathbb{P}(\chi^2_{12} \gt  15.812)$, las cuales pueden calcularse en la
+tabla de forma similar a los dos puntos anteriores.
+
+<img src="/assets/images/TablaChiSquare4.jpg" alt="" style="max-width: 100%;">
+
+Donde se aprecia que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{12} > 9.034)=0.70 \quad \text{ y } \quad \mathbb{P}(\chi^2_{12} > 15.812)=0.20
+\end{align*}
+$$
+
+y por tanto, se tendrá que
+
+$$
+\begin{align*}
+\mathbb{P}(9.034 < \chi^2_{12} \leq 15.812) &= \mathbb{P}(\chi^2_{12} > 9.034) - \mathbb{P}(\chi^2_{12} > 15.812)\\
+                               &= 0.70 - 0.20 \\
+                               &= 0.50
+\end{align*}
+$$
+</li>
+<li>
+
+En este punto, a diferencia de los puntos anteriores, nos dan el valor
+de la probabilidad y nos piden encontrar el valor crítico $x$, dado
+unos grados de libertad. Es decir debemos calcular el valor crítico
+asociado a la probabilidad 
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{8} < x) = 0.10
+\end{align*}
+$$
+
+Y para ello, debemos llevar inicialmente la estructura de la
+probabilidad, a la estructura manejada por la tabla, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{8} < x) = 0.10 \\
+1 - \mathbb{P}(\chi^2_{8} \leq x) = 0.10 \\
+1- 0.10 &= \mathbb{P}(\chi^2_{8} \leq x) \\
+0.90 &= \mathbb{P}(\chi^2_{8} \leq x)
+\end{align*}
+$$
+
+En donde observamos que la probabilidad
+$\mathbb{P}(\chi^2_{8} \leq x)$ ya posee la estructura de la tabla, y
+en consecuencia, podemos proceder a encontrar el valor crítico $x$,
+buscando los $8$ grados de libertad en la parte izquierda de la tabla,
+y la probabilidad $0.90$ de la parte superior de la tabla, y luego
+buscar el valor crítico $x$ asociado a dicha probabilidad y grados de
+libertad, en el cruce de los dos valores anteriormente encontrados.
+
+<img src="/assets/images/TablaChiSquare5.jpg" alt="" style="max-width: 80%;">
+
+En la tabla se aprecia, que al buscar el cruce entre la probabilidad
+$0.90$ y los $8$ grados de libertad, encontramos que el valor
+crítico $x$ asociado es de $3.490$, es decir
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{8} \leq 3.490) &= 0.90
+\end{align*}
+$$
+
+o equivalentemente
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{8} < 3.490) &= 0.10
+\end{align*}
+$$
+
+</li>
+</ol>
+</main>
+<button id="Show6" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide6" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito6">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Durante los últimos cinco años se ha realizado en la facultad de
+ingeniería un exámen a estudiantes de primer y segundo semestre para
+observar la finidad de éstos con la carrera que se encuentran cursando.
+Los directivos creen por estudios anteriores, que la calificación
+obtenida por los estudiantes es aproximadamente normal con media de
+$72$ y varianza de $5$ puntos. <br> <br> Si estre semestre se
+realiza el examen a $26$ estudiantes ¿Encuentre la probabilidad de que
+se obtenga una la desviación estándar muestral superior a $2.828427$
+puntos?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto estamos interesados en calcular la probabilidad de que la
+desviación estándar de la calificación obtenida por una muestra de
+$26$ estudiantes de primero y segundo semestre de la facultad de
+ingeniería, en el exámen, sea superior a $2.828427$ puntos, esto es
+$$
+\begin{align*}
+\mathbb{P}(S > 2.828427)
+\end{align*}
+$$
+
+Pero al no conocer la distribución de probabilidad de la desviación
+estándar, debemos realizar operaciones matemáticas de tal forma que
+llevemos la probabilidad planteada, a una estructura en la cual tengamos
+conocimiento de cuál es la distribución de probabilidad asociada, para
+el cálculo de la probabilidad, la cual en este caso, sería una
+distribución chi-cuadrado, tal que 
+$$
+\begin{align*}
+\chi^2_c = \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}
+\end{align*}
+$$
+
+Con esto en mente, desarrollamos las siguienteso operaciones matemáticas
+
+$$
+\begin{align*}
+\mathbb{P}(S > 2.828427) &= \mathbb{P}(S^2 > 2.828427^2)\\
+                         &= \mathbb{P}((n-1) S^2 > (26-1)2.828427^2)\\
+                         &= \mathbb{P}\left(\frac{(n-1) S^2}{\sigma^2} > \frac{(25)2.828427^2}{5}\right) \\
+                         &= \mathbb{P}(\chi^2_{25} > 40) \\
+\end{align*}
+$$
+
+Entonces, como la distribución asociada es una chi cuadrado con $25$
+grados de libertad, $\chi^2_{25}$, entonces podemos encontrar la
+probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistChiSquare.pdf">Tabla
+de la Distribución Chi-Cuadrado</a>, la función <tt>pchisq()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.CHICUAD()</tt> o
+<tt>DISTR.CHICUAD.CD()</tt> de Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(\chi^2_{25} > 40) = 0.0291644
+\end{align*}
+$$
+ lo cual, dada la equivalencia de la igualdad anterior,
+significará que 
+$$
+\begin{align*}
+\mathbb{P}(S > 2.828427) = 0.0291644
+\end{align*}
+$$
+ es decir, se tendrá un $2.92\%$ de probabilidad de que
+la desviación estándar de la calificación obtenida por una muestra de
+$26$ estudiantes de primero y segundo semestre de la facultad de
+ingeniería, en el exámen, sea superior a $2.828427$ puntos.
+</p>
+</main>
+
+### Distribución muestral `$t$` de Student
+
+Sea `$Z$` una variable aleatoria distribuida `$N(0,1)$` y `$W$` una
+variable aleatoria distribuida `$\chi^2_v$`, entonces si `$Z$` y
+`$W$`son independientes, se tendrá que
+
+$$
+\begin{align*}t = \frac{Z}{\sqrt{W/v}} \sim t_v\end{align*}
+$$
+ tiene
+una distribución `$t$` con `$v$` grados de libertad.
+
+Ahora, si `$X_1, X_2, \ldots, X_n$` es una muestra aleatoria de una
+población normal con media `$\mu$` y varianza `$\sigma^2$`, se tendrá
+
+$$
+\begin{align*}Z = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1) \quad \text{ y } \quad W =\frac{(n-1)S^2}{\sigma^2}\sim \chi^2_{n-1}\end{align*}
+$$
+
+serán variables aleatorias independientes puesto que `$\bar{X}$` y
+`$S^2$` son independientes, entonces
+
+$$
+\begin{align*}t = \frac{\frac{\bar{X}-\mu}{\sigma/\sqrt{n}}}{\sqrt{\left(\frac{(n-1)S^2}{\sigma^2}\right)/(n-1)}}\end{align*}
+$$
+
+obteniendo como resultado luego de simplificar
+
+$$
+\begin{align*}t_c = \frac{\bar{X}-\mu}{S/\sqrt{n}} \sim t_{n-1}\end{align*}
 $$
 
 
-Esta prueba puede realizarse en <tt>R</tt> con la función
-<tt>bptest(modelo)</tt> de la librería <tt>lmtest</tt>.
+tiene una distribución `$t$` con `$(n-1)$` grados de libertad.
 
-### Independencia
+<button id="Show7" class="btn btn-secondary">
+Mostrar Ejercicio Manejo de Tabla `$t$`
+</button>
+<button id="Hide7" class="btn btn-info">
+Ocultar Ejercicio Manejo de Tabla `$t$`
+</button>
+<main id="botoncito7">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga en esta ocasión, que tenemos una distribución $t$ con $\nu$
+grados de libertad. Entonces, usando esta distribución y empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistTStudent.pdf">Tabla
+de la Distribución t de Student</a>, calcule
+</p>
+<ol>
+<li>
+$\mathbb{P}(t_{14} \gt  1.076)$
+</li>
+<li>
+$\mathbb{P}(t_{7} \leq 3.53)$
+</li>
+<li>
+$\mathbb{P}(0.862 \lt  t_{18} \leq 2.214)$
+</li>
+<li>
+$\mathbb{P}(t_{10} \geq t) = 0.01$
+</li>
+</ol>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+Para calcular probabilidades con la tabla de la distribución $t$, es
+necesario tener en cuenta el funcionamiento de la tabla misma. Y para
+ello se presenta la siguiente imagen.
+</p>
 
-El cuarto supuesto del modelo de regresión lineal lo que busca es
-verificar si los residuales están incorrelacionados, y por tanto, se
-tendrá que la covarianza de los términos de error será igual a `$0$`.
+<img src="/assets/images/TablaTStudent.jpg" alt="" style="max-width: 80%;">
 
-Para probar este supuesto, es posible plantear una gráfica entre los
-residuos contra el orden de las observaciones, para verificar que si los
-residuos están distribuidos de manera aleatoria sin mostrar ningún
-patrón o tendencia sistemática a lo largo del orden de las
-observaciones, lo cual indicaría que el supuesto de independencia se
-cumple. Lo anterior puede realizarse en <tt>R</tt> mediante la función
-<tt>plot(residuals(modelo), type = ‘o’)</tt>.
+<p>
+En donde, se aprecia que, <strong>el cuadro azul representan los valores
+críticos</strong> $t$ que se emplea para calcular probabilidades.
+<strong>El cuadro rojo representa las probabilidades</strong> $\alpha$
+que se desean calcular a partir de los valores críticos. <strong>El
+cuadro verde representa los grados de libertad</strong> $\nu$ que se
+emplean para calcular probabilidades junto al empleo de los valores
+críticos. Finalmente, <strong>el cuadro azul claro representa el
+funcionamiento de la tabla </strong>, la cual muestra las probabilidades
+que poseen la forma $\mathbb{P}(t_\nu\geq t)=\alpha$.
+</p>
+<ol>
+<li>
 
-Alternativamente, se suele utilizar la prueba Durbin-Watson, la cual
-verifica la hipótesis de que hay independencia para los términos de
-error contra la alternativa de que hay dependencia.
+Conocida el funcionamiento de la tabla, la primera probabilidad a
+calcular es $\mathbb{P}(t_{14} \gt  1.076)$, la cual tiene la estructura
+establecida por la tabla $\mathbb{P}(t_\nu\geq t)$, así que será
+cuestión de buscar para $14$ grados de libertad, el valor crítico
+$1.076$ para localizar la probabilidad asociada. <br> <br> Para ello,
+se busca en la parte izquierda, los grados de libertad $14$, y en la
+parte central (siguiendo la misma fila en la cual se encontraron los
+grados de libertad) se busca el valor crítico $1.076$. Una vez ubicado
+el valor crítico, se busca cuál es la probabilidad de interés asociada
+al valor crítico y grados de libertad, en la parte superior. Dicho
+procedimiento se ilustra a continuación
 
-El juego de hipótesis de la prueba Durbin-Watson está dada por
+<img src="/assets/images/TablaTStudent2.jpg" alt="" style="max-width: 80%;">
 
+Donde se aprecia que
 
 $$
-\begin{align*}&H_0: \text{Los errores de estimación de la regresión son independientes}\\  &H_1: \text{Los errores de estimación de la regresión NO son independientes}\end{align*}
+\begin{align*}\mathbb{P}(t_{14} > 1.076)=0.15\end{align*}
+$$
+
+</li>
+<li>
+
+A diferencia del punto anterior, se observa que la probabilidad
+propuesta en este caso es de la forma $\mathbb{P}(t_{7} \leq 3.53)$,
+la cual posee una estructura diferente a la establecida por la tabla
+$\mathbb{P}(t_\nu\geq t)$, por lo cual, será necesario emplear el
+complemento de la probabilidad propuesta, para obtener una estructura
+similar a la que maneja la tabla, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(t_{7} \leq 3.53) = 1 - \mathbb{P}(t_{7} > 3.5)
+\end{align*}
+$$
+
+Una vez empleado el complemento, podemos emplear la probabilidad
+$\mathbb{P}(t_{7} \gt  3.5)$ para calcular la probabilidad de interés,
+mediante la búsqueda de la probabilidad, tal como se hizo en el
+ejercicio anterior. En donde, se localizan los $7$ grados de libertad
+en la parte izquierda de la tabla, y siguiendo la misma fila de los
+grados de libertad, se localiza el valor crítico de interés, lo cual, al
+buscar en la parte superior nos dirá cuál es la probabilidad asociada al
+valor crítico de interés y los grados de libertad.
+
+<img src="/assets/images/TablaTStudent3.jpg" alt="" style="max-width: 80%;">
+
+Donde se aprecia que, a pesar de no ser exacto, es el valor más
+aproximado
+
+$$
+\begin{align*}
+\mathbb{P}(t_{7} > 3.53) \approx 0.005
+\end{align*}
+$$
+
+y por tanto, se tendrá que
+
+$$
+\begin{align*}
+\mathbb{P}(t_{7} \leq 3.53) &\approx 1 - \mathbb{P}(t_{7} > 3.5)\\
+                            &\approx 1 - 0.005 \\
+                            &\approx 0.995
+\end{align*}
+$$
+
+</li>
+<li>
+
+En este ejercicio, nos piden calcular la
+$\mathbb{P}(0.862 \lt  t_{18} \leq 2.214)$, y se observa que la
+estructura de dicha probabilidad es diferente a la establecida por la
+tabla $\mathbb{P}(t_\nu\geq t)$, Pero se aprecia que si aplicamos las
+propiedades de la función de distribución acumulada para el caso
+continuo, ya presentadas en la
+<a href="../../EstadisticaI/EstIClase08.html#función-de-distribución-acumulada-caso-continuo">Clase
+08</a>, y posteriormente calculamos el complemento de las
+probabilidades, podemos llevar la probabilidad de interés a la forma
+
+$$
+\begin{align*}
+\mathbb{P}(0.862 < t_{18} \leq 2.214) &= \mathbb{P}(t_{18} \leq 2.214) - \mathbb{P}(t_{18} \leq 0.862) \\
+                                      &= [1 - \mathbb{P}(t_{18} > 2.214)] - [1- \mathbb{P}(t_{18} > 0.862)] \\
+                                      &= \mathbb{P}(t_{18} > 0.862) - \mathbb{P}(t_{18} > 2.214)
+\end{align*}
+$$
+ obteniendo que la probabilidad
+$\mathbb{P}(0.862 \lt  t_{18} \leq 2.214)$, puede ser calculada mediante
+el empleo de las probabilidades $\mathbb{P}(t_{18} \gt  0.862)$ y
+$\mathbb{P}(t_{18} \gt  2.214)$, las cuales se calculan en la tabla de
+forma similar a los dos puntos anteriores.
+
+<img src="/assets/images/TablaTStudent4.jpg" alt="" style="max-width: 100%;">
+
+Donde se aprecia que
+
+$$
+\begin{align*}
+\mathbb{P}(t_{18} > 0.862)=0.20 \quad \text{ y } \quad \mathbb{P}(t_{18} > 2.214)=0.02
+\end{align*}
+$$
+
+y por tanto, se tendrá que
+
+$$
+\begin{align*}
+\mathbb{P}(0.862 < t_{18} \leq 2.214) &= \mathbb{P}(t_{18} > 0.862) - \mathbb{P}(t_{18} > 2.214)\\
+                               &= 0.20 - 0.02 \\
+                               &= 0.18
+\end{align*}
+$$
+</li>
+<li>
+
+En este punto, a diferencia de los puntos anteriores, nos están dando el
+valor de la probabilidad, junto a los grados de libertad y nos piden
+encontrar el valor crítico $t$ asociado a dichos valores, tal que
+$$
+\begin{align*}
+\mathbb{P}(t_{10} \geq t) = 0.01
+\end{align*}
+$$
+
+Como observamos que la probabilidad de interés ya posee la estructura de
+la tabla $\mathbb{P}(t_\nu\geq t)$, entonces podemos encontrar el
+valor crítico de forma directa, buscando en la parte izquierda de la
+tabla los grados de libertad $10$ y en la parte superior de la tabla
+la probabilidad $0.01$, con el fin de localizar el valor crítico en el
+cual se cruza la probabilidad y los grados de libertad, tal como se
+ilustra en la siguiente imagen
+
+<img src="/assets/images/TablaTStudent5.jpg" alt="" style="max-width: 80%;">
+
+En donde se evidencia, que el valor crítico $t$ asociado a una
+probabilidad de $0.01$ y a $10$ grados de libertad, es igual a
+$2.764$, es decir
+
+$$
+\begin{align*}
+\mathbb{P}(t_{10} \geq 2.764) = 0.01
+\end{align*}
+$$
+</li>
+</ol>
+</main>
+<button id="Show8" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide8" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito8">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que la marca de cigarrillo Malboro, asegura que el contenido
+promedio de nicotina de sus cigarrillos es de $1.1$ miligramos. Un
+estudio realizado por un grupo de investigación de la Universidad de
+Antioquia mide el contenido de nicotina de una muestra aleatoria de
+$25$ cigarrillos y encuentra que la nicotina promedio y desviación
+estándar de la muestra fue de $1.02$ y $0.23$ miligramos de
+nicotina, respectivamente. <br> <br> Si se supone que la cantidad de
+nicotina en los cigarrillos Malboro se distribuye normalmente, cuál es
+la probabilidad de que el promedio muestral sea como máximo el
+encontrado por el grupo de investigación de la Universidad de Antioquia,
+si se asume como cierta la afirmación de Malboro?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto, nos preguntan sobre la probabilidad de que el promedio
+muestral $\bar{X}$ sea como máximo el encontrado por el grupo de
+investigación, es decir que se desea calcular la siguiente probabilidad
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02)
+\end{align*}
+$$
+ En donde sabemos que la distribución de probabilidad de
+la media muestral $\bar{X} \sim N(\mu, \sigma^2/n)$, por lo cual
+podríamos calcular directamente la probabilidad de interés, en caso de
+que conocieramos la varianza poblacional, pero al no ser nuestro caso,
+debemos realizar operaciones matemáticas con el fin de llevar la
+probabilidad de interés, a una forma conocida, tal como lo es la
+estructura de una distribución $t$ con $n-1$ grados de libertad, tal
+que 
+$$
+\begin{align*}
+t_c = \frac{\bar{X}-\mu}{S/\sqrt{n}} \sim t_{n-1}
+\end{align*}
+$$
+
+En donde tenemos que la distribución de la nicotina de los cigarrillos
+se distribuye normalmente con una media poblacional $\mu = 1.1$, la
+cual es la asegurada por la compañia Malboro, Además de la muestra,
+encontramos que la desviación estándar muestral para las $n=25$
+cigarrillos muestreados es igual a $S=0.23$ miligramos de nicotina.
+Basados en estas variables realizamos las siguientes operaciones
+matemáticas para llevar la probabilidad original, a la estructura
+planteada, tal que 
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02) &= \mathbb{P}(\bar{X} - \mu \leq 0.82 - 1.1) \\
+                              &= \mathbb{P}\left(\frac{\bar{X} - \mu}{S/\sqrt{n}} \leq \frac{1.02 - 1.1}{0.23/\sqrt{25}}\right) \\
+                              &= \mathbb{P}\left(t_{25-1} \leq -1.73913\right)
+\end{align*}
+$$
+
+entonces podemos encontrar la probabilidad de interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistTStudent.pdf">Tabla
+de la Distribución t de Student</a>, la función <tt>pt()</tt> del
+software <tt>R</tt> o las funciones <tt>DISTR.T.N()</tt> o
+<tt>DISTR.T.CD()</tt> de Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}\left(t_{25-1} \leq -1.73913\right) = 0.04741239
+\end{align*}
+$$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\bar{X} \leq 1.02) = 0.04741239
+\end{align*}
+$$
+
+es decir que la probabilidad de obtener una media muestral inferior a
+$1.02$ miligramos de nicotína en una muestra de $25$, es de
+$4.74\%$, si el verdadero valor de la media de nicotina de todos los
+cigarrillos producidos por la empresa Malboro es de $1.1$. Por lo cual
+parecería poco probable que la afirmación de la compañía sea poco
+creíble.
+</p>
+</main>
+
+### Distribución muestral `$F$` de Fisher-Snedecor
+
+Sea `$W_1$` una variable aleatoria `$\chi^2_{v_1}$` y `$W_2$` una
+variable aleatoria `$\chi^2_{v_2}$`, entonces si `$W_1$` y `$W_2$` son
+independientes.
+
+$$
+\begin{align*}F = \frac{W_1/v_1}{W_2/v_2}\sim F_{v_1, v_2}\end{align*}
+$$
+
+tiene una distribución `$F$` con `$v_1$` grados de libertad en el
+númerador y `$v_2$` grados de libertad en el denominador. Ahora si
+`$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
+`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_2}$` son dos muestras aleatorias
+independientes de poblaciones normales con medias `$\mu_1, \mu_2$` y
+varianzas `$\sigma^2_1, \sigma^2,2$`, respectivamente, entonces
+
+$$
+\begin{align*}W_1 = \frac{(n_1-1)S_1^2}{\sigma^2_1} \sim N(0,1) \quad \text{ y } \quad W_2 =\frac{(n_1-1)S_1^2}{\sigma^2_1}\sim \chi^2_{n_2-1}\end{align*}
+$$
+
+tienen distribuciones chi-cuadrado independientes con `$v_1=(n_1-1)$` y
+`$v_2 = (n_2-1)$` grados de libertad, respectivamente. Y por tanto
+
+$$
+\begin{align*}F = \frac{\left(\frac{(n_1-1)S_1^2}{\sigma^2_1}\right)/(n_1-1)}{\left(\frac{(n_1-1)S_1^2}{\sigma^2_1}\right)/(n_2-1)} = \frac{S_1^2/\sigma^2_1}{S_2^2/\sigma^2_2}\end{align*}
 $$
 
 
-Para realizar esta prueba en <tt>R</tt> se puede utilizar la prueba
-Durbin-Watson con la función <tt>dwtest(modelo)</tt> de la librería
-<tt>lmtest</tt>.
-
-### Multicolinealidad
-
-Finalmente, para el caso **exclusivo del modelo de regresión lineal
-múltiple**, se debe verificar adicionalmente que no exista una relación
-lineal fuerte entre las variables explicativas del modelo, fenómeno
-conocido como **multicolinealidad**.
-
-La presencia de multicolinealidad, aunque no afecta el insesgamiento de
-los estimadores, infla las varianzas
-`$Var(\hat{\beta}_j)=\sigma^2 C_{jj}$` de los coeficientes estimados,
-generando estimaciones inestables, intervalos de confianza muy amplios y
-pruebas de significancia individual poco confiables.
-
-Para detectar la multicolinealidad se emplea el **factor de inflación de
-la varianza** (VIF por sus siglas en inglés), el cual se calcula para
-cada variable explicativa como
+En donde, al reordenar términos se tendrá que
 
 $$
-\begin{align*}VIF_j = \frac{1}{1-R^2_j} \quad \text{ para } j = 1,2,\ldots,k\end{align*}
+\begin{align*}F_c  = \frac{S^2_1\sigma^2_2}{S^2_2\sigma^2_1} \sim F_{n_1-1, n_2-1}\end{align*}
 $$
 
 
-donde `$R^2_j$` es el coeficiente de determinación obtenido al ajustar
-una regresión de la variable `$X_j$` en función de las demás variables
-explicativas del modelo.
+tienen una distribución `$F$` con `$n_1-1$` grados de libertad en el
+numerador y `$n_2-1$` grados de libertad en el denominador.
 
-**Umbrales de Decisión**
+#### Teorema Cola Izquierda
 
-- `$VIF = 1$`: Ausencia total de colinealidad. Las variables
-  independientes no están correlacionadas en absoluto. Es el escenario
-  ideal.
-- `$1 < VIF < 5$`: Multicolinealidad baja/moderada. Es el rango normal y
-  aceptable. No afecta la confiabilidad de los resultados de tu
-  regresión.
-- `$VIF ≥ 5$`: Multicolinealidad preocupante. Sugiere que los errores
-  estándar están empezando a inflarse y los coeficientes se vuelven
-  inestables.
-- `$VIF ≥ 10$`: Multicolinealidad grave. Indica que la colinealidad está
-  sesgando severamente el modelo, inflando los errores estándar y
-  ocultando variables que podrían ser significativas.
+Para encontrar la probabilidad de la cola izquierda para `$\alpha$` de
+la distribución F, usamos la siguiente formula
 
-Para calcular el VIF de cada una de las variables explicativas del
-modelo en <tt>R</tt>, se emplea la función <tt>vif(modelo)</tt> de la
-librería <tt>car</tt>.
+$$
+\begin{align*}F_{1-\alpha,v_1,v_2} = \frac{1}{F_{\alpha, v_2, v_1}}\end{align*}
+$$
+
+
+<button id="Show9" class="btn btn-secondary">
+Mostrar Ejercicio Manejo de Tabla `$F$`
+</button>
+<button id="Hide9" class="btn btn-info">
+Ocultar Ejercicio Manejo de Tabla `$F$`
+</button>
+<main id="botoncito9">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que en esta ocasión, tenemos una distribución $F$ de Snedecor
+con $\nu_1$ grados de libertad en el numerador y $nu_2$ grados de
+libertad en el denominador. Entonces, usando esta distribución y
+empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistFSnedecor.pdf">Tabla
+de la Distribución F de Fisher-Snedecor</a>, calcule
+</p>
+<ol>
+<li>
+$\mathbb{P}(F_{8, 12} \geq 3)$
+</li>
+<li>
+$\mathbb{P}(F_{10, 6} \leq 0.18)$
+</li>
+<li>
+$\mathbb{P}(0.31 \lt  F_{15, 5} \leq 9.6)$
+</li>
+<li>
+$\mathbb{P}(F_{12, 12} \geq f) = 0.05$
+</li>
+</ol>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+La tabla de la distribución $F$ es usualmente la más complicada de
+manejar, debido a que para cada probabilidad se tendrá una tabla
+diferente, debido a que ésta depende de dos grados de libertad
+diferentes. Entonces para calcular probabilidad con la tabla de la
+distribución $F$ de Snedecor, es necesario tener en cuenta el
+funcionamiento de la tabla misma. Y para ello se presenta la siguiente
+imagen.
+</p>
+
+<img src="/assets/images/TablaFSnedecor.jpg" alt="" style="max-width: 80%;">
+
+<p>
+En donde, se aprecia que, <strong>el cuadro azul representan los valores
+críticos</strong> $f$ que se emplea para calcular probabilidades.
+<strong>El cuadro rojo pequeño representa las probabilidades</strong>
+$\alpha$ que se desean calcular a partir de los valores críticos y el
+cruce de los grados de libertad. <strong>El cuadro morado representa los
+grados de libertad del numerador</strong> $\nu_1$ que se emplean para
+calcular probabilidades junto al empleo de los valores críticos y los
+grados de libertad del denominador. <strong>El cuadro verde representa
+los grados de libertad del denominador</strong> $\nu_2$ que se emplean
+para calcular probabilidades junto al empleo de los valores críticos y
+los grados de libertad del numerador. Finalmente, <strong>el cuadro azul
+claro representa el funcionamiento de la tabla</strong>, la cual muestra
+las probabilidades que poseen la forma
+$\mathbb{P}(F_{\nu_1, \nu_2}\geq f)=\alpha$.
+</p>
+<ol>
+<li>
+
+Conocida el funcionamiento de la tabla, la primera probabilidad a
+calcular es $\mathbb{P}(F_{8, 12} \geq 3)$, la cual tiene la
+estructura establecida por la tabla
+$\mathbb{P}(F_{\nu_1, \nu_2}\geq f)$, así que será cuestión de buscar
+los valores críticos asociados al cruce entre $\nu_1 = 8$ los grados
+de libertad en el numerador y $\nu_2 = 12$ los grados de libertad en
+el denominador, para comparar dichos valores con respecto al valor
+crítico de interés $3$. <br> <br> Para tanto, se localiza en cada una
+de las tablas en la parte superior los grados de libertad del numerador
+$8$, en la parte izquierda los grados de libertad del denominador
+$14$, y en la parte central se busca el cruce de los dos grados de
+libertad para observar cuál es el valor crítico asociado a este. Dicho
+procedimiento se ilustra en el siguiente gráfico, en donde, en la parte
+izquierda se muestra el valor crítico de la tabla $F_{0.05}$ y en la
+parte derecha el valor crítico de la tabla para $F_{0.01}$.
+
+<img src="/assets/images/TablaFSnedecor2.jpg" alt="" style="max-width: 100%;">
+
+En donde se evidencia que 
+$$
+\begin{align*}
+F_{0.05, 8, 14} = 2.70 \quad => \quad \mathbb{P}(F_{8, 14} \geq 2.70) = 0.05\\
+F_{0.01, 8, 14} = 4.14 \quad => \quad \mathbb{P}(F_{8, 14} \geq 4.14) = 0.01
+\end{align*}
+$$
+
+Una vez localizados los valores críticos de las dos tablas, se procede a
+comparar dichos valores con la probabilidad de interés, la cual está
+dada por 
+$$
+\begin{align*}
+\mathbb{P}(F_{8, 12} \geq 3)
+\end{align*}
+$$
+
+Entonces, como el valor crítico de interés se encuentra entre los
+valores $F_{0.05, 8, 14} = 2.70$ y $F_{0.01, 8, 14} = 4.14$, se
+tendrá que la probabilidad de interés estará entre el $5\%$ y el
+$1\%$, tal que 
+$$
+\begin{align*}
+0.01 < \mathbb{P}(F_{8, 12} \geq 3) < 0.05
+\end{align*}
+$$
+</li>
+<li>
+
+A diferencia del punto anterior, se observa que la probabilidad
+propuesta en este caso es de la forma
+$\mathbb{P}(F_{10, 6} \leq 0.18)$, posee una estructura diferente a la
+establecida por la tabla $\mathbb{P}(F_{\nu_1, \nu_2}\geq f)$, por lo
+cual, será necesario emplear el complemento de la probabilidad propuesta
+para obtener una estructura similar a la que maneja la tabla, tal que
+$$
+\begin{align*}
+\mathbb{P}(F_{10, 6} \leq 0.18) = 1 - \mathbb{P}(F_{10, 6} > 0.18)
+\end{align*}
+$$
+
+Una vez empleado el complemento, podemos usar la probabilidad
+$\mathbb{P}(F_{10, 6} \gt  0.18)$ para calcular la probabilidad de
+interés, mediante la búsqueda de la probabilidad, tal como se hizo en el
+ejercicio anterior. Para ello, se debe localizar para las tablas
+$F_{0.05}$ y $F_{0.01}$, los $10$ grados de libertad del numerador
+en la parte superior, mientras que, los $6$ grados de libertad del
+denominador en la parte izquierda de la tabla, y comparar los valores
+encontrados del cruce de grados de libertad, con la probabilidad de
+interés, tal como se ilustra acontinuación
+
+<img src="/assets/images/TablaFSnedecor3.jpg" alt="" style="max-width: 100%;">
+
+En donde se evidencia que 
+$$
+\begin{align*}
+F_{0.05, 10, 6} = 4.06 \quad => \quad \mathbb{P}(F_{10, 6} \geq 4.06) = 0.05\\
+F_{0.01, 10, 6} = 7.87 \quad => \quad \mathbb{P}(F_{10, 6} \geq 7.87) = 0.01
+\end{align*}
+$$
+
+Entonces, como el valor crítico de interés se encuentra a la izquierda
+de los valores $F_{0.05, 10, 6} = 4.06$ y $F_{0.01, 10, 6} = 7.87$,
+se tendrá que la probabilidad de interés será mayor al $5\%$ , tal que
+$$
+\begin{align*}
+\mathbb{P}(F_{10, 6} > 0.18) > 0.05
+\end{align*}
+$$
+
+y en consecuencia, se hace necesario realizar un paso adicional debido a
+que el valor crítico se encuentra cercano a $0$, el cuál consta en
+aplicar el teorema de la cola izquierda para la distribución $F$, con
+el fin de calcular los valores críticos asociados a una $F_{0.95}$ y
+una $F_{0.99}$, mediante la ecuación
+
+$$
+\begin{align*}
+F_{1-\alpha,v_1,v_2} = \frac{1}{F_{\alpha, v_2, v_1}}
+\end{align*}
+$$
+
+tal que, para calcular los valores críticos asociados a
+$F_{0.95, 10, 6}$ y $F_{0.99, 10, 6}$, tendremos que
+
+$$
+\begin{align*}
+F_{0.95, 10, 6} = \frac{1}{F_{0.05, 6, 10}} \quad \quad \text{ y } \quad \quad F_{0.99, 10, 6} = \frac{1}{F_{0.01, 6, 10}} 
+\end{align*}
+$$
+
+y por tanto, podremos calcular los valores críticos anteriores, mediante
+el empleo de los valores críticos asociados a $F_{0.05, 6, 10}$ y
+$F_{0.01, 6, 10}$, los cuales podemos calcular en las tablas de la
+distribución $F$ tal como se muestra acontinuación
+
+<img src="/assets/images/TablaFSnedecor4.jpg" alt="" style="max-width: 100%;">
+
+En donde se evidencia que 
+$$
+\begin{align*}
+F_{0.05, 6, 10} = 3.22 \quad => \quad \mathbb{P}(F_{6, 10} \geq 3.22) = 0.05\\
+F_{0.01, 6, 10} = 5.39 \quad => \quad \mathbb{P}(F_{6, 10} \geq 5.39) = 0.01
+\end{align*}
+$$
+
+y por tanto, se tendrá que los valores para $F_{0.95, 10, 6}$ y
+$F_{0.99, 10, 6}$ será respectivamente
+
+$$
+\begin{align*}
+F_{0.95, 10, 6} = \frac{1}{3.22} = 0.3105590 \quad => \quad \mathbb{P}(F_{10, 6} \geq 0.3105590) = 0.95\\
+F_{0.99, 10, 6} = \frac{1}{5.39} = 0.1855288 \quad => \quad \mathbb{P}(F_{10, 6} \geq 0.1855288) = 0.99
+\end{align*}
+$$
+
+Ahora, basados en los $4$ valores $F$ calculados para $10$ grados
+de libertad para el numerador y $6$ grados de libertad para el
+denominador
+
+$$
+\begin{align*}
+F_{0.01, 10, 6} &= 7.87 \\
+F_{0.05, 10, 6} &= 4.06 \\
+F_{0.95, 10, 6} &= 0.3105590 \\
+F_{0.99, 10, 6} &= 0.1855288
+\end{align*}
+$$
+
+tendremos que la probabilidad $\mathbb{P}(F_{10, 6} \gt  0.18)$ es
+aproximadamente de $0.99$, es decir que
+
+$$
+\begin{align*}
+\mathbb{P}(F_{10, 6} > 0.18) \approx 0.99
+\end{align*}
+$$
+
+y por tanto, se tendrá que 
+$$
+\begin{align*}
+\mathbb{P}(F_{10, 6} \leq 0.18) &= 1 - \mathbb{P}(F_{10, 6} > 0.18) \\
+                                &\approx 1 - 0.99 \\
+                                &\approx 0.01
+\end{align*}
+$$
+</li>
+<li>
+
+En este punto, nos piden calcular la
+$\mathbb{P}(0.31 \lt  F_{15, 5} \leq 9.6)$, y se observa que la
+estructura de dicha probabilidad es diferente a la establecida por la
+tabla $\mathbb{P}(F_{\nu_1, \nu_2}\geq f)$, Pero se aprecia que si
+aplicamos las propiedades de la función de distribución acumulada para
+el caso continuo, ya presentadas en la
+<a href="../../EstadisticaI/EstIClase08.html#función-de-distribución-acumulada-caso-continuo">Clase
+08</a>, y posteriormente calculamos el complemento de las
+probabilidades, podemos llevar la probabilidad de interés a la forma
+
+$$
+\begin{align*}
+\mathbb{P}(0.31 < F_{15, 5} \leq 9.6) &= \mathbb{P}(F_{15, 5} \leq 9.6) - \mathbb{P}(F_{15, 5} \leq 0.31) \\
+                                       &= [1 - \mathbb{P}(F_{15, 5} > 9.6)] - [1- \mathbb{P}(F_{15, 5} > 0.31)] \\
+                                       &= \mathbb{P}(F_{15, 5} > 0.31) - \mathbb{P}(F_{15, 5} > 9.6)
+\end{align*}
+$$
+ obteniendo que la probabilidad
+$\mathbb{P}(0.31 \lt  F_{15, 5} \leq 9.6)$, puede ser calculada mediante
+el empleo de las probabilidades $\mathbb{P}(F_{15, 5} \gt  0.31)$ y
+$\mathbb{P}(F_{15, 5} \gt  9.6)$. Para calcular esta probabilidad debemos
+calcular los valores críticos $F_{0.01, 15, 5}$, $F_{0.05, 15, 5}$,
+y los valores críticos, $F_{0.05, 5, 15}$ y $F_{0.01, 5, 15}$, los
+cuales se usan para calcular $F_{0.95, 15, 5}$ y $F_{0.99, 15, 5}$.
+A continuación se ilusta la localización de los $4$ valores de interés
+
+<img src="/assets/images/TablaFSnedecor5.jpg" alt="" style="max-width: 100%;">
+<img src="/assets/images/TablaFSnedecor6.jpg" alt="" style="max-width: 100%;">
+
+Donde se aprecia que 
+$$
+\begin{align*}
+F_{0.01, 15, 5} &= 9.72 \\
+F_{0.05, 15, 5} &= 4.62 \\
+F_{0.95, 15, 5} &= \frac{1}{F_{0.05, 5, 15}} = \frac{1}{2.90} = 0.3448276 \\
+F_{0.99, 15, 5} &= \frac{1}{F_{0.01, 5, 15}} = \frac{1}{4.56} = 0.2192982 
+\end{align*}
+$$
+
+Una vez localizados los $4$ valores críticos, se procede a comparar
+dichos valores con las probabilidad de interés, las cuales están dadas
+por 
+$$
+\begin{align*}
+\mathbb{P}(F_{15, 5} > 0.31) \quad \text{ y } \quad \mathbb{P}(F_{15, 5} > 9.6)
+\end{align*}
+$$
+
+En el caso del valor crítico $0.31$, se observa que éste se encuentra
+entre los valores $F_{0.99, 15, 5} = 0.2192982$ y
+$F_{0.95, 15, 5} = 0.3448276$, siendo el valor más cercano
+$F_{0.95, 15, 5}$, y en consecuencia diremos que 
+$$
+\begin{align*}
+\mathbb{P}(F_{15, 5} > 0.31) \approx 0.95
+\end{align*}
+$$
+
+mientras que, para el caso del valor crítico $9.6$, se observa que se
+encuentra entre $F_{0.05, 15, 5} = 4.62$ y $F_{0.01, 15, 5} = 9.72$,
+siendo el valor más cercano $F_{0.01, 15, 5} = 9.72$, y en
+consecuencia diremos 
+$$
+\begin{align*}
+\mathbb{P}(F_{15, 5} > 9.6) \approx 0.01
+\end{align*}
+$$
+
+Y por tanto se tendrá que 
+$$
+\begin{align*}
+\mathbb{P}(0.31 < F_{15, 5} \leq 9.6) &= \mathbb{P}(F_{15, 5} > 0.31) - \mathbb{P}(F_{15, 5} > 9.6)\\
+                                      &\approx 0.95 - 0.01\\
+                                      &\approx 0.94
+\end{align*}
+$$
+</li>
+<li>
+
+En este punto, a diferencia de los puntos anteriores, nos están dando el
+valor de la probabilidad, junto a los grados de libertad del numerador y
+el denominador, y nos piden encontrar el valor crítico $f$ asociado a
+dichos valores, tal que 
+$$
+\begin{align*}
+\mathbb{P}(F_{12, 12} \geq f) = 0.05
+\end{align*}
+$$
+
+Donde evidenciamos que la probabilidad de interés ya posee la estructura
+de la tabla $\mathbb{P}(F_{\nu_1, \nu_2}\geq f)$, y por tanto, podemos
+encontrar el valor crítico de forma directa en la tabla, buscando en la
+parte superior los grados de libertad $\nu_1=12$ y en la parte
+izquierda, los grados de libertad $\nu_2=12$ en la tabla $F_{0.05}$,
+para encontrar el valor crítico en donde se cruzan los grados de
+libertad, tal como se ilustra a continuación
+
+<img src="/assets/images/TablaFSnedecor7.jpg" alt="" style="max-width: 80%;">
+
+En donde se evidencia, que el valor crítico $f$ asociado a una
+probabilidad de $0.05$ y a $12$ grados de libertad en el numerador
+junto a $12$ grados de libertad en el denominador, es igual a
+$2.69$, es decir
+
+$$
+\begin{align*}
+\mathbb{P}(F_{12, 12} \geq 2.69) = 0.05
+\end{align*}
+$$
+</li>
+</ol>
+</main>
+<button id="Show10" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide10" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito10">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Se aplican pruebas a $10$ cables conductores soldados a un dispositivo
+semiconductor con el fin de determinar su resistencia a la tracción. Las
+pruebas demostraron que para romper la union se requiere las libras de
+fuerza que se listan a continuación.
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Sin Encapsulado
+</td>
+<td>
+19.8
+</td>
+<td>
+12.7
+</td>
+<td>
+13.2
+</td>
+<td>
+16.9
+</td>
+<td>
+10.6
+</td>
+<td>
+18.8
+</td>
+<td>
+11.1
+</td>
+<td>
+14.3
+</td>
+<td>
+17.0
+</td>
+<td>
+12.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Otra conjunto de $8$ cables conductores que forman otro dispositivo,
+se encapsulan y se prueban para determinar si el encapsulado aumenta la
+resistencia a la tracción, obteniendo para este caso se requirieron las
+siguientes libras de fuerza para romper la unión
+</p>
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto; font-size:100%!important">
+<thead>
+<tr>
+<td style="font-weight: bold">
+Con Encapsulado
+</td>
+<td>
+24.9
+</td>
+<td>
+22.9
+</td>
+<td>
+23.6
+</td>
+<td>
+22.1
+</td>
+<td>
+20.3
+</td>
+<td>
+21.6
+</td>
+<td>
+21.9
+</td>
+<td>
+22.5
+</td>
+</tr>
+</thead>
+</table>
+<p>
+Cuál es la probabilidad de que la variabilidad de los cables sin
+encapsulado sea mayor a la variabilidad de los cables con encapsulado?
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto, nos preguntan sobre la probabilidad de que la varianza de
+los cables sin encapsulado, $\sigma^2_S$, sea mayor a la varianza de
+los cables con encapsulado, $\sigma^2_C$, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) = \mathbb{P}\left(\frac{\sigma^2_S}{\sigma^2_C} > 1\right)
+\end{align*}
+$$
+
+Es de anotar que, al no conocer la distribución de probabilidad del
+cocience de las varianzas, debemos realizar operaciones matemáticas para
+llevar la probabilidad planteada a una forma conocida, tal como lo es la
+estructura de una distribución $F$ con $n_C-1$ grados de libertad en
+el numerador y $n_S-1$ grados de libertad en el denominador, tal que
+$$
+\begin{align*}
+F_c  = \frac{S^2_C\sigma^2_S}{S^2_S\sigma^2_C} \sim F_{n_C-1, n_S-1}
+\end{align*}
+$$
+
+En donde apreciamos que requerimos de las varianzas muestrales $S^2_C$
+y $S^2_S$, los cuales podemos calcular a partir de los datos
+muestrales y los tamaños de muestra $n_C=8$ y $n_S=10$, tal que al
+realizar el cálculo obtenemos
+
+$$
+\begin{align*}
+S^2_C = 1.899286 \quad \text{ y } \quad S^2_S = 10.441
+\end{align*}
+$$
+
+y con estos valores podemos hacer las operaciones matemáticas
+correspondientes para llevar la probabilidad de interés a la estructura
+deseada, tal que 
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) &= \mathbb{P}\left(\frac{\sigma^2_S}{\sigma^2_C} > 1\right) \\
+                                       &= \mathbb{P}\left(\frac{S^2_C\sigma^2_S}{S^2_S\sigma^2_C} > \frac{1.899286}{10.441}(1)\right) \\
+                                       &= \mathbb{P}\left(F_{8-1, 10-1} > 0.1819065\right)
+\end{align*}
+$$
+
+entonces podemos encontrar la probabilidad de interés de forma
+aproximada, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistFSnedecor.pdf">Tabla
+de la Distribución F de Fisher-Snedecor</a>, o la probabilidad exacta
+empleando la función <tt>pf()</tt> del software <tt>R</tt> o las
+funciones <tt>DISTR.F.N()</tt> o <tt>DISTR.F.CD()</tt> de Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}\left(F_{7, 9} > 0.1819065\right) = 0.9824406
+\end{align*}
+$$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\sigma^2_S > \sigma^2_C) = 0.9824406
+\end{align*}
+$$
+
+por tanto, se tiene una probabilidad del $98.24\%$ de que la
+variabilidad de los cables sin encapsulado sea mayor a la variabilidad
+de los cables con encapsulado, es decir, que es muy probable que el
+encapsulado disminuya la variabilidad de la resistencia a la tracción.
+</p>
+</main>
+
+### Distribución muestral para una proporción `$p$`
+
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
+`$n$`, tal que `$X\sim b(n,p)$`. Entonces si `$n$` es suficientemente
+grande, y la proporción `$p$` no está muy cercana a `$0$` o a `$1$`, tal
+que `$np$` y `$n(1-p)>5$`, entonces se puede probar que
+
+$$
+\begin{align*}\hat{p}  = \frac{x}{n} \stackrel{a}{\sim} N\left(p, \frac{p(1-p)}{n}\right)\end{align*}
+$$
+
+donde por teorema de estandarización se obtendrá que
+
+$$
+\begin{align*}Z_c = \frac{\hat{p}-p}{\sqrt{\frac{p(1-p)}{n}}} \stackrel{a}{\sim} N(0,1)\end{align*}
+$$
+
+
+<button id="Show11" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide11" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito11">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
+$$
+\begin{align*}
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\end{align*}
+$$
+
+Basados en la información anterior, calcule la probabilidad de que la
+proporción de egresados que tienen un salario superior a $2$ millones
+de pesos sea mayor al $40\%$.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+En este punto, nos preguntan por la proporción de egresados que tienen
+un salario superior a $2$ millones de pesos sea mayor al $40\%$, es
+decir 
+$$
+\begin{align*}
+  \mathbb{P}(p > 0.4)
+\end{align*}
+$$
+
+Pero al observar la información recolectada por los $15$ egresados,
+apreciamos que nos dan el salario que devengan, y no la proporción
+muestral, de quienes tienen un salario superior a $2$ millones de
+pesos, por lo cual, será necesario calcular la proporción muestral, y
+para ello, denotaremos como $1$ aquellas observaciones que sean
+superiores a $2$ millones de pesos, y $0$ aquellas observaciones que
+no cumplan la condición, tal que 
+$$
+\begin{align*}
+ \underset{0}{1.78} \quad \underset{1}{2.93} \quad \underset{0}{1.22} \quad \underset{0}{1.27} \quad \underset{0}{1.17} \\
+\underset{0}{1.03} \quad \underset{0}{1.24} \quad \underset{1}{2.07} \quad \underset{1}{2.04} \quad \underset{0}{1.28} \\
+\underset{0}{1.53} \quad \underset{0}{0.98} \quad \underset{0}{1.73} \quad \underset{0}{1.38} \quad \underset{1}{3.24}
+\end{align*}
+$$
+
+Entonces, si los $1$ representa los éxitos, tendremos un total de
+$x=4$ éxitos en las $n=15$ muestras, entonces podemos aplicar la
+fórmula de frecuencia relativa para calcular la proporción muestral de
+egresados que poseen salarios superiores a $2$ millones.
+$$
+\begin{align*}
+  \hat{p} &= \frac{\text{# éxitos}}{\text{Total ensayos}} \\
+          &= \frac{x}{n} \\
+          &= \frac{4}{15} \\
+          &= 0.2666667
+\end{align*}
+$$
+
+Una vez calculada la proporción muestral, podemos emplear ésta para
+calcular la probabilidad de interés, mediante el empleo de operaciones
+matemáticas, de tal forma que la probabilidad planteada tenga la
+estructura de una distribución de probabilidad conocida, lo cual, en
+este caso, será una distribución aproximadamente normal, tal que
+
+$$
+\begin{align*}
+Z_c = \frac{\hat{p}-p}{\sqrt{\frac{p(1-p)}{n}}} \stackrel{a}{\sim} N(0,1)
+\end{align*}
+$$
+
+Con esta estructura en mente, se procede a realizar la operaciones
+correspondientes para llevar la probabilidad original, a la forma
+conocida, tal que 
+$$
+\begin{align*}
+  \mathbb{P}(p > 0.4) &= \mathbb{P}(- p < - 0.4) \\
+                      &= \mathbb{P}(\hat{p}- p < 0.2666667 - 0.4) \\
+                      &= \mathbb{P}\left(\frac{\hat{p}- p}{\sqrt{\frac{p(1-p)}{n}}} < \frac{0.2666667 - 0.4}{\sqrt{\frac{0.4(1-0.4)}{15}}}\right) \\
+                      &= \mathbb{P}\left(Z < -1.054092\right)
+\end{align*}
+$$
+
+Y como $Z \sim N(0,1)$, entonces podemos encontrar la probabilidad de
+interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que
+
+$$
+\begin{align*}
+\mathbb{P}(Z < -1.054092) = 0.1459204
+\end{align*}
+$$
+
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(p > 0.4) = 0.1459204
+\end{align*}
+$$
+
+Y por tanto, se tendrá un $14.59\%$ de probabilidad de que la
+proporción de egresados que tienen un salario superior a $2$ millones
+de pesos, sea mayor al $40\%$.
+</p>
+</main>

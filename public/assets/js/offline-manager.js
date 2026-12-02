@@ -348,7 +348,72 @@
     toggleCompleted,
   };
 
+  const LEGACY_SLUG_MAP = {
+    'estadistica-ii-presentacion-24-curso': 'estadistica-ii-presentacion',
+    'estadistica-ii-clase-23': 'estadistica-ii-clase-01',
+    'estadistica-ii-clase-22': 'estadistica-ii-clase-02',
+    'estadistica-ii-clase-21': 'estadistica-ii-clase-03',
+    'estadistica-ii-clase-20': 'estadistica-ii-clase-04',
+    'estadistica-ii-practica-19': 'estadistica-ii-practica-01',
+    'estadistica-ii-clase-18': 'estadistica-ii-clase-05',
+    'estadistica-ii-clase-17': 'estadistica-ii-clase-06',
+    'estadistica-ii-clase-16': 'estadistica-ii-clase-07',
+    'estadistica-ii-clase-15': 'estadistica-ii-clase-08',
+    'estadistica-ii-practica-14': 'estadistica-ii-practica-02',
+    'estadistica-ii-clase-13': 'estadistica-ii-clase-09',
+    'estadistica-ii-clase-12': 'estadistica-ii-clase-10',
+    'estadistica-ii-clase-10': 'estadistica-ii-clase-12',
+    'estadistica-ii-clase-09': 'estadistica-ii-clase-13',
+    'estadistica-ii-clase-08': 'estadistica-ii-clase-14',
+    'estadistica-ii-clase-07': 'estadistica-ii-clase-15',
+    'estadistica-ii-clase-06': 'estadistica-ii-clase-16',
+    'estadistica-ii-practica-05': 'estadistica-ii-practica-03',
+    'estadistica-ii-clase-04': 'estadistica-ii-clase-17',
+    'estadistica-ii-clase-03': 'estadistica-ii-clase-18',
+    'estadistica-ii-clase-02': 'estadistica-ii-clase-19',
+    'estadistica-ii-clase-01': 'estadistica-ii-clase-20',
+  };
+
+  function migrateLegacySlugs() {
+    const flag = 'ecoudea-slugs-migrated-v1';
+    try {
+      if (localStorage.getItem(flag)) return;
+      const mapId = (id) => LEGACY_SLUG_MAP[id] || id;
+      const mapUrl = (u) => {
+        if (!u) return u;
+        for (const [oldS, newS] of Object.entries(LEGACY_SLUG_MAP)) {
+          if (u.includes('/' + oldS)) return u.replace('/' + oldS, '/' + newS);
+        }
+        return u;
+      };
+      const prog = getProgress();
+      let changed = false;
+      if (prog.last?.courseId === 'estadistica-ii') {
+        prog.last.classId = mapId(prog.last.classId);
+        prog.last.url = mapUrl(prog.last.url);
+        changed = true;
+      }
+      const c = prog.courses?.['estadistica-ii'];
+      if (c) {
+        if (Array.isArray(c.completed)) c.completed = [...new Set(c.completed.map(mapId))];
+        if (c.lastClass) {
+          c.lastClass.classId = mapId(c.lastClass.classId);
+          c.lastClass.url = mapUrl(c.lastClass.url);
+        }
+        changed = true;
+      }
+      if (changed) writeJson(PROGRESS_KEY, prog);
+
+      const legacyArr = readJson('ecoudea-progress-estadistica-ii', null);
+      if (Array.isArray(legacyArr)) {
+        writeJson('ecoudea-progress-estadistica-ii', [...new Set(legacyArr.map(mapId))]);
+      }
+      localStorage.setItem(flag, '1');
+    } catch {}
+  }
+
   function init() {
+    migrateLegacySlugs();
     bindCourseButton();
     bindClassButtons();
     updateOnlineIndicators();

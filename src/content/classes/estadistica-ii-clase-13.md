@@ -1,326 +1,204 @@
 ---
-title: "Clase 09"
+title: "Clase 13"
 course: "estadistica-ii"
-order: 12
+order: 16
 classType: "clase"
-description: "Estimación por intervalos. - Intervalos de confianza para una media."
+description: "Prueba de hipótesis. - Componentes de una prueba de hipótesis. - Errores tipo I, II, potencia de la prueba y selección del nivel de significancia alfa."
+conceptos: ["Prueba de hipótesis", "Error tipo I", "Error tipo II", "Nivel de significancia", "Potencia estadística"]
 math: true
 ---
 
-## Estimación por intervalos
+## Prueba de hipótesis
 
-Podría ser que ni el estimador que cumpla las propiedades de insesgadez,
-eficiencia, consistencia y suficiencia, estimen con exactitud el
-parámetro poblacional de interés- Por esta razón, puede ser preferible
-determinar un intervalo dentro del cual, se espera encontrar el valor
-verdadero del parámetro poblacional.
+Una hipótesis estadística es una afirmación o conjetura que se realiza sobre una población o sobre los parámetros de la misma, donde el objetivo es decidir si dicha afirmación se encuentra apoyada por la evidencia empírica contenida en una muestra aleatoria de la población de interés.
 
-### Definición
+Por ejemplo, un médico afirma que el peso ideal de las personas de cierta población sigue una distribución normal con peso promedio de `$73\text{ kg}$` y desviación estándar de `$3\text{ kg}$`.
 
-Sea `$\theta$` un parámetro poblacional desconocido, entonces basándose
-en la información de una muestra aleatoria de dicha población, el
-objetivo será encontrar dos variables aleatorias `$\hat{\Theta}_I$` y
-`$\hat{\Theta}_S$` tal que
+## Componentes de una prueba de hipótesis
+
+Para plantear formalmente una prueba de hipótesis se requieren cuatro elementos:
+
+1. **Hipótesis nula (`$H_0$`)**
+2. **Hipótesis alternativa (`$H_1$`)**
+3. **Estadístico de prueba**
+4. **Criterio de decisión** (mediante **Región Crítica** o **P-valor**)
+
+### Hipótesis nula (`$H_0$`)
+
+Sea `$\theta$` un parámetro poblacional desconocido y sea `$\theta_0$` un valor hipotético particular de `$\theta$`. La hipótesis nula **siempre contiene la igualdad** de la afirmación realizada:
+
+- **Bilateral:** `$H_0: \theta = \theta_0$`
+- **Unilateral izquierda:** `$H_0: \theta \geq \theta_0$`
+- **Unilateral derecha:** `$H_0: \theta \leq \theta_0$`
+
+> **Nota teórica:** Matemáticamente, las hipótesis `$H_0: \theta \geq \theta_0$` y `$H_0: \theta \leq \theta_0$` se evalúan en la frontera `$\theta = \theta_0$`, donde la probabilidad de cometer un error tipo I es máxima. Por ello, muchos textos escriben siempre `$H_0: \theta = \theta_0$` y dejan toda la direccionalidad de la prueba en la hipótesis alternativa.
+
+### Hipótesis alternativa (`$H_1$`)
+
+Es el complemento lógico de la hipótesis nula y representa la afirmación que el investigador busca respaldar con la muestra:
+
+- **Bilateral:** `$H_1: \theta \neq \theta_0$`
+- **Unilateral izquierda:** `$H_1: \theta < \theta_0$`
+- **Unilateral derecha:** `$H_1: \theta > \theta_0$`
+
+Esta hipótesis no contiene la igualdad, **salvo** cuando se especifica un valor puntual `$H_1: \theta = \theta_1$` con el propósito de calcular la probabilidad de Error Tipo II (`$\beta$`) y la potencia de la prueba.
+
+### Estadístico de prueba
+
+Es la variable aleatoria construida a partir de la muestra que permite decidir entre `$H_0$` y `$H_1$`. Su forma depende del parámetro de interés y de su distribución muestral bajo el supuesto de que `$H_0$` es cierta. Entre los estadísticos más utilizados se encuentran `$Z$`, `$t_\nu$`, `$\chi^2_\nu$` y `$F_{\nu_1,\nu_2}$`.
+
+### Región crítica y P-valor
+
+La **región crítica** (`$RC$`) o región de rechazo agrupa los valores del estadístico de prueba que conducen a rechazar `$H_0$`:
 
 $$
-\begin{align*}\mathbb{P}(\hat{\Theta}_I<\Theta<\hat{\Theta}_S) = 1-\alpha \quad \quad 0<\alpha<1\end{align*}
+\begin{align*}RC:\{\text{valores del estadístico de prueba que conducen a rechazar }H_0\}\end{align*}
 $$
 
-donde `$(1-\alpha)$` se conoce como nivel de confianza y
-`$\hat{\Theta}_I$` y `$\hat{\Theta}_S$` se denominan como límites de
-confianza inferior y superior, tal que
-`$\hat{\Theta}_I<\hat{\Theta}_S$`.
+Por su parte, el **P-valor** es el nivel de significancia más bajo para el cual el valor observado del estadístico de prueba resulta significativo. Mide qué tan incompatible es la muestra observada con `$H_0$` suponiendo que `$H_0$` es verdadera:
 
-### Nota
+$$
+\begin{align*}\text{P-valor} < \alpha \implies \text{Rechazar } H_0\end{align*}
+$$
 
-<ol type="a">
-<li>
-Usualmente se usan valores para $\alpha$ de $0.1, 0.05$ y $ 0.01$,
-es decir, niveles de confianza de $0.9, 0.95$ y $0.99$.
-</li>
-<li>
-La longitud o amplitud del intervalo construido, medirá la
-<strong>precisión</strong> de la estimación realizada, por tanto,
-intervalos largos proporcionan estimaciones más imprecisas, mientras que
-intervalos cortos proporcionan estimaciones más precisas.
-</li>
-<li>
-A medida que aumenta el nivel de confianza, la amplitud del intervalo se
-hace más grande.
-</li>
-<li>
-A medida que aumenta el tamaño de muestra, la amplitud del intervalo se
-hace más pequeño.
-</li>
-</ol>
+Tanto la región crítica como el P-valor conducen exactamente a la misma decisión estadística porque ambos dependen del mismo nivel de significancia `$\alpha$`.
 
-## Interpretación de nivel de confianza
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/pvalor-interpretacion-light.svg" alt="Distribución normal estándar bajo H0 comparando la región crítica definida por alfa igual a 0.05 con el estadístico observado Zc y su P-valor." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/pvalor-interpretacion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: comparación entre el umbral de la región crítica ($Z_\alpha = 1.645$) y el P-valor observado ($0.0158 &lt; 0.05$).</figcaption>
+</figure>
 
-El nivel de confianza, `$1-\alpha$`, mide la fiabilidad del intervalo de
-probabilidad, esto es, la probabilidad de que el verdadero valor del
-parámetro se encuentre dentro del intervalo construido. Es decir, que si
-se realiza el experimento muchas veces, se tendrá que en el
-`$100(1-\alpha)\%$` de los intervalos de confianza construidos en cada
-experimento, se encontrará contenido el verdadero valor del parámetro de
-interés.
+## Errores Tipo I, Tipo II y Potencia de la Prueba
 
-## Intervalos de confianza para una media `$\mu$`
+Al tomar una decisión basada en una muestra (y no en toda la población), existe incertidumbre. Al contrastar `$H_0$` frente a `$H_1$`, se presentan cuatro escenarios posibles:
 
-Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria *iid* de tamaño
-`$n$` con media desconocida `$\mathbb{E}(X)=\mu$`, y varianza
-`$Var(X)=\sigma^2<\infty$`, entonces dependiendo de las condiciones, se
-tendrán los siguientes intervalos de confianza para la media `$\mu$`.
+| Decisión muestral \ Realidad poblacional | `$H_0$` es Verdadera | `$H_0$` es Falsa (`$H_1$` Verdadera) |
+| :--- | :---: | :---: |
+| **No rechazar `$H_0$`** | **Decisión correcta** (Nivel de confianza `$1-\alpha$`) | **Error Tipo II (`$\beta$`)** |
+| **Rechazar `$H_0$`** | **Error Tipo I (`$\alpha$`)** | **Decisión correcta** (Potencia `$1-\beta$`) |
 
-| Condición sobre `$\sigma^2$` y `$n$` | Fórmula del Intervalo de Confianza (`$100(1-\alpha)\%$` para `$\mu$`) |
-| :--- | :---: |
-| `$\sigma^2$` conocida, población normal o `$n \geq 30$` | `$\bar{X} \pm Z_{\alpha/2} \dfrac{\sigma}{\sqrt{n}}$` |
-| `$\sigma^2$` desconocida, `$n \geq 30$` (TLC) | `$\bar{X} \pm Z_{\alpha/2} \dfrac{S}{\sqrt{n}}$` |
-| `$\sigma^2$` desconocida, población normal y `$n < 30$` | `$\bar{X} \pm t_{\alpha/2,\, n-1} \dfrac{S}{\sqrt{n}}$` |
+Formalmente, las probabilidades condicionales de ambos errores son:
 
-<button id="Show1" class="btn btn-secondary">
-Mostrar Ejercicio 1
-</button>
-<button id="Hide1" class="btn btn-info">
-Ocultar Ejercicio 1
-</button>
-<main id="botoncito1">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-
-Suponga que se realiza un estudio sobre el salario de los estudiantes de
-Ingeniería Industrial una vez finalizan su pregrado y se incertan en el
-mercado laboral. Para ello, se le pregunta a $15$ egresados
-seleccionados de forma aleatoria y se les pregunta cuál es el salario
-que devengan actualmente, obteniendo los siguientes resultados en
-millones de pesos 
 $$
 \begin{align*}
-1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
-1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
-1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\alpha &= \mathbb{P}(\text{Error Tipo I}) = \mathbb{P}(\text{Rechazar } H_0 \mid H_0 \text{ es verdadera}) \\
+\beta  &= \mathbb{P}(\text{Error Tipo II}) = \mathbb{P}(\text{No rechazar } H_0 \mid H_1 \text{ es verdadera})
 \end{align*}
 $$
 
-Si es posible supone que los salarios de los egresados se distribuyen
-aproximadamente normal, calcule el límite superior del salario promedio
-que ganan los egresados del programa de ingeniería industrial empleando
-un nivel de confianza del $98\%$.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
+La **potencia estadística** (`$1 - \beta$`) es la probabilidad de rechazar correctamente `$H_0$` cuando `$H_1: \theta = \theta_1$` es verdadera. Para calcular `$\beta$` y la potencia, es indispensable especificar un valor alternativo puntual `$\theta_1$`.
 
-En este caso estamos interesados en construir un intervalo de confianza
-para el límite superior de los salarios promedio de los egresados, pero
-para realizar el cálculo debemos tener en cuenta la información que
-poseemos.<br> <br> De la información extraída del enunciado tenemos que
-la varianza poblacional no es conocida, ya que no la mencionan en el
-enunciado, tenemos que la población es normal, debido a que mencionan
-que puede suponerse que los salarios son aproximadamente normales, y los
-tamaños de muestra son pequeños, debido a que solo tenemos $15$ datos,
-estas características se ilustra en la siguiente imagen
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/hipotesis-curvas-light.svg" alt="Distribuciones superpuestas bajo H0 y H1 mostrando el punto crítico kc, el área de Error Tipo I alfa, el área de Error Tipo II beta y la potencia." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/hipotesis-curvas-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: geometría de las decisiones estadísticas bajo $H_0: \theta = \theta_0$ y $H_1: \theta = \theta_1$.</figcaption>
+</figure>
 
-<img src="/assets/images/Intervalos1a.jpg" alt="" style="max-width: 80%;">
+### Propiedades clave de `$\alpha$` y `$\beta$`
 
-de lo anterior encontramos que el intervalo de confianza de interés es
-de la forma 
+1. **Relación inversa (trade-off) para `$n$` fijo:** Cuando se reduce `$\alpha$` haciendo más exigente la región crítica, aumenta inevitablemente `$\beta$`.
+2. **Efecto del tamaño muestral (`$n$`):** Aumentar `$n$` reduce la varianza de los estimadores (`$\sigma/\sqrt{n}$`), estrechando ambas distribuciones y reduciendo `$\alpha$` y `$\beta$` simultáneamente.
+3. **Distancia entre hipótesis:** Si `$H_0$` es falsa, `$\beta$` es mayor cuanto más cercano sea el valor verdadero `$\theta_1$` al valor hipotético `$\theta_0$`.
+
+---
+
+## ¿Cómo seleccionar `$\alpha$`? Más allá del dogma del 5%
+
+En la práctica aplicada suele adoptarse `$\alpha = 0.05$` de manera automática. Esta convención proviene de las tablas manuales publicadas por Ronald Fisher en 1925 para experimentos agronómicos pequeños, donde un umbral de 1 en 20 parecía razonable. Sin embargo, en estadística moderna, **seleccionar `$\alpha$` es una decisión metodológica y económica**, no un dogma fijo.
+
+### 1. Asimetría de costos y función de pérdidas
+
+No todos los errores cuestan lo mismo. Si cometer un Error Tipo I tiene un costo `$c_1$` y cometer un Error Tipo II tiene un costo `$c_2$`, la pérdida esperada de una regla de decisión puede expresarse como:
+
 $$
 \begin{align*}
-  \mu < \bar{X}+t_{\alpha, n-1}\frac{S}{\sqrt{n}}
+L(\alpha, \beta) = c_1 \cdot \alpha \cdot \mathbb{P}(H_0) + c_2 \cdot \beta \cdot \mathbb{P}(H_1)
 \end{align*}
 $$
 
-En donde observamos que requerimos de $5$ variables, la media muestral
-$\bar{X}=1.659333$, la desviación estándar muestral $S=0.6709425$,
-el tamaño de muestra $n=15$, el nivel de confianza $1-\alpha=0.98$ y
-el valor crítico $t_{\alpha=0.02, n-1=14}=2.263781$ calculado a partir
-del nivel de confianza y el tamaño de la muestra. Al reemplazar en el
-intervalo tenemos que 
-$$
-\begin{align*}
-  \mu &< 1.659333+2.263781\frac{0.6709425}{\sqrt{15}}\\
-  \mu &< 1.659333+0.3921697\\
-  \mu &< 2.051503
-\end{align*}
-$$
+- **Cuando `$c_1 \gg c_2$` (conviene `$\alpha$` pequeño, ej. `0.01` o `0.001`):** Aprobar un medicamento con efectos secundarios graves frente a no aprobarlo; condenar a una persona inocente en un juicio penal; o lanzar una política fiscal costosa sin evidencia sólida.
+- **Cuando `$c_2 \gg c_1$` (conviene `$\alpha$` más flexible, ej. `0.10`):** Pruebas de tamizaje médico temprano donde no detectar una enfermedad a tiempo es mucho más grave que realizar un segundo examen confirmatorio; o auditorías preliminares de riesgo financiero.
 
-Entonces podremos afirmar con un nivel de confianza del $98\%$, que el
-salario máximo promedio que ganan los egresados del Departamento de
-Ingeniería Industrial es de $2.051503$ millones de pesos, es decir,
-dos millones cincuenta y un mil quinientos tres pesos.
-</p>
-</main>
-<button id="Show2" class="btn btn-secondary">
-Mostrar Ejercicio 2
-</button>
-<button id="Hide2" class="btn btn-info">
-Ocultar Ejercicio 2
-</button>
-<main id="botoncito2">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Suponga que Postobon desarrolla una nueva máquina de bebidas para servir
-de forma automática gaseosas en los cines, de tal forma que la cantidad
-servida, en mililitros, se distribuya Weibull con desviación estándar de
-$5703.473_{ml}$.<br> <br> Si se decide tomar una muestra aleatoria de
-$8000$ vasos de gaseosa servidos por una de las nuevas máquinas de
-bebidas, y se obtiene una promedio de $345_{ml}$ con una desviación
-estándar de $5240.35_{ml}$, construya un intervalo de confianza del
-$90\%$ para la verdadera cantidad promedio de refresco servida por la
-máquina.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/error-tradeoff-light.svg" alt="Frontera de compensación entre Error Tipo I alfa y Error Tipo II beta para n=20 y n=50, mostrando cómo aumentar n desplaza la curva hacia el origen." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/error-tradeoff-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: compensación entre $\alpha$ y $\beta$ con $n$ fijo y desplazamiento favorable de la frontera al ampliar la muestra.</figcaption>
+</figure>
 
-En este caso estamos interesados en construir un intervalo de confianza
-bilateral del $90% $ para la cantidad promedio de refresco servida por
-la nueva máquina de bebidas, pero para realizar el cálculo debemos
-evaluar previamente la información que poseemos.<br> <br> Del contexto
-del ejercicio tenemos que la población no es normal, debido a que se
-menciona que es Weibull, con desviación estándar de $5703.473_{ml}$,
-por lo cual tendremos que la varianza poblacional es conocida.
-Adicionalmente, tenemos que el tamaño de muestra de vasos de gaseosa
-servidos por la máquina es de $8000$ vasos, por lo cual, basados en la
-información que poseemos tenemos las siguientes características
+### 2. El tamaño muestral `$n$` y la paradoja de Lindley-Jeffreys
 
-<img src="/assets/images/Intervalos1b.jpg" alt="" style="max-width: 80%;">
+Con muestras muy pequeñas (`$n < 30$`), exigir `$\alpha = 0.01$` puede dejar la potencia (`$1-\beta$`) tan baja que el estudio sea incapaz de detectar efectos reales. Por el contrario, en la era de los datos masivos (`$n = 50{,}000$` o `$n = 1{,}000{,}000$`), el error estándar tiende a cero (`$\sigma / \sqrt{n} \to 0$`).
 
-de lo anterior encontramos que el intervalo de confianza de interés es
-de la forma 
-$$
-\begin{align*}
-  \bar{X}-Z_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}} < \mu < \bar{X}+Z_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}
-\end{align*}
-$$
+En muestras gigantescas, **cualquier diferencia microscópica e irrelevante en la práctica** (por ejemplo, una variación salarial de `$0.01\%$` o una diferencia de `$0.2\text{ segundos}$`) produce estadísticos enormes y `$P\text{-valores} < 0.05$`. Para evitar rechazar `$H_0$` por diferencias triviales (paradoja de Lindley-Jeffreys), a medida que `$n$` crece debe reducirse `$\alpha$` (por ejemplo, a `$\alpha = 0.005$` o `$\alpha = 0.001$`) y reportar siempre el **tamaño del efecto** junto al P-valor.
 
-En donde observamos que requerimos la media muestral $\bar{X}=345$, la
-desviación estándar poblacional $\sigma=5703.473$, el tamaño de
-muestra $n=8000$, el nivel de confianza $1-\alpha=0.90$ y el valor
-crítico $Z_{\alpha/2=0.05}=1.644854$ calculado a partir del nivel de
-confianza. Al reemplazar en el intervalo tenemos que 
-$$
-\begin{align*}
-  &345\pm 1.644854 \frac{5703.473}{\sqrt{8000}} \\
-  &345\pm 104.8870143 \\
-  &240.1129856 < \mu < 449.8870144
-\end{align*}
-$$
+<figure class="eco-figure">
+  <img src="/assets/figures/estadistica/potencia-n-light.svg" alt="Curvas de función de potencia estadística frente al tamaño del efecto estandarizado delta para muestras de tamaño 20, 50, 150 y 500." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/estadistica/potencia-n-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: evolución de la potencia estadística ($1-\beta$) según el tamaño del efecto y el tamaño de muestra $n$ (con $\alpha = 0.05$).</figcaption>
+</figure>
 
-Entonces podremos afirmar con un nivel de confianza del $90\%$, que la
-cantidad promedio de refresco servida de forma automática por la nueva
-máquina de bebidas se encontrará entre $240.1129_{ml}$ y
-$449.8870_{ml}$.
-</p>
-</main>
-<button id="Show3" class="btn btn-secondary">
-Mostrar Ejercicio 3
-</button>
-<button id="Hide3" class="btn btn-info">
-Ocultar Ejercicio 3
-</button>
-<main id="botoncito3">
-<h3 data-toc-skip>
-Ejercicio
-</h3>
-<p>
-Suponga que la marca de cigarrillo Malboro, asegura que el contenido
-promedio de nicotina de sus cigarrillos es de $1.1$ miligramos. Un
-estudio realizado por un grupo de investigación de la Universidad de
-Antioquia mide el contenido de nicotina de una muestra aleatoria de
-$145$ cigarrillos y encuentra que la nicotina promedio y desviación
-estándar de la muestra fue de $1.02$ y $0.23$ miligramos de
-nicotina, respectivamente. <br> <br> Si se supone que la cantidad de
-nicotina en los cigarrillos Malboro se distribuye normalmente, calcule
-con un nivel de confianza del $85\%$ el límite inferior para la
-verdadera cantidad promedio de nicotina que poseen los cigarrillos
-Malboro.
-</p>
-<h3 data-toc-skip>
-Solución
-</h3>
-<p>
+---
 
-En este ejercicio se está interesado en construir un intervalo de
-confianza inferior del $85\%$ para la cantidad promedio de nicotina
-que poseen los cigarrillos Malboro, y para realizar el cálculo debemos
-evaluar la información que poseemos.<br> <br> En donde, basados en el
-contexto del ejercicio nos dicen que la distribución de probabilidad de
-la cantidad de nicotina de los cigarrillos se distribuye normalmente,
-con varianza poblacional desconocida. Además, mencionan que en un
-estudio realizado por un grupo de investigación se toma una muestra
-aleatoria de tamaño $145$ cigarrillos, a partir de la cual encuentran
-un contenido promedio de nicotina de $1.02$ miligramos con una
-desviación estándar de $0.23$ miligramos, y en consecuencia nos
-encontramos en la siguiente situación
+## Práctica Reproducible en R: Errores, Potencia y Selección de `$\alpha$`
 
-<img src="/assets/images/Intervalos1c.jpg" alt="" style="max-width: 80%;">
-
-de lo anterior encontramos que el intervalo de confianza de interés es
-de la forma 
-$$
-\begin{align*}
-  \bar{X}-Z_{\alpha}\frac{S}{\sqrt{n}} < \mu
-\end{align*}
-$$
-
-En donde observamos que necesitamos la media muestral $\bar{X}=1.02$,
-la desviación estándar muestral $S=0.23$, el tamaño de muestra
-$n=145$, el nivel de confianza $1-\alpha=0.85$ y el valor crítico
-$Z_{\alpha=0.15}=1.036433$ calculado a partir del nivel de confianza.
-Al reemplazar en el intervalo de interés tenemos que 
-$$
-\begin{align*}
-  1.02-1.036433\frac{0.23}{\sqrt{145}} &< \mu \\
-  1.02-0.01979635 &< \mu \\
-  1.000204 &< \mu
-\end{align*}
-$$
-
-Lo cual significa que, con un nivel de confianza del $85\%$ podemos
-afirmar que la cantidad mínima promedio de nicotina que poseen los
-cigarrillos Malboro es de $1.000204$ miligramos de nicotina.
-</p>
-</main>
-
-
-## Implementación en R: Intervalo de Confianza para la Media
-
-El siguiente script en R reproduce el flujo de trabajo completo para construir intervalos de confianza de una media (`$\mu$`) y verificar el supuesto de normalidad, incluyendo el cálculo paso a paso y la función nativa `t.test()`:
+El siguiente bloque en R ilustra cómo calcular exactamente la región crítica, el Error Tipo I (`$\alpha$`), el Error Tipo II (`$\beta$`) y la potencia (`$1-\beta$`), tanto de forma analítica como mediante simulación Monte Carlo.
 
 ```r
 # ==============================================================================
-# Ecoudea - Estadística II (Clase 09): IC para la Media en R
+# Ecoudea - Estadística II: Cálculo de alfa, beta y Potencia en R
+# Caso: Proporción de días con congestión vehicular (> 315 vehículos/hora pico)
 # ==============================================================================
 
-set.seed(6642)
-ataques <- rpois(n = 49, lambda = 26)
+set.seed(634634)
+datos <- rpois(n = 83, lambda = 320)
 
-# 1. Prueba de normalidad (Shapiro-Wilk)
-shapiro.test(ataques)
+# 1. Estadísticos muestrales
+n     <- length(datos)
+x     <- sum(datos > 315)
+phat  <- x / n
+p0    <- 0.70          # Valor bajo H0: p <= 0.70
+alpha <- 0.06          # Nivel de significancia elegido
 
-# 2. Estadísticos muestrales (n = 49 >= 30 -> aproximación Normal Z)
-Xbar  <- mean(ataques)
-S     <- sd(ataques)
-n     <- length(ataques)
-alpha <- 0.05
-Z_crit <- qnorm(p = alpha / 2, lower.tail = FALSE)
+# 2. Estadístico de prueba y Región Crítica (RC)
+Zc      <- (phat - p0) / sqrt(p0 * (1 - p0) / n)
+z_crit  <- qnorm(alpha, lower.tail = FALSE)
+p_valor <- pnorm(Zc, lower.tail = FALSE)
 
-error <- Z_crit * S / sqrt(n)
-ic_z  <- c(Linf = Xbar - error, Lsup = Xbar + error)
-print(round(ic_z, 4))
+cat(sprintf("p_hat = %.4f | Z_c = %.3f | Z_crit = %.3f | P-valor = %.4f\n",
+            phat, Zc, z_crit, p_valor))
 
-# 3. Comparación directa con t.test() (distribución t de Student)
-t.test(ataques, conf.level = 0.95)$conf.int
+# Decisión estadística
+if (p_valor < alpha) {
+  cat("Decisión: Rechazar H0 al nivel alpha =", alpha, "\n")
+} else {
+  cat("Decisión: No rechazar H0 al nivel alpha =", alpha, "\n")
+}
 
-# 4. Cálculo del tamaño de muestra necesario para un margen de error dado (E = 0.5)
-E_deseado <- 0.5
-n_req <- ceiling((Z_crit * S / E_deseado)^2)
-cat("Tamaño de muestra requerido para error <= 0.5:", n_req, "\n")
+# 3. Evaluación de Error Tipo II (beta) y Potencia bajo H1: p1 = 0.73
+p1 <- 0.73
+phat_crit <- p0 + z_crit * sqrt(p0 * (1 - p0) / n)
+
+# Beta = P(p_hat <= phat_crit | p = p1)
+z_beta   <- (phat_crit - p1) / sqrt(p1 * (1 - p1) / n)
+beta     <- pnorm(z_beta, lower.tail = TRUE)
+potencia <- 1 - beta
+
+cat(sprintf("Umbral en p_hat = %.4f | Beta = %.4f | Potencia = %.4f\n",
+            phat_crit, beta, potencia))
+
+# 4. Comparación de diseño: ¿qué pasa si aumentamos n de 83 a 500?
+n_grande    <- 500
+phat_crit_g <- p0 + qnorm(0.01, lower.tail = FALSE) * sqrt(p0 * (1 - p0) / n_grande)
+beta_g      <- pnorm((phat_crit_g - p1) / sqrt(p1 * (1 - p1) / n_grande))
+
+cat(sprintf("Con n = 500 y alpha = 0.01 -> Beta = %.4f | Potencia = %.4f\n",
+            beta_g, 1 - beta_g))
 ```
+
+### Datasets de Práctica Disponibles
+
+Para explorar pruebas de hipótesis y selección de `$\alpha$` con datos reales en tus propios scripts de R, puedes descargar los siguientes conjuntos de datos:
+
+- [Descargar dataset de salarios de egresados (`student_placement_salary.csv`)](/assets/data/estadistica/student_placement_salary.csv)
+- [Descargar dataset de consumo y producción energética (`energy_data.csv`)](/assets/data/estadistica/energy_data.csv)

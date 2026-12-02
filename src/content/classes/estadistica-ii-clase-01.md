@@ -1,574 +1,634 @@
 ---
-title: "Clase 20"
+title: "Clase 01"
 course: "estadistica-ii"
-order: 24
+order: 2
 classType: "clase"
-description: "Análisis de Regresión Lineal Simple - Análisis de varianza - Coeficiente de determinación Análisis de Regresión Lineal Múltiple - Análisis de varianza - Coeficiente de determinación Respuesta media y predicción de nuevas observaciones - Respuesta media en regresión lineal simple - Predicción de nuevas observaciones en regresión lineal simple - Respuesta media en regresión lineal múltiple - Predicción de nuevas observaciones en regresión lineal múltiple"
+description: "Introducción a la inferencia estadística. Estadísticos. Distribuciones muestrales: - Distribución muestral para la media muestral."
 math: true
-conceptos: ["Regresión lineal simple", "Análisis de varianza", "Coeficiente de determinación"]
 ---
 
-## Análisis de Regresión Lineal Simple
+## Introducción
 
-### Análisis de varianza
+La Estadística es una **fuerte herramienta** empleada en las diferentes
+disciplinas científicas, debido a su gran potencial para **recolectar,
+analizar y presentar** de forma amigable, la información que se genera
+en las distintas áreas del conocimiento, para así poder argumentar y
+soportar de mejor manera las investigaciones realizadas.
 
-Una forma equivalente de hacer la prueba de significancia de la
-regresión
+Adicionalmente, la estadística tiene como ventaja respecto a otras
+áreas, que permite extraer información de **variables tanto numérica
+como categórica** de la población de interés o de una muestra de la
+misma, permitiendo con ello, establecer conclusiones acerca de la misma
+población, o de alguno de los parámetros que la conforman. Dado lo
+anterior, no es de sorprender que la estadística sea concebida como
+**uno de los pilares fundamental** dentro de la investigación científica
+teórica y aplicada.
+
+En general, el análisis estadístico puede dividirse en dos partes:
+
+-   La **Estadística descriptiva**, la cual se encarga de resumir la
+    información suministrada mediante el empleo de tablas, gráficas y
+    medidas numéricas, junto con el análisis de las mismas, para
+    facilitar la interpretación y la presentación de la información.
+-   La **Inferencia estadística**, la cual se encarga de la inferencias,
+    modelamiento y predicción de la información, para facilitar la
+    obtención de conclusiones y toma de decisiones.
+
+## Inferencia estadística
+
+La inferencia estadística es la obtención de conclusiones basadas en
+datos experimentales. Para entender la naturaleza de la inferencia
+estadística, se debe entender primero la diferencia entre “población” y
+“muestra”.
+
+**Población:** Consta del total de observaciones del suceso o proceso en
+que estamos interesados. En muchas ocasiones, no es posible obtener o
+replicar dicha información.
+
+**Muestra:** Es un subconjunto de la población de interés, extraída con
+el objetivo de hacer inferencia sobre la población.
+
+**Muestra aleatoria:** Es un subconjunto de la población seleccionado de
+forma independiente e idénticamente distribuidos (*iid* en adelante).
+
+## Estadísticos
+
+Son funciones de las variables aleatorias obtenidas a partir de muestras
+aleatorias, que tienen por objetivo estimar o hacer inferencia acerca de
+parámetros desconocidos de una población.
+
+A continuación se definirán algunos estadísticos importantes que sirven
+para medir el centro y la dispersión de un conjunto de datos, acomodados
+por orden de magnitud.
+
+## Estadísticos muestrales
+
+Sea `$X_1, X_2, \ldots, Xn$` una muestra aleatoria *iid* de tamaño
+`$n$`, entonces se tendrán los siguientes estadísticos muestrales
+
+### Media muestral
+
+Es el promedio aritmético del total de las `$n$` observaciones
+pertenecientes a una muestra aleatoria. Éste estadístico se define como
 
 $$
-\begin{align*}H_0:\beta_1=0 \text{ vs } H_1:\beta_1\neq0\end{align*}
+\begin{align*}\bar{X}=\sum_{i=1}^n\frac{x_i}{n}=\frac{x_1+x_2+\ldots+x_n}{n}\end{align*}
 $$
 
 
-es a partir del análisis de varianza, donde se descompone la varianza
-total de `$Y$` (`$SCT$`) en dos fuentes, la variabilidad explicada por
-el modelo (`$SCR$`) y la variabilidad no explicada por el modelo
-(`$SCE$`).
+En <tt>R</tt>, puede calcularse el valor de la media muestral de una
+muestra aleatoria mediante la función `mean(datos)`.
 
-- `$SCT = \sum_{i=1}^n (y_i-\bar{Y})^2$`
-- `$SCR = \sum_{i=1}^n (\hat{y}_i-\bar{Y})^2$`
-- `$SCE = \sum_{i=1}^n (y_i-\hat{y}_i)^2$`
+<button id="Show1" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide1" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito1">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
 
-Observe que las diferencias de las `$y_i$` con respecto a su media
-`$\bar{Y}$` pueden escribirse como
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
+$$
+\begin{align*}
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\end{align*}
+$$
 
+Basados e la información anterior, calcule el salario promedio muestral
+egresados del programa de ingeniería industrial.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+En este caso estamos interesados en calcular el salario promedio
+muestral de los del programa de ingeniería industrial, y para ello no
+están dando la información individual obtenida para cada uno de los
+$15$ egresados. <br> <br> Entonces para realizar el cálculo empleamos
+la ecuación para el cálculo de la media muestral, tal que
+$$
+\begin{align*}
+  \bar{X}=\sum_{i=1}^n\frac{x_i}{n}
+\end{align*}
+$$
+ En donde, si llamamos cada una de las observaciones como
+$X_1, X_2, \ldots, X_{15}$, tendremos que 
+$$
+\begin{align*}
+  \bar{X} &= \frac{1.79 + 2.93 + 1.22 + \ldots + 3.24}{15}\\
+          &= 1.659333
+\end{align*}
+$$
+ Por tanto, se tendrá que el promedio muestral obtenido
+para el salario de los egresados del programa de ingeniería industrial
+es de $1.659$ millones de pesos.
+</p>
+</main>
+
+### Varianza muestral
+
+Es la distancia media **al cuadrado** del conjunto de observaciones
+pertenecientes a una muestra aleatoria, respecto a la media muestra.
 
 $$
-\begin{align*}(y_i - \bar{Y}) = (\hat{y}_i - \bar{Y}) + (\underbrace{y_i - \hat{y_i}}_{e_i})\end{align*}
+\begin{align*}S^2=\frac{1}{n-1}\sum_{i=1}^n{(x_i-\bar{X})^2}\end{align*}
 $$
 
 
-lo cual puede reescribirse como
+siendo el valor `$n-1$` conocido como la corrección de Bessel, el cuál
+se usa en lugar de la división sobre `$n$` con el fin de corregir el
+sesgo tendría el estimador.
+
+En <tt>R</tt> puede calcularse la varianza muestral de una muestra
+aleatoria mediante la función `var(datos)`.
+
+<button id="Show2" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide2" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito2">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
+$$
+\begin{align*}
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\end{align*}
+$$
+
+Basados e la información anterior, calcule la varianza muestral del
+salario de los $15$ egresados del programa de ingeniería industrial.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+En este ejercicio nos preguntan por la varianza muestral del salario de
+los egresados del programa de ingeniería industrial, y para realizar el
+cálculo nos dan el salario individual de cada uno de los $15$
+egresados. <br> <br> Para realizar el cálculo de la varianza de los
+salarios de los egresados, empleamos la ecuación de la varianza
+muestral, tal que 
+$$
+\begin{align*}
+  S^2=\frac{1}{n-1}\sum_{i=1}^n{(x_i-\bar{X})^2}
+\end{align*}
+$$
+ En donde, si cada una de las observaciones hace
+referencia los valores $X_1, X_2, \ldots, X_{15}$, y el valor de la
+media es igual a $\bar{X}=1.659333$ tendremos que 
+$$
+\begin{align*}
+  S^2 &= \frac{(1.78 - 1.659333)^2 + (2.93 - 1.659333)^2+\ldots+(3.24 - 1.659333)^2}{15-1} \\
+      &= \frac{0.01456052 + 1.614595 + \ldots + 2.498508}{14}\\
+      &= 0.4501638
+\end{align*}
+$$
+ Por tanto, se tendrá que la varianza muestral del salario
+de los egresados del programa de ingeniería industrial es de
+$0.4501638$.
+</p>
+</main>
+
+### Desviación estándar muestral
+
+Es la raíz cuadrada de la distancia media **al cuadrado** del conjunto
+de observaciones pertenecientes a una muestra aleatoria, respeto a la
+media, es decir, indica qué tan dispersos se encuentra el conjunto de
+observaciones de una muestra aleatoria respecto a su valor promedio.
 
 $$
-\begin{align*}SCT = SCR + SCE\end{align*}
+\begin{align*}S=\sqrt{S^2}\end{align*}
 $$
 
 
-al elevar al cuadrado y aplicar la función de sumatoria a ambos lados de
-la ecuación.
+En <tt>R</tt> puede calcularse la desviación estándar de una muestra
+aleatoria mediante la función `sd(datos)`.
 
-**Nota**
+<button id="Show3" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide3" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito3">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
+$$
+\begin{align*}
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\end{align*}
+$$
+
+Basados e la información anterior, calcule el salario promedio de los
+$15$ egresados del programa de ingeniería industrial.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+Para calcular la desviación estandar muestral del salario de los
+egresados del programa de ingeniería industrial, podemos emplear la
+varianza muestral ya calculada en el ejercicio anterior, la cual dio
+como resultado 
+$$
+\begin{align*}
+  S^2 &= 0.4501638
+\end{align*}
+$$
+
+así que, al aplicar la ecuación de la desviación estandar muestral
+tendremos que 
+$$
+\begin{align*}
+  S &= \sqrt{S^2} \\
+    &= \sqrt{0.4501638} \\
+    &= 0.6709425
+\end{align*}
+$$
+
+Por tanto, se tendrá que el promedio muestral obtenido para el salario
+de los egresados del programa de ingeniería industrial es de $1.659$
+millones de pesos, con una desviación estándar de $670$ mil pesos.
+
+</p>
+</main>
+
+## Distribuciones muestrales
+
+Debido a que todos los estadístico son funciones de las variables
+aleatorias observadas en una muestra, éstos también serán variables
+aleatorias que tendrán distribuciones de probabilidad asociadas,
+distribuciones que son llamadas distribuciones muestrales.
+
+### Distribución muestral de `$\bar{X}$`
+
+Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria de tamaño `$n$` de
+una distribución normal con media `$\mu$` y varianza `$\sigma^2$`,
+entonces se puede mostrar que
+
+$$
+\begin{align*}\bar{X}=\frac{1}{n}\sum_{i=1}^n x_i \sim N(\mu, \sigma^2/n)\end{align*}
+$$
+
+se distribuye normalmente con media `$\mu$` y varianza `$\sigma^2/n$`.
+
+#### Teorema
+
+Dado que `$\bar{X}\sim N(\mu,\sigma^2/n)$`, entonces se puede aplicar la
+estandarización que se emplea a la distribución normal para llevar ésta,
+a una distribución normal estándar. Dicha estandarización sería de la
+forma
+
+$$
+\begin{align*}Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1)\end{align*}
+$$
+
+y se tendrá que `$Z$` se distribuirá como una normal estándar de forma
+exacta.
+
+<button id="Show4" class="btn btn-secondary">
+Mostrar Ejercicio Manejo de Tabla Normal Estándar
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Ejercicio Manejo de Tabla Normal Estándar
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Suponga que poseemos una distribución normal estándar, tal que
+$Z\sim N(0,1)$. Entonces, a partir de esta distribución y empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, calcule
+</p>
 <ol>
 <li>
-Para llegar a la ecuación anterior se puede verificar que el término
-cruzado se anula, tal que
-</li>
-
-$$
-\begin{align*}
- \sum_{i=1}^{n}(\hat{y}_i - \bar{Y})e_i = \sum_{i=1}^{n}(\hat{y}_i - \bar{Y}) (y_i - \hat{y_i}) = 0
-\end{align*}
-$$
-
-<li>
-Las expresiones de $SCT$, $SCR$ y $SCE$ pueden ser reescritas como
-$$
-\begin{align*}
- &SCT = \sum_{i=1}^{n}y_i^2 - n\bar{Y}^2\\
- &SCR = \hat{\beta}_1S_{xy} = \hat{\beta}_1^2 S_{xx}\\
-\end{align*}
-$$
- y luego se podrá calcular $SCE$ como 
-$$
-\begin{align*}
- &SCE = SCT - SCR
-\end{align*}
-$$
+$\mathbb{P}(Z\leq 1.96)$
 </li>
 <li>
-Cada suma de cuadrados tiene asociado un número de grados de libertad
-diferentes, tal que 
-$$
-\begin{align*}
- \underbrace{SCT}_{n-1} = \underbrace{SCR}_{1} + \underbrace{SCE}_{n-2}
-\end{align*}
-$$
+$\mathbb{P}(Z\gt  2.13)$
+</li>
+<li>
+$\mathbb{P}(-2.42 \lt Z \leq 0.24)$
+</li>
+<li>
+$\mathbb{P}(Z\gt z) = 0.0129$
 </li>
 </ol>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+Para calcular probabilidades con la tabla de la distribución normal
+estándar, es necesario tener en cuenta el funcionamiento de la tabla
+misma. Y para ello se presenta la siguiente imagen.
+</p>
 
-con base en lo anterior es posible construir estimadores independientes
-de `$\sigma^2$`, usando la respectiva suma de cuadrados dividida entre
-sus grados de libertad, denominados cuadrados medios, tal que
+<img src="/assets/images/TablaNormalEst.jpg" alt="" style="max-width: 80%;">
 
+<p>
+En donde, se aprecia que, <strong>los cuadros rojos representan los
+valores críticos</strong> $z$ que se emplea para calcular
+probabilidades, en donde, el cuadro rojo de la parte izquierda muestra
+la parte entera y el primer decimal, mientras que el cuadro rojo de la
+parte superior muestra el segundo decimal. <strong>El cuadro azul
+representa las probabilidades</strong> $\alpha$ que se desean calcular
+a partir de los valores críticos. Finalmente, <strong>el cuadro azul
+claro representa el funcionamiento de la tabla </strong>, la cual
+muestra las probabilidades que poseen la forma
+$\mathbb{P}(Z\lt z)=\alpha$.
+</p>
+<ol>
+<li>
 
-$$
-\begin{align*}CMR = \frac{SCR}{1} \quad \quad CME = \frac{SCE}{n-2}\end{align*}
-$$
+Con la explicación de la tabla en mente, la primera probabilidad a
+calcular es $\mathbb{P}(Z\leq 1.96)$. Entonces como esta probabilidad
+tiene la estructura establecida por la tabla $\mathbb{P}(Z\leq z)$,
+será cuestión de buscar el valor crítico $1.96$ para localizar la
+probabilidad asociada, tal que se busca en la parte izquierda, el valor
+$1.9$ y en la parte superior el valor $0.06$, y en donde se
+encuentre el cruce de ambos valores, se encontrará el valor de la
+probabilidad asociada a $1.96$. Dicho procedimiento se muestra en la
+siguiente imagen
 
+<img src="/assets/images/TablaNormalEst2.jpg" alt="" style="max-width: 80%;">
 
-finalmente se establece el estadístico de prueba bajo el supuesto de
-normalidad
-
-$$
-\begin{align*}F_c= \frac{CMR}{CME} = \frac{SCR / 1}{SCE / (n-2)} \sim F_{1, n-2}\end{align*}
-$$
-
-
-En donde el criterio de decisión estará dado por la región crítica, la
-cual está dada por
-
-$$
-\begin{align*}RC:\{F|F>F_{\alpha, 1, n-2}\}\end{align*}
-$$
-
-
-o por el P-valor, el cual está dado por
-
-$$
-\begin{align*}\text{P-valor} =  \mathbb{P}(F_{1,n-2} > F_c)\end{align*}
-$$
-
-
-donde si P-valor es menor al nivel de significancia `$\alpha$` se
-rechaza la hipótesis nula y se concluye que el modelo lineal propuesto
-es significativo para explicar el comportamiento de `$Y$`.
-
-Estos resultados suelen resumirse en la denominada **tabla ANOVA**, dada
-por
-
-<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<thead>
-<th>
-Fuente de variación
-</th>
-<th>
-Grados de libertad
-</th>
-<th>
-Suma de cuadrados
-</th>
-<th>
-Cuadrado medio
-</th>
-<th>
-Estadístico F
-</th>
-<th>
-P-valor
-</th>
-</thead>
-<tbody>
-<tr>
-<td>
-Regresión
-</td>
-<td>
-<script type="math/tex">1</script>
-</td>
-<td>
-<script type="math/tex">SCR</script>
-</td>
-<td>
-<script type="math/tex">CMR = \frac{SCR}{1}</script>
-</td>
-<td>
-<script type="math/tex">F_c = \frac{CMR}{CME}</script>
-</td>
-<td>
-<script type="math/tex">\mathbb{P}(F_{1,n-2} > F_c)</script>
-</td>
-</tr>
-<tr>
-<td>
-Error
-</td>
-<td>
-<script type="math/tex">n-2</script>
-</td>
-<td>
-<script type="math/tex">SCE</script>
-</td>
-<td>
-<script type="math/tex">CME = \frac{SCE}{n-2}</script>
-</td>
-<td>
-</td>
-<td>
-</td>
-</tr>
-<tr>
-<td>
-Total
-</td>
-<td>
-<script type="math/tex">n-1</script>
-</td>
-<td>
-<script type="math/tex">SCT</script>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-</tr>
-</tbody>
-</table>
-
-**Nota:** En el caso de la regresión lineal simple, la prueba F del
-análisis de varianza es equivalente a la prueba de significancia
-individual `$H_0:\beta_1=0$` vista en la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
-19</a>, ya que se cumple que `$F_c = t^2_{\hat{\beta}_1}$`.
-
-### Coeficiente de determinación
-
-Una forma de medir la bondad del ajuste del modelo de regresión es
-mediante el coeficiente de determinación `$R^2$`, el cual se define como
+Donde se aprecia que
 
 $$
-\begin{align*}R^2=\frac{SCR}{SCT} = 1 - \frac{SCE}{SCT}\end{align*}
+\begin{align*}\mathbb{P}(Z\leq 1.96)=0.9750\end{align*}
 $$
 
+</li>
+<li>
 
-y representa la proporción de variación total de `$Y$`, explicada por su
-relación lineal con `$X$`.
-
-Dado que `$R^2$` se encuentra entre `$0$` y `$1$`, entonces valores
-cercanos a cero indican que la relación entre `$X$` y `$Y$` es muy
-pobre, mientras que, valores cercanos a uno, indican que la recta
-ajustada se aproxima relativamente bien a los puntos.
-
-**Nota**: Un `$R^2$` alto no garantiza necesariamente que el modelo
-regresión lineal ajustado sea adecuado para los datos, debido a que hay
-factores que afectan a este valor, como lo es el número de datos usados.
-
-## Análisis de Regresión Lineal Múltiple
-
-### Análisis de varianza
-
-Para el caso del modelo de regresión lineal múltiple, el análisis de
-varianza permite realizar la **prueba de significancia global de la
-regresión** mencionada en la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
-19</a>, la cual determina si existe una relación lineal entre la
-variable respuesta `$Y$` y **al menos una** de las variables
-explicativas `$X_1, X_2, \ldots, X_k$`, mediante el siguiente juego de
-hipótesis
+A diferencia del punto anterior, observamos que la probabilidad
+propuesta $\mathbb{P}(Z\gt  2.13)$ tiene una estructura diferente a la
+establecida por la tabla $\mathbb{P}(Z\leq z)$, y por tanto, será
+necesario emplear el complemento de la probabilidad propuesta para
+obtener una estructura similar a la propuesta por la tabla, tal que
 
 $$
-\begin{align*}H_0&: \beta_1 = \beta_2 = \cdots = \beta_k = 0\\  H_1&: \beta_j \neq 0 \quad \text{ para al menos un } j\end{align*}
+\begin{align*}
+\mathbb{P}(Z> 2.13)= 1 - \mathbb{P}(Z\leq 2.13)
+\end{align*}
 $$
+ En donde, se aprecia que ahora podemos calcular la
+$\mathbb{P}(Z\gt  2.13)$, mediante el empleo de la
+$\mathbb{P}(Z\leq 2.13)$, la cual podemos buscar en la tabla
+directamente. Para localizar $\mathbb{P}(Z\leq 2.13)$, se busca el
+valor $2.1$ en la parte izquierda de la tabla, y el valor $0.03$ en
+la parte superior de la tabla, y en donde se encuentre el cruce de ambos
+valores, se encontrará el valor de la probabilidad asociada a $2.13$.
 
+<img src="/assets/images/TablaNormalEst3.jpg" alt="" style="max-width: 80%;">
 
-La descomposición de la variabilidad total es exactamente la misma del
-caso simple, `$SCT = SCR + SCE$`, en donde las sumas de cuadrados pueden
-calcularse empleando la notación matricial de la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
-18</a>, tal que
-
-- `$SCT = \mathbf{Y}^\top\mathbf{Y} - n\bar{Y}^2$`, con `$n-1$` grados
-  de libertad.
-- `$SCR = \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y} - n\bar{Y}^2$`,
-  con `$k$` grados de libertad, ya que el modelo posee `$k$` variables
-  explicativas.
-- `$SCE = \mathbf{Y}^\top\mathbf{Y} - \hat{\boldsymbol{\beta}}^\top\mathbf{X}^\top\mathbf{Y}$`,
-  con `$n-k-1$` grados de libertad.
-
-en donde, bajo la hipótesis nula, el estadístico de prueba sigue una
-distribución F con `$k$` y `$n-k-1$` grados de libertad, tal que
+Donde se aprecia que
 
 $$
-\begin{align*}F_c = \frac{CMR}{CME} = \frac{SCR/k}{SCE/(n-k-1)} \sim F_{k, \, n-k-1}\end{align*}
+\begin{align*}
+\mathbb{P}(Z\leq 2.13)=0.9834
+\end{align*}
 $$
 
-
-Dado que valores grandes del estadístico `$F_c$` indican que la
-variabilidad explicada por el modelo es grande en comparación con la
-variabilidad no explicada, la región crítica de la prueba es de una sola
-cola y está dada por
+y por tanto, se tendrá que
 
 $$
-\begin{align*}RC:\{F|F > F_{\alpha, \, k, \, n-k-1}\}\end{align*}
+\begin{align*}
+\mathbb{P}(Z> 2.13)&= 1 - \mathbb{P}(Z\leq 2.13)\\
+                   &= 1 - 0.9834 \\
+                   &= 0.0166
+\end{align*}
 $$
 
+</li>
+<li>
 
-mientras que el P-valor está dado por
-
-$$
-\begin{align*}\text{P-valor}= \mathbb{P}(F_{k, \, n-k-1} > F_c)\end{align*}
-$$
-
-
-en donde si `$F_c \in RC$`, o de forma equivalente, si el P-valor es
-menor al nivel de significancia `$\alpha$`, se rechaza `$H_0$`.
-
-**Nota**
-
-- Rechazar `$H_0$` en la prueba de significancia global permite concluir
-  que **al menos una** de las variables explicativas aporta
-  significativamente a la explicación de `$Y$`, es decir, que el modelo
-  es globalmente significativo. Sin embargo, la prueba no indica
-  **cuáles** son las variables significativas, por lo cual, una vez
-  rechazada la hipótesis nula global, se debe recurrir a las pruebas de
-  significancia individual vistas en la
-  <a href="https://jiperezga.github.io/EstadisticaII/EstIIClase19.html" target="\_blank">Clase
-  19</a> para identificarlas.
-- No rechazar `$H_0$` indica que ninguna de las variables explicativas
-  del modelo tiene una relación lineal significativa con la variable
-  respuesta, y por tanto el modelo planteado no es adecuado.
-- Note que la tabla ANOVA del caso simple corresponde al caso particular
-  en que `$k=1$`.
-- En <tt>R</tt>, esta prueba corresponde al <tt>F-statistic</tt> y su
-  respectivo P-valor reportados en la última línea de la salida de la
-  función <tt>summary()</tt>, mientras que la tabla ANOVA puede
-  obtenerse mediante la función <tt>anova(modelo)</tt>.
-
-### Coeficiente de determinación ajustado
-
-En el modelo de regresión lineal múltiple, el coeficiente de
-determinación `$R^2 = \frac{SCR}{SCT}$` presenta el inconveniente de que
-**siempre aumenta al agregar variables al modelo**, sean éstas
-relevantes o no, por lo cual no resulta adecuado para comparar modelos
-con diferente número de variables explicativas.
-
-Por tal razón, se prefiere el **coeficiente de determinación ajustado**,
-el cual está dado por
+En este caso, se desea calcular la $\mathbb{P}(-2.42 \lt Z \leq 0.24)$, y
+se observa que la estructura de dicha probabilidad es diferente a la
+establecida por la tabla $\mathbb{P}(Z\leq z)$, pero también podemos
+apreciar que si aplicamos las propiedades de la función de distribución
+acumulada para el caso continuo, ya presentadas en la
+<a href="../../EstadisticaI/EstIClase08.html#distribución-de-probabilidad-continua">Clase
+08</a> de Estadística I, podemos llevar la probabilidad de interés a la
+forma
 
 $$
-\begin{align*}R^2_{adj} = 1 - \frac{SCE/(n-k-1)}{SCT/(n-1)} = 1 - (1-R^2)\frac{n-1}{n-k-1}\end{align*}
+\begin{align*}
+\mathbb{P}(-2.42 <Z \leq 0.24) = \mathbb{P}(Z \leq 0.24) - \mathbb{P}(Z \leq -2.42)
+\end{align*}
 $$
+ obteniendo que la probabilidad
+$\mathbb{P}(-2.42 \lt Z \leq 0.24)$, puede calcularse mediante el empleo
+de las probabilidades acumuladas $\mathbb{P}(Z \leq 0.24)$ y
+$\mathbb{P}(Z \leq -2.42)$, las cuales pueden calcularse en la tabla
+de forma similar a los dos puntos anteriores.
 
+<img src="/assets/images/TablaNormalEst4.jpg" alt="" style="max-width:100%;">
 
-el cual penaliza la inclusión de variables que no aportan a la
-explicación de `$Y$`, ya que al agregar una variable irrelevante al
-modelo, la disminución de la `$SCE$` no compensa la pérdida de un grado
-de libertad, y por tanto el `$R^2_{adj}$` disminuye. De esta forma, el
-`$R^2_{adj}$` sí permite comparar modelos con diferente número de
-variables explicativas.
-
-Ambos coeficientes son reportados por la función <tt>summary()</tt> de
-<tt>R</tt> como <tt>Multiple R-squared</tt> y <tt>Adjusted
-R-squared</tt> respectivamente.
-
-## Respuesta media y predicción de nuevas observaciones
-
-Una importante utilidad del modelo de regresión es que nos permite la
-estimación de la media de la distribución de `$Y$` para un valor dado de
-`$X$`, y además nos permite realizar predicciones sobre una nueva
-variable `$y_0$` correspondiente a un nivel especificado de variables
-`$x_0$`.
-
-### Respuesta media en regresión lineal simple
-
-Considere un valor determinado `$x = x_0$`, y el objetivo será estimar
-su respuesta media `$\mathbb{E}(Y|x_0)$`. La estimación puede ser
-puntual o por intervalo, y donde, **la estimación es válida solo para
-valores de `$x_0$` dentro del rango de valores originales de `$X$`, que
-se usaron para ajustar el modelo**.
-
-Entonces el estimador puntual de la respuesta media de `$Y$` dado
-`$x_0$`
+Donde se aprecia que
 
 $$
-\begin{align*}\hat{y_0}= \hat{\mathbb{E}}(Y|x_0)= \hat{\beta}_0 + \hat{\beta}_1 x_0\end{align*}
+\begin{align*}
+\mathbb{P}(Z \leq -2.42)=0.0078 \quad \text{ y } \quad \mathbb{P}(Z \leq 0.24)=0.5948
+\end{align*}
 $$
 
-
-donde se puede probar que
-
-$$
-\begin{align*}\mathbb{E}(\hat{y_0}) &= \beta_0 + \beta_1 x_0 \\  Var(\hat{y_0}) &= \sigma^2\left[\frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]\end{align*}
-$$
-
-
-en donde la varianza `$\sigma^2$`, al ser desconocida, se estima
-mediante `$\hat{\sigma}^2_e$`.
-
-Además, para un nivel de confianza del `$100(1-\alpha)\%$` un intervalo
-de confianza para la respuesta media será de la forma
-
+y por tanto, se tendrá que
 
 $$
-\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-2} \sqrt{\hat{\sigma}^2_e\left[\frac{1}{n}+ \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]}\end{align*}
+\begin{align*}
+\mathbb{P}(-2.42 <Z \leq 0.24) &= \mathbb{P}(Z \leq 0.24) - \mathbb{P}(Z \leq -2.42)\\
+                               &= 0.5948 - 0.0078  \\
+                               &= 0.587
+\end{align*}
+$$
+</li>
+<li>
+
+En este punto, a diferencia de los puntos anteriores, no están dando el
+valor de la probabilidad y nos piden encontrar el valor crítico $z$.
+Es decir debemos calcular el valor crítico asociado a la probabilidad
+$$
+\begin{align*}
+\mathbb{P}(Z>z) = 0.0129
+\end{align*}
 $$
 
-
-Es de anotar que si se decide construir un intervalo de confianza para
-todos los posibles valores de X, se obtendrán las bandas de confianza
-del `$100(1-\alpha)\%$` para la respuesta media `$\beta_0+\beta_1x_i$`.
-En <tt>R</tt>, este intervalo puede obtenerse mediante la función
-<tt>predict(modelo, newdata, interval = “confidence”)</tt>.
-
-### Predicción de nuevas observaciones en regresión lineal simple
-
-Suponga que `$x_0$` es un valor de interés para el cual se desea
-predecir una nueva observación, entonces para obtener un valor único
-`$y_0$`, podremos utilizar la fórmula de la recta de regresión tal que,
-al igual que en el caso de la respuesta media, la estimación puntual de
-`$Y$` dado `$x_0$` será
+Y para ello, debemos llevar inicialmente la estructura de la
+probabilidad, a la estructura manejada por la tabla, tal que
 
 $$
-\begin{align*}\hat{y_0}= \hat{\beta}_0 + \hat{\beta}_1 x_0\end{align*}
+\begin{align*}
+\mathbb{P}(Z>z) &= 0.0129 \\
+1 - \mathbb{P}(Z\leq z) &= 0.0129 \\
+1- 0.0129 &= \mathbb{P}(Z\leq z) \\
+0.9871 &= \mathbb{P}(Z\leq z)
+\end{align*}
 $$
 
+En donde observamos que la probabilidad $\mathbb{P}(Z\leq z)$ ya posee
+la estructura de la tabla, y en consecuencia, podemos proceder a
+encontrar el valor crítico $z$, buscando el valor de la probabilidad
+$0.9871$ en la parte interior de la tabla, y luego buscando cual es el
+valor crítico $z$ asociado a dicha probabilidad.
 
-Pero en este caso, al ser un valor predicho, tendremos que estimar la
-varianza de la diferencia `$\hat{y}_0 - y_0$`, la cual tiene media
+<img src="/assets/images/TablaNormalEst5.jpg" alt="" style="max-width: 80%;">
 
-$$
-\begin{align*}\mathbb{E}(\hat{y_0} - y_0) &=\mathbb{E}[\hat{\beta}_0+\hat{\beta}_1x_0 - (\beta_0 + \beta_1 x_0 +\varepsilon)] = 0\end{align*}
-$$
-
-y varianza
-
-$$
-\begin{align*}Var(\hat{y_0} - y_0) &= \sigma^2\left[\frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right] + \sigma^2\\   &=\sigma^2\left[1 + \frac{1}{n} + \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]\end{align*}
-$$
-
-
-ya que la nueva observación `$y_0$` es independiente de las
-observaciones empleadas para ajustar el modelo, y por tanto la varianza
-total corresponde a la suma de la varianza de la respuesta media y la
-varianza del error de la nueva observación. Nuevamente, al ser
-`$\sigma^2$` desconocida, ésta se estima mediante `$\hat{\sigma}^2_e$`.
-
-Entonces, un intervalo de confianza del `$100(1-\alpha)\%$` para un
-valor predicho `$y_0$`, denominado **intervalo de predicción**, se puede
-construir de la forma
-
+En la tabla se aprecia, que al buscar la probabilidad $0.9871$
+encontramos que el valor crítico $z$ asociado es de $2.24$, es decir
 
 $$
-\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-2} \sqrt{\hat{\sigma}^2_e\left[1+\frac{1}{n}+ \frac{(x_0 - \bar{X})^2}{S_{xx}}\right]}\end{align*}
+\begin{align*}
+\mathbb{P}(Z\leq 2.24) &= 0.9871
+\end{align*}
 $$
 
-
-Es de anotar que si se decide construir un intervalo de confianza para
-todos los posibles valores de X, se obtendrán las bandas de confianza
-del `$100(1-\alpha)\%$` para la predicción individual. En <tt>R</tt>,
-este intervalo puede obtenerse mediante la función <tt>predict(modelo,
-newdata, interval = “prediction”)</tt>.
-
-<figure class="eco-figure">
-  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-light.svg" alt="Recta de regresión con banda estrecha para el intervalo de confianza de la media y banda más ancha para el intervalo de predicción, ambas mínimas en X barra." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/estadistica/bandas-confianza-prediccion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: contraste entre el intervalo de confianza para la respuesta media $\mathbb{E}(Y|x_0)$ (banda interior) y el intervalo de predicción para una nueva observación $Y_0$ (banda exterior). La incertidumbre crece al alejarse del centroide $\bar{X}$.</figcaption>
-</figure>
-
-### Respuesta media en regresión lineal múltiple
-
-Para el caso del modelo de regresión lineal múltiple, suponga que se
-desea estimar la respuesta media de `$Y$` en un punto determinado de las
-variables explicativas `$x_{01}, x_{02}, \ldots, x_{0k}$`, el cual puede
-escribirse en forma vectorial como
+o equivalentemente
 
 $$
-\begin{align*}\mathbf{x}_0 = \begin{bmatrix} 1 \\ x_{01} \\ x_{02} \\ \vdots \\ x_{0k} \end{bmatrix}\end{align*}
+\begin{align*}
+\mathbb{P}(Z > 2.24) &= 0.0129
+\end{align*}
 $$
 
+</li>
+</ol>
+</main>
+<button id="Show5" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide5" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito5">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
 
-en donde el primer elemento igual a `$1$` está asociado al intercepto
-del modelo. Entonces, el estimador puntual de la respuesta media de
-`$Y$` dado `$\mathbf{x}_0$` estará dado por
-
+Suponga que se realiza un estudio sobre el salario de los estudiantes de
+ingeniería industrial una vez finalizan su pregrado y se incertan en el
+mercado laboral. Para ello, se le pregunta a $15$ egresados
+seleccionados de forma aleatoria y se les pregunta cuál es el salario
+que devengan actualmente, obteniendo los siguientes resultados en
+millones de pesos 
 $$
-\begin{align*}\hat{y}_0= \hat{\mathbb{E}}(Y|\mathbf{x}_0)= \mathbf{x}_0^\top\hat{\boldsymbol{\beta}} = \hat{\beta}_0 + \hat{\beta}_1 x_{01} + \hat{\beta}_2 x_{02} + \cdots + \hat{\beta}_k x_{0k}\end{align*}
-$$
-
-
-donde, empleando las propiedades de `$\hat{\boldsymbol{\beta}}$` vistas
-en la
-<a href="https://jiperezga.github.io/EstadisticaII/EstIIClase18.html" target="\_blank">Clase
-18</a>, se puede probar que
-
-$$
-\begin{align*}\mathbb{E}(\hat{y}_0) &= \mathbf{x}_0^\top\mathbb{E}(\hat{\boldsymbol{\beta}}) = \mathbf{x}_0^\top\boldsymbol{\beta} \\  Var(\hat{y}_0) &= \mathbf{x}_0^\top Var(\hat{\boldsymbol{\beta}})\mathbf{x}_0 = \sigma^2\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\end{align*}
-$$
-
-
-en donde la varianza `$\sigma^2$`, al ser desconocida, se estima
-mediante `$\hat{\sigma}^2_e = \frac{SCE}{n-k-1}$`.
-
-Además, para un nivel de confianza del `$100(1-\alpha)\%$` un intervalo
-de confianza para la respuesta media será de la forma
-
-
-$$
-\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_e \, \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0}\end{align*}
+\begin{align*}
+1.78 \quad 2.93 \quad 1.22 \quad 1.27 \quad 1.17 \\
+1.03 \quad 1.24 \quad 2.07 \quad 2.04 \quad 1.28 \\
+1.53 \quad 0.98 \quad 1.73 \quad 1.38 \quad 3.24
+\end{align*}
 $$
 
+Basados e la información anterior, calcule la probabilidad de que el
+salario promedio de todos los egresados del programa de ingeniería
+industrial sea a lo más de $2$ millones de pesos, si se sabe, que los
+salarios se distribuyen normalmente con desviación estándar de $0.5$
+millones de pesos.
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
 
-**Note que** en el caso particular en que `$k=1$`, se puede probar que
-`$\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0 = \frac{1}{n} + \frac{(x_0-\bar{X})^2}{S_{xx}}$`,
-y por tanto la expresión anterior se reduce al intervalo de confianza de
-la respuesta media del modelo de regresión lineal simple.
-
-En <tt>R</tt>, el intervalo de confianza para la respuesta media se
-obtienen de la misma forma que en el caso simple, mediante la función
-<tt>predict()</tt>, especificando en el argumento <tt>newdata</tt> un
-<tt>data.frame</tt> con el valor de cada una de las variables
-explicativas del modelo, por ejemplo, <tt>predict(modelo, newdata =
-data.frame(x1 = 42, x2 = 4), interval = “confidence”)</tt>.
-
-### Predicción de nuevas observaciones en regresión lineal múltiple
-
-De forma análoga al caso simple, si se desea predecir una nueva
-observación `$y_0$` en el punto `$\mathbf{x}_0$`, la estimación puntual
-coincide con la de la respuesta media, tal que
+En este caso, estamos interesados en calcular la probabilidad de que la
+media poblacional del salario de los egresados, sea como máximo de $2$
+millones de pesos, esto es 
+$$
+\begin{align*}
+\mathbb{P}(\mu\leq 2)
+\end{align*}
+$$
+ Ahora, dado que para encontrar la probabilidad asociada a
+la media poblacional, requeriríamos conocer la distribución de
+probabilidad de $\mu$, y ésta, no es una distribución conocida,
+entonces podemos emplear la distribución muestral de los salarios, la
+cual se distribuye normalmente.<br> <br> Y para ello, debemos realizar
+operaciones matemáticas, de tal forma que la probabilidad planteada
+tenga la estructura de una distribución de probabilidad conocida, tal
+como lo es la distribución normal estándar, tal que
 
 $$
-\begin{align*}\hat{y}_0= \mathbf{x}_0^\top\hat{\boldsymbol{\beta}}\end{align*}
+\begin{align*}
+Z_c = \frac{\bar{X}-\mu}{\sigma/\sqrt{n}} \sim N(0,1)
+\end{align*}
 $$
 
-
-Pero en este caso, al ser un valor predicho, se debe considerar la
-varianza de la diferencia `$\hat{y}_0 - y_0$`, la cual tiene media
-
+Con esta estructura en mente, y con el valor de la desviación estándar
+poblacional conocida e igual a $\sigma=0.5$ y habiendo calculado
+previamente la media de la muestra de las $n=15$ observaciones, la
+cual dió un resultado igual a $\bar{X} = 1.659333$, realizamos las
+siguientes operaciones matemáticas para llevar la probabilidad original,
+a una forma conocida, tal que 
 $$
-\begin{align*}\mathbb{E}(\hat{y}_0 - y_0) =\mathbb{E}[\mathbf{x}_0^\top\hat{\boldsymbol{\beta}} - (\mathbf{x}_0^\top\boldsymbol{\beta} +\varepsilon)] = \mathbf{x}_0^\top\boldsymbol{\beta} - \mathbf{x}_0^\top\boldsymbol{\beta} - \mathbb{E}(\varepsilon) = 0\end{align*}
-$$
-
-y varianza
-
-$$
-\begin{align*}Var(\hat{y}_0 - y_0) &= \sigma^2\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0 + \sigma^2\\   &=\sigma^2\left[1 + \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\right]\end{align*}
-$$
-
-
-ya que la nueva observación `$y_0$` es independiente de las
-observaciones empleadas para ajustar el modelo, y por tanto la varianza
-total corresponde a la suma de la varianza de la respuesta media y la
-varianza del error de la nueva observación.
-
-Entonces, un intervalo de predicción del `$100(1-\alpha)\%$` para una
-nueva observación `$y_0$` se puede construir de la forma
-
-
-$$
-\begin{align*}\hat{y}_0 \pm t_{\frac{\alpha}{2}, n-k-1} \sqrt{\hat{\sigma}^2_e\left[1 + \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\right]}\end{align*}
+\begin{align*}
+\mathbb{P}(\mu\leq 2) &= \mathbb{P}(-\mu\geq -2) \\
+                      &= \mathbb{P}(\bar{X}-\mu\geq 1.659333-2) \\
+                      &= \mathbb{P}\left(\frac{\bar{X} - \mu}{\sigma/ \ \sqrt{n}} \geq \frac{1.659333-2}{0.5/\sqrt{15}}\right) \\
+                      &= \mathbb{P}\left(Z \geq -2.638793\right) \\
+\end{align*}
 $$
 
+Y como $Z \sim N(0,1)$, entonces podemos encontrar la probabilidad de
+interés, empleando la
+<a href="https://github.com/jiperezga/jiperezga.github.io/raw/master/Dataset/Documentos/DistNormEst.pdf">Tabla
+de la Distribución Normal Estándar</a>, la función <tt>pnorm()</tt> del
+software <tt>R</tt> o la función <tt>DISTR.NORM.ESTAND.N()</tt> de
+Excel, tal que
 
-En <tt>R</tt>, el intervalo de predicción se obtienen de forma similar
-que en el caso simple, mediante la función <tt>predict()</tt>,
-especificando en el argumento <tt>newdata</tt> un <tt>data.frame</tt>
-con el valor de cada una de las variables explicativas del modelo, por
-ejemplo, <tt>predict(modelo, newdata = data.frame(x1 = 42, x2 = 4),
-interval = “prediction”)</tt>.
+$$
+\begin{align*}
+\mathbb{P}\left(Z \geq -2.638793\right) = 0.9958399
+\end{align*}
+$$
 
-**Nota**
+lo cual, dada la equivalencia de la igualdad anterior, significará que
+$$
+\begin{align*}
+\mathbb{P}(\mu\leq 2) = 0.9958399
+\end{align*}
+$$
 
-- Observe que, tanto en el caso simple como en el múltiple, el intervalo
-  de predicción para una nueva observación siempre será más amplio que
-  el intervalo de confianza para la respuesta media en el mismo punto
-  `$\mathbf{x}_0$`, ya que además de la incertidumbre asociada a la
-  estimación del modelo, incorpora la variabilidad propia del error
-  aleatorio `$\varepsilon$` de la nueva observación.
-- Ambos intervalos alcanzan su menor amplitud en el centro de los datos
-  (en el caso simple, cuando `$x_0 = \bar{X}$`), y se hacen más amplios
-  a medida que el punto `$\mathbf{x}_0$` se aleja del centro de las
-  observaciones, razón por la cual no se recomienda realizar
-  estimaciones ni predicciones por fuera del rango de valores originales
-  de las variables explicativas (extrapolación).
-- En el caso de la regresión lineal múltiple se debe tener especial
-  cuidado con la denominada **extrapolación oculta**, la cual ocurre
-  cuando cada una de las coordenadas del punto `$\mathbf{x}_0$` se
-  encuentra dentro del rango de su respectiva variable explicativa, pero
-  el punto en conjunto se encuentra por fuera de la región que cubren
-  las observaciones originales. Por ejemplo, si en los datos originales
-  los valores altos de `$X_1$` siempre ocurren junto con valores altos
-  de `$X_2$`, predecir en un punto con `$X_1$` alto y `$X_2$` bajo
-  constituye una extrapolación, aun cuando ambos valores estén
-  individualmente dentro de sus rangos.
+es decir que la probabilidad de que el salario promedio de todos los
+egresados del programa de ingeniería industrial sea como máximo de $2$
+millones de pesos, es del $99.58\%$.
+</p>
+</main>
