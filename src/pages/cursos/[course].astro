@@ -83,25 +83,22 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
   ) : (
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
     <!-- Header del curso -->
-    <div class="relative overflow-hidden rounded-2xl gradient-bg border border-border-subtle p-6 sm:p-8 mb-8">
-      <div class="absolute top-0 right-0 w-64 h-64 rounded-full bg-accent/5 blur-3xl pointer-events-none" />
-      <div class="absolute bottom-0 left-20 w-48 h-48 rounded-full bg-secondary/5 blur-3xl pointer-events-none" />
-
+    <div class="relative overflow-hidden rounded-2xl bg-elevated border border-border-subtle p-6 sm:p-8 mb-6">
       <div class="relative z-10">
         <Breadcrumbs items={[{ label: 'Inicio', href: url('/') }, { label: course.data.title }]} />
       </div>
 
       <div class="flex flex-col sm:flex-row items-start gap-6 relative z-10">
         {course.data.image && (
-          <div class="w-full sm:w-56 shrink-0 rounded-xl overflow-hidden border border-accent/20 shadow-lg">
+          <div class="w-full sm:w-56 shrink-0 rounded-xl overflow-hidden border border-border-subtle">
             <img src={url(course.data.image)} alt={course.data.title} class="w-full h-40 sm:h-36 object-cover" loading="lazy" />
           </div>
         )}
         <div class="flex-1 min-w-0">
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-accent-soft text-accent border border-accent/30 mb-3">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-accent-soft text-accent border border-accent/25 mb-3">
             {course.data.category}
           </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-text mb-2 gradient-text">{course.data.title}</h1>
+          <h1 class="text-2xl sm:text-3xl font-bold text-text mb-2 tracking-tight">{course.data.title}</h1>
           <p class="text-text-muted text-sm sm:text-base leading-relaxed">{course.data.description}</p>
           {course.data.author && (
             <p class="text-xs text-text-muted mt-2">Material de {course.data.author} · conservado con crédito del autor</p>
@@ -118,12 +115,16 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
               </span>
             )}
             <span class="items-center gap-1.5 hidden" data-progress-wrap>
-              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+              <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
               <span class="font-semibold text-text" data-progress-text>0/{classCount}</span>
               <span>completadas</span>
             </span>
           </div>
           <div class="flex flex-wrap items-center gap-2 mt-4">
+            <button type="button" data-offline-course={courseId} class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-accent/35 bg-accent-soft text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              <span data-offline-label>Descargar curso offline</span>
+            </button>
             <button type="button" data-export class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all bg-transparent cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
               Exportar progreso
@@ -136,6 +137,17 @@ const pageDesc = course ? course.data.description : 'Este curso fue archivado. E
           </div>
         </div>
       </div>
+    </div>
+
+    <div id="course-continue-banner" data-course={courseId} class="hidden mb-6 rounded-xl border border-accent/25 bg-accent-soft/60 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="text-sm text-text">
+        <span class="text-text-muted">Última clase vista:</span>{' '}
+        <strong data-continue-title class="font-semibold"></strong>
+        <span class="text-xs text-text-muted ml-2">(<span data-completed-count>0</span> leídas)</span>
+      </div>
+      <a href="#" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline no-underline shrink-0">
+        Continuar leyendo →
+      </a>
     </div>
 
     <!-- Toggle vista + título -->

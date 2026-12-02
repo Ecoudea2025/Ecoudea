@@ -8,35 +8,36 @@
 
 /* Capa 1 — primitivos */
 :root {
-  --paper: #faf8f1;
+  --paper: #faf9f5;
   --paper-elev: #ffffff;
-  --paper-card: #f3efe3;
-  --ink: #1d241a;
-  --ink-muted: #5c6656;
-  --ink-faint: #8a9384;
-  --line-light: #e2dccb;
+  --paper-card: #f2efe7;
+  --ink: #1a211d;
+  --ink-muted: #55615a;
+  --ink-faint: #7e8a83;
+  --line-light: #e2ddd0;
 
-  --tinta: #0a0f1a;
-  --tinta-elev: #0f172a;
-  --tinta-card: #131c2e;
-  --niebla: #e8f0e8;
-  --niebla-muted: #94a3a8;
-  --linea-dark: #2a3a2a;
+  --tinta: #0d1210;
+  --tinta-elev: #131a17;
+  --tinta-card: #18211d;
+  --niebla: #e8eeea;
+  --niebla-muted: #93a199;
+  --linea-dark: #25332d;
 
-  --oliva: #65a30d;
-  --oliva-brillo: #84cc16;
-  --oliva-tinta: #3f6212; /* verde hoja oscuro para texto sobre papel (AA) */
-  --teal: #0e7774;
-  --teal-brillo: #069a7e;
-  --teal-tinta: #0a5f5c;
+  /* Verde bosque institucional (profundo, sobrio, alto contraste) */
+  --oliva: #157a50;
+  --oliva-brillo: #2ea36f;
+  --oliva-tinta: #115e3e;
+  --teal: #1d6f6a;
+  --teal-brillo: #2b8f88;
+  --teal-tinta: #13534f;
 
-  /* Acento por área de economía (siempre con icono + etiqueta, nunca solo color) */
-  --area-micro: #d97706;
-  --area-macro: #0284c7;
-  --area-econometria: #7c3aed;
-  --area-estadistica: #6c9a06;
-  --area-matematicas: #e11d48;
-  --area-historia: #0e7774;
+  /* Acento por área de economía (tonos editoriales balanceados) */
+  --area-micro: #c2780a;
+  --area-macro: #0e7490;
+  --area-econometria: #6d4aff;
+  --area-estadistica: #157a50;
+  --area-matematicas: #be185d;
+  --area-historia: #1d6f6a;
 
   /* Tipografía (familias; las escalas fluidas van abajo) */
   --ff-display: "Fraunces Variable", Georgia, serif;
@@ -73,18 +74,18 @@
   --color-elevated: var(--tinta-elev);
   --color-card: var(--tinta-card);
   --color-border-subtle: var(--linea-dark);
-  --color-primary: #3f6212;
+  --color-primary: var(--oliva-tinta);
   --color-accent: var(--oliva);
   --color-accent-hover: var(--oliva-brillo);
-  --color-accent-ink: var(--oliva-brillo); /* texto acento sobre fondo oscuro */
-  --color-accent-soft: oklch(from var(--oliva) l c h / 0.15);
+  --color-accent-ink: #47c28a;
+  --color-accent-soft: oklch(from var(--oliva) l c h / 0.16);
   --color-secondary: var(--teal);
   --color-secondary-hover: var(--teal-brillo);
-  --color-secondary-soft: oklch(from var(--teal) l c h / 0.15);
+  --color-secondary-soft: oklch(from var(--teal) l c h / 0.16);
   --color-success: var(--teal-brillo);
   --color-text: var(--niebla);
   --color-text-muted: var(--niebla-muted);
-  --shadow-card: 0 4px 20px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 4px 20px rgb(0 0 0 / 0.28);
   color-scheme: dark;
 }
 
@@ -95,17 +96,17 @@
   --color-card: var(--paper-card);
   --color-border-subtle: var(--line-light);
   --color-primary: var(--oliva-tinta);
-  --color-accent: var(--oliva-tinta);
-  --color-accent-hover: #3d5c03;
+  --color-accent: var(--oliva);
+  --color-accent-hover: var(--oliva-tinta);
   --color-accent-ink: var(--oliva-tinta);
-  --color-accent-soft: oklch(from var(--oliva) l c h / 0.14);
+  --color-accent-soft: oklch(from var(--oliva) l c h / 0.11);
   --color-secondary: var(--teal-tinta);
-  --color-secondary-hover: #084e4b;
-  --color-secondary-soft: oklch(from var(--teal) l c h / 0.12);
+  --color-secondary-hover: #0d3d3a;
+  --color-secondary-soft: oklch(from var(--teal) l c h / 0.10);
   --color-success: var(--teal-tinta);
   --color-text: var(--ink);
   --color-text-muted: var(--ink-muted);
-  --shadow-card: 0 4px 20px rgb(60 55 30 / 0.12);
+  --shadow-card: 0 4px 18px rgb(26 33 29 / 0.08);
   color-scheme: light;
 }
 
@@ -117,17 +118,17 @@
     --color-card: var(--paper-card);
     --color-border-subtle: var(--line-light);
     --color-primary: var(--oliva-tinta);
-    --color-accent: var(--oliva-tinta);
-    --color-accent-hover: #3d5c03;
+    --color-accent: var(--oliva);
+    --color-accent-hover: var(--oliva-tinta);
     --color-accent-ink: var(--oliva-tinta);
-    --color-accent-soft: oklch(from var(--oliva) l c h / 0.14);
+    --color-accent-soft: oklch(from var(--oliva) l c h / 0.11);
     --color-secondary: var(--teal-tinta);
-    --color-secondary-hover: #084e4b;
-    --color-secondary-soft: oklch(from var(--teal) l c h / 0.12);
+    --color-secondary-hover: #0d3d3a;
+    --color-secondary-soft: oklch(from var(--teal) l c h / 0.10);
     --color-success: var(--teal-tinta);
     --color-text: var(--ink);
     --color-text-muted: var(--ink-muted);
-    --shadow-card: 0 4px 20px rgb(60 55 30 / 0.12);
+    --shadow-card: 0 4px 18px rgb(26 33 29 / 0.08);
     color-scheme: light;
   }
 }

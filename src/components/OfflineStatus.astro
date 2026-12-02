@@ -1,0 +1,24 @@
+---
+import { url } from '../lib/url';
+---
+
+<a
+  href={url('/descargas')}
+  data-offline-pill
+  class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-border-subtle bg-elevated/70 text-text-muted hover:text-text hover:border-accent/40 transition-colors no-underline"
+  title="Modo sin conexión y descargas por curso"
+>
+  <span class="w-1.5 h-1.5 rounded-full bg-accent offline-dot" aria-hidden="true"></span>
+  <span data-pill-text>Offline</span>
+</a>
+
+<style>
+  [data-offline-pill].is-offline {
+    border-color: rgb(217 119 6 / 0.45);
+    color: var(--area-micro);
+    background: rgb(217 119 6 / 0.08);
+  }
+  [data-offline-pill].is-offline .offline-dot {
+    background: var(--area-micro);
+  }
+</style>

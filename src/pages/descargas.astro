@@ -1,0 +1,275 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { url } from '../lib/url';
+
+const title = 'Modo sin conexión - Ecoudea';
+const description = 'Descarga cursos o clases individuales para estudiar sin conexión a internet con fórmulas KaTeX, figuras y gráficas interactivas.';
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <Fragment slot="header"><Navbar currentPath={url('/descargas')} /></Fragment>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14" data-pagefind-ignore>
+    <div class="rounded-2xl border border-border-subtle bg-elevated p-6 sm:p-8 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-accent-soft text-accent border border-accent/25 mb-3">
+            <span id="dl-net-dot" class="w-2 h-2 rounded-full bg-accent"></span>
+            <span id="dl-net-label">Conectado</span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-text tracking-tight">Estudiar sin conexión</h1>
+          <p class="text-sm sm:text-base text-text-muted mt-1.5 max-w-2xl">
+            Descarga cursos completos o clases puntuales en este dispositivo. Incluye texto, fórmulas KaTeX, figuras y simuladores interactivos.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            id="dl-install-btn"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl border border-accent/40 bg-accent-soft text-accent text-sm font-semibold hover:bg-accent hover:text-white transition-colors cursor-pointer"
+          >
+            Instalar app
+          </button>
+          <button
+            id="dl-core-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors cursor-pointer"
+          >
+            Preparar herramientas offline
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-border-subtle grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl bg-surface/60 border border-border-subtle px-4 py-3">
+          <div class="text-xs text-text-muted">Almacenamiento usado</div>
+          <div id="dl-storage-used" class="text-base font-bold text-text mt-0.5 tabular-nums">Calculando…</div>
+        </div>
+        <div class="rounded-xl bg-surface/60 border border-border-subtle px-4 py-3">
+          <div class="text-xs text-text-muted">Cursos descargados</div>
+          <div id="dl-courses-count" class="text-base font-bold text-text mt-0.5 tabular-nums">0</div>
+        </div>
+        <div class="rounded-xl bg-surface/60 border border-border-subtle px-4 py-3">
+          <div class="text-xs text-text-muted">Herramientas base (Glosario, Millonario, Buscador)</div>
+          <div id="dl-core-status" class="text-base font-bold text-text mt-0.5 tabular-nums">Listo al preparar</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="dl-course-list" class="space-y-4">
+      <div class="rounded-xl border border-border-subtle bg-elevated/60 p-6 text-sm text-text-muted">
+        Cargando catálogo offline…
+      </div>
+    </div>
+  </div>
+
+  <Fragment slot="footer"><Footer /></Fragment>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('dl-install-btn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function renderDownloads() {
+      const api = window.EcoudeaOffline;
+      const listEl = document.getElementById('dl-course-list');
+      if (!api || !listEl) return;
+
+      const netDot = document.getElementById('dl-net-dot');
+      const netLabel = document.getElementById('dl-net-label');
+      const updateNet = () => {
+        const off = !navigator.onLine;
+        if (netLabel) netLabel.textContent = off ? 'Sin conexión (usando caché local)' : 'Conectado';
+        if (netDot) netDot.style.background = off ? 'var(--area-micro)' : 'var(--color-accent)';
+      };
+      updateNet();
+
+      const installBtn = document.getElementById('dl-install-btn');
+      if (installBtn && !installBtn.dataset.bound) {
+        installBtn.dataset.bound = '1';
+        installBtn.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.classList.add('hidden');
+        });
+      }
+
+      const manifest = await api.loadManifest();
+      if (!manifest) {
+        listEl.innerHTML = '<div class="rounded-xl border border-border-subtle bg-elevated p-6 text-sm text-text-muted">No se pudo leer el catálogo offline. Abre esta página con conexión al menos una vez.</div>';
+        return;
+      }
+
+      const coreBtn = document.getElementById('dl-core-btn');
+      const coreStatus = document.getElementById('dl-core-status');
+      if (coreStatus) {
+        coreStatus.textContent = `Núcleo (${api.formatBytes(manifest.core.bytes)})`;
+      }
+      if (coreBtn && !coreBtn.dataset.bound) {
+        coreBtn.dataset.bound = '1';
+        coreBtn.addEventListener('click', async () => {
+          coreBtn.disabled = true;
+          coreBtn.textContent = 'Preparando…';
+          try {
+            const reg = await navigator.serviceWorker?.ready;
+            const sw = navigator.serviceWorker?.controller || reg?.active;
+            if (sw) {
+              sw.postMessage({ type: 'CACHE_CORE', urls: manifest.core.urls, force: true });
+            }
+            if (coreStatus) coreStatus.textContent = `Listo (${api.formatBytes(manifest.core.bytes)})`;
+            coreBtn.textContent = 'Herramientas listas';
+          } finally {
+            setTimeout(() => {
+              coreBtn.disabled = false;
+              coreBtn.textContent = 'Actualizar herramientas';
+            }, 1200);
+          }
+        });
+      }
+
+      const refreshStats = async () => {
+        const st = await api.getCacheStatus();
+        const cntEl = document.getElementById('dl-courses-count');
+        if (cntEl) cntEl.textContent = String(Object.keys(st.courses).length);
+        const usedEl = document.getElementById('dl-storage-used');
+        if (usedEl && navigator.storage && navigator.storage.estimate) {
+          const est = await navigator.storage.estimate();
+          usedEl.textContent = est.usage ? api.formatBytes(est.usage) : '0 MB';
+        } else if (usedEl) {
+          usedEl.textContent = 'No disponible';
+        }
+        return st;
+      };
+
+      const st = await refreshStats();
+      const courses = Object.values(manifest.courses).sort((a, b) => a.order - b.order);
+
+      listEl.innerHTML = '';
+      for (const c of courses) {
+        const isSaved = !!st.courses[c.id];
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-6 transition-colors';
+
+        const top = document.createElement('div');
+        top.className = 'flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4';
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-accent">${c.category}</span>
+            <span class="text-xs text-text-muted">· ${c.classCount} clases · ${api.formatBytes(c.bytes)}</span>
+          </div>
+          <a href="${c.url}" class="text-lg font-bold text-text hover:text-accent transition-colors no-underline">${c.title}</a>
+        `;
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-2 shrink-0';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSaved
+          ? 'px-4 py-2 rounded-xl border border-border-subtle bg-surface text-text text-sm font-semibold hover:border-rose-500/50 hover:text-rose-400 transition-colors cursor-pointer'
+          : 'px-4 py-2 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent-hover transition-colors cursor-pointer';
+        btn.textContent = isSaved ? 'Quitar descarga' : 'Descargar curso';
+
+        const barWrap = document.createElement('div');
+        barWrap.className = 'hidden mt-3 h-1.5 w-full rounded-full bg-surface overflow-hidden';
+        const barFill = document.createElement('div');
+        barFill.className = 'h-full bg-accent transition-all duration-150';
+        barFill.style.width = '0%';
+        barWrap.appendChild(barFill);
+
+        btn.addEventListener('click', async () => {
+          const cur = await api.getCacheStatus();
+          btn.disabled = true;
+          if (cur.courses[c.id]) {
+            btn.textContent = 'Quitando…';
+            await api.removeCourse(c.id);
+          } else {
+            barWrap.classList.remove('hidden');
+            await api.downloadCourse(c.id, (msg) => {
+              if (msg.total) {
+                const pct = Math.round((msg.done / msg.total) * 100);
+                barFill.style.width = pct + '%';
+                btn.textContent = `${pct}% (${msg.done}/${msg.total})`;
+              }
+            });
+            barWrap.classList.add('hidden');
+          }
+          await renderDownloads();
+        });
+
+        actions.appendChild(btn);
+        top.appendChild(info);
+        top.appendChild(actions);
+        card.appendChild(top);
+        card.appendChild(barWrap);
+
+        // Lista desplegable de clases individuales
+        const det = document.createElement('details');
+        det.className = 'mt-4 pt-3 border-t border-border-subtle';
+        const sum = document.createElement('summary');
+        sum.className = 'text-xs font-semibold text-text-muted hover:text-text cursor-pointer select-none';
+        sum.textContent = `Ver las ${c.classes.length} clases (descarga individual)`;
+        det.appendChild(sum);
+
+        const ul = document.createElement('div');
+        ul.className = 'mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2';
+        for (const cl of c.classes) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-surface/60 border border-border-subtle text-xs';
+          const clSaved = isSaved || !!st.classes[cl.id];
+
+          const a = document.createElement('a');
+          a.href = cl.url;
+          a.className = 'truncate text-text hover:text-accent no-underline font-medium';
+          a.textContent = cl.title;
+
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = clSaved
+            ? 'shrink-0 px-2 py-1 rounded border border-accent/30 bg-accent-soft text-accent font-semibold cursor-pointer'
+            : 'shrink-0 px-2 py-1 rounded border border-border-subtle text-text-muted hover:text-text hover:border-accent/40 font-semibold cursor-pointer';
+          cBtn.textContent = isSaved ? 'En curso' : clSaved ? 'Guardada' : api.formatBytes(cl.bytes);
+          cBtn.disabled = isSaved;
+
+          if (!isSaved) {
+            cBtn.addEventListener('click', async () => {
+              cBtn.disabled = true;
+              const cur = await api.getCacheStatus();
+              if (cur.classes[cl.id]) {
+                await api.removeClass(cl.id);
+              } else {
+                cBtn.textContent = '…';
+                await api.downloadClass(c.id, cl.id);
+              }
+              await renderDownloads();
+            });
+          }
+
+          row.appendChild(a);
+          row.appendChild(cBtn);
+          ul.appendChild(row);
+        }
+        det.appendChild(ul);
+        card.appendChild(det);
+
+        listEl.appendChild(card);
+      }
+    }
+
+    document.addEventListener('astro:page-load', renderDownloads);
+    if (document.readyState !== 'loading') renderDownloads();
+  })();
+</script>

@@ -1,127 +1,251 @@
-// v2: invalida caches de imágenes (cache-first servía SVGs viejos tras un redeploy)
-const CACHE='ecoudea-v2';
+// v3: Soporte offline granular por curso y por clase + núcleo completo (KaTeX, Pagefind, herramientas)
+const CORE_CACHE = 'ecoudea-core-v3';
+const PAGES_CACHE = 'ecoudea-pages-v3';
+const COURSE_PREFIX = 'ecoudea-course-';
+const CLASS_PREFIX = 'ecoudea-class-';
 
 function base() {
-  try { return new URL(self.registration.scope).pathname.replace(/\/$/, ''); }
-  catch (e) { return ''; }
+  try {
+    return new URL(self.registration.scope).pathname.replace(/\/$/, '');
+  } catch (e) {
+    return '';
+  }
 }
 
 const PRECACHE = [
   '/',
   '/offline/',
+  '/descargas/',
   '/favicon.svg',
+  '/manifest.webmanifest',
   '/assets/images/logo-ecoudea.svg',
+  '/assets/images/icon-192.png',
   '/assets/js/animations.js',
   '/assets/js/enhance.js',
+  '/assets/js/offline-manager.js',
 ].map((p) => base() + p);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches
+      .open(CORE_CACHE)
+      .then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(u))))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          // purga caches de versiones anteriores de este mismo sitio
-          .filter((k) => k !== CACHE && k.startsWith('ecoudea-'))
-          .map((k) => caches.delete(k))
-          // purga caches de terceros u otros orígenes que no debían existir
-          .concat(keys.filter((k) => !k.startsWith('ecoudea-')).map((k) => caches.delete(k)))
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((k) => {
+              if (k === CORE_CACHE || k === PAGES_CACHE) return false;
+              if (k.startsWith(COURSE_PREFIX) || k.startsWith(CLASS_PREFIX)) return false;
+              return true;
+            })
+            .map((k) => caches.delete(k))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
-const MAX_ASTRO = 80;
-const MAX_IMG = 60;
-
-async function trimCategory(cache, predicate, max) {
+const MAX_PAGES = 100;
+async function trimCache(cache, max) {
   const keys = await cache.keys();
-  const matching = keys.filter(predicate);
-  if (matching.length <= max) return;
-  const toDelete = matching.length - max;
-  for (let i = 0; i < toDelete; i++) await cache.delete(matching[i]);
+  if (keys.length <= max) return;
+  const del = keys.length - max;
+  for (let i = 0; i < del; i++) await cache.delete(keys[i]);
 }
+
+async function findInDownloadedCaches(req) {
+  const keys = await caches.keys();
+  const dlKeys = keys.filter((k) => k.startsWith(COURSE_PREFIX) || k.startsWith(CLASS_PREFIX));
+  for (const k of dlKeys) {
+    const cache = await caches.open(k);
+    const hit = await cache.match(req, { ignoreSearch: false });
+    if (hit) return hit;
+  }
+  return null;
+}
+
+async function broadcast(msg, source) {
+  if (source && typeof source.postMessage === 'function') {
+    source.postMessage(msg);
+  }
+  const clients = await self.clients.matchAll({ includeUncontrolled: true });
+  for (const c of clients) {
+    if (!source || c.id !== source.id) c.postMessage(msg);
+  }
+}
+
+async function cacheUrlsInBatches({ cacheName, urls, id, force }, source) {
+  const cache = await caches.open(cacheName);
+  const total = urls.length;
+  let done = 0;
+  let ok = 0;
+  let failed = 0;
+  const BATCH = 5;
+
+  for (let i = 0; i < urls.length; i += BATCH) {
+    const slice = urls.slice(i, i + BATCH);
+    await Promise.all(
+      slice.map(async (u) => {
+        try {
+          if (!force) {
+            const existing = await cache.match(u);
+            if (existing) {
+              ok++;
+              done++;
+              return;
+            }
+          }
+          const res = await fetch(u, { credentials: 'same-origin' });
+          if (res && res.ok) {
+            await cache.put(u, res);
+            ok++;
+          } else {
+            failed++;
+          }
+        } catch (err) {
+          failed++;
+        }
+        done++;
+      })
+    );
+    await broadcast({ type: 'OFFLINE_PROGRESS', id, cacheName, done, total, ok, failed }, source);
+  }
+
+  await broadcast({ type: 'OFFLINE_DONE', id, cacheName, done, total, ok, failed }, source);
+}
+
+self.addEventListener('message', (e) => {
+  const data = e.data || {};
+  if (data.type === 'DOWNLOAD_URLS' && Array.isArray(data.urls) && data.cacheName) {
+    e.waitUntil(
+      cacheUrlsInBatches(
+        { cacheName: data.cacheName, urls: data.urls, id: data.id || data.cacheName, force: !!data.force },
+        e.source
+      )
+    );
+  } else if (data.type === 'CACHE_CORE' && Array.isArray(data.urls)) {
+    e.waitUntil(
+      cacheUrlsInBatches(
+        { cacheName: CORE_CACHE, urls: data.urls, id: 'core', force: !!data.force },
+        e.source
+      )
+    );
+  } else if (data.type === 'DELETE_CACHE' && data.cacheName) {
+    e.waitUntil(
+      caches.delete(data.cacheName).then(() => broadcast({ type: 'OFFLINE_DELETED', id: data.id, cacheName: data.cacheName }, e.source))
+    );
+  } else if (data.type === 'GET_OFFLINE_STATE') {
+    e.waitUntil(
+      (async () => {
+        const keys = await caches.keys();
+        const result = {};
+        for (const k of keys) {
+          if (k.startsWith(COURSE_PREFIX) || k.startsWith(CLASS_PREFIX)) {
+            const c = await caches.open(k);
+            const entries = await c.keys();
+            result[k] = entries.length;
+          }
+        }
+        if (e.source) e.source.postMessage({ type: 'OFFLINE_STATE', caches: result });
+      })()
+    );
+  }
+});
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   let url;
-  try { url = new URL(req.url); } catch (err) { return; }
+  try {
+    url = new URL(req.url);
+  } catch (err) {
+    return;
+  }
   if (url.origin !== location.origin) return;
 
   const path = url.pathname;
   const b = base();
 
-  // Navegaciones: network-first con timeout 2.5s -> cache -> /offline/
+  // 1. Navegaciones
   if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      try {
-        const res = await Promise.race([
-          fetch(req),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500)),
-        ]);
-        if (res && res.ok) cache.put(req, res.clone());
-        return res;
-      } catch (err) {
-        const cached = await cache.match(req);
-        if (cached) return cached;
-        const offline = await cache.match(b + '/offline/');
-        if (offline) return offline;
-        return fetch(b + '/offline/');
-      }
-    })());
+    e.respondWith(
+      (async () => {
+        // Si la página fue descargada explícitamente para offline, sirve cache-first instantáneo
+        const dlHit = await findInDownloadedCaches(req);
+        if (dlHit) return dlHit;
+
+        const pagesCache = await caches.open(PAGES_CACHE);
+        try {
+          const res = await Promise.race([
+            fetch(req),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2500)),
+          ]);
+          if (res && res.ok) {
+            await pagesCache.put(req, res.clone());
+            trimCache(pagesCache, MAX_PAGES);
+          }
+          return res;
+        } catch (err) {
+          const cachedPage = await pagesCache.match(req);
+          if (cachedPage) return cachedPage;
+          const core = await caches.open(CORE_CACHE);
+          const coreHit = await core.match(req);
+          if (coreHit) return coreHit;
+          const offline = await core.match(b + '/offline/');
+          if (offline) return offline;
+          return fetch(b + '/offline/');
+        }
+      })()
+    );
     return;
   }
 
-  // /_astro/* : cache-first (inmutables)
+  // 2. Recursos descargados explícitamente (cache-first)
+  // 3. /_astro/* (inmutables con hash -> cache-first en CORE_CACHE)
   if (path.indexOf('/_astro/') !== -1) {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(req);
-      if (cached) return cached;
-      const res = await fetch(req);
-      if (res && res.ok) {
-        await cache.put(req, res.clone());
-        await trimCategory(cache, (r) => new URL(r.url).pathname.indexOf('/_astro/') !== -1, MAX_ASTRO);
-      }
-      return res;
-    })());
-    return;
-  }
-
-  // pagefind/* : stale-while-revalidate
-  if (path.indexOf('/pagefind/') !== -1) {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(req);
-      const fp = fetch(req).then((res) => {
-        if (res && res.ok) cache.put(req, res.clone());
+    e.respondWith(
+      (async () => {
+        const dlHit = await findInDownloadedCaches(req);
+        if (dlHit) return dlHit;
+        const core = await caches.open(CORE_CACHE);
+        const cached = await core.match(req);
+        if (cached) return cached;
+        const res = await fetch(req);
+        if (res && res.ok) core.put(req, res.clone());
         return res;
-      }).catch(() => cached);
-      return cached || fp;
-    })());
+      })()
+    );
     return;
   }
 
-  // Imagenes mismo-origen: cache-first con tope 60 FIFO
-  if (req.destination === 'image') {
-    e.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(req);
-      if (cached) return cached;
-      const res = await fetch(req);
-      if (res && res.ok) {
-        await cache.put(req, res.clone());
-        await trimCategory(cache, (r) => /\.(png|jpe?g|webp|svg|gif|avif|ico)$/i.test(new URL(r.url).pathname), MAX_IMG);
-      }
-      return res;
-    })());
-    return;
+  // 4. pagefind/*, offline-manifest.json, assets/* -> stale-while-revalidate
+  if (
+    path.indexOf('/pagefind/') !== -1 ||
+    path.endsWith('/offline-manifest.json') ||
+    path.indexOf('/assets/') !== -1
+  ) {
+    e.respondWith(
+      (async () => {
+        const dlHit = await findInDownloadedCaches(req);
+        if (dlHit) return dlHit;
+        const core = await caches.open(CORE_CACHE);
+        const cached = await core.match(req);
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.ok) core.put(req, res.clone());
+            return res;
+          })
+          .catch(() => cached);
+        return cached || net;
+      })()
+    );
   }
 });

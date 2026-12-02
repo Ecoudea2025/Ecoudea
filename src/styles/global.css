@@ -1523,3 +1523,30 @@ eco-plot.ep-multipanel .ep-controls {
     border-top: 1px solid var(--color-border-subtle);
   }
 }
+
+/* ── Impresión / Exportar a PDF limpio ─────────────────────────────── */
+@media print {
+  nav.nav-shell,
+  footer,
+  #class-toc,
+  #class-toc-mobile,
+  .floating-tools,
+  [data-offline-class],
+  [data-offline-course],
+  #progress-btn {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .prose-class {
+    max-width: 100% !important;
+    font-size: 11pt !important;
+  }
+  .katex-display,
+  figure,
+  pre {
+    break-inside: avoid;
+  }
+}

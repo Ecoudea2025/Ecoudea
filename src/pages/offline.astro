@@ -12,33 +12,77 @@ const title = 'Sin conexión - Ecoudea';
     <Navbar />
   </Fragment>
 
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center">
-    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 text-red-400 text-sm font-medium mb-6">
-      <span class="w-2 h-2 rounded-full bg-red-400"></span>
-      Sin conexión
-    </span>
-    <h1 class="text-3xl sm:text-4xl font-extrabold mb-4">Estás sin conexión</h1>
-    <p class="text-lg text-text-muted mb-8">
-      No se pudo cargar esta página. Revisa tu conexión a internet e inténtalo de nuevo.
-    </p>
-    <button
-      type="button"
-      onclick="location.reload()"
-      class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition-colors"
-    >
-      Reintentar
-    </button>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="text-center mb-10">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 text-sm font-medium mb-5">
+        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+        Sin conexión
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold mb-3">Estás sin conexión</h1>
+      <p class="text-base text-text-muted mb-6">
+        Esta página no estaba guardada en el dispositivo, pero puedes seguir estudiando el material que ya descargaste.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button
+          type="button"
+          onclick="location.reload()"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition-colors cursor-pointer"
+        >
+          Reintentar
+        </button>
+        <a href={url(`/descargas`)} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border-subtle bg-elevated text-text font-medium hover:border-accent/40 transition-colors no-underline">
+          Ver descargas offline
+        </a>
+        <a href={url(`/`)} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border-subtle text-text-muted font-medium hover:text-text transition-colors no-underline">
+          Ir al inicio
+        </a>
+      </div>
+    </div>
 
-    <p class="text-sm text-text-muted mt-10 leading-relaxed">
-      <strong>Qué funciona offline:</strong> la portada y las páginas que ya visitaste
-      (con sus fórmulas KaTeX y el buscador Pagefind), además del tema elegido, que se mantiene.
-    </p>
-    <p class="text-sm text-text-muted mt-4">
-      <a href={url(`/`)} class="text-accent hover:underline">Volver al inicio</a>
-    </p>
+    <div id="offline-available" class="rounded-2xl border border-border-subtle bg-elevated p-5 sm:p-6 hidden">
+      <h2 class="text-base font-bold text-text mb-3">Material disponible sin conexión en este dispositivo</h2>
+      <div id="offline-available-list" class="space-y-2 text-sm"></div>
+    </div>
   </div>
 
   <Fragment slot="footer">
     <Footer />
   </Fragment>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    async function showSaved() {
+      const api = window.EcoudeaOffline;
+      const box = document.getElementById('offline-available');
+      const list = document.getElementById('offline-available-list');
+      if (!api || !box || !list) return;
+
+      const [st, manifest] = await Promise.all([api.getCacheStatus(), api.loadManifest()]);
+      if (!manifest) return;
+
+      const items = [];
+      for (const c of Object.values(manifest.courses)) {
+        if (st.courses[c.id]) {
+          items.push({ label: `${c.title} (Curso completo · ${c.classCount} clases)`, href: c.url });
+        } else {
+          for (const cl of c.classes) {
+            if (st.classes[cl.id]) items.push({ label: `${c.title} · ${cl.title}`, href: cl.url });
+          }
+        }
+      }
+      if (!items.length) return;
+      list.innerHTML = '';
+      for (const it of items) {
+        const a = document.createElement('a');
+        a.href = it.href;
+        a.className = 'block px-3.5 py-2.5 rounded-xl bg-surface/70 border border-border-subtle text-text hover:border-accent/40 hover:text-accent transition-colors no-underline font-medium';
+        a.textContent = it.label;
+        list.appendChild(a);
+      }
+      box.classList.remove('hidden');
+    }
+    document.addEventListener('astro:page-load', showSaved);
+    if (document.readyState !== 'loading') showSaved();
+  })();
+</script>
