@@ -1,39 +1,37 @@
 ---
 ---
 
-<!-- Botón configuración - siempre visible, empieza abajo -->
+<!-- Botón configuración -->
 <button
   id="text-settings-toggle"
-  class="fixed z-50 w-11 h-11 rounded-xl bg-secondary text-white shadow-lg flex items-center justify-center hover:bg-secondary-hover transition-all duration-300 border-0 cursor-pointer"
-  style="bottom: 24px; right: 24px;"
+  class="floating-tools fixed z-45 w-11 h-11 rounded-xl bg-secondary text-white shadow-lg flex items-center justify-center hover:bg-secondary-hover transition-all duration-300 border-0 cursor-pointer"
   aria-label="Ajustes de lectura"
   aria-expanded="false"
   aria-controls="text-settings-panel"
 >
-  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h10m4 0h2M14 5v4M4 12h4m4 0h8M8 10v4M4 17h12m4 0h0M16 15v4" />
   </svg>
 </button>
 
-<!-- Botón volver arriba - aparece debajo de la tuerca al hacer scroll -->
+<!-- Botón volver arriba -->
 <button
   id="back-to-top"
-  class="fixed z-50 w-11 h-11 rounded-xl bg-accent text-white shadow-lg items-center justify-center border-0 cursor-pointer"
-  style="bottom: 24px; right: 24px; opacity: 0; pointer-events: none; transition: all 0.3s ease; display: flex;"
+  class="floating-tools fixed z-45 w-11 h-11 rounded-xl bg-accent text-white shadow-lg items-center justify-center border-0 cursor-pointer"
+  style="opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; display: flex;"
   aria-label="Volver arriba"
 >
-  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6l6-6 6 6" />
   </svg>
 </button>
 
 <!-- Panel de ajustes -->
-<div id="text-settings-panel" role="dialog" aria-label="Ajustes de lectura" class="fixed z-50 w-72 rounded-2xl border border-border-subtle bg-elevated shadow-2xl transition-all duration-300 ease-in-out" style="bottom: 80px; right: 24px; backdrop-filter: blur(16px); transform: translateY(20px); opacity: 0; pointer-events: none;">
+<div id="text-settings-panel" role="dialog" aria-label="Ajustes de lectura" class="floating-tools fixed z-50 w-[min(18rem,calc(100vw-24px))] rounded-2xl border border-border-subtle bg-elevated shadow-2xl transition-all duration-300 ease-in-out" style="backdrop-filter: blur(16px); transform: translateY(20px); opacity: 0; pointer-events: none;">
   <div class="px-4 py-3 border-b border-border-subtle flex items-center justify-between">
     <span class="text-sm font-semibold text-text">Ajustes de lectura</span>
-    <button id="text-settings-close" class="text-text-muted hover:text-text transition-colors bg-transparent border-0 cursor-pointer">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+    <button id="text-settings-close" class="w-9 h-9 -mr-1.5 flex items-center justify-center rounded-lg text-text-muted hover:text-text transition-colors bg-transparent border-0 cursor-pointer" aria-label="Cerrar ajustes">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" /></svg>
     </button>
   </div>
   <div class="p-4 space-y-4">
@@ -139,11 +137,11 @@ function initFloatingButtons() {
       var b = document.getElementById('back-to-top');
       if (!t || !b) return;
       if (window.scrollY > 300) {
-        t.style.bottom = '80px';
+        t.classList.add('has-btt');
         b.style.opacity = '1';
         b.style.pointerEvents = 'auto';
       } else {
-        t.style.bottom = '24px';
+        t.classList.remove('has-btt');
         b.style.opacity = '0';
         b.style.pointerEvents = 'none';
       }

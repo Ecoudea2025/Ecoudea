@@ -1,37 +1,75 @@
 ---
-/** Iconos trazados (stroke) estilo Heroicons outline. */
+/** Iconos trazados (1.75px) con estética editorial-académica coherente. */
 export interface Props {
-  name: 'book' | 'bolt' | 'check-badge' | 'cloud' | 'code' | 'chart' | 'clock' | 'arrow-right' | 'arrow-left' | 'chevron-down' | 'search' | 'lock' | 'check' | 'play' | 'up' | 'grid' | 'list' | 'tag' | 'bulb' | 'alert' | 'scale' | 'globe' | 'sigma' | 'sparkles';
+  name:
+    | 'book'
+    | 'glossary'
+    | 'trophy'
+    | 'bolt'
+    | 'check-badge'
+    | 'cloud'
+    | 'code'
+    | 'chart'
+    | 'clock'
+    | 'arrow-right'
+    | 'arrow-left'
+    | 'chevron-down'
+    | 'search'
+    | 'lock'
+    | 'check'
+    | 'play'
+    | 'up'
+    | 'grid'
+    | 'list'
+    | 'tag'
+    | 'bulb'
+    | 'alert'
+    | 'scale'
+    | 'globe'
+    | 'sigma'
+    | 'sparkles'
+    | 'download'
+    | 'link'
+    | 'sliders'
+    | 'toc'
+    | 'close';
   class?: string;
 }
 const { name, class: cls = 'w-5 h-5' } = Astro.props;
 const paths: Record<string, string> = {
-  book: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
-  bolt: 'M13 10V3L4 14h7v7l9-11h-7z',
+  book: 'M4 5.5A2.5 2.5 0 016.5 3H12v17H6.5A2.5 2.5 0 004 22V5.5zM20 5.5A2.5 2.5 0 0017.5 3H12v17h5.5a2.5 2.5 0 012.5 2V5.5z',
+  glossary: 'M5 4h11a2 2 0 012 2v14l-3.5-2-3.5 2V4M5 4v15a2 2 0 002 2h4M8 8h5M8 12h3',
+  trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4zM7 6H4a1 1 0 00-1 1v1a3 3 0 003 3h1M17 6h3a1 1 0 011 1v1a3 3 0 01-3 3h-1',
+  bolt: 'M13 3L4 14h7l-1 7 9-11h-7l1-7z',
   'check-badge': 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-  cloud: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
-  code: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
-  chart: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
-  clock: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
-  'arrow-right': 'M17 8l4 4m0 0l-4 4m4-4H3',
-  'arrow-left': 'M15 19l-7-7 7-7',
-  'chevron-down': 'M19 9l-7 7-7-7',
-  search: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
-  lock: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
-  check: 'M5 13l4 4L19 7',
-  play: 'M8 5v14l11-7z',
-  up: 'M5 10l7-7m0 0l7 7m-7-7v18',
-  grid: 'M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z',
-  list: 'M4 6h16M4 10h16M4 14h16M4 18h16',
-  tag: 'M7 7h.01M7 3h5.586a1 1 0 01.707.293l7.414 7.414a1 1 0 010 1.414l-5.586 5.586a1 1 0 01-1.414 0L5.293 10.293A1 1 0 015 9.586V4a1 1 0 011-1z',
-  bulb: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
-  alert: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
-  scale: 'M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3',
-  globe: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
-  sigma: 'M8 3h11l-6 6 6 6H8M8 3v18',
-  sparkles: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z',
+  cloud: 'M4 15a4 4 0 004 4h8.5a4.5 4.5 0 00.5-8.97A5.5 5.5 0 006.3 8.8 4 4 0 004 15z',
+  code: 'M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5.5l-3 13',
+  chart: 'M4 19.5h16M5 15.5l4-4 3.5 2.5 6.5-7M15.5 7H19v3.5',
+  clock: 'M12 7v5l3 2m6-2a9 9 0 11-18 0 9 9 0 0118 0z',
+  'arrow-right': 'M5 12h14m-5-5l5 5-5 5',
+  'arrow-left': 'M19 12H5m5-5l-5 5 5 5',
+  'chevron-down': 'M6 9l6 6 6-6',
+  search: 'M20 20l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z',
+  lock: 'M7 11V7a5 5 0 0110 0v4M6 11h12a1 1 0 011 1v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7a1 1 0 011-1z',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  play: 'M7 5.5v13l11-6.5-11-6.5z',
+  up: 'M12 19V5m-6 6l6-6 6 6',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  list: 'M4 7h16M4 12h16M4 17h10',
+  tag: 'M7.5 7.5h.01M4 4h6.5l9 9a2 2 0 010 2.83l-3.67 3.67a2 2 0 01-2.83 0l-9-9V4z',
+  bulb: 'M9.5 18h5M10 21h4M12 3a6 6 0 00-3.5 10.87c.6.44 1 1.13 1 1.88V16h5v-.25c0-.75.4-1.44 1-1.88A6 6 0 0012 3z',
+  alert: 'M12 9v4m0 4h.01M10.3 4.3L3.2 16.6A2 2 0 004.9 19.5h14.2a2 2 0 001.7-2.9L13.7 4.3a2 2 0 00-3.4 0z',
+  scale: 'M12 4v16M7 20h10M5 7h14M6 7l-2.5 6a3 3 0 005 0L6 7zM18 7l-2.5 6a3 3 0 005 0L18 7z',
+  globe: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18',
+  sigma: 'M18 5H7l5.5 7L7 19h11',
+  sparkles: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z',
+  download: 'M12 4v11m0 0l-4-4m4 4l4-4M4 17v1.5A2.5 2.5 0 006.5 21h11a2.5 2.5 0 002.5-2.5V17',
+  link: 'M10 13.5a4.5 4.5 0 006.36 0l2.12-2.12a4.5 4.5 0 00-6.36-6.36l-1.06 1.06M14 10.5a4.5 4.5 0 00-6.36 0l-2.12 2.12a4.5 4.5 0 006.36 6.36l1.06-1.06',
+  sliders: 'M4 7h10m4 0h2M14 5v4M4 12h4m4 0h8M8 10v4M4 17h12m4 0h0M16 15v4',
+  toc: 'M4 6h16M4 12h11M4 18h7',
+  close: 'M6 6l12 12M18 6l-12 12',
 };
 ---
-<svg class={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={paths[name]} />
+<svg class={cls} fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+  <path stroke-linecap="round" stroke-linejoin="round" d={paths[name]} />
 </svg>

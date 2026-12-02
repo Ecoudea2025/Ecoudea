@@ -37,7 +37,7 @@ const canonical = Astro.url;
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href={url(`/favicon.svg`)} />
     <meta name="description" content={description} />
     <meta name="keywords" content="estadística, R, Python, cursos, programación, probabilidad" />
@@ -183,7 +183,10 @@ const canonical = Astro.url;
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
         else setTimeout(go, 0);
         window.addEventListener('hashchange', go);
-        document.addEventListener('astro:page-load', go);
+        document.addEventListener('astro:page-load', function () {
+          document.body.classList.toggle('has-class-bar', !!document.getElementById('mobile-class-bar'));
+          go();
+        });
       })();
     </script>
   </body>

@@ -171,14 +171,27 @@
       }
     });
 
+    // ── Envolver tablas anchas para scroll horizontal en móvil ────────
+    var articleEl = document.querySelector('.prose-class');
+    if (articleEl) {
+      articleEl.querySelectorAll('table').forEach(function (tbl) {
+        if (tbl.parentElement && tbl.parentElement.classList.contains('table-scroll-wrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'table-scroll-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+    }
+
     // ── Table of Contents (TOC jerárquico + scrollspy, escritorio y móvil) ──
-    var tocNavs = Array.prototype.slice.call(document.querySelectorAll('#class-toc nav, #class-toc-mobile nav'));
-    var article = document.querySelector('.prose-class');
+    var tocNavs = Array.prototype.slice.call(document.querySelectorAll('#class-toc nav, #class-toc-mobile nav, #class-toc-sheet nav'));
+    var article = articleEl;
     if (article && tocNavs.length) {
       var headings = Array.prototype.slice.call(article.querySelectorAll('h2, h3'));
       if (headings.length === 0) {
         var mobileToc = document.getElementById('class-toc-mobile');
         if (mobileToc) mobileToc.classList.add('hidden');
+        document.querySelectorAll('[data-toc-trigger]').forEach(function (el) { el.classList.add('hidden'); });
       }
       if (headings.length > 0) {
         var list = document.createElement('ul');
