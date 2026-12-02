@@ -677,13 +677,17 @@
 }
 .prose-class .katex { font-size: 1.02em; color: var(--color-text) !important; background: transparent !important; }
 .prose-class .katex * { color: inherit !important; background: transparent !important; }
-/* ── Inline en PC: fluye natural con el texto (hay espacio, nada forzado) ── */
-.prose-class p .katex, .prose-class li .katex, .prose-class td .katex,
-.prose-class th .katex, .prose-class blockquote .katex, .prose-class figcaption .katex {
+/* ── Inline en PC: fluye natural con el texto sin partir ecuaciones a mitad ── */
+.prose-class p .katex:not(.katex-display > .katex),
+.prose-class li .katex:not(.katex-display > .katex),
+.prose-class td .katex:not(.katex-display > .katex),
+.prose-class th .katex:not(.katex-display > .katex),
+.prose-class blockquote .katex:not(.katex-display > .katex),
+.prose-class figcaption .katex:not(.katex-display > .katex) {
   display: inline;
   max-width: none;
   overflow: visible;
-  white-space: normal;
+  white-space: nowrap;
   vertical-align: baseline;
   padding: 0;
   margin: 0;
@@ -692,8 +696,12 @@
    Lectura didáctica: la fórmula nunca se parte a mitad; overflow-x:auto
    no pinta barra si cabe (solo aparece al desbordar). */
 @media (max-width: 640px) {
-  .prose-class p .katex, .prose-class li .katex, .prose-class td .katex,
-  .prose-class th .katex, .prose-class blockquote .katex, .prose-class figcaption .katex,
+  .prose-class p .katex:not(.katex-display > .katex),
+  .prose-class li .katex:not(.katex-display > .katex),
+  .prose-class td .katex:not(.katex-display > .katex),
+  .prose-class th .katex:not(.katex-display > .katex),
+  .prose-class blockquote .katex:not(.katex-display > .katex),
+  .prose-class figcaption .katex:not(.katex-display > .katex),
   .prose-class h1 .katex, .prose-class h2 .katex, .prose-class h3 .katex, .prose-class h4 .katex {
     display: inline-block;
     max-width: 100%;
@@ -726,7 +734,8 @@
   overflow-x: auto;
   overflow-y: hidden;
   margin: 1rem 0;
-  padding: 0.25rem 0;
+  padding: 0.35rem 0.5rem;
+  font-size: clamp(0.95rem, 1em, 1.32rem);
   -webkit-overflow-scrolling: touch;
 }
 /* Botón copiar-TeX: icono discreto DEBAJO del display, alineado a la
@@ -770,10 +779,16 @@
     animation: none !important;
   }
 }
+.prose-class .katex-display > .katex,
 .katex-display > .katex {
   display: inline-block;
   white-space: nowrap;
   min-width: 100%;
+  max-width: none;
+  overflow: visible;
+  vertical-align: baseline;
+  padding: 0;
+  margin: 0;
 }
 /* Evita que \tag{...} (p. ej. TJ-8.3) se solape con ecuaciones anchas */
 .katex-display > .katex > .katex-html:has(> .tag) {
