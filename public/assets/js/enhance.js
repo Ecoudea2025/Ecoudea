@@ -29,6 +29,7 @@
     copyableMath(scope);
     linkTerms(scope);
     enhanceClassLinks(scope);
+    enhanceMarginNotes(scope);
   }
 
   // ── TÉRMINOS DEL GLOSARIO (<Term id> → enlace) ────────────────────
@@ -135,7 +136,9 @@
         pop.querySelector('.eco-pop-meta').textContent = 'Recorderis · ' + meta;
         pop.querySelector('.eco-pop-title').textContent = title;
         pop.querySelector('.eco-pop-body').textContent = body;
-        pop.querySelector('.eco-pop-go').setAttribute('href', a.href);
+        var goEl = pop.querySelector('.eco-pop-go');
+        goEl.style.display = '';
+        goEl.setAttribute('href', a.href);
 
         pop.hidden = false;
         var rect = a.getBoundingClientRect();
@@ -160,6 +163,107 @@
           showPop();
         }
       });
+    });
+  }
+
+  // ── NOTAS / VOCABULARIO DESPLEGABLE AL MARGEN (<Def title text>) ──
+  function enhanceMarginNotes(scope) {
+    var root = (scope || document).querySelector('.prose-class') || (scope || document);
+    var defs = root.querySelectorAll('def[text]');
+    var aside = document.getElementById('class-glosa');
+    if (!defs.length) {
+      if (aside) {
+        aside.classList.add('hidden');
+        aside.classList.remove('xl:block');
+      }
+      return;
+    }
+
+    var items = [];
+    var seen = {};
+    defs.forEach(function (el) {
+      var term = (el.getAttribute('title') || el.textContent || '').trim();
+      var text = (el.getAttribute('text') || '').trim();
+      if (!term || !text) return;
+      var key = term.toLowerCase();
+      if (!seen[key]) {
+        seen[key] = { key: key, term: term, text: text };
+        items.push(seen[key]);
+      }
+      el.classList.add('glosa-ref');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'Definición de ' + term);
+      el.dataset.glosaKey = key;
+    });
+
+    if (!items.length) return;
+
+    var listEl = aside ? aside.querySelector('.eco-glosa-list') : null;
+    if (aside && listEl) {
+      listEl.innerHTML = '';
+      items.forEach(function (it) {
+        var det = document.createElement('details');
+        det.className = 'eco-glosa-item';
+        det.dataset.glosaKey = it.key;
+        var sum = document.createElement('summary');
+        sum.textContent = it.term;
+        var p = document.createElement('p');
+        p.textContent = it.text;
+        det.appendChild(sum);
+        det.appendChild(p);
+        det.addEventListener('toggle', function () {
+          if (det.open) {
+            listEl.querySelectorAll('details.eco-glosa-item').forEach(function (other) {
+              if (other !== det) other.open = false;
+            });
+          }
+        });
+        listEl.appendChild(det);
+      });
+      aside.classList.remove('hidden');
+      aside.classList.add('xl:block');
+    }
+
+    var pop = getPopover();
+    defs.forEach(function (el) {
+      if (el.dataset.glosaBound) return;
+      el.dataset.glosaBound = '1';
+      function openDef(e) {
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.type === 'keydown') e.preventDefault();
+        var key = el.dataset.glosaKey;
+        var item = seen[key];
+        if (!item) return;
+
+        if (aside && window.innerWidth >= 1280) {
+          var target = aside.querySelector('details[data-glosa-key="' + CSS.escape(key) + '"]');
+          if (target) {
+            target.open = true;
+            target.classList.remove('is-flash');
+            void target.offsetWidth;
+            target.classList.add('is-flash');
+            return;
+          }
+        }
+
+        pop.querySelector('.eco-pop-meta').textContent = 'Vocabulario';
+        pop.querySelector('.eco-pop-title').textContent = item.term;
+        pop.querySelector('.eco-pop-body').textContent = item.text;
+        pop.querySelector('.eco-pop-go').style.display = 'none';
+        pop.hidden = false;
+        var rect = el.getBoundingClientRect();
+        var pw = pop.offsetWidth || 300;
+        var ph = pop.offsetHeight || 110;
+        var left = Math.min(Math.max(12, rect.left), window.innerWidth - pw - 12);
+        var top = rect.bottom + 8 + ph > window.innerHeight && rect.top - ph - 8 > 12
+          ? rect.top - ph - 8
+          : rect.bottom + 8;
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+      }
+      el.addEventListener('click', openDef);
+      el.addEventListener('keydown', openDef);
     });
   }
 

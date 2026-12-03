@@ -164,6 +164,12 @@ const learningJsonLd = classEntry ? JSON.stringify({
     </div>
 
     <div class="lg:flex lg:gap-8">
+      <aside id="class-glosa" class="hidden shrink-0 xl:w-56" aria-label="Vocabulario al margen">
+        <div class="sticky top-24 eco-margin-glosa">
+          <div class="eco-glosa-header">Glosario al margen</div>
+          <div class="eco-glosa-list"></div>
+        </div>
+      </aside>
       <div class="flex-1 min-w-0">
         <article class="prose-class"><Content /></article>
         {classEntry.data.conceptos && classEntry.data.conceptos.length > 0 && (

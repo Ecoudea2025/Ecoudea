@@ -31,7 +31,7 @@ Para repasar la teoría detrás de cada bloque antes de resolver los ejercicios,
    - **Repaso:** [Clase 11](/cursos/macroeconomia-i/macroeconomia-i-clase-11 "MP_K'(K') - d = r y acumulación K' = (1-d)K + I") · [Clase 20](/cursos/macroeconomia-i/macroeconomia-i-clase-20 "Problema intertemporal de la firma e inversión óptima").
 
 2. **La isla de los cocos de Tom (Optimización numérica de la inversión):**
-   Tom vive en una isla y tiene $K = 20$ cocoteros en el período presente, los cuales producen actualmente $Y = 180$ cocos. Tom puede prestar y pedir prestado cocos con islas vecinas: un préstamo de $1$ coco hoy se paga con $2$ cocos en el período futuro. Cada período los árboles producen y luego muere el $10\%$ $(d = 0.1)$. Plantar $1$ coco hoy produce $1$ árbol productivo mañana, y al final del período futuro Tom puede liquidar los árboles sobrevivientes a $1$ coco por árbol. La producción futura $(Y')$ según el número de árboles en el futuro $(K')$ es:
+   Tom vive en una isla y tiene $K = 20$ cocoteros en el período presente, los cuales producen actualmente $Y = 180$ cocos. Tom puede prestar y pedir prestado cocos con islas vecinas: un préstamo de $1$ coco hoy se paga con $2$ cocos en el período futuro. Cada período los árboles producen y luego muere el $10\%$ $(d = 0.1)$. Plantar $1$ coco hoy produce $1$ árbol productivo mañana, y al final del período futuro Tom puede <Def title="Liquidar" text="Vender o convertir un activo físico (como árboles o capital remanente) en efectivo o bienes de consumo al cierre del horizonte.">liquidar</Def> los árboles sobrevivientes a $1$ coco por árbol. La producción futura $(Y')$ según el número de árboles en el futuro $(K')$ es:
    - $K' = 15 \to Y' = 155$; $16 \to 162$; $17 \to 168$; $18 \to 173$; $19 \to 177$; $20 \to 180$; $21 \to 182$; $22 \to 183.8$; $23 \to 184.8$; $24 \to 185.2$; $25 \to 185.4$.
    - **a.** Grafique $Y'$ frente a $K'$.
    - **b.** Grafique $MP_K'$ frente a $K'$.
@@ -131,7 +131,7 @@ Para repasar la teoría detrás de cada bloque antes de resolver los ejercicios,
     - **Repaso:** [Clase 21](/cursos/macroeconomia-i/macroeconomia-i-clase-21 "Pendiente de Y^d y multiplicador") · [Clase 22](/cursos/macroeconomia-i/macroeconomia-i-clase-22 "Choque negativo de oferta Y^s").
 
 12. **Destrucción de capital cuando $K$ actúa como colateral:**
-    Un país sufre destrucción parcial de su capital $(\nabla K < 0)$, y además el capital sirve de colateral en los contratos de crédito, de modo que su destrucción agrava las fricciones crediticias.
+    Un país sufre destrucción parcial de su capital $(\nabla K < 0)$, y además el capital sirve de <Def title="Colateral" text="Activo que el prestatario entrega o compromete como garantía para respaldar un préstamo; si su valor cae, se restringe el crédito.">colateral</Def> en los contratos de crédito, de modo que su destrucción agrava las fricciones crediticias.
     - **a.** Determine cómo difieren los efectos netos frente al caso estándar sin colateral (Figura 11.23 de Williamson).
     - **b.** ¿Existe una política gubernamental que pueda mitigar estos efectos? Explique cuál es y cómo opera.
     - **Fórmulas a usar:**
@@ -149,7 +149,7 @@ Para repasar la teoría detrás de cada bloque antes de resolver los ejercicios,
     - **Repaso:** [Clase 19](/cursos/macroeconomia-i/macroeconomia-i-clase-19 "Sustitución intertemporal del ocio ante cambios en r") · [Clase 22](/cursos/macroeconomia-i/macroeconomia-i-clase-22 "Choque transitorio de gasto público G").
 
 14. **Choque sectorial (*mismatch*) y respuesta con gasto público:**
-    Un macroeconomista propone aumentar el gasto público $(\Delta G > 0)$ porque $Y$ y $N$ cayeron debido a un **choque sectorial** (cuñas $a_s$ y $a_d$ por desajuste laboral).
+    Un macroeconomista propone aumentar el gasto público $(\Delta G > 0)$ porque $Y$ y $N$ cayeron debido a un **choque sectorial** (<Def title="Cuña (wedge)" text="Brecha entre el salario que recibe el trabajador y el costo efectivo que paga la firma debido a fricciones de búsqueda, reubicación o impuestos.">cuñas</Def> $a_s$ y $a_d$ por desajuste laboral).
     - **a.** Determine mediante diagramas los efectos netos sobre $Y, N, C, I, r$ y $w$ al combinar el choque sectorial con el alza en $G$.
     - **b.** ¿Considera apropiada dicha política? Justifique su respuesta.
     - **Fórmulas a usar:**
