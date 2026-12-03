@@ -101,7 +101,7 @@ async function broadcast(msg, source) {
   }
 }
 
-async function cacheUrlsInBatches({ cacheName, urls, id, force }, source) {
+async function cacheUrlsInBatches({ cacheName, urls, id, force, refreshHtml }, source) {
   const cache = await caches.open(cacheName);
   const total = urls.length;
   let done = 0;
@@ -114,7 +114,8 @@ async function cacheUrlsInBatches({ cacheName, urls, id, force }, source) {
     await Promise.all(
       slice.map(async (u) => {
         try {
-          if (!force) {
+          const isHtml = u.endsWith('/') || u.endsWith('.html');
+          if (!force && !(refreshHtml && isHtml)) {
             const existing = await cache.match(u);
             if (existing) {
               ok++;
@@ -146,7 +147,13 @@ self.addEventListener('message', (e) => {
   if (data.type === 'DOWNLOAD_URLS' && Array.isArray(data.urls) && data.cacheName) {
     e.waitUntil(
       cacheUrlsInBatches(
-        { cacheName: data.cacheName, urls: data.urls, id: data.id || data.cacheName, force: !!data.force },
+        {
+          cacheName: data.cacheName,
+          urls: data.urls,
+          id: data.id || data.cacheName,
+          force: !!data.force,
+          refreshHtml: !!data.refreshHtml,
+        },
         e.source
       )
     );
@@ -256,10 +263,31 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 4. pagefind/*, offline-manifest.json, assets/* -> stale-while-revalidate
+  // 4. offline-manifest.json -> network-first (detecta clases nuevas al instante)
+  if (path.endsWith('/offline-manifest.json')) {
+    e.respondWith(
+      (async () => {
+        const core = await caches.open(CORE_CACHE);
+        try {
+          const res = await Promise.race([
+            fetch(req, { cache: 'no-cache' }),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 2000)),
+          ]);
+          if (res && res.ok) {
+            core.put(req, res.clone());
+            return res;
+          }
+        } catch (err) {}
+        const cached = await core.match(req);
+        return cached || fetch(req);
+      })()
+    );
+    return;
+  }
+
+  // 5. pagefind/*, assets/* -> stale-while-revalidate
   if (
     path.indexOf('/pagefind/') !== -1 ||
-    path.endsWith('/offline-manifest.json') ||
     path.indexOf('/assets/') !== -1
   ) {
     e.respondWith(

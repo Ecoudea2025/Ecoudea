@@ -196,6 +196,59 @@
     return coreSyncPromise;
   }
 
+  let coursesSyncPromise = null;
+  async function ensureCoursesUpdated() {
+    if (!navigator.onLine || !('caches' in window)) return;
+    if (coursesSyncPromise) return coursesSyncPromise;
+    coursesSyncPromise = (async () => {
+      const manifest = await loadManifest(true);
+      if (!manifest || !manifest.courses) return;
+      const st = await getCacheStatus();
+      const downloadedIds = Object.keys(st.courses);
+      if (!downloadedIds.length) return;
+      const sw = await getController();
+      if (!sw) return;
+
+      const meta = readJson(OFFLINE_META_KEY, { courses: {} });
+      meta.courses = meta.courses || {};
+
+      for (const courseId of downloadedIds) {
+        const course = manifest.courses[courseId];
+        if (!course) continue;
+        const cacheName = COURSE_PREFIX + courseId;
+        const c = await caches.open(cacheName);
+        const existingKeys = await c.keys();
+        const existingPaths = new Set(existingKeys.map((r) => new URL(r.url).pathname));
+        const hasMissing = course.urls.some((u) => !existingPaths.has(u));
+        const outdated = meta.courses[courseId]?.version !== manifest.version;
+        if (!outdated && !hasMissing) continue;
+
+        const id = `sync-course:${courseId}`;
+        const res = await new Promise((resolve) => {
+          listeners.set(id, (msg) => {
+            if (msg.type === 'OFFLINE_DONE') resolve(msg);
+          });
+          sw.postMessage({
+            type: 'DOWNLOAD_URLS',
+            id,
+            cacheName,
+            urls: course.urls,
+            force: false,
+            refreshHtml: true,
+          });
+        });
+
+        if (res && res.failed === 0) {
+          meta.courses[courseId] = { version: manifest.version, ts: Date.now(), bytes: course.bytes };
+          writeJson(OFFLINE_META_KEY, meta);
+        }
+      }
+    })().finally(() => {
+      coursesSyncPromise = null;
+    });
+    return coursesSyncPromise;
+  }
+
   async function downloadCourse(courseId, onProgress) {
     const manifest = await loadManifest();
     const course = manifest?.courses?.[courseId];
@@ -378,6 +431,7 @@
     downloadClass,
     removeClass,
     ensureCoreCached,
+    ensureCoursesUpdated,
     isCoreCached,
     getProgress,
     isCompleted,
@@ -454,14 +508,18 @@
     bindClassButtons();
     updateOnlineIndicators();
     if (navigator.onLine) {
-      ensureCoreCached(false).catch(() => {});
+      ensureCoreCached(false)
+        .then(() => ensureCoursesUpdated())
+        .catch(() => {});
     }
   }
 
   document.addEventListener('astro:page-load', init);
   window.addEventListener('online', () => {
     updateOnlineIndicators();
-    ensureCoreCached(false).catch(() => {});
+    ensureCoreCached(false)
+      .then(() => ensureCoursesUpdated())
+      .catch(() => {});
   });
   window.addEventListener('offline', updateOnlineIndicators);
   if (document.readyState !== 'loading') init();
