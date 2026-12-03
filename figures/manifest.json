@@ -685,6 +685,76 @@
       "title": "Problema 14 (Williamson Cap. 11): Choque sectorial combinado con gasto público",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "teoria-de-juegos/practica1-arbol-fig1",
+      "script": "figures/juegos_practica1_arbol_fig1.py",
+      "title": "Árbol en forma extensiva de la Figura 1 del Taller 1",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica1-batalla-mixtas",
+      "script": "figures/juegos_practica1_batalla_mixtas.py",
+      "title": "Correspondencias de mejor respuesta en la Batalla de los Sexos (3 equilibrios)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica1-cabras-comunes",
+      "script": "figures/juegos_practica1_cabras_comunes.py",
+      "title": "Tragedia de los Comunes (cabras): óptimo social vs. Equilibrio de Nash",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica1-pastel-frontera",
+      "script": "figures/juegos_practica1_pastel_frontera.py",
+      "title": "Dividir el pastel: frontera eficiente g(x, y) = 1 y Equilibrios de Nash",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica2-cournot-n",
+      "script": "figures/juegos_practica2_cournot_n.py",
+      "title": "Convergencia del Oligopolio de Cournot con N empresas hacia competencia perfecta",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica2-relacion-sentimental",
+      "script": "figures/juegos_practica2_relacion_sentimental.py",
+      "title": "Mejores respuestas en esfuerzo en una relación sentimental: equilibrio (c, c)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica2-bertrand-diferenciado",
+      "script": "figures/juegos_practica2_bertrand_diferenciado.py",
+      "title": "Bertrand con productos diferenciados: mejores respuestas en precios (a+c, a+c)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica3-dilema-umbral",
+      "script": "figures/juegos_practica3_dilema_umbral.py",
+      "title": "Dilema del Prisionero con información incompleta: umbral p* = 1/2",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica3-senalizacion-fig1",
+      "script": "figures/juegos_practica3_senalizacion_fig1.py",
+      "title": "Árbol del Juego de Señalización (Figura 1 del Taller 4)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
+    },
+    {
+      "id": "teoria-de-juegos/practica3-senalizacion-fig2",
+      "script": "figures/juegos_practica3_senalizacion_fig2.py",
+      "title": "Árbol del Juego de Señalización (Figura 2 del Taller 4)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-03"
     }
   ]
 }

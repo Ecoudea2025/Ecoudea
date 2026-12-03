@@ -69,6 +69,16 @@
       }
     ]
   },
+  "bertrand-diferenciado": {
+    "label": "Bertrand diferenciado",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-02-taller-2",
+        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+      }
+    ]
+  },
   "bien-publico": {
     "label": "Bien público",
     "refs": [
@@ -86,6 +96,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-19-sraffa-definitivo",
         "classTitle": "Clase 19: El sistema definitivo de Sraffa"
+      }
+    ]
+  },
+  "bienes-publicos-samuelson": {
+    "label": "Bienes públicos (Samuelson)",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-02-taller-2",
+        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
       }
     ]
   },
@@ -201,6 +221,26 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-01-mano-invisible",
         "classTitle": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones"
+      }
+    ]
+  },
+  "cournot-con-n-firmas": {
+    "label": "Cournot con N firmas",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-02-taller-2",
+        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+      }
+    ]
+  },
+  "cournot-discreto": {
+    "label": "Cournot discreto",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-02-taller-2",
+        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
       }
     ]
   },
@@ -404,6 +444,16 @@
       }
     ]
   },
+  "eliminacion-iterativa-e-i-e-e-d": {
+    "label": "Eliminación iterativa (E.I.E.E.D.)",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
+      }
+    ]
+  },
   "enps": {
     "label": "ENPS",
     "refs": [
@@ -516,6 +566,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
         "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+      }
+    ]
+  },
+  "equilibrio-separador-y-agrupador": {
+    "label": "Equilibrio separador y agrupador",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-4",
+        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
       }
     ]
   },
@@ -844,6 +904,16 @@
       }
     ]
   },
+  "juego-bayesiano-estatico": {
+    "label": "Juego bayesiano estático",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-4",
+        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
+      }
+    ]
+  },
   "juego-de-entrada": {
     "label": "Juego de entrada",
     "refs": [
@@ -851,6 +921,11 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
         "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
       }
     ]
   },
@@ -1201,6 +1276,11 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-11-pbe",
         "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-4",
+        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
       }
     ]
   },
@@ -1261,6 +1341,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-13-riesgo-informacion",
         "classTitle": "Clase 11: Riesgo, Seguros e Información Asimétrica"
+      }
+    ]
+  },
+  "senalizacion": {
+    "label": "Señalización",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-4",
+        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
       }
     ]
   },
@@ -1424,6 +1514,16 @@
       }
     ]
   },
+  "tiro-penal-suma-cero": {
+    "label": "Tiro penal (suma cero)",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
+      }
+    ]
+  },
   "trade-off-estrategico": {
     "label": "Trade-off estratégico",
     "refs": [
@@ -1431,6 +1531,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
         "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+      }
+    ]
+  },
+  "tragedia-de-los-comunes": {
+    "label": "Tragedia de los comunes",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
       }
     ]
   },

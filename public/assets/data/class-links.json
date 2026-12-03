@@ -659,6 +659,24 @@
     "unit": "Unidad 4: Información Incompleta",
     "summary": "Dinámica de información asimétrica en Juegos de Señalización (SG): Emisor y Receptor, requisitos del PBE adaptados a señalización, equilibrios de agrupación (pooling) vs. separación (separating), E…"
   },
+  "teoria-de-juegos-practica-01-taller-1": {
+    "course": "teoria-de-juegos",
+    "title": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero",
+    "unit": "Prácticas y Talleres Resueltos",
+    "summary": "Solución práctica y directa del Primer Taller de Teoría de Juegos: juego de entrada, paso de árbol a matriz, Batalla de los Sexos, E.I.E.E.D., Nash en puras y mixtas, cabras en campo común, suma ce…"
+  },
+  "teoria-de-juegos-practica-02-taller-2": {
+    "course": "teoria-de-juegos",
+    "title": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio",
+    "unit": "Prácticas y Talleres Resueltos",
+    "summary": "Resolución práctica y directa del Segundo Taller: Cournot discreto paso a paso reemplazando cantidades en matriz, Cournot con N empresas, Bertrand homogéneo y diferenciado, pescadores, relación sen…"
+  },
+  "teoria-de-juegos-practica-03-taller-4": {
+    "course": "teoria-de-juegos",
+    "title": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización",
+    "unit": "Prácticas y Talleres Resueltos",
+    "summary": "Resolución directa del Cuarto Taller de Teoría de Juegos: Dilema del Prisionero con información incompleta, juego R/NR vs NE/E, Cournot con costos inciertos, Bertrand asimétrico, Batalla de los Sex…"
+  },
   "teoria-de-juegos-presentacion": {
     "course": "teoria-de-juegos",
     "title": "Presentación: Panorama Completo del Curso y la Revolución de Nash",
