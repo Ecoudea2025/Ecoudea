@@ -1547,6 +1547,466 @@
     },
   };
 
+  // =========================================================================
+  // 15. INTEGRALES IMPROPIAS Y PERPETUIDAD (Matemáticas III — Clases 01-04)
+  // =========================================================================
+  const IMPROPIAS_P = {
+    id: 'integrales-impropias-p',
+    title: 'Integrales Impropias: ∫₁ᵇ x⁻ᵖ dx y Valor Presente a Perpetuidad',
+    caption: 'Explora la frontera crítica p = 1: cuando p > 1 el área ∫₁^∞ x⁻ᵖ dx converge a 1/(p−1); cuando p ≤ 1 diverge a infinito.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { p: 1.50, b: 6.0, r: 0.08 },
+    sliders: [
+      { key: 'p', label: 'Exponente (p)', min: 0.50, max: 3.00, step: 0.10, fmt: (v) => v.toFixed(2) },
+      { key: 'b', label: 'Límite superior (b)', min: 2.0, max: 12.0, step: 0.5, fmt: (v) => v.toFixed(1) },
+      { key: 'r', label: 'Tasa descuento (r)', min: 0.03, max: 0.20, step: 0.01, fmt: (v) => `${(v * 100).toFixed(0)}%` },
+    ],
+    presets: [
+      { label: 'Converge (p=1.5)', params: { p: 1.50, b: 6.0, r: 0.08 } },
+      { label: 'Armónica p=1 (Diverge)', params: { p: 1.00, b: 8.0, r: 0.08 } },
+      { label: 'Rápida (p=2.5)', params: { p: 2.50, b: 8.0, r: 0.12 } },
+    ],
+    solve(pr) {
+      const f = (x) => Math.pow(x, -pr.p);
+      const area = (x) => Math.abs(pr.p - 1) < 1e-4 ? Math.log(x) : (1 - Math.pow(x, 1 - pr.p)) / (pr.p - 1);
+      const valB = area(pr.b);
+      const valInf = pr.p > 1 ? 1 / (pr.p - 1) : Infinity;
+      const vp = (t) => 10 * Math.exp(-pr.r * t);
+      const vpAcum = (t) => (10 / pr.r) * (1 - Math.exp(-pr.r * t));
+      const vpPerp = 10 / pr.r;
+      return { pr, f, area, valB, valInf, vp, vpAcum, vpPerp };
+    },
+    buildPanels(st) {
+      const xg = linspace(1, 12.5, 130);
+      const xb = linspace(1, st.pr.b, 80);
+      const tg = linspace(0, 40, 120);
+      return [
+        {
+          id: 'impropia-area',
+          title: `1. Área ∫₁ᵇ x⁻ᵖ dx (p = ${st.pr.p.toFixed(2)})`,
+          domain: { xmin: 0.8, xmax: 12.5, ymin: 0, ymax: 1.15, xlabel: 'x', ylabel: 'x⁻ᵖ' },
+          curves: [
+            { id: 'fill-a', pts: [[1, 0], ...xb.map((x) => [x, st.f(x)]), [st.pr.b, 0]], color: C.primary, fill: C.primary, fillOpacity: 0.22, closed: true, width: 0 },
+            { id: 'arm', pts: xg.map((x) => [x, 1 / x]), color: C.muted, dashed: true, width: 1.5, ghost: true, label: '1/x' },
+            { id: 'fx', pts: xg.map((x) => [x, st.f(x)]), color: C.primary, width: 2.8, label: 'x⁻ᵖ' },
+          ],
+          guides: [{ x1: st.pr.b, y1: 0, x2: st.pr.b, y2: st.f(st.pr.b), color: C.amber }],
+          points: [{ x: st.pr.b, y: st.f(st.pr.b), color: C.amber, label: `b=${st.pr.b.toFixed(1)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'impropia-acum',
+          title: '2. Función Acumulación F(b) = ∫₁ᵇ x⁻ᵖ dx',
+          domain: { xmin: 1, xmax: 12.5, ymin: 0, ymax: 5.5, xlabel: 'Límite b', ylabel: 'Área F(b)' },
+          curves: [
+            ...(Number.isFinite(st.valInf) && st.valInf <= 5.5 ? [{ id: 'lim', pts: [[1, st.valInf], [12.5, st.valInf]], color: C.macro, dashed: true, width: 1.8, label: `L=${st.valInf.toFixed(2)}` }] : []),
+            { id: 'fb', pts: xg.map((x) => [x, Math.min(5.5, st.area(x))]), color: C.secondary, width: 2.8, label: 'F(b)' },
+          ],
+          guides: [{ x1: st.pr.b, y1: 0, x2: st.pr.b, y2: Math.min(5.5, st.valB), color: C.amber }],
+          points: [{ x: st.pr.b, y: Math.min(5.5, st.valB), color: C.amber, label: `F(b)=${st.valB.toFixed(2)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'perpetuidad',
+          title: '3. Valor Presente a Perpetuidad (C=10, e⁻ʳᵗ)',
+          domain: { xmin: 0, xmax: 40, ymin: 0, ymax: 350, xlabel: 'Horizonte T', ylabel: 'VP Acumulado' },
+          curves: [
+            { id: 'perp', pts: [[0, Math.min(350, st.vpPerp)], [40, Math.min(350, st.vpPerp)]], color: C.violet, dashed: true, width: 1.8, label: `C/r=${st.vpPerp.toFixed(0)}` },
+            { id: 'vpa', pts: tg.map((t) => [t, Math.min(350, st.vpAcum(t))]), color: C.violet, width: 2.8, label: 'VP(T)' },
+          ],
+          guides: [{ x1: 25, y1: 0, x2: 25, y2: Math.min(350, st.vpAcum(25)), color: C.amber }],
+          points: [{ x: 25, y: Math.min(350, st.vpAcum(25)), color: C.amber, label: `T=25: ${st.vpAcum(25).toFixed(1)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Integral F(b)', val: st.valB.toFixed(3), delta: Number.isFinite(st.valInf) ? `Lím ∞ = ${st.valInf.toFixed(3)}` : 'Diverge (p ≤ 1)' },
+        { k: 'Criterio p', val: st.pr.p > 1 ? 'Converge (p > 1)' : 'Diverge (p ≤ 1)', delta: `p=${st.pr.p.toFixed(2)}` },
+        { k: 'Perpetuidad C/r', val: st.vpPerp.toFixed(1), delta: `r=${(st.pr.r * 100).toFixed(0)}%` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 16. MÉTODO NUMÉRICO DE EULER Y EDOs (Matemáticas III — Clase 05)
+  // =========================================================================
+  const EULER_EDO = {
+    id: 'euler-edo-campo',
+    title: 'Método Numérico de Euler: yₙ₊₁ = yₙ + h·f(tₙ, yₙ)',
+    caption: 'Compara la aproximación poligonal de Euler con paso h frente a la solución analítica de la EDO lineal y′ = r·y − A (o y′ = r·y).',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { h: 0.50, r: 0.40, y0: 4.0 },
+    sliders: [
+      { key: 'h', label: 'Tamaño de paso (h)', min: 0.10, max: 1.00, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'r', label: 'Tasa (r)', min: 0.15, max: 0.70, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'y0', label: 'Condición inicial (y₀)', min: 1.0, max: 8.0, step: 0.5, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Paso grueso (h=0.8)', params: { h: 0.80, r: 0.40, y0: 4.0 } },
+      { label: 'Paso fino (h=0.15)', params: { h: 0.15, r: 0.40, y0: 4.0 } },
+      { label: 'Crecimiento rápido', params: { h: 0.35, r: 0.65, y0: 2.0 } },
+    ],
+    solve(p) {
+      const T = 4.0;
+      const yExact = (t) => p.y0 * Math.exp(p.r * t);
+      const eulerPts = [[0, p.y0]];
+      const errPts = [[0, 0]];
+      let t = 0;
+      let y = p.y0;
+      const steps = Math.round(T / p.h);
+      for (let i = 0; i < steps && t < T + 1e-6; i++) {
+        const slope = p.r * y;
+        y = y + p.h * slope;
+        t = Number((t + p.h).toFixed(4));
+        if (t <= T + 0.05) {
+          eulerPts.push([t, y]);
+          errPts.push([t, Math.abs(yExact(t) - y)]);
+        }
+      }
+      const lastT = eulerPts[eulerPts.length - 1][0];
+      const lastY = eulerPts[eulerPts.length - 1][1];
+      const exactLast = yExact(lastT);
+      return { p, T, yExact, eulerPts, errPts, lastT, lastY, exactLast };
+    },
+    buildPanels(st) {
+      const tg = linspace(0, 4.0, 100);
+      const slopes = [];
+      for (let tt = 0.4; tt <= 3.6; tt += 0.8) {
+        for (let yy = 4; yy <= 36; yy += 8) {
+          const m = st.p.r * yy;
+          const dx = 0.22;
+          slopes.push({ id: `s-${tt}-${yy}`, pts: [[tt - dx, yy - m * dx], [tt + dx, yy + m * dx]], color: C.muted, width: 1.2, ghost: true });
+        }
+      }
+      return [
+        {
+          id: 'euler-sol',
+          title: `1. Euler (h = ${st.p.h.toFixed(2)}) vs Solución Exacta`,
+          domain: { xmin: 0, xmax: 4.2, ymin: 0, ymax: 48, xlabel: 't', ylabel: 'y(t)' },
+          curves: [
+            { id: 'ex', pts: tg.map((t) => [t, Math.min(48, st.yExact(t))]), color: C.primary, width: 2.8, label: 'Exacta' },
+            { id: 'eu', pts: st.eulerPts.map(([t, y]) => [t, Math.min(48, y)]), color: C.rose, dashed: true, width: 2.4, label: 'Euler' },
+          ],
+          guides: [{ x1: st.lastT, y1: Math.min(48, st.lastY), x2: st.lastT, y2: Math.min(48, st.exactLast), color: C.amber }],
+          points: st.eulerPts.map(([t, y], idx) => ({
+            x: t, y: Math.min(48, y), color: C.rose,
+            label: idx === st.eulerPts.length - 1 ? `y=${y.toFixed(1)}` : undefined,
+            r: idx === st.eulerPts.length - 1 ? 6 : 4,
+            priority: idx === st.eulerPts.length - 1 ? 10 : 4,
+          })),
+          labels: [],
+        },
+        {
+          id: 'campo-dir',
+          title: '2. Campo Direccional dy/dt = r·y',
+          domain: { xmin: 0, xmax: 4.2, ymin: 0, ymax: 44, xlabel: 't', ylabel: 'y' },
+          curves: [
+            ...slopes,
+            { id: 'ex2', pts: tg.map((t) => [t, Math.min(44, st.yExact(t))]), color: C.macro, width: 2.6, label: 'Trayectoria' },
+          ],
+          guides: [],
+          points: [{ x: 0, y: st.p.y0, color: C.amber, label: `y₀=${st.p.y0}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'euler-err',
+          title: '3. Error Global |y(tₙ) − yₙ|',
+          domain: { xmin: 0, xmax: 4.2, ymin: 0, ymax: 14, xlabel: 't', ylabel: 'Error' },
+          curves: st.errPts.length >= 2 ? [{ id: 'err', pts: st.errPts.map(([t, e]) => [t, Math.min(14, e)]), color: C.amber, width: 2.6, label: 'Error' }] : [],
+          guides: [],
+          points: [{ x: st.lastT, y: Math.min(14, Math.abs(st.exactLast - st.lastY)), color: C.amber, label: `Err=${Math.abs(st.exactLast - st.lastY).toFixed(2)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: `Euler en t=${st.lastT.toFixed(1)}`, val: st.lastY.toFixed(2), delta: `Exacta=${st.exactLast.toFixed(2)}` },
+        { k: 'Error global', val: Math.abs(st.exactLast - st.lastY).toFixed(3), delta: `Paso h=${st.p.h.toFixed(2)}` },
+        { k: 'Pasos totales', val: String(st.eulerPts.length - 1), delta: `r=${st.p.r.toFixed(2)}` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 17. SERIE GEOMÉTRICA Y MULTIPLICADOR KEYNESIANO (Matemáticas III — Clases 06-07)
+  // =========================================================================
+  const SERIE_GEOM = {
+    id: 'serie-geometrica-multiplicador',
+    title: 'Serie Geométrica ∑ arᵏ y Multiplicador Keynesiano 1/(1−c)',
+    caption: 'Visualiza cómo las sumas parciales Sₙ = ∑ₖ₌₀ⁿ a·rᵏ convergen a a/(1−r) cuando |r| < 1 (multiplicador del gasto) y divergen si |r| ≥ 1.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { a: 10, r: 0.75, N: 12 },
+    sliders: [
+      { key: 'a', label: 'Impulso inicial (a)', min: 2, max: 20, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'r', label: 'Razón / PMC (r = c)', min: -0.90, max: 1.05, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'N', label: 'Términos parciales (N)', min: 3, max: 20, step: 1, fmt: (v) => v.toFixed(0) },
+    ],
+    presets: [
+      { label: 'Keynesiano (c=0.75)', params: { a: 10, r: 0.75, N: 12 } },
+      { label: 'Alternada (r=−0.7)', params: { a: 10, r: -0.70, N: 12 } },
+      { label: 'Divergente (r=1.05)', params: { a: 5, r: 1.05, N: 12 } },
+    ],
+    solve(pr) {
+      const nInt = Math.round(pr.N);
+      const terms = [];
+      const partials = [];
+      let sum = 0;
+      for (let k = 0; k <= nInt; k++) {
+        const ak = pr.a * Math.pow(pr.r, k);
+        sum += ak;
+        terms.push([k, ak]);
+        partials.push([k, sum]);
+      }
+      const conv = Math.abs(pr.r) < 1;
+      const limitSum = conv ? pr.a / (1 - pr.r) : NaN;
+      const mult = conv ? 1 / (1 - pr.r) : NaN;
+      return { pr, nInt, terms, partials, sum, conv, limitSum, mult };
+    },
+    buildPanels(st) {
+      const yLim = st.conv ? Math.min(120, Math.max(25, Math.abs(st.limitSum) * 1.25)) : 120;
+      const pSeries = linspace(1, Math.max(3, st.nInt), st.nInt).map((k) => [Math.round(k), 1 / Math.pow(Math.round(k), 1.5)]);
+      return [
+        {
+          id: 'sumas-parciales',
+          title: '1. Sumas Parciales Sₙ vs Límite a/(1−r)',
+          domain: { xmin: 0, xmax: 20, ymin: -10, ymax: yLim, xlabel: 'n', ylabel: 'Sₙ' },
+          curves: [
+            ...(st.conv ? [{ id: 'lim', pts: [[0, st.limitSum], [20, st.limitSum]], color: C.macro, dashed: true, width: 2.0, label: `S∞=${st.limitSum.toFixed(1)}` }] : []),
+            { id: 'sn', pts: st.partials.map(([k, s]) => [k, Math.max(-10, Math.min(yLim, s))]), color: C.primary, width: 2.8, label: 'Sₙ' },
+          ],
+          guides: [],
+          points: [{ x: st.nInt, y: Math.max(-10, Math.min(yLim, st.sum)), color: C.amber, label: `S${st.nInt}=${st.sum.toFixed(1)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'terminos',
+          title: '2. Término General a·rⁿ',
+          domain: { xmin: 0, xmax: 20, ymin: -15, ymax: 25, xlabel: 'n', ylabel: 'a·rⁿ' },
+          curves: [
+            { id: 'z0', pts: [[0, 0], [20, 0]], color: C.muted, dashed: true, width: 1.2 },
+            { id: 'ak', pts: st.terms.map(([k, v]) => [k, Math.max(-15, Math.min(25, v))]), color: C.rose, width: 2.4, label: 'a·rⁿ' },
+          ],
+          guides: [],
+          points: st.terms.slice(0, 8).map(([k, v]) => ({ x: k, y: Math.max(-15, Math.min(25, v)), color: C.rose, r: 4 })),
+          labels: [],
+        },
+        {
+          id: 'comparacion-p',
+          title: '3. Decaimiento: Geométrica vs Serie-p (1/k¹·⁵)',
+          domain: { xmin: 1, xmax: 20, ymin: 0, ymax: 1.05, xlabel: 'k', ylabel: 'Término normalizado' },
+          curves: [
+            { id: 'pk', pts: pSeries, color: C.violet, width: 2.4, label: '1/k¹·⁵' },
+            { id: 'rk', pts: st.terms.slice(1).map(([k, v]) => [k, Math.min(1.05, Math.abs(v) / st.pr.a)]), color: C.secondary, width: 2.4, label: '|r|ᵏ' },
+          ],
+          guides: [],
+          points: [],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: `Suma parcial S_${st.nInt}`, val: st.sum.toFixed(2), delta: st.conv ? `Límite=${st.limitSum.toFixed(2)}` : 'Diverge (|r|≥1)' },
+        { k: 'Multiplicador 1/(1−r)', val: st.conv ? st.mult.toFixed(2) : '∞', delta: `r=${st.pr.r.toFixed(2)}` },
+        { k: 'Convergencia', val: st.conv ? '|r| < 1 (Sí)' : '|r| ≥ 1 (No)', delta: `a=${st.pr.a}` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 18. POLINOMIOS DE TAYLOR Y MACLAURIN (Matemáticas III — Clases 08-09)
+  // =========================================================================
+  const TAYLOR_MACLAURIN = {
+    id: 'taylor-maclaurin-aprox',
+    title: 'Polinomios de Taylor y Maclaurin Tₙ(x) y Residuo',
+    caption: 'Aumenta el grado n del polinomio de Maclaurin para ver cómo Tₙ(x) envuelve a eˣ y sin(x) en todo ℝ, mientras ln(1+x) solo converge en (−1, 1].',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { n: 3, xEval: 1.5 },
+    sliders: [
+      { key: 'n', label: 'Grado del polinomio (n)', min: 1, max: 9, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'xEval', label: 'Punto evaluación (x)', min: -2.2, max: 2.2, step: 0.1, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Lineal / Cúbica (n=3)', params: { n: 3, xEval: 1.5 } },
+      { label: 'Grado alto (n=7)', params: { n: 7, xEval: 1.8 } },
+      { label: 'Borde ln(1+x) (x=0.9)', params: { n: 6, xEval: 0.9 } },
+    ],
+    solve(p) {
+      const nInt = Math.round(p.n);
+      const fact = (k) => { let r = 1; for (let i = 2; i <= k; i++) r *= i; return r; };
+      const tExp = (x) => {
+        let s = 0;
+        for (let k = 0; k <= nInt; k++) s += Math.pow(x, k) / fact(k);
+        return s;
+      };
+      const tSin = (x) => {
+        let s = 0;
+        for (let k = 0; k <= nInt; k++) {
+          if (k % 2 === 1) s += (Math.pow(-1, (k - 1) / 2) * Math.pow(x, k)) / fact(k);
+        }
+        return s;
+      };
+      const tLn = (x) => {
+        let s = 0;
+        for (let k = 1; k <= nInt; k++) s += (Math.pow(-1, k - 1) * Math.pow(x, k)) / k;
+        return s;
+      };
+      const errExp = Math.abs(Math.exp(p.xEval) - tExp(p.xEval));
+      const errSin = Math.abs(Math.sin(p.xEval) - tSin(p.xEval));
+      const errLn = p.xEval > -1 ? Math.abs(Math.log(1 + p.xEval) - tLn(p.xEval)) : NaN;
+      return { p, nInt, tExp, tSin, tLn, errExp, errSin, errLn };
+    },
+    buildPanels(st) {
+      const xg = linspace(-2.5, 2.5, 130);
+      const xSin = linspace(-4.0, 4.0, 140);
+      const xLnExact = linspace(-0.92, 2.2, 110);
+      const xLnPoly = linspace(-1.6, 2.2, 110);
+      return [
+        {
+          id: 't-exp',
+          title: `1. eˣ vs Tₙ(x) (n = ${st.nInt})`,
+          domain: { xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 12, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'ex', pts: xg.map((x) => [x, Math.exp(x)]), color: C.primary, width: 2.8, label: 'eˣ' },
+            { id: 'tex', pts: xg.map((x) => [x, Math.max(-1, Math.min(12, st.tExp(x)))]), color: C.rose, dashed: true, width: 2.4, label: `T${st.nInt}(x)` },
+          ],
+          guides: [{ x1: st.p.xEval, y1: 0, x2: st.p.xEval, y2: Math.min(12, Math.exp(st.p.xEval)), color: C.amber }],
+          points: [{ x: st.p.xEval, y: Math.min(12, st.tExp(st.p.xEval)), color: C.amber, label: `Err=${st.errExp.toFixed(3)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 't-sin',
+          title: `2. sin(x) vs Tₙ(x) (n = ${st.nInt})`,
+          domain: { xmin: -4, xmax: 4, ymin: -2.2, ymax: 2.2, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'sn', pts: xSin.map((x) => [x, Math.sin(x)]), color: C.macro, width: 2.8, label: 'sin(x)' },
+            { id: 'tsn', pts: xSin.map((x) => [x, Math.max(-2.2, Math.min(2.2, st.tSin(x)))]), color: C.amber, dashed: true, width: 2.4, label: `T${st.nInt}(x)` },
+          ],
+          guides: [{ x1: st.p.xEval, y1: 0, x2: st.p.xEval, y2: Math.sin(st.p.xEval), color: C.amber }],
+          points: [{ x: st.p.xEval, y: Math.max(-2.2, Math.min(2.2, st.tSin(st.p.xEval))), color: C.amber, label: `Err=${st.errSin.toFixed(3)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 't-ln',
+          title: '3. ln(1+x): Radio de Convergencia R = 1',
+          domain: { xmin: -1.6, xmax: 2.2, ymin: -2.5, ymax: 1.8, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'r1', pts: [[1, -2.5], [1, 1.8]], color: C.muted, dashed: true, width: 1.4, label: 'x=1' },
+            { id: 'r-1', pts: [[-1, -2.5], [-1, 1.8]], color: C.muted, dashed: true, width: 1.4, label: 'x=−1' },
+            { id: 'ln', pts: xLnExact.map((x) => [x, Math.log(1 + x)]), color: C.violet, width: 2.8, label: 'ln(1+x)' },
+            { id: 'tln', pts: xLnPoly.map((x) => [x, Math.max(-2.5, Math.min(1.8, st.tLn(x)))]), color: C.secondary, dashed: true, width: 2.3, label: `T${st.nInt}(x)` },
+          ],
+          guides: [],
+          points: Number.isFinite(st.errLn) ? [{ x: st.p.xEval, y: Math.max(-2.5, Math.min(1.8, st.tLn(st.p.xEval))), color: C.amber, label: `x=${st.p.xEval.toFixed(1)}`, r: 6, priority: 10 }] : [],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: `Error eˣ en x=${st.p.xEval.toFixed(1)}`, val: st.errExp.toFixed(4), delta: `Grado n=${st.nInt}` },
+        { k: 'Error sin(x)', val: st.errSin.toFixed(4), delta: 'Converge en todo ℝ' },
+        { k: 'Error ln(1+x)', val: Number.isFinite(st.errLn) ? st.errLn.toFixed(4) : 'Fuera de (−1,1]', delta: 'R = 1' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 19. INTEGRALES DOBLES Y POLARES (Matemáticas III — Clase 10)
+  // =========================================================================
+  const INTEGRALES_DOBLES = {
+    id: 'integrales-dobles-regiones',
+    title: 'Integrales Dobles: Regiones Tipo I/II y Coordenadas Polares',
+    caption: 'Explora la región acotada por y = a·x² y y = x (inversión de orden dx dy ↔ dy dx), el volumen bajo f(x,y)=x+y y el cambio polar r ≤ R.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { a: 1.00, R: 2.00 },
+    sliders: [
+      { key: 'a', label: 'Curvatura parábola (a)', min: 0.50, max: 2.00, step: 0.10, fmt: (v) => v.toFixed(2) },
+      { key: 'R', label: 'Radio polar (R)', min: 1.00, max: 3.00, step: 0.25, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Estándar (a=1, R=2)', params: { a: 1.00, R: 2.00 } },
+      { label: 'Región amplia (a=0.5)', params: { a: 0.50, R: 2.50 } },
+      { label: 'Región estrecha (a=1.8)', params: { a: 1.80, R: 1.50 } },
+    ],
+    solve(p) {
+      const xInt = 1 / p.a;
+      const areaD = (1 / 6) * Math.pow(xInt, 2);
+      // ∫₀^(1/a) ∫_(a x²)^x (x+y) dy dx
+      const vol = (1 / (8 * Math.pow(p.a, 3))) + (1 / (30 * Math.pow(p.a, 3))) * 0 +
+        (() => {
+          // Exact: ∫₀^(1/a) [ x(x - a x²) + 0.5(x² - a² x⁴) ] dx = (1/3 - 1/4)/a³ + 0.5*(1/3 - 1/5)/a³ = (1/12 + 1/15)/a³ = 3/20 / a³
+          return 0.15 / Math.pow(p.a, 3);
+        })();
+      const areaPolar = 0.25 * Math.PI * p.R * p.R;
+      const volCampana = Math.PI * (1 - Math.exp(-p.R * p.R));
+      return { p, xInt, areaD, vol, areaPolar, volCampana };
+    },
+    buildPanels(st) {
+      const xg = linspace(0, st.xInt, 80);
+      const xFull = linspace(0, 2.2, 90);
+      const regPts = [
+        ...xg.map((x) => [x, x]),
+        ...[...xg].reverse().map((x) => [x, st.p.a * x * x]),
+      ];
+      const th = linspace(0, Math.PI / 2, 60);
+      const polarPts = [[0, 0], ...th.map((t) => [st.p.R * Math.cos(t), st.p.R * Math.sin(t)]), [0, 0]];
+      return [
+        {
+          id: 'reg-tipo1',
+          title: '1. Región D: a·x² ≤ y ≤ x',
+          domain: { xmin: 0, xmax: 2.2, ymin: 0, ymax: 2.2, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'd-fill', pts: regPts, color: C.primary, fill: C.primary, fillOpacity: 0.24, closed: true, width: 0 },
+            { id: 'yx', pts: xFull.map((x) => [x, x]), color: C.primary, width: 2.5, label: 'y = x' },
+            { id: 'yax2', pts: xFull.map((x) => [x, st.p.a * x * x]), color: C.rose, width: 2.5, label: 'y = a·x²' },
+          ],
+          guides: [{ x1: st.xInt, y1: 0, x2: st.xInt, y2: st.xInt, color: C.amber }],
+          points: [{ x: st.xInt, y: st.xInt, color: C.amber, label: `(1/a=${st.xInt.toFixed(2)})`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'seccion',
+          title: '2. Sección Transversal A(x) = ∫(x+y)dy',
+          domain: { xmin: 0, xmax: 2.2, ymin: 0, ymax: 3.5, xlabel: 'x', ylabel: 'A(x)' },
+          curves: [
+            { id: 'ax-fill', pts: [[0, 0], ...xg.map((x) => [x, x * (x - st.p.a * x * x) + 0.5 * (x * x - st.p.a * st.p.a * Math.pow(x, 4))]), [st.xInt, 0]], color: C.macro, fill: C.macro, fillOpacity: 0.22, closed: true, width: 0 },
+            { id: 'ax', pts: xg.map((x) => [x, x * (x - st.p.a * x * x) + 0.5 * (x * x - st.p.a * st.p.a * Math.pow(x, 4))]), color: C.macro, width: 2.8, label: 'A(x)' },
+          ],
+          guides: [],
+          points: [{ x: st.xInt * 0.65, y: (st.xInt * 0.65) * ((st.xInt * 0.65) - st.p.a * (st.xInt * 0.65) ** 2) + 0.5 * ((st.xInt * 0.65) ** 2 - st.p.a ** 2 * (st.xInt * 0.65) ** 4), color: C.amber, label: `Vol=${st.vol.toFixed(3)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'polar',
+          title: `3. Cuadrante Polar (0 ≤ r ≤ ${st.p.R.toFixed(2)})`,
+          domain: { xmin: 0, xmax: 3.2, ymin: 0, ymax: 3.2, xlabel: 'x = r cos θ', ylabel: 'y = r sin θ' },
+          curves: [
+            { id: 'p-fill', pts: polarPts, color: C.violet, fill: C.violet, fillOpacity: 0.22, closed: true, width: 2.6, label: `R=${st.p.R.toFixed(2)}` },
+          ],
+          guides: [{ x1: 0, y1: 0, x2: st.p.R * Math.cos(Math.PI / 4), y2: st.p.R * Math.sin(Math.PI / 4), color: C.amber }],
+          points: [{ x: st.p.R * Math.cos(Math.PI / 4), y: st.p.R * Math.sin(Math.PI / 4), color: C.amber, label: `r=${st.p.R.toFixed(2)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Área región D', val: st.areaD.toFixed(3), delta: `Corte x = ${st.xInt.toFixed(2)}` },
+        { k: 'Volumen ∬(x+y)dA', val: st.vol.toFixed(3), delta: 'Tipo I / Tipo II' },
+        { k: 'Área cuadrante polar', val: st.areaPolar.toFixed(3), delta: `∬e⁻ʳ² r dr dθ = ${(st.volCampana / 4).toFixed(3)}` },
+      ];
+    },
+  };
+
   return {
     'equilibrio-general': EQUILIBRIO_GENERAL,
     'mercado-laboral': MERCADO_LABORAL,
@@ -1562,5 +2022,10 @@
     'riemann-tfc-excedentes': RIEMANN_TFC,
     'edos-crecimiento-logistico': EDOS_LOGISTICO,
     'lagrange-curvas-nivel': LAGRANGE_NIVEL,
+    'integrales-impropias-p': IMPROPIAS_P,
+    'euler-edo-campo': EULER_EDO,
+    'serie-geometrica-multiplicador': SERIE_GEOM,
+    'taylor-maclaurin-aprox': TAYLOR_MACLAURIN,
+    'integrales-dobles-regiones': INTEGRALES_DOBLES,
   };
 });
