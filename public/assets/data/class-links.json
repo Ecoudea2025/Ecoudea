@@ -731,6 +731,150 @@
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro del Parcial 4: series de Taylor y Maclaurin, serie binomial, integrales iteradas, inversión de orden, polares, probabilidad y economía."
   },
+  "microeconomia-i-clase-01": {
+    "course": "microeconomia-i",
+    "title": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio",
+    "unit": "Unidad 1: Introducción a la Microeconomía",
+    "summary": "Introducción a la microeconomía: evolución histórica de Smith a Marshall, construcción de modelos, optimización, equilibrio y el mercado de apartamentos."
+  },
+  "microeconomia-i-clase-02": {
+    "course": "microeconomia-i",
+    "title": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica",
+    "unit": "Unidad 1: Introducción a la Microeconomía",
+    "summary": "Cálculo de optimización libre y restringida con multiplicadores de Lagrange, Teorema de la Envolvente, concavidad, cuasicontracción y funciones homogéneas."
+  },
+  "microeconomia-i-clase-03": {
+    "course": "microeconomia-i",
+    "title": "Clase 03: Restricción Presupuestaria y Estática de Precios y Renta",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Análisis formal del conjunto de consumo, la recta presupuestaria, el bien compuesto, el numerario y los efectos de cambios en precios e ingreso."
+  },
+  "microeconomia-i-clase-04": {
+    "course": "microeconomia-i",
+    "title": "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Análisis de restricciones presupuestarias quebradas y no lineales: impuestos, subsidios, racionamiento, cupones de alimentos y tarifas por bloques."
+  },
+  "microeconomia-i-clase-05": {
+    "course": "microeconomia-i",
+    "title": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Fundamentos axiomáticos de la elección del consumidor: completitud, reflexividad, transitividad, monotonicidad, convexidad y tasa marginal de sustitución."
+  },
+  "microeconomia-i-clase-06": {
+    "course": "microeconomia-i",
+    "title": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Utilidad ordinal, transformaciones monótonas crecientes, utilidad marginal y familias funcionales Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
+  },
+  "microeconomia-i-clase-07": {
+    "course": "microeconomia-i",
+    "title": "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Resolución del Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas."
+  },
+  "microeconomia-i-clase-08": {
+    "course": "microeconomia-i",
+    "title": "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Dualidad del consumidor: utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas y Lema de Shephard."
+  },
+  "microeconomia-i-clase-09": {
+    "course": "microeconomia-i",
+    "title": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Estática comparativa: senda de expansión del ingreso, curvas de Engel, bienes normales e inferiores, agregación de demanda y elasticidades."
+  },
+  "microeconomia-i-clase-10": {
+    "course": "microeconomia-i",
+    "title": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Separación del efecto sustitución y efecto ingreso mediante Slutsky y Hicks, bienes normales, inferiores y Giffen, y ecuación de Slutsky."
+  },
+  "microeconomia-i-clase-11": {
+    "course": "microeconomia-i",
+    "title": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Axiomas WARP y SARP de preferencias reveladas, índices de precios de Laspeyres y Paasche, elección con dotaciones iniciales y curva de oferta de trabajo."
+  },
+  "microeconomia-i-clase-12": {
+    "course": "microeconomia-i",
+    "title": "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Consumo intertemporal, tasa real e inflación, prestamistas vs. prestatarios, valor presente y comparación entre EC, VC y VE."
+  },
+  "microeconomia-i-clase-13": {
+    "course": "microeconomia-i",
+    "title": "Clase 13: Tecnología y Producción a Corto Plazo",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas de producción."
+  },
+  "microeconomia-i-clase-14": {
+    "course": "microeconomia-i",
+    "title": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Producción a largo plazo: mapas de isocuantas, Tasa Marginal de Sustitución Técnica, elasticidad de sustitución, escala y progreso técnico."
+  },
+  "microeconomia-i-clase-15": {
+    "course": "microeconomia-i",
+    "title": "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Costos económicos vs. contables, rectas isocosto, minimización de costos, senda de expansión, demandas condicionadas de factores y Lema de Shephard."
+  },
+  "microeconomia-i-clase-16": {
+    "course": "microeconomia-i",
+    "title": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Costos fijos, variables, medios y marginales a corto plazo, área bajo el costo marginal, relación con rendimientos a escala y envolvente de largo plazo."
+  },
+  "microeconomia-i-clase-17": {
+    "course": "microeconomia-i",
+    "title": "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Maximización del beneficio a corto y largo plazo, rectas isobeneficio, Lema de Hotelling, Excedente del Productor y descomposición de la demanda de factores."
+  },
+  "microeconomia-i-clase-18": {
+    "course": "microeconomia-i",
+    "title": "Clase 18: La Empresa Competitiva y la Oferta de la Industria",
+    "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
+    "summary": "Supuestos de competencia perfecta, condición de cierre a corto plazo, oferta de la empresa y de la industria a largo plazo, libre entrada y renta ricardiana."
+  },
+  "microeconomia-i-clase-19": {
+    "course": "microeconomia-i",
+    "title": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña",
+    "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
+    "summary": "Equilibrio de mercado en muy corto, corto y largo plazo, estática comparativa en derivadas y elasticidades, teorema de la telaraña y eficiencia paretiana."
+  },
+  "microeconomia-i-clase-20": {
+    "course": "microeconomia-i",
+    "title": "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos",
+    "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
+    "summary": "Intervención estatal en mercados competitivos: precios máximos y mínimos, cuotas de producción, incidencia fiscal y pérdida de eficiencia."
+  },
+  "microeconomia-i-practica-01": {
+    "course": "microeconomia-i",
+    "title": "Práctica 01: Taller Integral de Teoría del Consumidor",
+    "unit": "Unidad 2: Teoría del Consumidor",
+    "summary": "Taller resuelto de Teoría del Consumidor: tarifas por tramos, cupones, utilidad, descomposición de Slutsky, WARP, intertemporal y excedentes."
+  },
+  "microeconomia-i-practica-02": {
+    "course": "microeconomia-i",
+    "title": "Práctica 02: Taller de Teoría del Productor y Costos",
+    "unit": "Unidad 3: Teoría del Productor",
+    "summary": "Taller resuelto paso a paso de Teoría del Productor: productos medios y marginales, elasticidad de sustitución, minimización de costos, envolvente y beneficio."
+  },
+  "microeconomia-i-practica-03": {
+    "course": "microeconomia-i",
+    "title": "Práctica 03: Taller de Competencia Perfecta y Equilibrio Parcial",
+    "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
+    "summary": "Taller resuelto de Unidad 4: oferta a corto y largo plazo, subsidios con libre entrada, equilibrio parcial, impuestos y bienestar en Frijolandia."
+  },
+  "microeconomia-i-presentacion": {
+    "course": "microeconomia-i",
+    "title": "Principios de Microeconomía: Programa y Ruta del Curso",
+    "unit": "Presentación del Curso",
+    "summary": "Presentación oficial del curso Principios de Microeconomía (1503701) de la Universidad de Antioquia: unidades, metodología, bibliografía y mapa de clases."
+  },
   "microeconomia-ii-clase-01-mano-invisible": {
     "course": "microeconomia-ii",
     "title": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones",

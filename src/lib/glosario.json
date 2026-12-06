@@ -1,4 +1,114 @@
 {
+  "min-a-x-1": {
+    "label": "`$\\\\min\\\\{a x_1",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
+      }
+    ]
+  },
+  "sim": {
+    "label": "`$\\\\sim$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
+  "succ": {
+    "label": "`$\\\\succ$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
+  "0-l-l-max-pme": {
+    "label": "`$0 < L < L_{\\\\max PMe}$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
+  "a-x-1-b-x-2": {
+    "label": "`$a x_1 + b x_2$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
+      }
+    ]
+  },
+  "l-l-max-pt": {
+    "label": "`$L > L_{\\\\max PT}$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
+  "l-max-pme-le-l-le-l-max-pt": {
+    "label": "`$L_{\\\\max PMe} \\\\le L \\\\le L_{\\\\max PT}$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
+  "l-q": {
+    "label": "`$L_Q$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      }
+    ]
+  },
+  "p-q": {
+    "label": "`$P_Q$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      }
+    ]
+  },
+  "agregacion-de-cournot": {
+    "label": "Agregación de Cournot",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-09",
+        "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda"
+      }
+    ]
+  },
+  "agregacion-de-engel": {
+    "label": "Agregación de Engel",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-09",
+        "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda"
+      }
+    ]
+  },
   "amenaza-no-creible": {
     "label": "Amenaza no creíble",
     "refs": [
@@ -59,6 +169,16 @@
       }
     ]
   },
+  "b-x-2": {
+    "label": "b x_2\\\\}$`",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
+      }
+    ]
+  },
   "batalla-de-los-sexos": {
     "label": "Batalla de los Sexos",
     "refs": [
@@ -76,6 +196,71 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-02-taller-2",
         "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+      }
+    ]
+  },
+  "bien-compuesto": {
+    "label": "Bien compuesto",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-03",
+        "classTitle": "Clase 03: Restricción Presupuestaria y Estática de Precios y Renta"
+      }
+    ]
+  },
+  "bien-giffen": {
+    "label": "Bien Giffen",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
+      }
+    ]
+  },
+  "bien-inferior": {
+    "label": "Bien inferior",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-09",
+        "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda"
+      }
+    ]
+  },
+  "bien-inferior-no-giffen": {
+    "label": "Bien inferior no-Giffen",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
+      }
+    ]
+  },
+  "bien-neutral": {
+    "label": "Bien neutral",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
+  "bien-normal": {
+    "label": "Bien normal",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-09",
+        "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda"
+      },
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
       }
     ]
   },
@@ -144,6 +329,16 @@
       }
     ]
   },
+  "ciclo-perpetuo": {
+    "label": "Ciclo perpetuo",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-19",
+        "classTitle": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
+      }
+    ]
+  },
   "ciclos-economicos-reales-rbc": {
     "label": "Ciclos económicos reales (RBC)",
     "refs": [
@@ -181,6 +376,26 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
         "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
+      }
+    ]
+  },
+  "conclusion": {
+    "label": "Conclusión",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-practica-01",
+        "classTitle": "Práctica 01: Taller Integral de Teoría del Consumidor"
+      }
+    ]
+  },
+  "condicion-de-cierre-a-corto-plazo": {
+    "label": "Condición de cierre a corto plazo",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-18",
+        "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
       }
     ]
   },
@@ -229,6 +444,16 @@
       }
     ]
   },
+  "convexidad": {
+    "label": "Convexidad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-02",
+        "classTitle": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica"
+      }
+    ]
+  },
   "costo-de-oportunidad": {
     "label": "Costo de oportunidad",
     "refs": [
@@ -236,6 +461,46 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-05-fpp-robinson-venus",
         "classTitle": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus"
+      }
+    ]
+  },
+  "costo-fijo-medio": {
+    "label": "Costo Fijo Medio",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-16",
+        "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente"
+      }
+    ]
+  },
+  "costo-marginal": {
+    "label": "Costo Marginal",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-16",
+        "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente"
+      }
+    ]
+  },
+  "costo-medio-total": {
+    "label": "Costo Medio Total",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-16",
+        "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente"
+      }
+    ]
+  },
+  "costo-variable-medio": {
+    "label": "Costo Variable Medio",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-16",
+        "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente"
       }
     ]
   },
@@ -299,6 +564,16 @@
       }
     ]
   },
+  "curva-de-engel": {
+    "label": "Curva de Engel",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-09",
+        "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda"
+      }
+    ]
+  },
   "debreu-fan-glicksberg": {
     "label": "Debreu-Fan-Glicksberg",
     "refs": [
@@ -329,6 +604,16 @@
       }
     ]
   },
+  "demanda-condicionada": {
+    "label": "Demanda condicionada",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-15",
+        "classTitle": "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad"
+      }
+    ]
+  },
   "demanda-de-inversion": {
     "label": "Demanda de inversión",
     "refs": [
@@ -349,9 +634,34 @@
       }
     ]
   },
+  "demanda-hicksiana": {
+    "label": "Demanda hicksiana",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-08",
+        "classTitle": "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard"
+      }
+    ]
+  },
+  "demanda-marshalliana": {
+    "label": "Demanda marshalliana",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-07",
+        "classTitle": "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas"
+      }
+    ]
+  },
   "demanda-neta": {
     "label": "Demanda neta",
     "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      },
       {
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-04-ley-walras",
@@ -479,6 +789,16 @@
       }
     ]
   },
+  "dotacion-inicial": {
+    "label": "Dotación inicial",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      }
+    ]
+  },
   "e-i-e-e-d": {
     "label": "E.I.E.E.D.",
     "refs": [
@@ -512,6 +832,11 @@
   "eficiencia-de-pareto": {
     "label": "Eficiencia de Pareto",
     "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-01",
+        "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
+      },
       {
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-03-pareto-edgeworth",
@@ -549,6 +874,16 @@
       }
     ]
   },
+  "endogeneidad": {
+    "label": "Endogeneidad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-01",
+        "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
+      }
+    ]
+  },
   "enps": {
     "label": "ENPS",
     "refs": [
@@ -556,6 +891,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-10-stackelberg",
         "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+      }
+    ]
+  },
+  "equilibrio": {
+    "label": "Equilibrio",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-01",
+        "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
       }
     ]
   },
@@ -619,6 +964,16 @@
       }
     ]
   },
+  "equilibrio-estable-telarana-convergente": {
+    "label": "Equilibrio estable (telaraña convergente)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-19",
+        "classTitle": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
+      }
+    ]
+  },
   "equilibrio-general": {
     "label": "Equilibrio general",
     "refs": [
@@ -641,6 +996,26 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-21",
         "classTitle": "Clase 21: El Modelo Intertemporal Real (Parte I) — Oferta Agregada (Ys), Demanda Agregada (Yd) y Equilibrio General"
+      }
+    ]
+  },
+  "equilibrio-inestable-telarana-explosiva": {
+    "label": "Equilibrio inestable (telaraña explosiva)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-19",
+        "classTitle": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
+      }
+    ]
+  },
+  "equilibrio-parcial": {
+    "label": "Equilibrio parcial",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-19",
+        "classTitle": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
       }
     ]
   },
@@ -764,6 +1139,36 @@
       }
     ]
   },
+  "etapa-i": {
+    "label": "Etapa I",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
+  "etapa-ii": {
+    "label": "Etapa II",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
+  "etapa-iii": {
+    "label": "Etapa III",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
   "excedente": {
     "label": "Excedente",
     "refs": [
@@ -779,6 +1184,16 @@
       }
     ]
   },
+  "excedente-del-productor": {
+    "label": "Excedente del productor",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-17",
+        "classTitle": "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores"
+      }
+    ]
+  },
   "exceso-de-demanda": {
     "label": "Exceso de demanda",
     "refs": [
@@ -786,6 +1201,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-04-ley-walras",
         "classTitle": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer"
+      }
+    ]
+  },
+  "exogeneidad": {
+    "label": "Exogeneidad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-01",
+        "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
       }
     ]
   },
@@ -806,6 +1231,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales",
         "classTitle": "Clase 03: Factorización, Racionales y Fracciones Parciales"
+      }
+    ]
+  },
+  "filtro-de-segundo-orden": {
+    "label": "Filtro de segundo orden",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-18",
+        "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
       }
     ]
   },
@@ -899,6 +1334,26 @@
       }
     ]
   },
+  "funcion-de-gasto": {
+    "label": "Función de gasto",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-08",
+        "classTitle": "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard"
+      }
+    ]
+  },
+  "funcion-de-produccion": {
+    "label": "Función de producción",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
   "funcion-de-reaccion": {
     "label": "Función de reacción",
     "refs": [
@@ -959,6 +1414,21 @@
       }
     ]
   },
+  "homoteticidad": {
+    "label": "Homoteticidad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-02",
+        "classTitle": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica"
+      },
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-06",
+        "classTitle": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
+      }
+    ]
+  },
   "ilusion-monetaria": {
     "label": "Ilusión monetaria",
     "refs": [
@@ -966,6 +1436,16 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-23",
         "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "impuesto-especifico": {
+    "label": "Impuesto específico",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-04",
+        "classTitle": "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas"
       }
     ]
   },
@@ -989,6 +1469,16 @@
       }
     ]
   },
+  "incidencia-fiscal": {
+    "label": "Incidencia fiscal",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-20",
+        "classTitle": "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos"
+      }
+    ]
+  },
   "independencia-de-alternativas-irrelevantes": {
     "label": "Independencia de alternativas irrelevantes",
     "refs": [
@@ -999,6 +1489,36 @@
       }
     ]
   },
+  "indice-de-cantidades-de-laspeyres": {
+    "label": "Índice de cantidades de Laspeyres",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      }
+    ]
+  },
+  "indice-de-cantidades-de-paasche": {
+    "label": "Índice de cantidades de Paasche",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
+      }
+    ]
+  },
+  "indiferencia": {
+    "label": "Indiferencia",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
   "induccion-hacia-atras": {
     "label": "Inducción hacia atrás",
     "refs": [
@@ -1006,6 +1526,36 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-09-enps-subjuegos",
         "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
+  "industria-de-costos-constantes": {
+    "label": "Industria de costos constantes",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-18",
+        "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
+      }
+    ]
+  },
+  "industria-de-costos-crecientes": {
+    "label": "Industria de costos crecientes",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-18",
+        "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
+      }
+    ]
+  },
+  "industria-de-costos-decrecientes": {
+    "label": "Industria de costos decrecientes",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-18",
+        "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
       }
     ]
   },
@@ -1046,6 +1596,36 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-02-sociedad-mercado",
         "classTitle": "Clase 02: La sociedad de mercado"
+      }
+    ]
+  },
+  "isobeneficio": {
+    "label": "Isobeneficio",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-17",
+        "classTitle": "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores"
+      }
+    ]
+  },
+  "isocosto": {
+    "label": "Isocosto",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-15",
+        "classTitle": "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad"
+      }
+    ]
+  },
+  "isocuanta": {
+    "label": "Isocuanta",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-14",
+        "classTitle": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
       }
     ]
   },
@@ -1091,6 +1671,41 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
         "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+      }
+    ]
+  },
+  "lagrangiano": {
+    "label": "Lagrangiano",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-02",
+        "classTitle": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica"
+      },
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-07",
+        "classTitle": "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas"
+      }
+    ]
+  },
+  "lema-de-hotelling": {
+    "label": "Lema de Hotelling",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-17",
+        "classTitle": "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores"
+      }
+    ]
+  },
+  "leontief": {
+    "label": "Leontief",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
       }
     ]
   },
@@ -1156,6 +1771,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
         "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+      }
+    ]
+  },
+  "males": {
+    "label": "Males",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
       }
     ]
   },
@@ -1284,6 +1909,16 @@
       }
     ]
   },
+  "multiplicador": {
+    "label": "Multiplicador",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-02",
+        "classTitle": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica"
+      }
+    ]
+  },
   "multiplicadores-de-lagrange": {
     "label": "Multiplicadores de Lagrange",
     "refs": [
@@ -1311,6 +1946,11 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-11-sistema-precios",
         "classTitle": "Clase 11: El sistema de precios y su equilibrio"
+      },
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-03",
+        "classTitle": "Clase 03: Restricción Presupuestaria y Estática de Precios y Renta"
       }
     ]
   },
@@ -1444,6 +2084,16 @@
       }
     ]
   },
+  "perdida-irrecuperable-de-eficiencia-pie": {
+    "label": "Pérdida Irrecuperable de Eficiencia (PIE)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-20",
+        "classTitle": "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos"
+      }
+    ]
+  },
   "perfil-estrategico": {
     "label": "Perfil estratégico",
     "refs": [
@@ -1451,6 +2101,26 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-03-forma-estrategica",
         "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+      }
+    ]
+  },
+  "plan-a": {
+    "label": "Plan A",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-practica-01",
+        "classTitle": "Práctica 01: Taller Integral de Teoría del Consumidor"
+      }
+    ]
+  },
+  "plan-b": {
+    "label": "Plan B",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-practica-01",
+        "classTitle": "Práctica 01: Taller Integral de Teoría del Consumidor"
       }
     ]
   },
@@ -1474,6 +2144,26 @@
       }
     ]
   },
+  "precio-de-reserva": {
+    "label": "Precio de reserva",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-01",
+        "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
+      }
+    ]
+  },
+  "precio-maximo": {
+    "label": "Precio máximo",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-20",
+        "classTitle": "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos"
+      }
+    ]
+  },
   "precio-natural": {
     "label": "Precio natural",
     "refs": [
@@ -1481,6 +2171,26 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-14-smith",
         "classTitle": "Clase 14: Smith y los precios naturales"
+      }
+    ]
+  },
+  "preferencia-estricta": {
+    "label": "Preferencia estricta",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
+  "preferencia-revelada": {
+    "label": "Preferencia revelada",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-11",
+        "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
       }
     ]
   },
@@ -1514,6 +2224,16 @@
       }
     ]
   },
+  "producto-marginal": {
+    "label": "Producto marginal",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-13",
+        "classTitle": "Clase 13: Tecnología y Producción a Corto Plazo"
+      }
+    ]
+  },
   "productos-notables": {
     "label": "Productos notables",
     "refs": [
@@ -1544,6 +2264,16 @@
       }
     ]
   },
+  "punto-de-saciedad": {
+    "label": "Punto de saciedad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-05",
+        "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
   "punto-de-silla": {
     "label": "Punto de silla",
     "refs": [
@@ -1561,6 +2291,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-11-pbe",
         "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+      }
+    ]
+  },
+  "racionamiento": {
+    "label": "Racionamiento",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-04",
+        "classTitle": "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas"
       }
     ]
   },
@@ -1629,6 +2369,56 @@
       }
     ]
   },
+  "rendimientos-constantes-a-escala": {
+    "label": "Rendimientos constantes a escala",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-16",
+        "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente"
+      }
+    ]
+  },
+  "rendimientos-constantes-a-escala-rce": {
+    "label": "Rendimientos constantes a escala (RCE)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-14",
+        "classTitle": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
+      }
+    ]
+  },
+  "rendimientos-crecientes-a-escala-rcre": {
+    "label": "Rendimientos crecientes a escala (RCRE)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-14",
+        "classTitle": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
+      }
+    ]
+  },
+  "rendimientos-decrecientes-a-escala-rde": {
+    "label": "Rendimientos decrecientes a escala (RDE)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-14",
+        "classTitle": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
+      }
+    ]
+  },
+  "restriccion-presupuestaria": {
+    "label": "Restricción presupuestaria",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-03",
+        "classTitle": "Clase 03: Restricción Presupuestaria y Estática de Precios y Renta"
+      }
+    ]
+  },
   "restriccion-presupuestaria-intertemporal": {
     "label": "Restricción presupuestaria intertemporal",
     "refs": [
@@ -1676,6 +2466,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-13-riesgo-informacion",
         "classTitle": "Clase 11: Riesgo, Seguros e Información Asimétrica"
+      }
+    ]
+  },
+  "senda-de-expansion": {
+    "label": "Senda de expansión",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-15",
+        "classTitle": "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad"
       }
     ]
   },
@@ -1729,6 +2529,16 @@
       }
     ]
   },
+  "solucion-de-esquina": {
+    "label": "Solución de esquina",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-07",
+        "classTitle": "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas"
+      }
+    ]
+  },
   "subjuego-propio": {
     "label": "Subjuego propio",
     "refs": [
@@ -1736,6 +2546,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-09-enps-subjuegos",
         "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
+  "subsidio-en-especie": {
+    "label": "Subsidio en especie",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-04",
+        "classTitle": "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas"
       }
     ]
   },
@@ -1756,6 +2576,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-06-suma-cero",
         "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+      }
+    ]
+  },
+  "sustitutos-perfectos": {
+    "label": "Sustitutos perfectos",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-10",
+        "classTitle": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
       }
     ]
   },
@@ -1789,6 +2619,16 @@
       }
     ]
   },
+  "tasa-marginal-de-sustitucion-tecnica-tmst": {
+    "label": "Tasa Marginal de Sustitución Técnica (TMST)",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-14",
+        "classTitle": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
+      }
+    ]
+  },
   "tasa-maxima-de-beneficio": {
     "label": "Tasa máxima de beneficio",
     "refs": [
@@ -1816,6 +2656,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-11-externalidades",
         "classTitle": "Clase 09: Externalidades, Pigou y Coase"
+      }
+    ]
+  },
+  "teorema-de-la-telarana": {
+    "label": "Teorema de la telaraña",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-19",
+        "classTitle": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
       }
     ]
   },
@@ -1909,6 +2759,16 @@
       }
     ]
   },
+  "transformacion-monotona": {
+    "label": "Transformación monótona",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-06",
+        "classTitle": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
+      }
+    ]
+  },
   "transformaciones-de-funciones": {
     "label": "Transformaciones de funciones",
     "refs": [
@@ -1919,6 +2779,26 @@
       }
     ]
   },
+  "utilidad": {
+    "label": "Utilidad",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-06",
+        "classTitle": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
+      }
+    ]
+  },
+  "utilidad-indirecta": {
+    "label": "Utilidad indirecta",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-08",
+        "classTitle": "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard"
+      }
+    ]
+  },
   "valor-absoluto": {
     "label": "Valor absoluto",
     "refs": [
@@ -1926,6 +2806,36 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
         "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+      }
+    ]
+  },
+  "valor-presente": {
+    "label": "Valor presente",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-12",
+        "classTitle": "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)"
+      }
+    ]
+  },
+  "variacion-compensatoria": {
+    "label": "Variación compensatoria",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-12",
+        "classTitle": "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)"
+      }
+    ]
+  },
+  "variacion-equivalente": {
+    "label": "Variación equivalente",
+    "refs": [
+      {
+        "course": "microeconomia-i",
+        "class": "microeconomia-i-clase-12",
+        "classTitle": "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)"
       }
     ]
   },

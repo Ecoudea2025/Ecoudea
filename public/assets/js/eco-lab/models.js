@@ -2007,6 +2007,277 @@
     },
   };
 
+  // =========================================================================
+  // 20. ELECCIÓN DEL CONSUMIDOR Y SLUTSKY (Microeconomía I — Clases 07–10)
+  // =========================================================================
+  const SLUTSKY = {
+    id: 'slutsky-consumidor',
+    title: 'Elección del Consumidor y Descomposición de Slutsky',
+    caption: 'Cambia p₁, p₂, I o α para observar el giro presupuestario, la cesta compensada de Slutsky (B) que separa Efecto Sustitución y Efecto Renta, la Demanda Marshalliana y la Curva de Engel.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { p1: 2.5, p2: 4.0, I: 100, alpha: 0.50 },
+    sliders: [
+      { key: 'p1', label: 'Precio bien 1 (p₁)', min: 1.0, max: 10.0, step: 0.25, fmt: (v) => v.toFixed(2) },
+      { key: 'p2', label: 'Precio bien 2 (p₂)', min: 1.0, max: 10.0, step: 0.25, fmt: (v) => v.toFixed(2) },
+      { key: 'I', label: 'Ingreso (I)', min: 40, max: 160, step: 5, fmt: (v) => '$' + Math.round(v) },
+      { key: 'alpha', label: 'Preferencia (α)', min: 0.20, max: 0.80, step: 0.05, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Base (p₁=4)', params: { p1: 4.0, p2: 4.0, I: 100, alpha: 0.50 } },
+      { label: 'Caída de p₁ (4 → 2)', params: { p1: 2.0, p2: 4.0, I: 100, alpha: 0.50 } },
+      { label: 'Alza de ingreso (I ↑)', params: { p1: 4.0, p2: 4.0, I: 145, alpha: 0.50 } },
+    ],
+    solve(p) {
+      const x1 = (p.alpha * p.I) / p.p1;
+      const x2 = ((1 - p.alpha) * p.I) / p.p2;
+      const U = Math.pow(x1, p.alpha) * Math.pow(x2, 1 - p.alpha);
+      const x1_0 = (p.alpha * 100) / 4.0;
+      const x2_0 = ((1 - p.alpha) * 100) / 4.0;
+      const I_comp = p.p1 * x1_0 + p.p2 * x2_0;
+      const x1_B = (p.alpha * I_comp) / p.p1;
+      const x2_B = ((1 - p.alpha) * I_comp) / p.p2;
+      return { p, x1, x2, U, x1_0, x2_0, I_comp, x1_B, x2_B, es: x1_B - x1_0, er: x1 - x1_B };
+    },
+    buildPanels(st) {
+      const { p1, p2, I, alpha } = st.p;
+      const xmax = 55;
+      const ymax = 45;
+      const indiff = (Uval) => linspace(1.2, xmax, 120).map((x) => [x, Math.pow(Uval / Math.pow(x, alpha), 1 / (1 - alpha))]).filter((pt) => pt[1] <= ymax);
+      const pgrid = linspace(1.0, 10.0, 80);
+      const igrid = linspace(40, 160, 60);
+      return [
+        {
+          id: 'opt',
+          title: '1. Óptimo y Slutsky (x₁, x₂)',
+          domain: { xmin: 0, xmax: xmax, ymin: 0, ymax: ymax, xlabel: 'Bien 1 (x₁)', ylabel: 'Bien 2 (x₂)' },
+          curves: [
+            { id: 'r0', pts: [[0, 100 / 4], [100 / 4, 0]], color: C.muted, dashed: true, width: 1.5, ghost: true, label: 'Base' },
+            { id: 'rs', pts: [[0, st.I_comp / p2], [st.I_comp / p1, 0]], color: C.amber, dashed: true, width: 1.8, label: 'Comp. Slutsky' },
+            { id: 'r1', pts: [[0, I / p2], [I / p1, 0]], color: C.macro, width: 2.6, label: 'Recta' },
+            { id: 'u1', pts: indiff(st.U), color: C.primary, width: 2.4, label: 'U*' },
+          ],
+          guides: [
+            { x1: st.x1, y1: 0, x2: st.x1, y2: st.x2, color: C.primary },
+            { x1: 0, y1: st.x2, x2: st.x1, y2: st.x2, color: C.primary },
+          ],
+          points: [
+            { x: st.x1_0, y: st.x2_0, color: C.muted, label: 'A (base)', r: 5, ghost: true },
+            { x: st.x1_B, y: st.x2_B, color: C.amber, label: 'B (Slutsky)', r: 5.5 },
+            { x: st.x1, y: st.x2, color: C.primary, label: 'C*', r: 7, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'dem',
+          title: '2. Demanda Marshalliana x₁(p₁)',
+          domain: { xmin: 1, xmax: 10, ymin: 0, ymax: 55, xlabel: 'Precio p₁', ylabel: 'Cantidad x₁*' },
+          curves: [
+            { id: 'd1', pts: pgrid.map((px) => [px, (alpha * I) / px]), color: C.macro, width: 2.8, label: 'x₁(p₁)' },
+          ],
+          guides: [{ x1: p1, y1: 0, x2: p1, y2: st.x1, color: C.primary }],
+          points: [{ x: p1, y: st.x1, color: C.primary, label: `(${p1.toFixed(1)}, ${st.x1.toFixed(1)})`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'eng',
+          title: '3. Curva de Engel x₁(I)',
+          domain: { xmin: 40, xmax: 160, ymin: 0, ymax: 55, xlabel: 'Ingreso (I)', ylabel: 'Cantidad x₁*' },
+          curves: [
+            { id: 'e1', pts: igrid.map((inc) => [inc, (alpha * inc) / p1]), color: C.violet, width: 2.8, label: 'Engel' },
+          ],
+          guides: [{ x1: I, y1: 0, x2: I, y2: st.x1, color: C.violet }],
+          points: [{ x: I, y: st.x1, color: C.violet, label: `x₁=${st.x1.toFixed(1)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Cesta C* (x₁, x₂)', val: `(${st.x1.toFixed(1)}, ${st.x2.toFixed(1)})`, delta: '' },
+        { k: 'Ef. Sustitución (B−A)', val: (st.es >= 0 ? '+' : '') + st.es.toFixed(2), delta: '' },
+        { k: 'Ef. Renta (C−B)', val: (st.er >= 0 ? '+' : '') + st.er.toFixed(2), delta: '' },
+        { k: 'Utilidad U*', val: st.U.toFixed(2), delta: '' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 21. EQUILIBRIO PARCIAL, INCIDENCIA Y LAFFER (Microeconomía I — Clases 19–20)
+  // =========================================================================
+  const EQUILIBRIO_IMP = {
+    id: 'equilibrio-impuestos',
+    title: 'Equilibrio Parcial, Incidencia Fiscal y Pérdida de Eficiencia',
+    caption: 'Ajusta el impuesto unitario t y las pendientes de demanda (b) y oferta (d) para ver quién absorbe realmente la carga fiscal, cómo crece el triángulo de Harberger (PIE) y la curva de Laffer.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { t: 18, b: 1.5, d: 1.0 },
+    sliders: [
+      { key: 't', label: 'Impuesto unitario (t)', min: 0, max: 45, step: 1, fmt: (v) => '$' + Math.round(v) },
+      { key: 'b', label: 'Pendiente Demanda (b)', min: 0.5, max: 3.0, step: 0.1, fmt: (v) => v.toFixed(1) },
+      { key: 'd', label: 'Pendiente Oferta (d)', min: 0.5, max: 3.0, step: 0.1, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Sin impuesto (t=0)', params: { t: 0, b: 1.5, d: 1.0 } },
+      { label: 'Demanda inelástica (b=2.6)', params: { t: 20, b: 2.6, d: 0.8 } },
+      { label: 'Oferta inelástica (d=2.6)', params: { t: 20, b: 0.8, d: 2.6 } },
+    ],
+    solve(p) {
+      const qStar = 90.0 / (p.b + p.d);
+      const pStar = 10.0 + p.d * qStar;
+      const qt = Math.max(0, (90.0 - p.t) / (p.b + p.d));
+      const pc = 100.0 - p.b * qt;
+      const pv = 10.0 + p.d * qt;
+      const rev = p.t * qt;
+      const pie = 0.5 * p.t * (qStar - qt);
+      const shareCons = p.b / (p.b + p.d);
+      return { p, qStar, pStar, qt, pc, pv, rev, pie, shareCons };
+    },
+    buildPanels(st) {
+      const { t, b, d } = st.p;
+      const qmax = 65;
+      const qg = linspace(0, qmax, 100);
+      const tg = linspace(0, 50, 60);
+      return [
+        {
+          id: 'eq',
+          title: '1. Mercado y Cuña Fiscal',
+          domain: { xmin: 0, xmax: qmax, ymin: 0, ymax: 110, xlabel: 'Cantidad (Q)', ylabel: 'Precio (P)' },
+          curves: [
+            { id: 'dem', pts: qg.map((q) => [q, 100 - b * q]).filter((pt) => pt[1] >= 0), color: C.macro, width: 2.8, label: 'Demanda' },
+            { id: 'sup', pts: qg.map((q) => [q, 10 + d * q]).filter((pt) => pt[1] <= 110), color: C.secondary, width: 2.6, label: 'Oferta' },
+            { id: 'supt', pts: qg.map((q) => [q, 10 + t + d * q]).filter((pt) => pt[1] <= 110), color: C.rose, dashed: true, width: 2.2, label: 'S + t' },
+          ],
+          guides: [
+            { x1: st.qt, y1: 0, x2: st.qt, y2: st.pc, color: C.amber },
+            { x1: 0, y1: st.pc, x2: st.qt, y2: st.pc, color: C.macro },
+            { x1: 0, y1: st.pv, x2: st.qt, y2: st.pv, color: C.secondary },
+          ],
+          points: [
+            { x: st.qStar, y: st.pStar, color: C.muted, label: 'E*', r: 5.5, ghost: true },
+            { x: st.qt, y: st.pc, color: C.macro, label: `Pc=${st.pc.toFixed(0)}`, r: 6.5, priority: 10 },
+            { x: st.qt, y: st.pv, color: C.secondary, label: `Pv=${st.pv.toFixed(0)}`, r: 6.5 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'laf',
+          title: '2. Recaudación T(t) (Curva de Laffer)',
+          domain: { xmin: 0, xmax: 50, ymin: 0, ymax: 1200, xlabel: 'Impuesto (t)', ylabel: 'Recaudación (T)' },
+          curves: [
+            { id: 'laffer', pts: tg.map((ti) => [ti, ti * Math.max(0, (90 - ti) / (b + d))]), color: C.primary, width: 2.8, label: 'T(t)' },
+          ],
+          guides: [{ x1: t, y1: 0, x2: t, y2: st.rev, color: C.primary }],
+          points: [{ x: t, y: st.rev, color: C.primary, label: `T=${st.rev.toFixed(0)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'pie',
+          title: '3. Pérdida Irrecuperable PIE(t)',
+          domain: { xmin: 0, xmax: 50, ymin: 0, ymax: 600, xlabel: 'Impuesto (t)', ylabel: 'PIE (Harberger)' },
+          curves: [
+            { id: 'dwl', pts: tg.map((ti) => { const dq = Math.min(90 / (b + d), ti / (b + d)); return [ti, 0.5 * ti * dq]; }), color: C.rose, width: 2.8, label: 'PIE(t)' },
+          ],
+          guides: [{ x1: t, y1: 0, x2: t, y2: st.pie, color: C.rose }],
+          points: [{ x: t, y: st.pie, color: C.rose, label: `PIE=${st.pie.toFixed(0)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Cantidad Qₜ (vs Q*)', val: `${st.qt.toFixed(1)} (${st.qStar.toFixed(1)})`, delta: '' },
+        { k: 'Carga consumidor', val: (st.shareCons * 100).toFixed(0) + '%', delta: '' },
+        { k: 'Recaudación T', val: st.rev.toFixed(1), delta: '' },
+        { k: 'Pérdida PIE', val: st.pie.toFixed(1), delta: '' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 22. INTEGRACIÓN POR PARTES Y FLUJO DESCONTADO (Matemáticas III — Clase 01)
+  // =========================================================================
+  const FLUJO_PARTES = {
+    id: 'flujo-partes-descuento',
+    title: 'Integración por Partes: Valor Presente de Flujo Creciente ∫ R₀t e^(−rt) dt',
+    caption: 'Explora cómo la tasa de descuento r domina al crecimiento lineal R₀t y hace converger el valor presente acumulado hacia la perpetuidad R₀/r².',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { R0: 100, r: 0.12, T: 15 },
+    sliders: [
+      { key: 'R0', label: 'Pendiente del flujo (R₀)', min: 40, max: 200, step: 10, fmt: (v) => v.toFixed(0) },
+      { key: 'r', label: 'Tasa de descuento (r)', min: 0.04, max: 0.30, step: 0.01, fmt: (v) => `${(v * 100).toFixed(0)}%` },
+      { key: 'T', label: 'Horizonte (T años)', min: 4, max: 25, step: 1, fmt: (v) => v.toFixed(0) },
+    ],
+    presets: [
+      { label: 'Base (R₀=100, r=12%)', params: { R0: 100, r: 0.12, T: 15 } },
+      { label: 'Descuento alto (r=22%)', params: { R0: 100, r: 0.22, T: 15 } },
+      { label: 'Descuento bajo (r=6%)', params: { R0: 100, r: 0.06, T: 20 } },
+    ],
+    solve(p) {
+      const vp = (t) => p.R0 * ((1 - Math.exp(-p.r * t)) / (p.r ** 2) - (t * Math.exp(-p.r * t)) / p.r);
+      const vpT = vp(p.T);
+      const vpInf = p.R0 / (p.r ** 2);
+      return { p, vp, vpT, vpInf };
+    },
+    buildPanels(st) {
+      const tg = linspace(0, 25, 160);
+      const ts = linspace(0, st.p.T, 100);
+      const f = (t) => st.p.R0 * t * Math.exp(-st.p.r * t);
+      const nom = (t) => st.p.R0 * t;
+      const ymax1 = Math.max(800, st.p.R0 * 12);
+      const ymax2 = Math.min(25000, Math.max(2500, st.vpInf * 1.18));
+
+      return [
+        {
+          id: 'vp-flow',
+          title: '1. Flujo Nominal vs Descontado',
+          domain: { xmin: 0, xmax: 25, ymin: 0, ymax: ymax1, xlabel: 't (años)', ylabel: 'Flujo' },
+          fills: [
+            { upper: ts.map((t) => [t, f(t)]), lower: ts.map((t) => [t, 0]), color: 'rgba(2,132,199,0.22)' },
+          ],
+          curves: [
+            { id: 'nom', pts: tg.map((t) => [t, Math.min(ymax1 * 1.1, nom(t))]), color: C.muted, dashed: true, width: 1.8, label: 'R₀t' },
+            { id: 'desc', pts: tg.map((t) => [t, f(t)]), color: C.primary, width: 2.8, label: 'R₀t e^(−rt)' },
+          ],
+          guides: [{ x1: st.p.T, y1: 0, x2: st.p.T, y2: f(st.p.T), color: C.amber }],
+          points: [{ x: st.p.T, y: f(st.p.T), color: C.amber, label: `T=${st.p.T}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'vp-accum',
+          title: '2. Valor Presente Acumulado VP(t)',
+          domain: { xmin: 0, xmax: 25, ymin: 0, ymax: ymax2, xlabel: 'Horizonte t', ylabel: 'VP(t)' },
+          curves: [
+            { id: 'inf', pts: [[0, st.vpInf], [25, st.vpInf]], color: C.rose, dashed: true, width: 1.8, label: 'R₀/r²' },
+            { id: 'vp', pts: tg.map((t) => [t, st.vp(t)]), color: C.macro, width: 2.8, label: 'VP(t)' },
+          ],
+          guides: [{ x1: st.p.T, y1: 0, x2: st.p.T, y2: st.vpT, color: C.amber }],
+          points: [{ x: st.p.T, y: st.vpT, color: C.amber, label: `VP=${st.vpT.toFixed(0)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'vp-peak',
+          title: '3. Perpetuidad Límite R₀/r²',
+          domain: { xmin: 0.04, xmax: 0.30, ymin: 0, ymax: 18000, xlabel: 'Tasa r', ylabel: 'Perpetuidad R₀/r²' },
+          curves: [
+            { id: 'perp', pts: linspace(0.05, 0.30, 80).map((r) => [r, Math.min(18000, st.p.R0 / (r * r))]), color: C.secondary, width: 2.6, label: 'R₀/r²' },
+          ],
+          guides: [{ x1: st.p.r, y1: 0, x2: st.p.r, y2: Math.min(18000, st.vpInf), color: C.amber }],
+          points: [{ x: st.p.r, y: Math.min(18000, st.vpInf), color: C.amber, label: `r=${(st.p.r * 100).toFixed(0)}%`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'VP(T) acumulado', val: st.vpT.toFixed(1), delta: `${((st.vpT / st.vpInf) * 100).toFixed(1)}% de perpetuidad` },
+        { k: 'Perpetuidad (T→∞)', val: st.vpInf.toFixed(1), delta: 'R₀ / r²' },
+        { k: 'Pico del flujo t*', val: (1 / st.p.r).toFixed(2) + ' años', delta: 't* = 1/r' },
+      ];
+    },
+  };
+
   return {
     'equilibrio-general': EQUILIBRIO_GENERAL,
     'mercado-laboral': MERCADO_LABORAL,
@@ -2027,5 +2298,8 @@
     'serie-geometrica-multiplicador': SERIE_GEOM,
     'taylor-maclaurin-aprox': TAYLOR_MACLAURIN,
     'integrales-dobles-regiones': INTEGRALES_DOBLES,
+    'slutsky-consumidor': SLUTSKY,
+    'equilibrio-impuestos': EQUILIBRIO_IMP,
+    'flujo-partes-descuento': FLUJO_PARTES,
   };
 });
