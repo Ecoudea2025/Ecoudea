@@ -74,7 +74,7 @@ Si `$\sum_{k=1}^\infty a_k$` converge, necesariamente `$\lim_{n\to\infty} a_n = 
 
 Explora cómo el impulso autónomo $\Delta G$ y la propensión marginal a consumir $c$ determinan la velocidad de convergencia hacia $\Delta G / (1-c)$:
 
-<eco-lab model="series-multiplicador-keynesiano" layout="3"></eco-lab>
+<eco-lab model="serie-geometrica-multiplicador" layout="3"></eco-lab>
 
 ## Mini-glosario
 

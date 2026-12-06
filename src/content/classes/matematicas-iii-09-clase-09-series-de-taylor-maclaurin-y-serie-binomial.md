@@ -85,7 +85,7 @@ Si la función tiene forma `$(a + x)^r$`, se factoriza `$a^r$` previamente: `$\s
 
 Incrementa el grado $n$ del polinomio $P_n(x)$ y mueve el punto $x^*$ para ver cómo disminuye el error $|R_n(x^*)|$ dentro de $R = 1$:
 
-<eco-lab model="taylor-maclaurin-aproximacion" layout="3"></eco-lab>
+<eco-lab model="taylor-maclaurin-aprox" layout="3"></eco-lab>
 
 ## Mini-glosario
 

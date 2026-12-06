@@ -7,6 +7,7 @@ description: "Integrales iteradas en regiones rectangulares y generales, Teorema
 bloom: "entender, aplicar, analizar"
 prerequisites: "matematicas-iii-9"
 math: true
+interactive: true
 unit: "Unidad 4: Cálculo Integral en Varias Variables"
 ---
 
@@ -84,6 +85,12 @@ En **economía urbana y regional** —Zill & Wright, Sec. 14.5, Ej. 37—, si la
   <img src="/assets/figures/matematicas-iii/c10-region-polar-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: sector polar R definido por 0 ≤ r ≤ √8 y π/4 ≤ θ ≤ π/2 con malla radial y diferencial de área r dr dθ.</figcaption>
 </figure>
+
+### Simulador Interactivo: Integrales Dobles y Regiones Polares
+
+Explora el cambio de límites de integración en regiones Tipo I/II y el cálculo de volúmenes en coordenadas polares:
+
+<eco-lab model="integrales-dobles-regiones" layout="3"></eco-lab>
 
 ## Mini-glosario
 

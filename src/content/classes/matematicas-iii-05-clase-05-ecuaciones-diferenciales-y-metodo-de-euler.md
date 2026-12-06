@@ -85,7 +85,7 @@ Apliquemos Euler a `$y' = 0.2xy$` con `$y(1) = 1$` y `$h = 0.1$` hasta `$x = 1.2
 
 Modifica la condición inicial $y_0$, la capacidad de carga $K$ y el paso $h$ para comparar la solución exacta con la poligonal de Euler:
 
-<eco-lab model="euler-campo-logistico" layout="3"></eco-lab>
+<eco-lab model="euler-edo-campo" layout="3"></eco-lab>
 
 ## Mini-glosario
 

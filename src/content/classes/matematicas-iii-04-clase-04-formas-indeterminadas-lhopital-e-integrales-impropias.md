@@ -84,7 +84,7 @@ Cuando una integral impropia no tiene antiderivada elemental —como `$\int_1^\i
 
 Varía el exponente $p$, el límite superior $T$ y la tasa $r$ para contrastar el umbral de convergencia $p > 1$ frente a $p \le 1$:
 
-<eco-lab model="impropias-perpetuidad" layout="3"></eco-lab>
+<eco-lab model="integrales-impropias-p" layout="3"></eco-lab>
 
 ## Mini-glosario
 
