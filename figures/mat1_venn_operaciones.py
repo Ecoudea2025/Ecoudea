@@ -2,19 +2,17 @@
 import sys
 sys.path.insert(0, "figures")
 from matplotlib.patches import Circle, Rectangle
-import matplotlib.pyplot as plt
-from style import THEMES, TINTS, ROLES, PALETTE, save, label
+from style import THEMES, TINTS, ROLES, PALETTE, save, label, setup_grid
 
 
 def draw(theme):
     t = THEMES[theme]
     tints = TINTS[theme]
-    fig, axes = plt.subplots(2, 2, figsize=(8.2, 5.4), facecolor="none")
+    fig, axes = setup_grid(theme, 2, 2, figsize=(8.2, 5.4))
     fig.subplots_adjust(hspace=0.22, wspace=0.14)
 
     titles = ["(a) Union A U B", "(b) Interseccion A n B", "(c) Diferencia A - B", "(d) Tres conjuntos (A n B) - C"]
     for idx, ax in enumerate(axes.flat):
-        ax.set_facecolor("none")
         ax.set_xlim(0, 10)
         ax.set_ylim(0, 7)
         ax.axis("off")

@@ -2,16 +2,13 @@
 import sys
 sys.path.insert(0, "figures")
 import numpy as np
-import matplotlib.pyplot as plt
-from style import THEMES, ROLES, accent, pure_axes, label, save
+from style import THEMES, ROLES, accent, pure_axes, label, save, setup_grid
 
 
 def draw(theme):
     t = THEMES[theme]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.4), facecolor="none")
+    fig, (ax1, ax2) = setup_grid(theme, 1, 2, figsize=(9.4, 4.4))
     fig.subplots_adjust(wspace=0.28)
-    for ax in (ax1, ax2):
-        ax.set_facecolor("none")
 
     # Panel 1: Hoja de Descartes parametrizada: x = 3t/(1+t^3), y = 3t^2/(1+t^3)
     t1 = np.linspace(-0.75, 4.5, 400)

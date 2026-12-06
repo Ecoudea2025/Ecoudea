@@ -118,6 +118,33 @@ def setup_eco(theme="light", figsize=(7.2, 4.4)):
     return fig, ax
 
 
+def setup_grid(theme="light", nrows=1, ncols=2, figsize=(9.4, 4.4), **kwargs):
+    """Setup multi-panel aplicando todos los rcParams y fondo transparente del tema."""
+    t = THEMES[theme]
+    plt.rcParams.update({
+        "svg.hashsalt": "ecoudea",
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Inter", "DejaVu Sans"],
+        "font.size": 12,
+        "axes.edgecolor": t["edge"],
+        "axes.labelcolor": t["fg"],
+        "text.color": t["fg"],
+        "xtick.color": t["fg"],
+        "ytick.color": t["fg"],
+        "grid.color": t["grid"],
+        "grid.alpha": 0.65,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.linewidth": 1.4,
+    })
+    fig, axes = plt.subplots(nrows, ncols, figsize=figsize, **kwargs)
+    fig.patch.set_alpha(0.0)
+    for ax in (axes.flat if hasattr(axes, "flat") else [axes]):
+        ax.set_facecolor("none")
+        ax.grid(True, linestyle="--", linewidth=0.75)
+    return fig, axes
+
+
 def accent(theme):
     """Acento legible por tema (oliva-tinta en papel, brillo en tinta)."""
     return "#3f6212" if theme == "light" else "#84cc16"

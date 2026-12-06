@@ -2,16 +2,13 @@
 import sys
 sys.path.insert(0, "figures")
 import numpy as np
-import matplotlib.pyplot as plt
-from style import THEMES, ROLES, accent, pure_axes, label, save
+from style import THEMES, ROLES, accent, pure_axes, label, save, setup_grid
 
 
 def draw(theme):
     t = THEMES[theme]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 4.3), facecolor="none")
+    fig, (ax1, ax2) = setup_grid(theme, 1, 2, figsize=(9.4, 4.3))
     fig.subplots_adjust(wspace=0.25)
-    for ax in (ax1, ax2):
-        ax.set_facecolor("none")
 
     x = np.linspace(-np.pi, 2 * np.pi, 300)
     ax1.plot(x, np.sin(x), color=ROLES["c1"], lw=2.6, zorder=3)

@@ -118,6 +118,7 @@ Al crear o mejorar figuras SVG para clases `.md`:
 - **Guía maestra obligatoria:** [`docs/GUIA_GRAFICAS_ECOUDEA.md`](docs/GUIA_GRAFICAS_ECOUDEA.md) (flujo de 6 pasos y Prompt Maestro).
 - **Taxonomía de patrones y propiedades matemáticas:** [`docs/graficas/taxonomia_y_patrones.md`](docs/graficas/taxonomia_y_patrones.md).
 - **API de `figures/style.py` y reglas anti-solapamiento (`figures/overlap.py`):** [`docs/graficas/reglas_anti_solapamiento_y_estilo.md`](docs/graficas/reglas_anti_solapamiento_y_estilo.md).
+- **Regla crítica multi-panel (contraste `light`/`dark`):** **NUNCA** llamar a `plt.subplots(...)` directamente sin pasar por `figures/style.py`. En figuras de 2 o más paneles usar siempre `setup_grid(theme, nrows, ncols, figsize=...)` (o `setup_eco(theme)` para 1 panel); de lo contrario `plt.rcParams` conserva colores negros por defecto en ejes, ticks y espinas cerradas en modo oscuro.
 - **Comandos:** registrar en `figures/manifest.json`, generar con `npm run figures -- <id>` y validar con `python figures/check_figures.py <id>` (**0 errores y 0 avisos** en `light` y `dark`).
 
 ## Ground truth (verificado 2026-10-23)
