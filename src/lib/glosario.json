@@ -154,6 +154,16 @@
       }
     ]
   },
+  "circunferencia": {
+    "label": "Circunferencia",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia",
+        "classTitle": "Clase 04: Plano Cartesiano, Línea Recta y Circunferencia"
+      }
+    ]
+  },
   "coeficiente-de-determinacion": {
     "label": "Coeficiente de determinación",
     "refs": [
@@ -161,6 +171,16 @@
         "course": "estadistica-ii",
         "class": "estadistica-ii-clase-20",
         "classTitle": "Clase 20"
+      }
+    ]
+  },
+  "concavidad-e-inflexion": {
+    "label": "Concavidad e inflexión",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
+        "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
       }
     ]
   },
@@ -197,6 +217,11 @@
   "continuidad": {
     "label": "Continuidad",
     "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07-limites-y-continuidad",
+        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+      },
       {
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-02-fundamentos-intercambio",
@@ -254,6 +279,16 @@
       }
     ]
   },
+  "cuantificadores": {
+    "label": "Cuantificadores",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
+        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+      }
+    ]
+  },
   "curva-de-contrato": {
     "label": "Curva de contrato",
     "refs": [
@@ -271,6 +306,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-07-cournot-bertrand",
         "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+      }
+    ]
+  },
+  "definicion": {
+    "label": "Definición ε-δ",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07-limites-y-continuidad",
+        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
       }
     ]
   },
@@ -314,6 +359,36 @@
       }
     ]
   },
+  "demostracion-por-contradiccion": {
+    "label": "Demostración por contradicción",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
+        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+      }
+    ]
+  },
+  "derivacion-implicita": {
+    "label": "Derivación implícita",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-08-la-derivada-y-reglas",
+        "classTitle": "Clase 08: La Derivada, Recta Tangente y Reglas de Derivación"
+      }
+    ]
+  },
+  "derivada": {
+    "label": "Derivada",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-08-la-derivada-y-reglas",
+        "classTitle": "Clase 08: La Derivada, Recta Tangente y Reglas de Derivación"
+      }
+    ]
+  },
   "desayuno-en-el-lejano-oeste": {
     "label": "Desayuno en el Lejano Oeste",
     "refs": [
@@ -344,6 +419,16 @@
       }
     ]
   },
+  "desigualdades": {
+    "label": "Desigualdades",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
+        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+      }
+    ]
+  },
   "dilema-del-prisionero": {
     "label": "Dilema del Prisionero",
     "refs": [
@@ -361,6 +446,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-15-trigo-trigo",
         "classTitle": "Clase 15: Ricardo y el modelo trigo-trigo"
+      }
+    ]
+  },
+  "division-sintetica": {
+    "label": "División sintética",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales",
+        "classTitle": "Clase 03: Factorización, Racionales y Fracciones Parciales"
       }
     ]
   },
@@ -704,6 +799,16 @@
       }
     ]
   },
+  "factorizacion": {
+    "label": "Factorización",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales",
+        "classTitle": "Clase 03: Factorización, Racionales y Fracciones Parciales"
+      }
+    ]
+  },
   "forma-estrategica": {
     "label": "Forma estratégica",
     "refs": [
@@ -741,6 +846,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-03-forma-estrategica",
         "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+      }
+    ]
+  },
+  "fracciones-parciales": {
+    "label": "Fracciones parciales",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales",
+        "classTitle": "Clase 03: Factorización, Racionales y Fracciones Parciales"
       }
     ]
   },
@@ -791,6 +906,46 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-10-stackelberg",
         "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+      }
+    ]
+  },
+  "funcion-exponencial": {
+    "label": "Función exponencial",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
+        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+      }
+    ]
+  },
+  "funcion-mayor-entero": {
+    "label": "Función mayor entero",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
+        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+      }
+    ]
+  },
+  "funciones-inversas": {
+    "label": "Funciones inversas",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
+        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+      }
+    ]
+  },
+  "funciones-trigonometricas": {
+    "label": "Funciones trigonométricas",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
+        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
       }
     ]
   },
@@ -964,6 +1119,46 @@
       }
     ]
   },
+  "leyes-de-exponentes": {
+    "label": "Leyes de exponentes",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios",
+        "classTitle": "Clase 02: Números Reales, Exponentes y Polinomios"
+      }
+    ]
+  },
+  "limite-lateral": {
+    "label": "Límite lateral",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07-limites-y-continuidad",
+        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+      }
+    ]
+  },
+  "logaritmo-natural": {
+    "label": "Logaritmo natural",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
+        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+      }
+    ]
+  },
+  "logica-proposicional": {
+    "label": "Lógica proposicional",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
+        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+      }
+    ]
+  },
   "manipulacion-estrategica": {
     "label": "Manipulación estratégica",
     "refs": [
@@ -1026,6 +1221,16 @@
         "course": "economia-clasica",
         "class": "economia-clasica-presentacion-01-curso",
         "classTitle": "Presentación del curso"
+      }
+    ]
+  },
+  "metodo-de-newton": {
+    "label": "Método de Newton",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
+        "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
       }
     ]
   },
@@ -1109,6 +1314,16 @@
       }
     ]
   },
+  "numeros-reales": {
+    "label": "Números reales",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios",
+        "classTitle": "Clase 02: Números Reales, Exponentes y Polinomios"
+      }
+    ]
+  },
   "oferta-agregada-intertemporal": {
     "label": "Oferta agregada intertemporal",
     "refs": [
@@ -1139,6 +1354,16 @@
       }
     ]
   },
+  "operaciones-con-conjuntos": {
+    "label": "Operaciones con conjuntos",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
+        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+      }
+    ]
+  },
   "paradoja-de-bertrand": {
     "label": "Paradoja de Bertrand",
     "refs": [
@@ -1156,6 +1381,66 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
         "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
+      }
+    ]
+  },
+  "parcial-1-logica-y-algebra": {
+    "label": "Parcial 1: Lógica y Álgebra",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-practica-01-parcial-1-logica-y-algebra-inicial",
+        "classTitle": "Práctica 01 (Parcial 1): Lógica, Conjuntos y Álgebra Inicial"
+      }
+    ]
+  },
+  "parcial-2-sistemas-y-fracciones": {
+    "label": "Parcial 2: Sistemas y Fracciones",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-practica-02-parcial-2-factorizacion-sistemas-y-fracciones-parciales",
+        "classTitle": "Práctica 02 (Parcial 2): Factorización, Sistemas y Fracciones"
+      }
+    ]
+  },
+  "parcial-3-geometria-y-funciones": {
+    "label": "Parcial 3: Geometría y Funciones",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-practica-03-parcial-3-geometria-analitica-y-funciones",
+        "classTitle": "Práctica 03 (Parcial 3): Geometría Analítica y Funciones"
+      }
+    ]
+  },
+  "parcial-4-trigonometricas-y-limites": {
+    "label": "Parcial 4: Trigonométricas y Límites",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-practica-04-parcial-4-trigonometria-exp-log-y-limites",
+        "classTitle": "Práctica 04 (Parcial 4): Trascendentes, Límites y Continuidad"
+      }
+    ]
+  },
+  "parcial-5-derivadas-y-optimizacion": {
+    "label": "Parcial 5: Derivadas y Optimización",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones",
+        "classTitle": "Práctica 05 (Parcial 5): Derivadas y Aplicaciones"
+      }
+    ]
+  },
+  "pendiente-de-la-recta": {
+    "label": "Pendiente de la recta",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia",
+        "classTitle": "Clase 04: Plano Cartesiano, Línea Recta y Circunferencia"
       }
     ]
   },
@@ -1229,6 +1514,16 @@
       }
     ]
   },
+  "productos-notables": {
+    "label": "Productos notables",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios",
+        "classTitle": "Clase 02: Números Reales, Exponentes y Polinomios"
+      }
+    ]
+  },
   "propiedad-privada": {
     "label": "Propiedad privada",
     "refs": [
@@ -1269,6 +1564,26 @@
       }
     ]
   },
+  "radicales": {
+    "label": "Radicales",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios",
+        "classTitle": "Clase 02: Números Reales, Exponentes y Polinomios"
+      }
+    ]
+  },
+  "rectas-perpendiculares": {
+    "label": "Rectas perpendiculares",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia",
+        "classTitle": "Clase 04: Plano Cartesiano, Línea Recta y Circunferencia"
+      }
+    ]
+  },
   "regla-de-bayes": {
     "label": "Regla de Bayes",
     "refs": [
@@ -1281,6 +1596,26 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-03-taller-4",
         "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
+      }
+    ]
+  },
+  "regla-de-la-cadena": {
+    "label": "Regla de la cadena",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-08-la-derivada-y-reglas",
+        "classTitle": "Clase 08: La Derivada, Recta Tangente y Reglas de Derivación"
+      }
+    ]
+  },
+  "regla-de-lhopital": {
+    "label": "Regla de LHôpital",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
+        "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
       }
     ]
   },
@@ -1494,6 +1829,26 @@
       }
     ]
   },
+  "teorema-del-emparedado": {
+    "label": "Teorema del emparedado",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07-limites-y-continuidad",
+        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+      }
+    ]
+  },
+  "teorema-del-valor-medio": {
+    "label": "Teorema del Valor Medio",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
+        "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
+      }
+    ]
+  },
   "teoria-clasica-de-los-precios": {
     "label": "Teoría clásica de los precios",
     "refs": [
@@ -1551,6 +1906,26 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
         "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+      }
+    ]
+  },
+  "transformaciones-de-funciones": {
+    "label": "Transformaciones de funciones",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
+        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+      }
+    ]
+  },
+  "valor-absoluto": {
+    "label": "Valor absoluto",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
+        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
       }
     ]
   },

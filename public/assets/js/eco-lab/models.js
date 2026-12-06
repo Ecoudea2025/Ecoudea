@@ -772,6 +772,781 @@
     },
   };
 
+  // =========================================================================
+  // 7. TRANSFORMACIONES DE FUNCIONES (Matemáticas I — Clase 05)
+  // =========================================================================
+  const TRANSFORMACIONES = {
+    id: 'transformaciones-funciones',
+    title: 'Transformaciones de Funciones: y = a·f(x − h) + k',
+    caption: 'Explora en vivo cómo los parámetros (a, h, k) estiran, reflejan y trasladan el vértice de √x y x², comparando siempre contra la función base punteada.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { a: -2.0, h: 3.0, k: 2.0 },
+    sliders: [
+      { key: 'a', label: 'Escala / Reflexión (a)', min: -2.5, max: 2.5, step: 0.1, fmt: (v) => v.toFixed(1) },
+      { key: 'h', label: 'Traslación horiz. (h)', min: -3.0, max: 4.5, step: 0.25, fmt: (v) => v.toFixed(2) },
+      { key: 'k', label: 'Traslación vert. (k)', min: -3.0, max: 3.5, step: 0.25, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Base (a=1, h=0, k=0)', params: { a: 1.0, h: 0.0, k: 0.0 } },
+      { label: 'Clase 05: 2−2√(x−3)', params: { a: -2.0, h: 3.0, k: 2.0 } },
+      { label: 'Estiramiento (a=2.2)', params: { a: 2.2, h: -1.5, k: -1.0 } },
+    ],
+    solve(p) {
+      const fSqrt = (x) => (x >= p.h ? p.k + p.a * Math.sqrt(x - p.h) : NaN);
+      const fQuad = (x) => p.k + p.a * (x - p.h) * (x - p.h);
+      const x1 = p.h + 1;
+      const y1 = p.k + p.a;
+      return { p, fSqrt, fQuad, x1, y1 };
+    },
+    buildPanels(st) {
+      const xRoot = linspace(Math.max(-4, st.p.h), 9, 140);
+      const xBaseRoot = linspace(0, 9, 100);
+      const xQuad = linspace(-4, 7, 140);
+      return [
+        {
+          id: 'raiz',
+          title: '1. Radical: k + a·√(x − h)',
+          domain: { xmin: -4, xmax: 9, ymin: -5, ymax: 6, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'rb', pts: xBaseRoot.map((x) => [x, Math.sqrt(x)]), color: C.muted, dashed: true, width: 1.6, ghost: true, label: '√x' },
+            { id: 'rt', pts: xRoot.map((x) => [x, st.fSqrt(x)]), color: C.primary, width: 2.8, label: 'f(x)' },
+          ],
+          guides: [
+            { x1: st.p.h, y1: -5, x2: st.p.h, y2: st.p.k, color: C.amber },
+            { x1: -4, y1: st.p.k, x2: st.p.h, y2: st.p.k, color: C.amber },
+          ],
+          points: [
+            { x: st.p.h, y: st.p.k, color: C.amber, label: `(${st.p.h.toFixed(1)}, ${st.p.k.toFixed(1)})`, r: 6.5, priority: 10 },
+            { x: st.x1, y: st.y1, color: C.secondary, label: `f(h+1)`, r: 5 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'cuad',
+          title: '2. Parábola: k + a·(x − h)²',
+          domain: { xmin: -4, xmax: 7, ymin: -5, ymax: 6, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'qb', pts: xQuad.map((x) => [x, x * x]), color: C.muted, dashed: true, width: 1.6, ghost: true, label: 'x²' },
+            { id: 'qt', pts: xQuad.map((x) => [x, st.fQuad(x)]), color: C.macro, width: 2.8, label: 'g(x)' },
+          ],
+          guides: [{ x1: st.p.h, y1: -5, x2: st.p.h, y2: 6, color: C.muted }],
+          points: [{ x: st.p.h, y: st.p.k, color: C.amber, label: `V(${st.p.h.toFixed(1)}, ${st.p.k.toFixed(1)})`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'corte',
+          title: '3. Desplazamiento del Vértice',
+          domain: { xmin: -4, xmax: 6, ymin: -4, ymax: 5, xlabel: 'Traslación h', ylabel: 'Traslación k' },
+          curves: [],
+          guides: [
+            { x1: 0, y1: 0, x2: st.p.h, y2: 0, color: C.secondary },
+            { x1: st.p.h, y1: 0, x2: st.p.h, y2: st.p.k, color: C.amber },
+          ],
+          points: [
+            { x: 0, y: 0, color: C.muted, label: 'Origen (0,0)', r: 5, ghost: true },
+            { x: st.p.h, y: st.p.k, color: C.amber, label: 'Nuevo vértice', r: 7, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Vértice (h, k)', val: `(${st.p.h.toFixed(2)}, ${st.p.k.toFixed(2)})`, delta: '' },
+        { k: 'Dominio √', val: `[${st.p.h.toFixed(2)}, ∞)`, delta: '' },
+        { k: 'Orientación', val: st.p.a >= 0 ? 'Normal (a ≥ 0)' : 'Reflejada (a < 0)', delta: '' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 8. LÍMITES ε-δ Y EMPAREDADO (Matemáticas I — Clase 07)
+  // =========================================================================
+  const LIMITES_ED = {
+    id: 'limites-epsilon-delta',
+    title: 'Definición ε-δ de Límite y Teorema del Emparedado',
+    caption: 'Ajusta ε para ver cómo se estrecha automáticamente δ = ε/m alrededor de a = 2, y verifica si el punto móvil x entra en la banda permitida (L − ε, L + ε).',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { eps: 0.80, x: 2.30, m: 1.50 },
+    sliders: [
+      { key: 'eps', label: 'Tolerancia (ε)', min: 0.15, max: 1.60, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'x', label: 'Punto móvil (x)', min: 0.60, max: 3.40, step: 0.02, fmt: (v) => v.toFixed(2) },
+      { key: 'm', label: 'Pendiente (m)', min: 0.50, max: 2.50, step: 0.10, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Banda amplia (ε=1.2)', params: { eps: 1.20, x: 2.40, m: 1.50 } },
+      { label: 'Banda estrecha (ε=0.3)', params: { eps: 0.30, x: 2.12, m: 1.50 } },
+      { label: 'Fuera de δ', params: { eps: 0.45, x: 2.65, m: 1.50 } },
+    ],
+    solve(p) {
+      const a = 2.0, L = 3.0;
+      const delta = p.eps / p.m;
+      const fx = L + p.m * (p.x - a);
+      const err = Math.abs(fx - L);
+      const dist = Math.abs(p.x - a);
+      const inside = dist < delta && err < p.eps;
+      return { p, a, L, delta, fx, err, dist, inside };
+    },
+    buildPanels(st) {
+      const xg = linspace(0.2, 3.8, 100);
+      const xemp = linspace(-1.2, 1.2, 220);
+      const { a, L, delta } = st;
+      return [
+        {
+          id: 'ed',
+          title: '1. Banda ε-δ en f(x) = 3 + m(x − 2)',
+          domain: { xmin: 0.2, xmax: 3.8, ymin: 0.5, ymax: 5.5, xlabel: 'x', ylabel: 'f(x)' },
+          curves: [
+            { id: 'fn', pts: xg.map((x) => [x, L + st.p.m * (x - a)]), color: C.primary, width: 2.8, label: 'f(x)' },
+            { id: 'ephi', pts: [[0.2, L + st.p.eps], [3.8, L + st.p.eps]], color: C.rose, dashed: true, width: 1.5, label: 'L+ε' },
+            { id: 'eplo', pts: [[0.2, L - st.p.eps], [3.8, L - st.p.eps]], color: C.rose, dashed: true, width: 1.5, label: 'L−ε' },
+          ],
+          guides: [
+            { x1: a - delta, y1: 0.5, x2: a - delta, y2: 5.5, color: C.macro },
+            { x1: a + delta, y1: 0.5, x2: a + delta, y2: 5.5, color: C.macro },
+            { x1: st.p.x, y1: 0.5, x2: st.p.x, y2: st.fx, color: C.amber },
+          ],
+          points: [
+            { x: a, y: L, color: C.muted, label: '(2, 3)', r: 5 },
+            { x: st.p.x, y: st.fx, color: st.inside ? C.secondary : C.rose, label: st.inside ? 'Dentro' : 'Fuera', r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'err',
+          title: '2. Error |f(x) − L| vs. |x − a|',
+          domain: { xmin: 0, xmax: 1.6, ymin: 0, ymax: 2.5, xlabel: '|x − a|', ylabel: '|f(x) − L|' },
+          curves: [
+            { id: 'sl', pts: [[0, 0], [1.6, 1.6 * st.p.m]], color: C.primary, width: 2.6, label: 'm·|x−a|' },
+            { id: 'eb', pts: [[0, st.p.eps], [1.6, st.p.eps]], color: C.rose, dashed: true, width: 1.6, label: 'ε' },
+          ],
+          guides: [{ x1: delta, y1: 0, x2: delta, y2: st.p.eps, color: C.macro }],
+          points: [
+            { x: delta, y: st.p.eps, color: C.macro, label: `δ=${delta.toFixed(2)}`, r: 5.5 },
+            { x: st.dist, y: st.err, color: st.inside ? C.secondary : C.rose, label: 'x actual', r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'emp',
+          title: '3. Emparedado: −x² ≤ x²·sen(1/x) ≤ x²',
+          domain: { xmin: -1.2, xmax: 1.2, ymin: -1.3, ymax: 1.3, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'sup', pts: xemp.map((x) => [x, x * x]), color: C.macro, dashed: true, width: 1.8, label: '+x²' },
+            { id: 'inf', pts: xemp.map((x) => [x, -x * x]), color: C.macro, dashed: true, width: 1.8, label: '−x²' },
+            { id: 'mid', pts: xemp.map((x) => [x, Math.abs(x) < 1e-4 ? 0 : x * x * Math.sin(1 / x)]), color: C.amber, width: 2.2, label: 'x²sen(1/x)' },
+          ],
+          guides: [],
+          points: [{ x: 0, y: 0, color: C.primary, label: 'Lím = 0', r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'δ = ε / m', val: st.delta.toFixed(3), delta: '' },
+        { k: '|x − 2|', val: st.dist.toFixed(3), delta: st.dist < st.delta ? '< δ (OK)' : '≥ δ' },
+        { k: '|f(x) − 3|', val: st.err.toFixed(3), delta: st.inside ? '< ε (Cumple)' : '≥ ε' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 9. SECANTE → TANGENTE Y CRITERIO DE DERIVADAS (Matemáticas I — Clases 08–09)
+  // =========================================================================
+  const DERIVADA_OPT = {
+    id: 'derivada-optimizacion',
+    title: 'Secante → Tangente y Criterio de 1ª y 2ª Derivada',
+    caption: 'Mueve el punto a y encoge h → 0 para ver cómo la secante converge a la tangente en f(x) = x³ − 3x² − 9x + 2, mientras f′(x) y f″(x) revelan máximos, mínimos e inflexión.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { a: 0.50, h: 1.40 },
+    sliders: [
+      { key: 'a', label: 'Punto base (a)', min: -2.2, max: 4.2, step: 0.10, fmt: (v) => v.toFixed(2) },
+      { key: 'h', label: 'Paso secante (h)', min: 0.05, max: 2.00, step: 0.05, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Secante amplia (h=1.4)', params: { a: 0.50, h: 1.40 } },
+      { label: 'Límite tangente (h→0)', params: { a: 0.50, h: 0.05 } },
+      { label: 'Máximo local (a=−1)', params: { a: -1.00, h: 0.05 } },
+      { label: 'Inflexión (a=1)', params: { a: 1.00, h: 0.05 } },
+      { label: 'Mínimo local (a=3)', params: { a: 3.00, h: 0.05 } },
+    ],
+    solve(p) {
+      const f = (x) => x ** 3 - 3 * x ** 2 - 9 * x + 2;
+      const fp = (x) => 3 * x ** 2 - 6 * x - 9;
+      const fpp = (x) => 6 * x - 6;
+      const fa = f(p.a);
+      const fah = f(p.a + p.h);
+      const mSec = (fah - fa) / p.h;
+      const mTan = fp(p.a);
+      const conc = fpp(p.a);
+      return { p, f, fp, fpp, fa, fah, mSec, mTan, conc };
+    },
+    buildPanels(st) {
+      const xg = linspace(-2.6, 4.6, 150);
+      const { a, h } = st.p;
+      const tanPts = linspace(a - 1.4, a + 1.4, 20).map((x) => [x, st.fa + st.mTan * (x - a)]);
+      const secPts = linspace(a - 0.6, a + h + 0.6, 20).map((x) => [x, st.fa + st.mSec * (x - a)]);
+      return [
+        {
+          id: 'fx',
+          title: '1. f(x) = x³ − 3x² − 9x + 2',
+          domain: { xmin: -2.6, xmax: 4.6, ymin: -28, ymax: 14, xlabel: 'x', ylabel: 'f(x)' },
+          curves: [
+            { id: 'f', pts: xg.map((x) => [x, st.f(x)]), color: C.primary, width: 2.8, label: 'f(x)' },
+            { id: 'tan', pts: tanPts, color: C.rose, width: 2.2, label: 'Tangente' },
+            { id: 'sec', pts: secPts, color: C.amber, dashed: true, width: 2.0, label: 'Secante' },
+          ],
+          guides: [{ x1: a, y1: -28, x2: a, y2: st.fa, color: C.muted }],
+          points: [
+            { x: a, y: st.fa, color: C.rose, label: `a=${a.toFixed(1)}`, r: 6.5, priority: 10 },
+            { x: a + h, y: st.fah, color: C.amber, label: 'a+h', r: 5.5 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'fpx',
+          title: '2. Primera Derivada f′(x)',
+          domain: { xmin: -2.6, xmax: 4.6, ymin: -15, ymax: 30, xlabel: 'x', ylabel: 'f′(x)' },
+          curves: [
+            { id: 'z0', pts: [[-2.6, 0], [4.6, 0]], color: C.muted, dashed: true, width: 1.3 },
+            { id: 'fp', pts: xg.map((x) => [x, st.fp(x)]), color: C.macro, width: 2.8, label: 'f′(x)' },
+          ],
+          guides: [{ x1: a, y1: -15, x2: a, y2: st.mTan, color: C.rose }],
+          points: [
+            { x: -1, y: 0, color: C.secondary, label: 'x=−1', r: 5 },
+            { x: 3, y: 0, color: C.secondary, label: 'x=3', r: 5 },
+            { x: a, y: st.mTan, color: C.rose, label: `f′=${st.mTan.toFixed(1)}`, r: 6.5, priority: 10 },
+            { x: a, y: st.mSec, color: C.amber, label: `m_sec`, r: 5 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'fppx',
+          title: '3. Segunda Derivada f″(x) = 6x − 6',
+          domain: { xmin: -2.6, xmax: 4.6, ymin: -22, ymax: 22, xlabel: 'x', ylabel: 'f″(x)' },
+          curves: [
+            { id: 'z1', pts: [[-2.6, 0], [4.6, 0]], color: C.muted, dashed: true, width: 1.3 },
+            { id: 'fpp', pts: xg.map((x) => [x, st.fpp(x)]), color: C.violet, width: 2.8, label: 'f″(x)' },
+          ],
+          guides: [{ x1: a, y1: 0, x2: a, y2: st.conc, color: C.violet }],
+          points: [
+            { x: 1, y: 0, color: C.amber, label: 'Inflexión (1,0)', r: 5.5 },
+            { x: a, y: st.conc, color: C.violet, label: st.conc > 0 ? 'Cóncava ↑' : st.conc < 0 ? 'Cóncava ↓' : 'Inflexión', r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Pend. secante', val: st.mSec.toFixed(2), delta: `Δ=${(st.mSec - st.mTan).toFixed(2)}` },
+        { k: 'Derivada f′(a)', val: st.mTan.toFixed(2), delta: st.mTan > 0 ? 'Crece' : st.mTan < 0 ? 'Decrece' : 'Crítico' },
+        { k: 'Concavidad f″(a)', val: st.conc.toFixed(2), delta: st.conc > 0 ? 'f″ > 0 (∪)' : st.conc < 0 ? 'f″ < 0 (∩)' : 'Inflexión' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 10. MÉTODO DE NEWTON-RAPHSON (Matemáticas II — Clase 01)
+  // =========================================================================
+  const NEWTON_RAPHSON = {
+    id: 'newton-raphson',
+    title: 'Método de Newton-Raphson: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)',
+    caption: 'Explora cómo las rectas tangentes desde la conjetura inicial x₀ convergen cuadráticamente hacia la raíz de f(x) = x³ − x + k (o divergen cerca de f′(x) = 0).',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { x0: -1.50, k: 1.00 },
+    sliders: [
+      { key: 'x0', label: 'Conjetura inicial (x₀)', min: -2.2, max: 2.2, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'k', label: 'Parámetro (k)', min: -1.5, max: 2.0, step: 0.1, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Clase 01 (x₀=−1.5, k=1)', params: { x0: -1.50, k: 1.00 } },
+      { label: 'Cerca del extremo (x₀=0.6)', params: { x0: 0.60, k: 1.00 } },
+      { label: 'Tres raíces (k=0.2)', params: { x0: 1.30, k: 0.20 } },
+    ],
+    solve(p) {
+      const f = (x) => x ** 3 - x + p.k;
+      const fp = (x) => 3 * x ** 2 - 1;
+      const iters = [p.x0];
+      for (let i = 0; i < 4; i++) {
+        const xn = iters[iters.length - 1];
+        const d = fp(xn);
+        if (Math.abs(d) < 1e-4) break;
+        const next = xn - f(xn) / d;
+        iters.push(Math.max(-5, Math.min(5, next)));
+      }
+      const xLast = iters[iters.length - 1];
+      const err = iters.length >= 2 ? Math.abs(iters[iters.length - 1] - iters[iters.length - 2]) : NaN;
+      return { p, f, fp, iters, xLast, err };
+    },
+    buildPanels(st) {
+      const xg = linspace(-2.4, 2.4, 140);
+      const tangents = [];
+      const guides = [];
+      const pts = [];
+      const tanColors = [C.amber, C.rose, C.secondary];
+      for (let i = 0; i < Math.min(3, st.iters.length - 1); i++) {
+        const xn = st.iters[i];
+        const xnext = st.iters[i + 1];
+        const yn = st.f(xn);
+        if (Math.abs(yn) <= 9 && Math.abs(xn) <= 2.4 && Math.abs(xnext) <= 2.4) {
+          tangents.push({
+            id: `tan${i}`,
+            pts: [[xn, yn], [xnext, 0]],
+            color: tanColors[i % tanColors.length],
+            width: 2.0,
+            label: i === 0 ? 'Tangente x₀' : undefined,
+          });
+          guides.push({ x1: xn, y1: 0, x2: xn, y2: yn, color: C.muted });
+          pts.push({ x: xn, y: yn, color: tanColors[i % tanColors.length], label: `x${i}`, r: 5.5, priority: 9 - i });
+        }
+      }
+      pts.push({ x: st.xLast, y: 0, color: C.macro, label: `x*≈${st.xLast.toFixed(3)}`, r: 6.5, priority: 10 });
+
+      const errPts = [];
+      for (let i = 1; i < st.iters.length; i++) {
+        errPts.push([i, Math.min(3.0, Math.abs(st.iters[i] - st.iters[i - 1]))]);
+      }
+
+      return [
+        {
+          id: 'newton-tan',
+          title: '1. Iteraciones de Newton-Raphson',
+          domain: { xmin: -2.4, xmax: 2.4, ymin: -5, ymax: 7, xlabel: 'x', ylabel: 'f(x)' },
+          curves: [
+            { id: 'z0', pts: [[-2.4, 0], [2.4, 0]], color: C.muted, dashed: true, width: 1.3 },
+            { id: 'fx', pts: xg.map((x) => [x, st.f(x)]), color: C.primary, width: 2.8, label: 'f(x)' },
+            ...tangents,
+          ],
+          guides,
+          points: pts,
+          labels: [],
+        },
+        {
+          id: 'newton-split',
+          title: '2. Intersección y = x³ vs y = x − k',
+          domain: { xmin: -2.4, xmax: 2.4, ymin: -5, ymax: 5, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'cub', pts: xg.map((x) => [x, x ** 3]), color: C.primary, width: 2.6, label: 'x³' },
+            { id: 'lin', pts: xg.map((x) => [x, x - st.p.k]), color: C.amber, width: 2.4, label: 'x−k' },
+          ],
+          guides: [{ x1: st.xLast, y1: -5, x2: st.xLast, y2: st.xLast ** 3, color: C.macro }],
+          points: [{ x: st.xLast, y: st.xLast ** 3, color: C.macro, label: `(${st.xLast.toFixed(2)}, ${(st.xLast ** 3).toFixed(2)})`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'newton-err',
+          title: '3. Error por Iteración |xₙ − xₙ₋₁|',
+          domain: { xmin: 0.5, xmax: 4.5, ymin: 0, ymax: 2.5, xlabel: 'Iteración n', ylabel: '|xₙ − xₙ₋₁|' },
+          curves: errPts.length >= 2 ? [{ id: 'err', pts: errPts, color: C.rose, width: 2.6, label: 'Error' }] : [],
+          guides: [],
+          points: errPts.map(([n, e]) => ({ x: n, y: e, color: C.rose, label: e.toFixed(3), r: 5.5, priority: 8 })),
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Raíz aprox. x*', val: st.xLast.toFixed(4), delta: `f(x*)=${st.f(st.xLast).toFixed(4)}` },
+        { k: 'Último paso |Δx|', val: Number.isFinite(st.err) ? st.err.toFixed(4) : '—', delta: st.err < 0.01 ? 'Convergió' : 'Iterando' },
+        { k: 'Derivada f′(x₀)', val: st.fp(st.p.x0).toFixed(2), delta: Math.abs(st.fp(st.p.x0)) < 0.3 ? 'Pendiente plana' : 'Buena pendiente' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 11. OPTIMIZACIÓN ECONÓMICA Y MONOPOLIO (Matemáticas II — Clases 02-03)
+  // =========================================================================
+  const OPT_MONOPOLIO = {
+    id: 'optimizacion-monopolio-impuesto',
+    title: 'Optimización Económica: Monopolio, Costo Medio e Impuesto',
+    caption: 'Analiza cómo el impuesto unitario t desplaza CMg + t, reduce la cantidad óptima Q* donde Π′(Q) = 0, eleva el precio P* y cambia el beneficio máximo.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { a: 24, c: 4, t: 2 },
+    sliders: [
+      { key: 'a', label: 'Intercepto demanda (a)', min: 14, max: 32, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'c', label: 'Costo marginal (c)', min: 1, max: 10, step: 0.5, fmt: (v) => v.toFixed(1) },
+      { key: 't', label: 'Impuesto unitario (t)', min: 0, max: 8, step: 0.5, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Sin impuesto (t=0)', params: { a: 24, c: 4, t: 0 } },
+      { label: 'Impuesto t=2', params: { a: 24, c: 4, t: 2 } },
+      { label: 'Impuesto alto (t=6)', params: { a: 24, c: 4, t: 6 } },
+    ],
+    solve(p) {
+      const b = 1.0;
+      const F = 18;
+      const P = (q) => p.a - b * q;
+      const IMg = (q) => p.a - 2 * b * q;
+      const Pi0 = (q) => (p.a - b * q - p.c) * q - F;
+      const Pi = (q) => (p.a - b * q - p.c - p.t) * q - F;
+      const CMe = (q) => (q > 0.2 ? F / q + p.c + p.t : NaN);
+      const q0 = Math.max(0, (p.a - p.c) / (2 * b));
+      const qStar = Math.max(0, (p.a - p.c - p.t) / (2 * b));
+      const pStar = P(qStar);
+      const piStar = Pi(qStar);
+      return { p, b, F, P, IMg, Pi0, Pi, CMe, q0, qStar, pStar, piStar };
+    },
+    buildPanels(st) {
+      const qg = linspace(0, 18, 120);
+      const qc = linspace(0.8, 18, 110);
+      return [
+        {
+          id: 'beneficio',
+          title: '1. Beneficio Total Π(Q) y Máximo',
+          domain: { xmin: 0, xmax: 18, ymin: -30, ymax: 140, xlabel: 'Cantidad Q', ylabel: 'Beneficio Π(Q)' },
+          curves: [
+            { id: 'z0', pts: [[0, 0], [18, 0]], color: C.muted, dashed: true, width: 1.2 },
+            { id: 'pi0', pts: qg.map((q) => [q, st.Pi0(q)]), color: C.muted, dashed: true, width: 1.6, ghost: true, label: 'Sin t' },
+            { id: 'pi', pts: qg.map((q) => [q, st.Pi(q)]), color: C.primary, width: 2.8, label: 'Π(Q)' },
+          ],
+          guides: [{ x1: st.qStar, y1: -30, x2: st.qStar, y2: st.piStar, color: C.amber }],
+          points: [
+            { x: st.q0, y: st.Pi0(st.q0), color: C.muted, label: 'Q₀*', r: 5, ghost: true },
+            { x: st.qStar, y: st.piStar, color: C.amber, label: `Π*=${st.piStar.toFixed(1)}`, r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'equilibrio',
+          title: '2. Demanda P(Q), IMg(Q) y CMg + t',
+          domain: { xmin: 0, xmax: 18, ymin: 0, ymax: 34, xlabel: 'Cantidad Q', ylabel: 'Precio / Costo' },
+          curves: [
+            { id: 'dem', pts: qg.map((q) => [q, st.P(q)]), color: C.primary, width: 2.6, label: 'P(Q)' },
+            { id: 'img', pts: qg.map((q) => [q, st.IMg(q)]), color: C.secondary, width: 2.3, label: 'IMg' },
+            { id: 'cmg0', pts: [[0, st.p.c], [18, st.p.c]], color: C.muted, dashed: true, width: 1.5, ghost: true, label: 'CMg' },
+            { id: 'cmgt', pts: [[0, st.p.c + st.p.t], [18, st.p.c + st.p.t]], color: C.rose, width: 2.4, label: 'CMg+t' },
+          ],
+          guides: [
+            { x1: st.qStar, y1: 0, x2: st.qStar, y2: st.pStar, color: C.amber },
+            { x1: 0, y1: st.pStar, x2: st.qStar, y2: st.pStar, color: C.amber },
+          ],
+          points: [
+            { x: st.qStar, y: st.pStar, color: C.amber, label: `(Q*=${st.qStar.toFixed(1)}, P*=${st.pStar.toFixed(1)})`, r: 6.5, priority: 10 },
+            { x: st.qStar, y: st.p.c + st.p.t, color: C.rose, label: 'IMg=CMg+t', r: 5.5 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'cme',
+          title: '3. Costo Medio CMe(Q) y Costo Marginal',
+          domain: { xmin: 0, xmax: 18, ymin: 0, ymax: 32, xlabel: 'Cantidad Q', ylabel: 'Costo Unitario' },
+          curves: [
+            { id: 'cme', pts: qc.map((q) => [q, st.CMe(q)]), color: C.violet, width: 2.6, label: 'CMe(Q)' },
+            { id: 'cmg', pts: [[0, st.p.c + st.p.t], [18, st.p.c + st.p.t]], color: C.rose, width: 2.2, label: 'CMg+t' },
+          ],
+          guides: [{ x1: st.qStar, y1: 0, x2: st.qStar, y2: st.CMe(st.qStar), color: C.violet }],
+          points: [{ x: st.qStar, y: st.CMe(st.qStar), color: C.violet, label: `CMe(Q*)=${st.CMe(st.qStar).toFixed(1)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Cantidad óptima Q*', val: st.qStar.toFixed(2), delta: `ΔQ=${(st.qStar - st.q0).toFixed(2)}` },
+        { k: 'Precio monopolio P*', val: st.pStar.toFixed(2), delta: `ΔP=+${(st.p.t / 2).toFixed(2)} (50%)` },
+        { k: 'Beneficio máx. Π*', val: st.piStar.toFixed(1), delta: `Recaudo=${(st.p.t * st.qStar).toFixed(1)}` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 12. SUMAS DE RIEMANN, TFC Y EXCEDENTES (Matemáticas II — Clases 04-05)
+  // =========================================================================
+  const RIEMANN_TFC = {
+    id: 'riemann-tfc-excedentes',
+    title: 'Sumas de Riemann, TFC y Excedentes del Mercado',
+    caption: 'Visualiza cómo los rectángulos de Riemann convergen al área exacta ∫₀ᵇ f(x)dx, cómo A′(x) = f(x) (TFC I) y cómo un impuesto t afecta EC y EP.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { n: 6, b: 3.0, t: 1.5 },
+    sliders: [
+      { key: 'n', label: 'Rectángulos Riemann (n)', min: 2, max: 24, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'b', label: 'Límite superior (b)', min: 1.0, max: 4.0, step: 0.1, fmt: (v) => v.toFixed(1) },
+      { key: 't', label: 'Impuesto mercado (t)', min: 0.0, max: 5.0, step: 0.25, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Pocos rectángulos (n=4)', params: { n: 4, b: 3.0, t: 0.0 } },
+      { label: 'Alta precisión (n=20)', params: { n: 20, b: 3.5, t: 1.5 } },
+      { label: 'Choque fiscal (t=4.0)', params: { n: 10, b: 3.0, t: 4.0 } },
+    ],
+    solve(p) {
+      const f = (x) => 0.35 * x * x + 0.6;
+      const A = (x) => (0.35 / 3) * x * x * x + 0.6 * x;
+      const nInt = Math.max(2, Math.round(p.n));
+      const dx = p.b / nInt;
+      let riemannSum = 0;
+      const rects = [];
+      for (let i = 0; i < nInt; i++) {
+        const xL = i * dx;
+        const xR = (i + 1) * dx;
+        const xMid = (xL + xR) / 2;
+        const h = f(xMid);
+        riemannSum += h * dx;
+        rects.push({ xL, xR, h });
+      }
+      const exactArea = A(p.b);
+      const Pd = (q) => 12 - 0.8 * q;
+      const Ps = (q) => 2 + p.t + 0.6 * q;
+      const qEq = Math.max(0, (10 - p.t) / 1.4);
+      const pEq = Pd(qEq);
+      const EC = 0.5 * (12 - pEq) * qEq;
+      const EP = 0.5 * (pEq - (2 + p.t)) * qEq;
+      return { p, f, A, nInt, riemannSum, exactArea, rects, Pd, Ps, qEq, pEq, EC, EP };
+    },
+    buildPanels(st) {
+      const xg = linspace(0, 4.2, 100);
+      const rectCurves = st.rects.map((r, i) => ({
+        id: `rect${i}`,
+        pts: [[r.xL, 0], [r.xL, r.h], [r.xR, r.h], [r.xR, 0]],
+        color: C.secondary,
+        fill: C.secondary,
+        fillOpacity: 0.22,
+        closed: true,
+        width: 1.2,
+      }));
+      const qMax = 12;
+      return [
+        {
+          id: 'riemann',
+          title: `1. Suma de Riemann (n = ${st.nInt})`,
+          domain: { xmin: 0, xmax: 4.2, ymin: 0, ymax: 7, xlabel: 'x', ylabel: 'f(x)' },
+          curves: [
+            ...rectCurves,
+            { id: 'fx', pts: xg.map((x) => [x, st.f(x)]), color: C.primary, width: 2.8, label: 'f(x)' },
+          ],
+          guides: [{ x1: st.p.b, y1: 0, x2: st.p.b, y2: st.f(st.p.b), color: C.amber }],
+          points: [{ x: st.p.b, y: st.f(st.p.b), color: C.amber, label: `b=${st.p.b.toFixed(1)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'tfc',
+          title: '2. Función Acumulación A(x) = ∫₀ˣ f(s)ds',
+          domain: { xmin: 0, xmax: 4.2, ymin: 0, ymax: 11, xlabel: 'x', ylabel: 'A(x)' },
+          curves: [
+            { id: 'ax', pts: xg.map((x) => [x, st.A(x)]), color: C.macro, width: 2.8, label: 'A(x)' },
+          ],
+          guides: [
+            { x1: st.p.b, y1: 0, x2: st.p.b, y2: st.exactArea, color: C.amber },
+            { x1: 0, y1: st.exactArea, x2: st.p.b, y2: st.exactArea, color: C.amber },
+          ],
+          points: [{ x: st.p.b, y: st.exactArea, color: C.amber, label: `A(b)=${st.exactArea.toFixed(2)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'excedentes',
+          title: '3. Excedente Consumidor (EC) y Productor (EP)',
+          domain: { xmin: 0, xmax: qMax, ymin: 0, ymax: 13, xlabel: 'Cantidad Q', ylabel: 'Precio P' },
+          curves: [
+            { id: 'ec-area', pts: [[0, st.pEq], [0, 12], [st.qEq, st.pEq]], color: C.primary, fill: C.primary, fillOpacity: 0.20, closed: true, width: 0 },
+            { id: 'ep-area', pts: [[0, 2 + st.p.t], [0, st.pEq], [st.qEq, st.pEq]], color: C.macro, fill: C.macro, fillOpacity: 0.20, closed: true, width: 0 },
+            { id: 'pd', pts: [[0, 12], [qMax, st.Pd(qMax)]], color: C.primary, width: 2.6, label: 'Demanda' },
+            { id: 'ps', pts: [[0, 2 + st.p.t], [qMax, st.Ps(qMax)]], color: C.rose, width: 2.6, label: 'Oferta' },
+          ],
+          guides: [
+            { x1: st.qEq, y1: 0, x2: st.qEq, y2: st.pEq, color: C.amber },
+            { x1: 0, y1: st.pEq, x2: st.qEq, y2: st.pEq, color: C.amber },
+          ],
+          points: [{ x: st.qEq, y: st.pEq, color: C.amber, label: `E(${st.qEq.toFixed(1)}, ${st.pEq.toFixed(1)})`, r: 6.5, priority: 10 }],
+          labels: [
+            { x: st.qEq * 0.35, y: (12 + st.pEq) / 2, text: `EC=${st.EC.toFixed(1)}`, color: C.primary, priority: 7 },
+            { x: st.qEq * 0.35, y: (2 + st.p.t + st.pEq) / 2, text: `EP=${st.EP.toFixed(1)}`, color: C.macro, priority: 7 },
+          ],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Riemann / Exacta', val: `${st.riemannSum.toFixed(3)} / ${st.exactArea.toFixed(3)}`, delta: `Error=${Math.abs(st.riemannSum - st.exactArea).toFixed(4)}` },
+        { k: 'Excedente Cons. (EC)', val: st.EC.toFixed(2), delta: `P*=${st.pEq.toFixed(2)}` },
+        { k: 'Excedente Prod. (EP)', val: st.EP.toFixed(2), delta: `Q*=${st.qEq.toFixed(2)}` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 13. EDOs: CRECIMIENTO MALTHUSIANO VS LOGÍSTICO (Matemáticas II — Clases 06-07)
+  // =========================================================================
+  const EDOS_LOGISTICO = {
+    id: 'edos-crecimiento-logistico',
+    title: 'Ecuaciones Diferenciales: Malthus vs Logístico de Verhulst',
+    caption: 'Compara el crecimiento exponencial ilimitado y₀eʳᵗ contra la EDO logística y′ = ry(1 − y/K), su punto de inflexión en K/2 y el factor de descuento e⁻ʳᵗ.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { r: 0.45, K: 100, y0: 12 },
+    sliders: [
+      { key: 'r', label: 'Tasa intrínseca (r)', min: 0.10, max: 1.00, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'K', label: 'Capacidad de carga (K)', min: 50, max: 140, step: 5, fmt: (v) => v.toFixed(0) },
+      { key: 'y0', label: 'Población inicial (y₀)', min: 5, max: 120, step: 5, fmt: (v) => v.toFixed(0) },
+    ],
+    presets: [
+      { label: 'Crecimiento sigmoide', params: { r: 0.45, K: 100, y0: 12 } },
+      { label: 'Rápida saturación', params: { r: 0.85, K: 90, y0: 20 } },
+      { label: 'Sobre-capacidad (y₀>K)', params: { r: 0.45, K: 80, y0: 115 } },
+    ],
+    solve(p) {
+      const yLog = (t) => p.K / (1 + ((p.K - p.y0) / p.y0) * Math.exp(-p.r * t));
+      const yExp = (t) => p.y0 * Math.exp(p.r * t);
+      const dydt = (y) => p.r * y * (1 - y / p.K);
+      const vp = (t) => Math.exp(-p.r * t);
+      const tInf = p.y0 < p.K ? Math.log((p.K - p.y0) / p.y0) / p.r : NaN;
+      return { p, yLog, yExp, dydt, vp, tInf };
+    },
+    buildPanels(st) {
+      const tg = linspace(0, 14, 130);
+      const yg = linspace(0, st.p.K * 1.15, 110);
+      const tInfOk = Number.isFinite(st.tInf) && st.tInf >= 0 && st.tInf <= 14;
+      return [
+        {
+          id: 'trayectoria',
+          title: '1. Trayectoria y(t): Logístico vs Exponencial',
+          domain: { xmin: 0, xmax: 14, ymin: 0, ymax: 155, xlabel: 'Tiempo t', ylabel: 'y(t)' },
+          curves: [
+            { id: 'cap', pts: [[0, st.p.K], [14, st.p.K]], color: C.amber, dashed: true, width: 1.8, label: `K=${st.p.K}` },
+            { id: 'exp', pts: tg.map((t) => [t, Math.min(155, st.yExp(t))]), color: C.muted, dashed: true, width: 1.7, ghost: true, label: 'Malthus' },
+            { id: 'log', pts: tg.map((t) => [t, st.yLog(t)]), color: C.primary, width: 2.8, label: 'Logístico' },
+          ],
+          guides: tInfOk ? [{ x1: st.tInf, y1: 0, x2: st.tInf, y2: st.p.K / 2, color: C.rose }] : [],
+          points: [
+            { x: 0, y: st.p.y0, color: C.secondary, label: `y₀=${st.p.y0}`, r: 5.5 },
+            ...(tInfOk ? [{ x: st.tInf, y: st.p.K / 2, color: C.rose, label: 'Inflexión K/2', r: 6.5, priority: 10 }] : []),
+          ],
+          labels: [],
+        },
+        {
+          id: 'fase',
+          title: '2. Tasa de Cambio dy/dt = r·y·(1 − y/K)',
+          domain: { xmin: 0, xmax: 150, ymin: -15, ymax: 40, xlabel: 'Nivel y', ylabel: 'dy/dt' },
+          curves: [
+            { id: 'z0', pts: [[0, 0], [150, 0]], color: C.muted, dashed: true, width: 1.3 },
+            { id: 'f', pts: yg.map((y) => [y, st.dydt(y)]), color: C.macro, width: 2.8, label: 'dy/dt' },
+          ],
+          guides: [{ x1: st.p.K / 2, y1: 0, x2: st.p.K / 2, y2: st.dydt(st.p.K / 2), color: C.rose }],
+          points: [
+            { x: st.p.K / 2, y: st.dydt(st.p.K / 2), color: C.rose, label: `Máx en K/2`, r: 6.5, priority: 10 },
+            { x: st.p.K, y: 0, color: C.amber, label: `Equil. K`, r: 6 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'descuento',
+          title: '3. Valor Presente Continuo e⁻ʳᵗ',
+          domain: { xmin: 0, xmax: 14, ymin: 0, ymax: 1.05, xlabel: 'Tiempo t', ylabel: 'Factor e⁻ʳᵗ' },
+          curves: [
+            { id: 'vp-fill', pts: [[0, 0], ...tg.map((t) => [t, st.vp(t)]), [14, 0]], color: C.violet, fill: C.violet, fillOpacity: 0.16, closed: true, width: 0 },
+            { id: 'vp', pts: tg.map((t) => [t, st.vp(t)]), color: C.violet, width: 2.8, label: 'e⁻ʳᵗ' },
+          ],
+          guides: [{ x1: 5, y1: 0, x2: 5, y2: st.vp(5), color: C.violet }],
+          points: [{ x: 5, y: st.vp(5), color: C.violet, label: `t=5: ${st.vp(5).toFixed(2)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Punto inflexión K/2', val: (st.p.K / 2).toFixed(1), delta: Number.isFinite(st.tInf) ? `t*=${st.tInf.toFixed(2)}` : 'Decrece hacia K' },
+        { k: 'Crec. máx. (dy/dt)', val: st.dydt(st.p.K / 2).toFixed(2), delta: `en y=${(st.p.K / 2).toFixed(0)}` },
+        { k: 'Factor desc. (t=10)', val: st.vp(10).toFixed(3), delta: `r=${st.p.r.toFixed(2)}` },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 14. CURVAS DE NIVEL Y LAGRANGE (Matemáticas II — Clases 08-09)
+  // =========================================================================
+  const LAGRANGE_NIVEL = {
+    id: 'lagrange-curvas-nivel',
+    title: 'Curvas de Nivel, Isocuantas y Multiplicadores de Lagrange',
+    caption: 'Maximiza U(x,y) = x^α · y^(1−α) sujeto a pₓx + pᵧy = M. Observa la tangencia entre la curva de nivel óptima y la restricción donde ∇U = λ∇g.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { alpha: 0.50, M: 60, px: 3.0 },
+    sliders: [
+      { key: 'alpha', label: 'Elasticidad (α)', min: 0.20, max: 0.80, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'M', label: 'Presupuesto (M)', min: 25, max: 100, step: 5, fmt: (v) => v.toFixed(0) },
+      { key: 'px', label: 'Precio pₓ (pᵧ=2)', min: 1.5, max: 6.0, step: 0.5, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Simétrica (α=0.5, M=60)', params: { alpha: 0.50, M: 60, px: 3.0 } },
+      { label: 'Preferencia por x (α=0.75)', params: { alpha: 0.75, M: 60, px: 3.0 } },
+      { label: 'Mayor presupuesto (M=90)', params: { alpha: 0.50, M: 90, px: 3.0 } },
+    ],
+    solve(p) {
+      const py = 2.0;
+      const xStar = (p.alpha * p.M) / p.px;
+      const yStar = ((1 - p.alpha) * p.M) / py;
+      const U = (x, y) => Math.pow(x, p.alpha) * Math.pow(y, 1 - p.alpha);
+      const uStar = U(xStar, yStar);
+      const lambdaStar = uStar / p.M;
+      const isoY = (uLevel, x) => (x > 0.2 ? Math.pow(uLevel / Math.pow(x, p.alpha), 1 / (1 - p.alpha)) : NaN);
+      return { p, py, xStar, yStar, U, uStar, lambdaStar, isoY };
+    },
+    buildPanels(st) {
+      const xg = linspace(0.8, 38, 120);
+      const mg = linspace(10, 110, 60);
+      const kScale = Math.pow(st.p.alpha / st.p.px, st.p.alpha) * Math.pow((1 - st.p.alpha) / st.py, 1 - st.p.alpha);
+      return [
+        {
+          id: 'lagrange-2d',
+          title: '1. Curvas de Nivel U(x,y) y Restricción',
+          domain: { xmin: 0, xmax: 38, ymin: 0, ymax: 48, xlabel: 'x', ylabel: 'y' },
+          curves: [
+            { id: 'u-low', pts: xg.map((x) => [x, st.isoY(st.uStar * 0.7, x)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'u-opt', pts: xg.map((x) => [x, st.isoY(st.uStar, x)]), color: C.primary, width: 2.8, label: `U*=${st.uStar.toFixed(1)}` },
+            { id: 'u-high', pts: xg.map((x) => [x, st.isoY(st.uStar * 1.3, x)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
+            { id: 'budget', pts: [[0, st.p.M / st.py], [st.p.M / st.p.px, 0]], color: C.rose, width: 2.5, label: 'Restricción' },
+          ],
+          guides: [
+            { x1: st.xStar, y1: 0, x2: st.xStar, y2: st.yStar, color: C.amber },
+            { x1: 0, y1: st.yStar, x2: st.xStar, y2: st.yStar, color: C.amber },
+          ],
+          points: [{ x: st.xStar, y: st.yStar, color: C.amber, label: `(${st.xStar.toFixed(1)}, ${st.yStar.toFixed(1)})`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'gradiente',
+          title: '2. Ortogonalidad: ∇U y ∇g en el Óptimo',
+          domain: { xmin: 0, xmax: 10, ymin: 0, ymax: 10, xlabel: 'Componente x', ylabel: 'Componente y' },
+          curves: [
+            { id: 'vec-g', pts: [[1, 1], [1 + st.p.px, 1 + st.py]], color: C.rose, width: 2.8, label: '∇g=(pₓ,pᵧ)' },
+            { id: 'vec-u', pts: [[1, 1], [1 + st.p.px * 1.35, 1 + st.py * 1.35]], color: C.primary, dashed: true, width: 2.4, label: '∇U=λ∇g' },
+          ],
+          guides: [],
+          points: [
+            { x: 1, y: 1, color: C.muted, label: 'Óptimo', r: 5 },
+            { x: 1 + st.p.px, y: 1 + st.py, color: C.rose, label: '∇g', r: 5.5 },
+            { x: 1 + st.p.px * 1.35, y: 1 + st.py * 1.35, color: C.primary, label: '∇U', r: 6, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'valor-lambda',
+          title: '3. Función de Valor U*(M) y Pendiente λ*',
+          domain: { xmin: 10, xmax: 110, ymin: 0, ymax: 55, xlabel: 'Presupuesto M', ylabel: 'Utilidad Máx. U*(M)' },
+          curves: [
+            { id: 'um', pts: mg.map((m) => [m, kScale * m]), color: C.macro, width: 2.8, label: 'U*(M)' },
+          ],
+          guides: [{ x1: st.p.M, y1: 0, x2: st.p.M, y2: st.uStar, color: C.amber }],
+          points: [{ x: st.p.M, y: st.uStar, color: C.amber, label: `λ*=${st.lambdaStar.toFixed(3)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Óptimo (x*, y*)', val: `(${st.xStar.toFixed(2)}, ${st.yStar.toFixed(2)})`, delta: `U*=${st.uStar.toFixed(2)}` },
+        { k: 'Multiplicador λ*', val: st.lambdaStar.toFixed(4), delta: '∂U*/∂M' },
+        { k: 'TMS = pₓ / pᵧ', val: (st.p.px / st.py).toFixed(2), delta: `pₓ=${st.p.px.toFixed(1)}, pᵧ=2` },
+      ];
+    },
+  };
+
   return {
     'equilibrio-general': EQUILIBRIO_GENERAL,
     'mercado-laboral': MERCADO_LABORAL,
@@ -779,5 +1554,13 @@
     'fisher-intertemporal': FISHER,
     'deuda-sostenibilidad': DEUDA,
     'hipotesis-potencia': HIPOTESIS,
+    'transformaciones-funciones': TRANSFORMACIONES,
+    'limites-epsilon-delta': LIMITES_ED,
+    'derivada-optimizacion': DERIVADA_OPT,
+    'newton-raphson': NEWTON_RAPHSON,
+    'optimizacion-monopolio-impuesto': OPT_MONOPOLIO,
+    'riemann-tfc-excedentes': RIEMANN_TFC,
+    'edos-crecimiento-logistico': EDOS_LOGISTICO,
+    'lagrange-curvas-nivel': LAGRANGE_NIVEL,
   };
 });

@@ -103,6 +103,190 @@
     "course": "macroeconomia-i",
     "class": "macroeconomia-i-practica-04"
   },
+  "M1-1.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones"
+  },
+  "M1-1.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones"
+  },
+  "M1-2.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios"
+  },
+  "M1-3.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales"
+  },
+  "M1-3.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales"
+  },
+  "M1-4.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia"
+  },
+  "M1-4.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia"
+  },
+  "M1-5.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones"
+  },
+  "M1-6.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log"
+  },
+  "M1-6.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log"
+  },
+  "M1-7.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-7.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-7.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-7.4": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-7.5": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-7.6": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07-limites-y-continuidad"
+  },
+  "M1-8.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-08-la-derivada-y-reglas"
+  },
+  "M1-8.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-08-la-derivada-y-reglas"
+  },
+  "M1-8.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-08-la-derivada-y-reglas"
+  },
+  "M1-8.4": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-08-la-derivada-y-reglas"
+  },
+  "M1-8.5": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-08-la-derivada-y-reglas"
+  },
+  "M1-9.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada"
+  },
+  "M1-9.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada"
+  },
+  "M1-9.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada"
+  },
+  "M1-9.4": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada"
+  },
+  "M1-10.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-01-parcial-1-logica-y-algebra-inicial"
+  },
+  "M1-12.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-03-parcial-3-geometria-analitica-y-funciones"
+  },
+  "M1-13.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-04-parcial-4-trigonometria-exp-log-y-limites"
+  },
+  "M1-14.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "M1-14.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "M1-14.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "M1-14.4": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "M1-14.5": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "M1-14.6": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones"
+  },
+  "m2-01-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton"
+  },
+  "m2-01-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton"
+  },
+  "m2-03-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-03-clase-03-optimizacion-economica-y-teorema-valor-medio"
+  },
+  "m2-03-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-03-clase-03-optimizacion-economica-y-teorema-valor-medio"
+  },
+  "m2-03-3": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-03-clase-03-optimizacion-economica-y-teorema-valor-medio"
+  },
+  "m2-04-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+  },
+  "m2-04-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+  },
+  "m2-04-3": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+  },
+  "m2-05-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+  },
+  "m2-05-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+  },
+  "m2-05-3": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+  },
+  "m2-05-4": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+  },
   "TJ-7.1": {
     "course": "teoria-de-juegos",
     "class": "teoria-de-juegos-clase-07-cournot-bertrand"

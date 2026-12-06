@@ -473,6 +473,174 @@
     "unit": "Práctica y Ejercicios",
     "summary": "Compendio completo y solucionario riguroso de los 14 problemas del Capítulo 11 de Stephen D. Williamson con fórmulas específicas por enunciado, figuras duales y enlaces directos con recordatorios a…"
   },
+  "matematicas-i-clase-01-logica-conjuntos-y-demostraciones": {
+    "course": "matematicas-i",
+    "title": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos",
+    "unit": "Unidad 1: Lógica, Conjuntos y Demostraciones",
+    "summary": "Proposiciones, tablas de verdad, cuantificadores, reglas de inferencia, métodos de demostración y teoría de conjuntos."
+  },
+  "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios": {
+    "course": "matematicas-i",
+    "title": "Clase 02: Números Reales, Exponentes y Polinomios",
+    "unit": "Unidad 2: Álgebra Real y Geometría Analítica",
+    "summary": "Conjuntos numéricos, axiomas de campo de los reales, leyes de exponentes y radicales, polinomios y productos notables."
+  },
+  "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales": {
+    "course": "matematicas-i",
+    "title": "Clase 03: Factorización, Racionales y Fracciones Parciales",
+    "unit": "Unidad 2: Álgebra Real y Geometría Analítica",
+    "summary": "Factorización, expresiones racionales, racionalización, división sintética, sistemas lineales y fracciones parciales."
+  },
+  "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia": {
+    "course": "matematicas-i",
+    "title": "Clase 04: Plano Cartesiano, Línea Recta y Circunferencia",
+    "unit": "Unidad 2: Álgebra Real y Geometría Analítica",
+    "summary": "Coordenadas cartesianas, distancia, punto medio, pendiente, ecuaciones de la recta, paralelismo, perpendicularidad y circunferencia."
+  },
+  "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones": {
+    "course": "matematicas-i",
+    "title": "Clase 05: Desigualdades, Valor Absoluto y Funciones",
+    "unit": "Unidad 3: Desigualdades y Funciones",
+    "summary": "Orden en los reales, desigualdades lineales y no lineales, valor absoluto, dominio, funciones por partes, transformaciones y composición."
+  },
+  "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log": {
+    "course": "matematicas-i",
+    "title": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos",
+    "unit": "Unidad 3: Desigualdades y Funciones",
+    "summary": "Funciones circulares, gráficas e identidades trigonométricas, funciones inversas, exponenciales, logarítmicas y ecuaciones."
+  },
+  "matematicas-i-clase-07-limites-y-continuidad": {
+    "course": "matematicas-i",
+    "title": "Clase 07: Límites, Continuidad y Comportamiento Asintótico",
+    "unit": "Unidad 4: Límites y Continuidad",
+    "summary": "Límites laterales, indeterminaciones, teorema de compresión, definición épsilon-delta, asíntotas y continuidad."
+  },
+  "matematicas-i-clase-08-la-derivada-y-reglas": {
+    "course": "matematicas-i",
+    "title": "Clase 08: La Derivada, Recta Tangente y Reglas de Derivación",
+    "unit": "Unidad 5: La Derivada y sus Aplicaciones",
+    "summary": "Recta tangente, definición de derivada, diferenciabilidad, reglas básicas, cadena, derivación implícita y trascendentes."
+  },
+  "matematicas-i-clase-09-aplicaciones-de-la-derivada": {
+    "course": "matematicas-i",
+    "title": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización",
+    "unit": "Unidad 5: La Derivada y sus Aplicaciones",
+    "summary": "Razones relacionadas, extremos, Teorema del Valor Medio, L'Hôpital, concavidad, optimización, diferenciales y Newton."
+  },
+  "matematicas-i-practica-01-parcial-1-logica-y-algebra-inicial": {
+    "course": "matematicas-i",
+    "title": "Práctica 01 (Parcial 1): Lógica, Conjuntos y Álgebra Inicial",
+    "unit": "Prácticas por Parcial",
+    "summary": "Práctica del Parcial 1 (U1 a U2.4) con tablas de verdad, demostraciones, conjuntos, exponentes y gráficas de Venn."
+  },
+  "matematicas-i-practica-02-parcial-2-factorizacion-sistemas-y-fracciones-parciales": {
+    "course": "matematicas-i",
+    "title": "Práctica 02 (Parcial 2): Factorización, Sistemas y Fracciones",
+    "unit": "Prácticas por Parcial",
+    "summary": "Práctica del Parcial 2 (U2.5 a U2.11) con factorización, racionalización, sistemas económicos y fracciones parciales."
+  },
+  "matematicas-i-practica-03-parcial-3-geometria-analitica-y-funciones": {
+    "course": "matematicas-i",
+    "title": "Práctica 03 (Parcial 3): Geometría Analítica y Funciones",
+    "unit": "Prácticas por Parcial",
+    "summary": "Práctica del Parcial 3 (U2.12 a U3.4) con rectas tangentes a círculos, desigualdades, transformaciones y gráficas de Zill."
+  },
+  "matematicas-i-practica-04-parcial-4-trigonometria-exp-log-y-limites": {
+    "course": "matematicas-i",
+    "title": "Práctica 04 (Parcial 4): Trascendentes, Límites y Continuidad",
+    "unit": "Prácticas por Parcial",
+    "summary": "Práctica del Parcial 4 (U3.5 a U4.5) con funciones trascendentes, límites trigonométricos, asíntotas y continuidad."
+  },
+  "matematicas-i-practica-05-parcial-5-derivadas-y-aplicaciones": {
+    "course": "matematicas-i",
+    "title": "Práctica 05 (Parcial 5): Derivadas y Aplicaciones",
+    "unit": "Prácticas por Parcial",
+    "summary": "Taller integrador tipo parcial UdeA con ejemplos resueltos, problemas guiados, solucionario completo y rúbrica."
+  },
+  "matematicas-ii-00-indice-curso": {
+    "course": "matematicas-ii",
+    "title": "Matemáticas II (1504102) — Índice del Curso Ecoudea",
+    "unit": "",
+    "summary": "Mapa curricular completo de Matemáticas II para Economía UdeA: 9 clases magistrales y 4 prácticas de parcial alineadas al programa oficial 1504102 y Zill & Wright."
+  },
+  "matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton": {
+    "course": "matematicas-ii",
+    "title": "Clase 01: Repaso de Derivación y Método de Newton",
+    "unit": "Unidad 1: Aplicaciones a la Derivada",
+    "summary": "Síntesis operativa de reglas de derivación, diferenciación implícita y aproximación de raíces con el método de Newton-Raphson."
+  },
+  "matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas": {
+    "course": "matematicas-ii",
+    "title": "Clase 02: Extremos, Monotonía, Concavidad y Gráficas",
+    "unit": "Unidad 1: Aplicaciones a la Derivada",
+    "summary": "Extremos absolutos y relativos, números críticos, criterios de la primera y segunda derivada, concavidad y trazado de curvas."
+  },
+  "matematicas-ii-03-clase-03-optimizacion-economica-y-teorema-valor-medio": {
+    "course": "matematicas-ii",
+    "title": "Clase 03: Optimización Económica y Teorema del Valor Medio",
+    "unit": "Unidad 1: Aplicaciones a la Derivada",
+    "summary": "Problemas de optimización en economía, criterio del único número crítico, Teorema de Rolle y Teorema del Valor Medio."
+  },
+  "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann": {
+    "course": "matematicas-ii",
+    "title": "Clase 04: Antiderivadas, Área y Sumas de Riemann",
+    "unit": "Unidad 1: Aplicaciones a la Derivada",
+    "summary": "Antiderivadas e integral indefinida, notación sigma, aproximación de áreas, sumas de Riemann e integral definida."
+  },
+  "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas": {
+    "course": "matematicas-ii",
+    "title": "Clase 05: Teorema Fundamental, Sustitución y Área entre Curvas",
+    "unit": "Unidad 2: La Integral Definida",
+    "summary": "Primer y segundo Teoremas Fundamentales del Cálculo, TVM para integrales, sustitución u, área entre curvas y excedentes económicos."
+  },
+  "matematicas-ii-06-clase-06-integracion-trascendentes-y-trig-inversas": {
+    "course": "matematicas-ii",
+    "title": "Clase 06: Integración de Trascendentes y Trigonométricas Inversas",
+    "unit": "Unidad 3: Funciones Trascendentes",
+    "summary": "Integración de funciones logarítmicas y exponenciales, derivación e integración de trigonométricas inversas y modelos de capitalización."
+  },
+  "matematicas-ii-07-clase-07-ecuaciones-diferenciales-y-modelos-exponenciales": {
+    "course": "matematicas-ii",
+    "title": "Clase 07: Ecuaciones Diferenciales y Modelos Exponenciales",
+    "unit": "Unidad 3: Funciones Trascendentes",
+    "summary": "Ecuaciones diferenciales separables y lineales de primer orden, campos de dirección, crecimiento malthusiano, decaimiento y modelo logístico."
+  },
+  "matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales": {
+    "course": "matematicas-ii",
+    "title": "Clase 08: Funciones de Varias Variables, Límites y Derivadas Parciales",
+    "unit": "Unidad 4: Varias Variables",
+    "summary": "Dominios, curvas de nivel e isocuantas, límites multivariables, derivadas parciales, regla de la cadena, derivación implícita, gradiente y derivada direccional."
+  },
+  "matematicas-ii-09-clase-09-extremos-multivariables-y-multiplicadores-de-lagrange": {
+    "course": "matematicas-ii",
+    "title": "Clase 09: Extremos Multivariables y Multiplicadores de Lagrange",
+    "unit": "Unidad 4: Varias Variables",
+    "summary": "Puntos críticos, criterio de las segundas derivadas parciales, puntos silla, extremos absolutos y optimización restringida con multiplicadores de Lagrange."
+  },
+  "matematicas-ii-10-practica-01-parcial-1-newton-analisis-grafico-y-optimizacion": {
+    "course": "matematicas-ii",
+    "title": "Práctica 01: Parcial 1 —Newton, Análisis Gráfico y Optimización—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro guiado del Parcial 1: método de Newton-Raphson, criterio de primera y segunda derivada, trazado completo y optimización económica."
+  },
+  "matematicas-ii-11-practica-02-parcial-2-tvm-riemann-y-teorema-fundamental": {
+    "course": "matematicas-ii",
+    "title": "Práctica 02: Parcial 2 —TVM, Riemann y Teorema Fundamental—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro guiado del Parcial 2: Teorema de Rolle y TVM, antiderivadas, sumas de Riemann, TFC I y II, TVM integral e integración por sustitución."
+  },
+  "matematicas-ii-12-practica-03-parcial-3-areas-trascendentes-y-ecuaciones-diferenciales": {
+    "course": "matematicas-ii",
+    "title": "Práctica 03: Parcial 3 —Áreas, Trascendentes y Ecuaciones Diferenciales—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro guiado del Parcial 3: área entre curvas, excedentes del consumidor y productor, integración de trascendentes, trigonométricas inversas y EDOs."
+  },
+  "matematicas-ii-13-practica-04-parcial-4-varias-variables-parciales-y-lagrange": {
+    "course": "matematicas-ii",
+    "title": "Práctica 04: Parcial 4 —Varias Variables, Parciales y Lagrange—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro guiado del Parcial 4: dominios e isocuantas, límites multivariables, derivadas parciales y regla de la cadena, gradiente, Hessiano y multiplicadores de Lagrange."
+  },
   "microeconomia-ii-clase-01-mano-invisible": {
     "course": "microeconomia-ii",
     "title": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones",

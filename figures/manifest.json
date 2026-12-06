@@ -755,6 +755,31 @@
       "title": "Árbol del Juego de Señalización (Figura 2 del Taller 4)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
-    }
+    },
+    { "id": "matematicas-i/venn-operaciones", "script": "figures/mat1_venn_operaciones.py", "title": "Operaciones con conjuntos en diagramas de Venn 2x2", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/recta-real", "script": "figures/mat1_recta_real.py", "title": "Recta real graduada e inclusión de conjuntos numéricos", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/oferta-demanda-lineal", "script": "figures/mat1_oferta_demanda.py", "title": "Equilibrio de mercado oferta y demanda lineales", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/rectas-pendientes", "script": "figures/mat1_rectas_pendientes.py", "title": "Pendiente constante por semejanza y rectas perpendiculares", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/circunferencia-tangente", "script": "figures/mat1_circunferencia_tangente.py", "title": "Circunferencia y recta tangente perpendicular al radio", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/practica1-venn", "script": "figures/mat1_practica1_venn.py", "title": "Diagrama de Venn aplicado al Parcial 1", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/practica2-impuesto", "script": "figures/mat1_practica2_impuesto.py", "title": "Impuesto por unidad y cuña fiscal en equilibrio parcial", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/funciones-mayor-entero", "script": "figures/mat1_funciones_mayor_entero.py", "title": "Prueba de la recta vertical y función mayor entero", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/transformaciones-raiz", "script": "figures/mat1_transformaciones_raiz.py", "title": "Transformación de raíz cuadrada y = 2 - 2√(x-3)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/funcion-racional-hueco", "script": "figures/mat1_funcion_racional_hueco.py", "title": "Función racional con asíntotas y hueco removible", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/trigonometricas", "script": "figures/mat1_trigonometricas.py", "title": "Funciones trigonométricas sen(x), cos(x) y tan(x)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/inversas-trig", "script": "figures/mat1_inversas_trig.py", "title": "Trigonométricas inversas arcsen(x) y arctan(x)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/exp-log", "script": "figures/mat1_exp_log.py", "title": "Exponencial y logaritmo natural", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/emparedado-asintotas", "script": "figures/mat1_practica4_emparedado_asintota.py", "title": "Teorema del emparedado y asíntotas horizontales", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/limites-laterales", "script": "figures/mat1_limites_laterales.py", "title": "Límites laterales con salto frente a hueco removible", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/limite-epsilon-delta", "script": "figures/mat1_limite_epsilon_delta.py", "title": "Definición formal ε-δ de límite", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/secante-tangente", "script": "figures/mat1_secante_tangente.py", "title": "Recta secante convergiendo a recta tangente", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/derivada-no-existe", "script": "figures/mat1_derivada_no_existe.py", "title": "Esquina |x| y tangente vertical x^(1/3)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/gaussiana-extremos", "script": "figures/mat1_gaussiana_extremos.py", "title": "Tangentes horizontales de y = 3x²e^(-x²)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/inversa-pendientes", "script": "figures/mat1_inversa_pendientes.py", "title": "Derivada de la función inversa y pendientes recíprocas", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/tvm-extremos", "script": "figures/mat1_tvm_extremos.py", "title": "Teorema del Valor Medio y extremos en [a, b]", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/concavidad-inflexion", "script": "figures/mat1_concavidad_inflexion.py", "title": "Concavidad y punto de inflexión", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/optimizacion-cerca", "script": "figures/mat1_optimizacion_cerca.py", "title": "Optimización económica: cerca mínima L(x) = 2x + 4500/x", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/diferencial-newton", "script": "figures/mat1_diferencial_newton.py", "title": "Aproximación diferencial y método de Newton", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
+    { "id": "matematicas-i/descartes-cubica", "script": "figures/mat1_practica5_descartes_cubica.py", "title": "Hoja de Descartes y análisis de función cúbica", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" }
   ]
 }

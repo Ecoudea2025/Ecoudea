@@ -33,13 +33,16 @@ const areaMap = {
   'teoria-de-juegos': 'Micro',
   'economia-clasica': 'Clásica',
   'estadistica-ii': 'Datos',
+  'matematicas-i': 'Mates',
+  'matematicas-ii': 'Mates',
 };
-const areaOrder = ['Macro', 'Micro', 'Clásica', 'Datos'];
+const areaOrder = ['Macro', 'Micro', 'Clásica', 'Datos', 'Mates'];
 const areaCounts = areaOrder.map((area) => ({
   area,
   count: sortedCourses.filter((c) => areaMap[c.id] === area).length,
 })).filter((a) => a.count > 0);
-const teoriaCount = sortedCourses.filter((c) => areaMap[c.id] && areaMap[c.id] !== 'Datos').length;
+const teoriaCount = sortedCourses.filter((c) => ['Macro', 'Micro', 'Clásica'].includes(areaMap[c.id])).length;
+const cuantCount = sortedCourses.filter((c) => ['Datos', 'Mates'].includes(areaMap[c.id])).length;
 
 const routes = [
   {
@@ -54,13 +57,13 @@ const routes = [
   },
   {
     href: '#directorio',
-    filter: 'Datos',
+    filter: 'cuantitativos',
     n: '02',
     icon: 'chart',
     tone: 'text-secondary border-secondary/30 bg-secondary/10',
     title: 'Métodos Cuantitativos',
-    badge: '1 curso',
-    desc: 'Inferencia estadística, pruebas de hipótesis, potencia y análisis cuantitativo con rigor matemático.',
+    badge: `${cuantCount} cursos`,
+    desc: 'Cálculo diferencial, álgebra analítica, inferencia estadística y análisis cuantitativo con rigor matemático.',
   },
   {
     href: url('/tablero-latex'),
@@ -352,7 +355,9 @@ const classIndex = allClasses.map((c) => ({
       cards.forEach((card) => {
         const area = card.dataset.area || '';
         const catOk = activeFilter === 'todos'
-          || (activeFilter === 'teoria' ? ['Macro', 'Micro', 'Clásica'].includes(area) : (area === activeFilter || card.dataset.category === activeFilter));
+          || (activeFilter === 'teoria' ? ['Macro', 'Micro', 'Clásica'].includes(area)
+          : activeFilter === 'cuantitativos' ? ['Datos', 'Mates'].includes(area)
+          : (area === activeFilter || card.dataset.category === activeFilter));
         const qOk = !q || card.dataset.title.includes(q) || card.dataset.desc.includes(q);
         const show = catOk && qOk;
         card.classList.toggle('hidden', !show);
