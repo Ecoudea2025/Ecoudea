@@ -143,10 +143,10 @@
         .map(([x, y]) => ({ px: px(x), py: py(y) }));
       if (mapped.length < 2) continue;
 
-      const d = mapped.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(' ');
+      const d = mapped.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(' ') + (c.closed ? ' Z' : '');
       const pathAttrs = {
-        d, fill: 'none', stroke: c.color,
-        'stroke-width': c.width || 2.6,
+        d, fill: c.fill || 'none', 'fill-opacity': c.fillOpacity ?? 0.18, stroke: c.color,
+        'stroke-width': c.width ?? 2.6,
         'stroke-linecap': 'round', 'stroke-linejoin': 'round',
         opacity: c.ghost ? 0.45 : 1,
       };
