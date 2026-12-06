@@ -18,7 +18,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre la **Unidad 3, temas 1 a 8** —30%, Semana 12—: sucesiones, series geométrica y telescópica, criterio de la integral, comparación, alternadas, cociente, raíz y operaciones sobre series de potencias.
 
-### Ejercicio Modelo Resuelto —Intervalo de Convergencia Completo—
+### Ejercicio Modelo Resuelto (Intervalo de Convergencia Completo)
 
 Determine el radio e intervalo de convergencia de `$\sum_{k=1}^\infty \frac{(-1)^k (x + 2)^k}{k 4^k}$`.
 

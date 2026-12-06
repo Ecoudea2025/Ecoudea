@@ -13,7 +13,7 @@ unit: "Unidad 1: Aplicaciones a la Derivada"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** Esta clase abre **Matemáticas II (1504102)** de Economía UdeA retomando el cálculo diferencial de **Matemáticas I** para resolver ecuaciones no lineales que carecen de fórmula algebraica cerrada —Zill & Wright, Sec. 4.10—.
+> **Conexión previa:** Esta clase abre **Matemáticas II (1504102)** de Economía UdeA retomando el cálculo diferencial de **Matemáticas I** para resolver ecuaciones no lineales que carecen de fórmula algebraica cerrada (Zill & Wright, Sec. 4.10).
 
 En modelos económicos con funciones trascendentes o polinomios de grado cinco o superior —por ejemplo, hallar la tasa interna de retorno de un flujo de caja o el precio de equilibrio con costos exponenciales—, ningún despeje elemental entrega la raíz exacta. El **método de Newton** convierte la recta tangente en un algoritmo iterativo de convergencia cuadrática.
 
@@ -53,13 +53,13 @@ $$
 x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \qquad f'(x_n) \ne 0 \tag{m2-01-2}
 $$
 
-> **Espacio para gráfica 1:** —Basada en Zill, Fig. 4.10.1 y 4.10.3—. Panel doble. Panel izquierdo: curva `$y = f(x)$` cruzando el eje `$x$` en `$c$`, mostrando tres rectas tangentes sucesivas desde `$x_0$` cuyos cortes con el eje `$x$` son `$x_1, x_2, x_3$` convergiendo hacia `$c$`. Panel derecho: localización gráfica de la raíz de `$x^3 - x + 1 = 0$` como intersección de `$y = x^3$` y `$y = x - 1$` cerca de `$x_0 = -1.5$`.
+> **Espacio para gráfica 1:** (Basada en Zill, Fig. 4.10.1 y 4.10.3). Panel doble. Panel izquierdo: curva `$y = f(x)$` cruzando el eje `$x$` en `$c$`, mostrando tres rectas tangentes sucesivas desde `$x_0$` cuyos cortes con el eje `$x$` son `$x_1, x_2, x_3$` convergiendo hacia `$c$`. Panel derecho: localización gráfica de la raíz de `$x^3 - x + 1 = 0$` como intersección de `$y = x^3$` y `$y = x - 1$` cerca de `$x_0 = -1.5$`.
 
 ### Paso 3: Criterio de Parada y Fallas de Convergencia
 
 Para `$f(x) = x^3 - x + 1$` con `$f'(x) = 3x^2 - 1$` y `$x_0 = -1.5$`, la fórmula `(2)` se simplifica a `$x_{n+1} = \frac{2x_n^3 - 1}{3x_n^2 - 1}$`, generando `$x_1 \approx -1.3478$`, `$x_2 \approx -1.3252$`, `$x_3 \approx -1.3247$` y `$x_4 \approx -1.3247$`, estabilizándose a cuatro decimales en tres pasos.
 
-> **Common misconception:** Elegir `$x_0$` a ciegas sin inspeccionar la gráfica. Si en algún paso `$f'(x_n) = 0$`, la recta tangente es horizontal y jamás corta el eje `$x$` —Zill, Fig. 4.10.5—; si `$x_0$` está cerca de un extremo relativo, la sucesión puede divergir u oscilar.
+> **Common misconception:** Elegir `$x_0$` a ciegas sin inspeccionar la gráfica. Si en algún paso `$f'(x_n) = 0$`, la recta tangente es horizontal y jamás corta el eje `$x$` (Zill, Fig. 4.10.5); si `$x_0$` está cerca de un extremo relativo, la sucesión puede divergir u oscilar.
 
 > **Intuición económica:** En evaluación de proyectos, calcular la **Tasa Interna de Retorno (TIR)** de un flujo de caja `$\sum_{t=0}^T \frac{CF_t}{(1+r)^t} = 0$` para `$T \ge 3$` equivale a hallar una raíz polinomial de grado superior; el método de Newton converge a la TIR en pocas iteraciones.
 

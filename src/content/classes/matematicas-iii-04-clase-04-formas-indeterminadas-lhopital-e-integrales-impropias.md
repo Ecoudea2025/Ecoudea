@@ -13,7 +13,7 @@ unit: "Unidad 1: Técnicas de Integración"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 03](/cursos/matematicas-iii/matematicas-iii-03-clase-03-integracion-por-fracciones-parciales) completamos las técnicas de integración elemental. Ahora cerramos la **Unidad 1** —subtemas `1.6` y `1.7`— combinando la **regla de L'Hôpital** con el estudio de **integrales impropias** sobre intervalos infinitos o integrandos no acotados —Zill & Wright, Sec. 4.5, 7.7—.
+> **Conexión previa:** En la [Clase 03](/cursos/matematicas-iii/matematicas-iii-03-clase-03-integracion-por-fracciones-parciales) completamos las técnicas de integración elemental. Ahora cerramos la **Unidad 1** —subtemas `1.6` y `1.7`— combinando la **regla de L'Hôpital** con el estudio de **integrales impropias** sobre intervalos infinitos o integrandos no acotados (Zill & Wright, Sec. 4.5, 7.7).
 
 En economía, calcular el valor presente de un activo perpetuo o verificar que una distribución de probabilidad continua integra `1` sobre `$(-\infty, \infty)$` exige evaluar límites de integrales impropias.
 
@@ -39,9 +39,9 @@ Las cinco formas indeterminadas restantes se reducen a `$\frac{0}{0}$` o `$\frac
 
 > **Common misconception:** Aplicar L'Hôpital a un cociente sin verificar que sea `$\frac{0}{0}$` o `$\frac{\infty}{\infty}$`, o derivar el cociente completo con la regla del cociente en lugar de derivar numerador y denominador por separado.
 
-### Paso 2: Integrales Impropias —Intervalos No Acotados y Discontinuidades Infinitas—
+### Paso 2: Integrales Impropias (Intervalos No Acotados y Discontinuidades Infinitas)
 
-Una integral es **impropia** cuando al menos un límite de integración es infinito —Tipo I— o cuando `$f$` presenta una discontinuidad infinita dentro de `$[a, b]$` —Tipo II— —Zill & Wright, Sec. 7.7, Def. 7.7.1–7.7.2—:
+Una integral es **impropia** cuando al menos un límite de integración es infinito —Tipo I— o cuando `$f$` presenta una discontinuidad infinita dentro de `$[a, b]$` —Tipo II— (Zill & Wright, Sec. 7.7, Def. 7.7.1–7.7.2):
 
 $$
 \begin{align*}

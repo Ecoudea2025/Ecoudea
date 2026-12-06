@@ -13,7 +13,7 @@ unit: "Unidad 3: Funciones Trascendentes"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 06](/cursos/matematicas-ii/matematicas-ii-06-clase-06-integracion-trascendentes-y-trig-inversas) dominamos la integración de logaritmos y exponenciales. Ahora cerramos la **Unidad 3** aplicando esas herramientas para resolver **ecuaciones diferenciales ordinarias (EDO) de primer orden**, que modelan la evolución temporal de capital, deuda, población y precios —Zill & Wright, Cap. 8, Sec. 8.1–8.4—.
+> **Conexión previa:** En la [Clase 06](/cursos/matematicas-ii/matematicas-ii-06-clase-06-integracion-trascendentes-y-trig-inversas) dominamos la integración de logaritmos y exponenciales. Ahora cerramos la **Unidad 3** aplicando esas herramientas para resolver **ecuaciones diferenciales ordinarias (EDO) de primer orden**, que modelan la evolución temporal de capital, deuda, población y precios (Zill & Wright, Cap. 8, Sec. 8.1–8.4).
 
 Mientras el cálculo estático describe un punto de equilibrio, las ecuaciones diferenciales describen la **trayectoria de ajuste** hacia ese equilibrio o su divergencia cuando el sistema es inestable.
 
@@ -67,7 +67,7 @@ Cuando `$k < 0$`, la ecuación modela **decaimiento exponencial** —depreciaci�
 
 ### Paso 3: Campos de Dirección, Retratos de Fase y Modelo Logístico
 
-Aunque una EDO `$\frac{dy}{dx} = F(x, y)$` no tenga antiderivada elemental, el **campo de direcciones** grafica pequeños segmentos con pendiente `$F(x, y)$` en una malla del plano, revelando la geometría de todas las curvas solución —Zill & Wright, Sec. 8.4—.
+Aunque una EDO `$\frac{dy}{dx} = F(x, y)$` no tenga antiderivada elemental, el **campo de direcciones** grafica pequeños segmentos con pendiente `$F(x, y)$` en una malla del plano, revelando la geometría de todas las curvas solución (Zill & Wright, Sec. 8.4).
 
 En mercados con saturación de demanda o poblaciones con recursos finitos, la tasa relativa decrece linealmente con el tamaño según la **ecuación logística de Verhulst**:
 

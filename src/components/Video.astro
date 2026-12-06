@@ -25,7 +25,7 @@ if (!/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
     <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-accent/90 group-hover:bg-accent flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-xl shadow-accent/30">
       <svg class="w-7 h-7 sm:w-8 sm:h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
     </span>
-    <span class="text-sm font-medium text-white/90">{title}</span>
+    <span class="text-sm font-medium text-white/90" data-eco-video-title>{title}</span>
   </button>
   {transcriptHref && (
     <a href={transcriptHref} class="absolute bottom-3 right-3 z-10 text-[11px] px-2 py-1 rounded-md bg-black/60 text-white/90 hover:text-white no-underline">Transcripción</a>
@@ -33,18 +33,29 @@ if (!/^[A-Za-z0-9_-]{11}$/.test(youtubeId)) {
 </div>
 
 <script>
-  document.querySelectorAll('[data-eco-video]').forEach((wrap) => {
-    const btn = wrap.querySelector('[data-eco-video-btn]');
-    btn?.addEventListener('click', () => {
-      const id = wrap.getAttribute('data-eco-video');
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`;
-      iframe.title = btn.getAttribute('aria-label') || 'Video';
-      iframe.className = 'absolute inset-0 w-full h-full';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.loading = 'lazy';
-      wrap.replaceChildren(iframe);
-    }, { once: true });
-  });
+  function initEcoVideos() {
+    document.querySelectorAll('[data-eco-video]:not([data-video-bound])').forEach((wrap) => {
+      wrap.setAttribute('data-video-bound', '1');
+      const btn = wrap.querySelector('[data-eco-video-btn]');
+      btn?.addEventListener('click', () => {
+        if (!navigator.onLine) {
+          const label = wrap.querySelector('[data-eco-video-title]');
+          if (label) label.textContent = 'Conéctate a internet para reproducir este video';
+          return;
+        }
+        const id = wrap.getAttribute('data-eco-video');
+        if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1`;
+        iframe.title = btn.getAttribute('aria-label') || 'Video';
+        iframe.className = 'absolute inset-0 w-full h-full border-0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.loading = 'lazy';
+        wrap.replaceChildren(iframe);
+      }, { once: true });
+    });
+  }
+  initEcoVideos();
+  document.addEventListener('astro:page-load', initEcoVideos);
 </script>

@@ -12,7 +12,7 @@ unit: "Unidad 3: Series Infinitas"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 07](/cursos/matematicas-iii/matematicas-iii-07-clase-07-criterios-de-convergencia-para-series-positivas) evaluamos series de términos positivos. Ahora cubrimos los subtemas `3.5` a `3.8` de la Unidad 3: **series con términos de signo variable**, los criterios universales del **cociente y de la raíz**, y las **series de potencias** con sus operaciones de derivación e integración término a término —Zill & Wright, Sec. 9.6–9.9—.
+> **Conexión previa:** En la [Clase 07](/cursos/matematicas-iii/matematicas-iii-07-clase-07-criterios-de-convergencia-para-series-positivas) evaluamos series de términos positivos. Ahora cubrimos los subtemas `3.5` a `3.8` de la Unidad 3: **series con términos de signo variable**, los criterios universales del **cociente y de la raíz**, y las **series de potencias** con sus operaciones de derivación e integración término a término (Zill & Wright, Sec. 9.6–9.9).
 
 ## Definición de Variables y Supuestos
 
@@ -26,7 +26,7 @@ Estudiamos la convergencia de series alternadas con su cota de error, distinguim
 
 ### Paso 1: Series Alternadas, Cota de Error y Convergencia Absoluta
 
-Por el **teorema de la serie alternante —Leibniz—**, si `$a_k > 0$`, `$\lim_{n\to\infty} a_n = 0$` y `$0 < a_{k+1} \le a_k$`, entonces `$\sum_{k=1}^\infty (-1)^{k+1} a_k$` **converge** —Zill & Wright, Teor. 9.7.1—. Además, las sumas parciales oscilan alrededor de la suma `$S$` —Fig. 9.7.1— garantizando la cota de error:
+Por el **teorema de la serie alternante —Leibniz—**, si `$a_k > 0$`, `$\lim_{n\to\infty} a_n = 0$` y `$0 < a_{k+1} \le a_k$`, entonces `$\sum_{k=1}^\infty (-1)^{k+1} a_k$` **converge** (Zill & Wright, Teor. 9.7.1). Además, las sumas parciales oscilan alrededor de la suma `$S$` (Fig. 9.7.1) garantizando la cota de error:
 
 $$
 \lvert S_n - S \rvert \le a_{n+1}.
@@ -42,7 +42,7 @@ Una serie arbitraria `$\sum a_k$` es **absolutamente convergente** si `$\sum \lv
 
 ### Paso 2: Criterio del Cociente y Criterio de la Raíz
 
-Para series con factoriales, potencias `$k$`-ésimas o signos mezclados, calculamos `$L$` mediante el **criterio del cociente —proporciones—** o el **criterio de la raíz** —Zill & Wright, Teor. 9.7.4–9.7.5—:
+Para series con factoriales, potencias `$k$`-ésimas o signos mezclados, calculamos `$L$` mediante el **criterio del cociente —proporciones—** o el **criterio de la raíz** (Zill & Wright, Teor. 9.7.4–9.7.5):
 
 $$
 L = \lim_{n\to\infty} \left\lvert \frac{a_{n+1}}{a_n} \right\rvert \qquad \text{o} \qquad L = \lim_{n\to\infty} \lvert a_n \rvert^{1/n}.
@@ -56,11 +56,11 @@ $$
 
 ### Paso 3: Series de Potencias, Radio e Intervalo de Convergencia
 
-Al aplicar el criterio del cociente a `$\sum_{k=0}^\infty c_k(x - a)^k$`, existen solo tres posibilidades —Zill & Wright, Teor. 9.8.1—: converge únicamente en `$x = a$` (`$R = 0$`), converge en todo `$\mathbb{R}$` (`$R = \infty$`), o converge absolutamente en `$(a - R, a + R)$` con `$R > 0$`.
+Al aplicar el criterio del cociente a `$\sum_{k=0}^\infty c_k(x - a)^k$`, existen solo tres posibilidades (Zill & Wright, Teor. 9.8.1): converge únicamente en `$x = a$` (`$R = 0$`), converge en todo `$\mathbb{R}$` (`$R = \infty$`), o converge absolutamente en `$(a - R, a + R)$` con `$R > 0$`.
 
 > **Common misconception:** Dejar el intervalo de convergencia abierto `$(a - R, a + R)$` sin evaluar los extremos `$x = a - R$` y `$x = a + R$`. El criterio del cociente siempre da `$L = 1$` en los extremos, por lo que es obligatorio sustituir ambos valores y analizarlos con series `$p$`, comparación o Leibniz.
 
-Hallemos el intervalo de convergencia de `$\sum_{k=1}^\infty \frac{(x - 5)^k}{k 3^k}$` —Zill & Wright, Ej. 4, Fig. 9.8.3—:
+Hallemos el intervalo de convergencia de `$\sum_{k=1}^\infty \frac{(x - 5)^k}{k 3^k}$` (Zill & Wright, Ej. 4, Fig. 9.8.3):
 
 $$
 \lim_{n\to\infty} \left\lvert \frac{(x-5)^{n+1}}{(n+1)3^{n+1}} \cdot \frac{n 3^n}{(x-5)^n} \right\rvert = \frac{\lvert x - 5 \rvert}{3} < 1 \implies \lvert x - 5 \rvert < 3 \implies 2 < x < 8.
@@ -70,7 +70,7 @@ En `$x = 2$` resulta `$\sum_{k=1}^\infty \frac{(-1)^k}{k}$` —converge por Leib
 
 ### Paso 4: Operaciones sobre Series de Potencias
 
-Dentro de `$(a - R, a + R)$`, una serie de potencias `$f(x) = \sum_{k=0}^\infty c_k(x - a)^k$` puede **derivarse e integrarse término a término** conservando el mismo radio `$R$` —aunque los extremos pueden perder o ganar convergencia, Zill & Wright, Teor. 9.9.1–9.9.2—. Partiendo de la serie geométrica `$\frac{1}{1+t} = \sum_{k=0}^\infty (-1)^k t^k$` para `$\lvert t \rvert < 1$` e integrando de `$0$` a `$x$` se obtiene:
+Dentro de `$(a - R, a + R)$`, una serie de potencias `$f(x) = \sum_{k=0}^\infty c_k(x - a)^k$` puede **derivarse e integrarse término a término** conservando el mismo radio `$R$` (aunque los extremos pueden perder o ganar convergencia, Zill & Wright, Teor. 9.9.1–9.9.2). Partiendo de la serie geométrica `$\frac{1}{1+t} = \sum_{k=0}^\infty (-1)^k t^k$` para `$\lvert t \rvert < 1$` e integrando de `$0$` a `$x$` se obtiene:
 
 $$
 \ln(1 + x) = \int_0^x \frac{dt}{1 + t} = \sum_{k=0}^\infty \frac{(-1)^k}{k+1} x^{k+1} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots, \qquad x \in (-1, 1].

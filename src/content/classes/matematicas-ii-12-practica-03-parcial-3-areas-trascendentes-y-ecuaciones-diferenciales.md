@@ -19,7 +19,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre desde **Unidad 2, tema 5 hasta Unidad 3 completa** —30%, Semana 11—: área entre curvas, integración de logarítmicas y exponenciales, funciones trigonométricas inversas y ecuaciones diferenciales.
 
-### Ejercicio Modelo Resuelto —Excedentes del Consumidor y Productor—
+### Ejercicio Modelo Resuelto (Excedentes del Consumidor y Productor)
 
 Dadas la demanda inversa `$p = 120 - 0.5q^2$` y la oferta `$p = 20 + 0.5q^2$`, halle el equilibrio de mercado y los excedentes `$EC$` y `$EP$`.
 

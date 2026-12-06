@@ -11,6 +11,9 @@
     module.exports = factory();
   } else {
     root.EcoLabModels = factory();
+    if (typeof root.dispatchEvent === 'function' && typeof root.CustomEvent === 'function') {
+      root.dispatchEvent(new root.CustomEvent('eco-lab:models-ready'));
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';

@@ -19,7 +19,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre desde **Unidad 1, temas 7 y 8 hasta Unidad 2, tema 4** —20%, Semana 8—: Rolle y TVM, antiderivadas, introducción al área, sumas de Riemann, TFC I y II, TVM para integrales y sustitución `$u$`.
 
-### Ejercicio Modelo Resuelto —TFC II con Límites Variables—
+### Ejercicio Modelo Resuelto (TFC II con Límites Variables)
 
 Calcule `$g'(x)$` para `$g(x) = \int_{x}^{x^2} \sqrt{1 + t^3}\,dt$`.
 

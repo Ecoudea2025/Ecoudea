@@ -49,7 +49,7 @@ draft: true                   # opcional: borrador, no se publica
 - Vocabulario al margen: `<Def title="Palabra" text="Definición breve.">palabra</Def>` → rectángulo desplegable en el margen izquierdo en escritorio (solo si la clase tiene términos) y popover en móvil.
 - Borradores: `draft: true` excluye la clase de la página, listados, sitemap y búsqueda.
 - Figuras: genera el SVG (`npm run figures -- <id>`) e insértala con `<Figure id="…" caption="…" alt="…" />`. El `alt` es obligatorio (el build falla sin él).
-- Videos: sube el Manim a YouTube y usa `<Video youtubeId="…" title="…" />` (carga al clic, con enlace a transcripción).
+- Videos: sube el Manim a YouTube y usa `<eco-video youtube-id="…" title="…"></eco-video>` (carga al clic, con soporte opcional `transcript-href="…"`).
 - Antes de publicar: `npm run content:fix && npm run build && npm run check:math`.
 
 ## 4. Checklist de publicación por clase

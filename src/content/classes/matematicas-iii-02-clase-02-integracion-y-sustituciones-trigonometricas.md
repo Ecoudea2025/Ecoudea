@@ -12,7 +12,7 @@ unit: "Unidad 1: Técnicas de Integración"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 01](/cursos/matematicas-iii/matematicas-iii-01-clase-01-reglas-basicas-e-integracion-por-partes) dominamos la integración por partes. Ahora avanzamos a los subtemas `1.3` y `1.4` de la Unidad 1: **integrales trigonométricas** y **sustituciones trigonométricas**, indispensables para evaluar integrales con radicales cuadráticos como `$\sqrt{a^2 - u^2}$` y `$\sqrt{a^2 + u^2}$` —Zill & Wright, Sec. 7.4–7.5—.
+> **Conexión previa:** En la [Clase 01](/cursos/matematicas-iii/matematicas-iii-01-clase-01-reglas-basicas-e-integracion-por-partes) dominamos la integración por partes. Ahora avanzamos a los subtemas `1.3` y `1.4` de la Unidad 1: **integrales trigonométricas** y **sustituciones trigonométricas**, indispensables para evaluar integrales con radicales cuadráticos como `$\sqrt{a^2 - u^2}$` y `$\sqrt{a^2 + u^2}$` (Zill & Wright, Sec. 7.4–7.5).
 
 ## Definición de Variables y Supuestos
 
@@ -26,7 +26,7 @@ Clasificamos los casos de potencias trigonométricas y construimos las tres sust
 
 ### Paso 1: Potencias de Seno, Coseno, Tangente y Secante
 
-Para `$\int \sin^m x \cos^n x\,dx$` distinguimos dos estrategias —Zill & Wright, Sec. 7.4—:
+Para `$\int \sin^m x \cos^n x\,dx$` distinguimos dos estrategias (Zill & Wright, Sec. 7.4):
 
 1. **Al menos un exponente impar**: se separa un factor `$\sin x\,dx$` o `$\cos x\,dx$` como diferencial y se convierte el resto usando `$\sin^2 x + \cos^2 x = 1$`.
 2. **Ambos exponentes pares no negativos**: se reduce el grado mediante las identidades de ángulo mitad `$\sin^2 x = \frac{1}{2}(1 - \cos 2x)$` y `$\cos^2 x = \frac{1}{2}(1 + \cos 2x)$`.
@@ -43,7 +43,7 @@ Para `$\int \tan^m x \sec^n x\,dx$`, si `$n$` es par se reserva `$\sec^2 x\,dx$`
 
 ### Paso 2: Las Tres Sustituciones Trigonométricas
 
-Cuando el integrando contiene potencias enteras de `$\sqrt{a^2 - u^2}$`, `$\sqrt{a^2 + u^2}$` o `$\sqrt{u^2 - a^2}$`, eliminamos el radical usando identidades pitagóricas —Zill & Wright, Sec. 7.5, Fig. 7.5.1—:
+Cuando el integrando contiene potencias enteras de `$\sqrt{a^2 - u^2}$`, `$\sqrt{a^2 + u^2}$` o `$\sqrt{u^2 - a^2}$`, eliminamos el radical usando identidades pitagóricas (Zill & Wright, Sec. 7.5, Fig. 7.5.1):
 
 | Forma en el integrando | Sustitución | Restricción de `$\theta$` | Simplificación del radical |
 | :--- | :--- | :--- | :--- |
@@ -51,7 +51,7 @@ Cuando el integrando contiene potencias enteras de `$\sqrt{a^2 - u^2}$`, `$\sqrt
 | `$\sqrt{a^2 + u^2}$` | `$u = a\tan\theta$` | `$-\frac{\pi}{2} < \theta < \frac{\pi}{2}$` | `$a\sec\theta$` |
 | `$\sqrt{u^2 - a^2}$` | `$u = a\sec\theta$` | `$0 \le \theta < \frac{\pi}{2}$` o `$\frac{\pi}{2} < \theta \le \pi$` | `$a\lvert \tan\theta \rvert$` |
 
-> **Common misconception:** Olvidar el signo de `$\tan\theta$` al evaluar integrales definidas con `$\sqrt{u^2 - a^2}$` en intervalos negativos como `$[-2, -1]$`. En `$\frac{\pi}{2} < \theta \le \pi$`, `$\tan\theta \le 0$`, por lo que `$\sqrt{\tan^2\theta} = \lvert \tan\theta \rvert = -\tan\theta$` —Zill & Wright, Ej. 6, Fig. 7.5.6—.
+> **Common misconception:** Olvidar el signo de `$\tan\theta$` al evaluar integrales definidas con `$\sqrt{u^2 - a^2}$` en intervalos negativos como `$[-2, -1]$`. En `$\frac{\pi}{2} < \theta \le \pi$`, `$\tan\theta \le 0$`, por lo que `$\sqrt{\tan^2\theta} = \lvert \tan\theta \rvert = -\tan\theta$` (Zill & Wright, Ej. 6, Fig. 7.5.6).
 
 ### Paso 3: Triángulo de Referencia y Completación de Cuadrados
 

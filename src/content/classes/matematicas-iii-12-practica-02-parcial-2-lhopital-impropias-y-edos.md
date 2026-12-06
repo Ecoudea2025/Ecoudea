@@ -18,7 +18,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre desde **Unidad 1, temas 6 y 7 hasta Unidad 2 completa** —20%, Semana 7—: L'Hôpital, integrales impropias, EDOs separables, ecuación logística, EDOs lineales, campos direccionales y método de Euler.
 
-### Ejercicio Modelo Resuelto —Integral Impropia con Discontinuidad Interior—
+### Ejercicio Modelo Resuelto (Integral Impropia con Discontinuidad Interior)
 
 Determine si `$\int_0^3 \frac{dx}{(x - 1)^{2/3}}$` converge o diverge.
 

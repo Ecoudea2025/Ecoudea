@@ -9,7 +9,7 @@ prerequisites: "matematicas-ii"
 math: true
 ---
 
-## Estructura Oficial del Curso —1504103—
+## Estructura Oficial del Curso (1504103)
 
 Este curso desarrolla las cuatro unidades del programa oficial de **Matemáticas III** de la Facultad de Ciencias Económicas de la Universidad de Antioquia, integrando el rigor analítico y visual de **Zill & Wright** (*Cálculo. Trascendentes Tempranas*, 4.ª ed.) con aplicaciones financieras, macroeconómicas y probabilísticas.
 
@@ -35,7 +35,7 @@ Este curso desarrolla las cuatro unidades del programa oficial de **Matemáticas
 
 10. [Clase 10: Integrales Dobles, Polares y Aplicaciones Económicas](/cursos/matematicas-iii/matematicas-iii-10-clase-10-integrales-dobles-polares-y-aplicaciones-economicas) — Integrales iteradas, Teorema de Fubini, inversión del orden, coordenadas polares, probabilidad conjunta y economía espacial.
 
-## Prácticas de Parcial —Evaluación UdeA—
+## Prácticas de Parcial (Evaluación UdeA)
 
 | Práctica | Cobertura del Programa | Peso | Semana |
 | :--- | :--- | :--- | :--- |

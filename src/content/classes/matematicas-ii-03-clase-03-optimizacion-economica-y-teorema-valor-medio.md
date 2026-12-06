@@ -13,7 +13,7 @@ unit: "Unidad 1: Aplicaciones a la Derivada"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** Con los criterios de primera y segunda derivada de la [Clase 02](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas), completamos la **Unidad 1** abordando los subtemas `1.5` y `1.7`: optimización aplicada a la economía y los teoremas de Rolle y del Valor Medio —Zill & Wright, Sec. 4.4 y 4.8—.
+> **Conexión previa:** Con los criterios de primera y segunda derivada de la [Clase 02](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas), completamos la **Unidad 1** abordando los subtemas `1.5` y `1.7`: optimización aplicada a la economía y los teoremas de Rolle y del Valor Medio (Zill & Wright, Sec. 4.4 y 4.8).
 
 Toda firma racional optimiza una función objetivo —maximizar beneficios, minimizar costo medio o tamaño de inventario— bajo restricciones tecnológicas o de mercado. A la vez, el **Teorema del Valor Medio (TVM)** es el puente teórico que garantiza las pruebas de monotonía y la demostración del Teorema Fundamental del Cálculo.
 
@@ -40,7 +40,7 @@ $$
 
 > **Intuición económica:** La ecuación `(1)` demuestra un resultado clásico de microeconomía: el costo marginal `$C'(q)$` corta siempre a la curva de costo medio `$C_{\text{med}}(q)$` exactamente en su punto mínimo.
 
-> **Espacio para gráfica 1:** —Basada en Zill, Fig. 4.8.9 y enfoque microeconómico—. Panel doble. Panel izquierdo: curvas de costo medio `$C_{\text{med}}(q) = \frac{CF}{q} + aq + b$` y costo marginal `$C'(q) = 2aq + b$` cruzándose exactamente en el mínimo absoluto de `$C_{\text{med}}$` en `$q^* = \sqrt{CF/a}$`. Panel derecho: gráfica de función objetivo de costo mínimo `$L(x) = 2x + 4500/x$` en `$(0, \infty)$` con mínimo único en `$(15\sqrt{10}, 60\sqrt{10})$`.
+> **Espacio para gráfica 1:** (Basada en Zill, Fig. 4.8.9 y enfoque microeconómico). Panel doble. Panel izquierdo: curvas de costo medio `$C_{\text{med}}(q) = \frac{CF}{q} + aq + b$` y costo marginal `$C'(q) = 2aq + b$` cruzándose exactamente en el mínimo absoluto de `$C_{\text{med}}$` en `$q^* = \sqrt{CF/a}$`. Panel derecho: gráfica de función objetivo de costo mínimo `$L(x) = 2x + 4500/x$` en `$(0, \infty)$` con mínimo único en `$(15\sqrt{10}, 60\sqrt{10})$`.
 
 ### Paso 2: Optimización con Impuesto Específico en Monopolio
 
@@ -62,9 +62,9 @@ $$
 \exists\, c \in (a, b) \quad \text{tal que} \quad f'(c) = \frac{f(b) - f(a)}{b - a} \tag{m2-03-3}
 $$
 
-> **Common misconception:** Aplicar Rolle o el TVM sin verificar la diferenciabilidad en todo el abierto `$(a, b)$`. En `$f(x) = 1 - x^{2/3}$` sobre `$[-1, 1]$`, se cumple `$f(-1) = f(1) = 0$`, pero no existe `$c$` con `$f'(c) = 0$` porque `$f$` tiene una cúspide no diferenciable en `$x = 0$` —Zill, Fig. 4.4.4—.
+> **Common misconception:** Aplicar Rolle o el TVM sin verificar la diferenciabilidad en todo el abierto `$(a, b)$`. En `$f(x) = 1 - x^{2/3}$` sobre `$[-1, 1]$`, se cumple `$f(-1) = f(1) = 0$`, pero no existe `$c$` con `$f'(c) = 0$` porque `$f$` tiene una cúspide no diferenciable en `$x = 0$` (Zill, Fig. 4.4.4).
 
-> **Espacio para gráfica 2:** —Basada en Zill, Fig. 4.4.6 y 4.4.7—. Curva suave `$y = f(x)$` sobre `$[a, b]$` con la recta secante azul uniendo `$(a, f(a))$` y `$(b, f(b))$`, y dos rectas tangentes paralelas en rojo en `$c_1$` y `$c_2$` con pendiente `$m_{\text{tan}} = m_{\text{sec}}$`, mostrando la distancia vertical `$d(x)$`.
+> **Espacio para gráfica 2:** (Basada en Zill, Fig. 4.4.6 y 4.4.7). Curva suave `$y = f(x)$` sobre `$[a, b]$` con la recta secante azul uniendo `$(a, f(a))$` y `$(b, f(b))$`, y dos rectas tangentes paralelas en rojo en `$c_1$` y `$c_2$` con pendiente `$m_{\text{tan}} = m_{\text{sec}}$`, mostrando la distancia vertical `$d(x)$`.
 
 
 ### Simulador Interactivo: Monopolio, Costo Medio e Impuesto

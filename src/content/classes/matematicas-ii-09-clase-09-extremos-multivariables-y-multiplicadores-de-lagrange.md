@@ -13,7 +13,7 @@ unit: "Unidad 4: Varias Variables"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 08](/cursos/matematicas-ii/matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales) definimos derivadas parciales y el vector gradiente `$\nabla f$`. Ahora cerramos la **Unidad 4** y el curso aplicando estas herramientas a la **optimización libre y restringida** en varias variables, el corazón matemático de la microeconomía del consumidor y la firma —Zill & Wright, Sec. 13.8, 13.10—.
+> **Conexión previa:** En la [Clase 08](/cursos/matematicas-ii/matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales) definimos derivadas parciales y el vector gradiente `$\nabla f$`. Ahora cerramos la **Unidad 4** y el curso aplicando estas herramientas a la **optimización libre y restringida** en varias variables, el corazón matemático de la microeconomía del consumidor y la firma (Zill & Wright, Sec. 13.8, 13.10).
 
 ## Definición de Variables y Supuestos
 
@@ -28,7 +28,7 @@ Clasificamos puntos críticos mediante el determinante Hessiano, analizamos extr
 
 ### Paso 1: Puntos Críticos y Criterio de las Segundas Derivadas Parciales
 
-Si `$f(x, y)$` tiene un extremo relativo en un punto interior `$(a, b)$` y sus primeras derivadas parciales existen, necesariamente `$\nabla f(a, b) = \langle 0, 0 \rangle$`. Para clasificar dicho punto crítico evaluamos el discriminante Hessiano `$D = f_{xx} f_{yy} - f_{xy}^2$` en `$(a, b)$` —Zill & Wright, Sec. 13.8—:
+Si `$f(x, y)$` tiene un extremo relativo en un punto interior `$(a, b)$` y sus primeras derivadas parciales existen, necesariamente `$\nabla f(a, b) = \langle 0, 0 \rangle$`. Para clasificar dicho punto crítico evaluamos el discriminante Hessiano `$D = f_{xx} f_{yy} - f_{xy}^2$` en `$(a, b)$` (Zill & Wright, Sec. 13.8):
 
 | Condición sobre `$D(a, b)$` | Condición sobre `$f_{xx}(a, b)$` | Clasificación en `$(a, b)$` |
 | :--- | :--- | :--- |
@@ -59,11 +59,11 @@ Obtenemos dos puntos críticos: `$(0, 0)$` y `$(1, 1)$`. Sus segundas parciales 
 
 ### Paso 2: Extremos Absolutos en Conjuntos Cerrados y Acotados
 
-Por el **Teorema del Valor Extremo multivariable**, toda función continua `$f(x, y)$` sobre una región cerrada y acotada `$R \subset \mathbb{R}^2$` alcanza su máximo y su mínimo absolutos —Zill & Wright, Fig. 13.8.6—. El procedimiento consiste en evaluar `$f$` en todos los puntos críticos interiores a `$R$`, analizar cada segmento o arco de la **frontera** `$\partial R$` parametrizándolo a una variable, e incluir los vértices de la frontera antes de comparar valores.
+Por el **Teorema del Valor Extremo multivariable**, toda función continua `$f(x, y)$` sobre una región cerrada y acotada `$R \subset \mathbb{R}^2$` alcanza su máximo y su mínimo absolutos (Zill & Wright, Fig. 13.8.6). El procedimiento consiste en evaluar `$f$` en todos los puntos críticos interiores a `$R$`, analizar cada segmento o arco de la **frontera** `$\partial R$` parametrizándolo a una variable, e incluir los vértices de la frontera antes de comparar valores.
 
-### Paso 3: Multiplicadores de Lagrange —Optimización Restringida—
+### Paso 3: Multiplicadores de Lagrange (Optimización Restringida)
 
-Para optimizar `$f(x, y)$` sujeta a la restricción `$g(x, y) = c$`, en el punto óptimo la curva de nivel de `$f$` debe ser **tangente** a la curva restricción `$g(x, y) = c$`. Como el gradiente es ortogonal a cada curva de nivel, ambos gradientes deben ser paralelos —Zill & Wright, Fig. 13.10.2–13.10.4—:
+Para optimizar `$f(x, y)$` sujeta a la restricción `$g(x, y) = c$`, en el punto óptimo la curva de nivel de `$f$` debe ser **tangente** a la curva restricción `$g(x, y) = c$`. Como el gradiente es ortogonal a cada curva de nivel, ambos gradientes deben ser paralelos (Zill & Wright, Fig. 13.10.2–13.10.4):
 
 $$
 \nabla f(x, y) = \lambda \nabla g(x, y), \qquad g(x, y) = c.

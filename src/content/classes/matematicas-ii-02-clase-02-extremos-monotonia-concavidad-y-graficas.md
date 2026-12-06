@@ -13,7 +13,7 @@ unit: "Unidad 1: Aplicaciones a la Derivada"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** Tras dominar el cálculo de derivadas y la búsqueda de raíces en la [Clase 01](/cursos/matematicas-ii/matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton), abordamos los subtemas `1.3`, `1.4` y `1.6` de la Unidad 1: usar `$f'$` y `$f''$` para determinar máximos, mínimos, concavidad y la forma exacta de cualquier gráfica —Zill & Wright, Sec. 4.3, 4.6, 4.7—.
+> **Conexión previa:** Tras dominar el cálculo de derivadas y la búsqueda de raíces en la [Clase 01](/cursos/matematicas-ii/matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton), abordamos los subtemas `1.3`, `1.4` y `1.6` de la Unidad 1: usar `$f'$` y `$f''$` para determinar máximos, mínimos, concavidad y la forma exacta de cualquier gráfica (Zill & Wright, Sec. 4.3, 4.6, 4.7).
 
 En análisis económico, conocer no solo dónde se anula una pendiente sino cómo cambia su curvatura distingue entre rendimientos crecientes a escala —`$f'' > 0$`— y rendimientos marginales decrecientes —`$f'' < 0$`—.
 
@@ -31,7 +31,7 @@ Integramos el Teorema del Valor Extremo con las pruebas de la primera y segunda 
 
 Por el **Teorema del Valor Extremo**, si `$f$` es continua en `$[a, b]$`, alcanza un máximo absoluto y un mínimo absoluto, ya sea en los **puntos frontera** `$a, b$` o en un **número crítico** `$c \in (a, b)$`. Todo extremo relativo ocurre necesariamente en un número crítico, aunque el recíproco es falso —por ejemplo, `$x = 0$` es número crítico de `$f(x) = x^3$` sin ser extremo—.
 
-> **Espacio para gráfica 1:** —Basada en Zill, Fig. 4.3.3 y 4.3.7—. Curva continua sobre `$[a, b]$` mostrando un pico no diferenciable en `$c_1$` —mínimo relativo—, tangente horizontal en `$c_2$` —máximo relativo— y un extremo absoluto de frontera en `$b$`, señalando `$\text{mín} \le f(x) \le \text{máx}$`.
+> **Espacio para gráfica 1:** (Basada en Zill, Fig. 4.3.3 y 4.3.7). Curva continua sobre `$[a, b]$` mostrando un pico no diferenciable en `$c_1$` —mínimo relativo—, tangente horizontal en `$c_2$` —máximo relativo— y un extremo absoluto de frontera en `$b$`, señalando `$\text{mín} \le f(x) \le \text{máx}$`.
 
 ### Paso 2: Criterio de la Primera Derivada y Monotonía
 
@@ -55,7 +55,7 @@ Si `$f''(x) > 0$` en `$(a, b)$`, las tangentes giran en sentido antihorario y la
 
 > **Common misconception:** Suponer que todo punto donde `$f''(c) = 0$` es un punto de inflexión. En `$f(x) = x^4 + 1$`, `$f''(0) = 0$` pero `$f''(x) = 12x^2 \ge 0$` no cambia de signo, por lo que `$(0, 1)$` es un mínimo absoluto y no un punto de inflexión.
 
-> **Espacio para gráfica 2:** —Basada en Zill, Fig. 4.6.3 y 4.7.4—. Panel doble. Panel izquierdo: `$f(x) = x^3 - 3x^2 - 9x + 2$` con recta numérica de signos de `$f'$`, máximo relativo en `$(-1, 7)$`, mínimo relativo en `$(3, -25)$` e inflexión en `$(1, -9)$`. Panel derecho: sombreado con tintas sólidas diferenciando concavidad hacia abajo —`$f'' < 0$`— y hacia arriba —`$f'' > 0$`— a cada lado de la inflexión.
+> **Espacio para gráfica 2:** (Basada en Zill, Fig. 4.6.3 y 4.7.4). Panel doble. Panel izquierdo: `$f(x) = x^3 - 3x^2 - 9x + 2$` con recta numérica de signos de `$f'$`, máximo relativo en `$(-1, 7)$`, mínimo relativo en `$(3, -25)$` e inflexión en `$(1, -9)$`. Panel derecho: sombreado con tintas sólidas diferenciando concavidad hacia abajo —`$f'' < 0$`— y hacia arriba —`$f'' > 0$`— a cada lado de la inflexión.
 
 ### Paso 4: Protocolo Sistemático de Trazado de Curvas
 

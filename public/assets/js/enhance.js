@@ -30,7 +30,9 @@
     linkTerms(scope);
     enhanceClassLinks(scope);
     enhanceMarginNotes(scope);
+    enhanceVideos(scope);
   }
+  window.EcoudeaEnhance = enhanceContent;
 
   // ── TÉRMINOS DEL GLOSARIO (<Term id> → enlace) ────────────────────
   // Sin JS el término se lee igual (estilo punteado por CSS); con JS enlaza.
@@ -264,6 +266,79 @@
       }
       el.addEventListener('click', openDef);
       el.addEventListener('keydown', openDef);
+    });
+  }
+
+  // ── VIDEOS MANIM / YOUTUBE (<eco-video youtube-id="..." title="...">) ─
+  function enhanceVideos(scope) {
+    var nodes = (scope || document).querySelectorAll('eco-video:not([data-video-ready])');
+    nodes.forEach(function (el) {
+      el.setAttribute('data-video-ready', '1');
+      var id = (el.getAttribute('youtube-id') || '').trim();
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      var title = (el.getAttribute('title') || 'Video explicativo').trim();
+      var poster = (el.getAttribute('poster') || '').trim();
+      var transcript = (el.getAttribute('transcript-href') || '').trim();
+
+      var wrap = document.createElement('div');
+      wrap.className = 'eco-video relative w-full rounded-2xl overflow-hidden border border-border-subtle bg-black aspect-video my-6';
+
+      if (poster) {
+        var img = document.createElement('img');
+        img.src = poster;
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        img.className = 'absolute inset-0 w-full h-full object-cover opacity-60';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        wrap.appendChild(img);
+      }
+
+      var grad = document.createElement('div');
+      grad.className = 'absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40';
+      wrap.appendChild(grad);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-3 cursor-pointer border-0 bg-transparent group';
+      btn.setAttribute('aria-label', 'Reproducir video: ' + title);
+
+      var circle = document.createElement('span');
+      circle.className = 'w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-accent/90 group-hover:bg-accent flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-xl shadow-accent/30';
+      circle.innerHTML = '<svg class="w-7 h-7 sm:w-8 sm:h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>';
+
+      var lbl = document.createElement('span');
+      lbl.className = 'text-sm font-medium text-white/90 px-4 text-center';
+      lbl.textContent = title;
+
+      btn.appendChild(circle);
+      btn.appendChild(lbl);
+      wrap.appendChild(btn);
+
+      if (transcript) {
+        var tr = document.createElement('a');
+        tr.href = transcript;
+        tr.className = 'absolute bottom-3 right-3 z-10 text-[11px] px-2 py-1 rounded-md bg-black/60 text-white/90 hover:text-white no-underline';
+        tr.textContent = 'Transcripción';
+        wrap.appendChild(tr);
+      }
+
+      btn.addEventListener('click', function () {
+        if (!navigator.onLine) {
+          lbl.textContent = 'Conéctate a internet para reproducir este video';
+          return;
+        }
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&autoplay=1';
+        iframe.title = title;
+        iframe.className = 'absolute inset-0 w-full h-full border-0';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.loading = 'lazy';
+        wrap.replaceChildren(iframe);
+      }, { once: true });
+
+      el.replaceChildren(wrap);
     });
   }
 

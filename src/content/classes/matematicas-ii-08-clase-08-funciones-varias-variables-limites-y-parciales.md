@@ -13,7 +13,7 @@ unit: "Unidad 4: Varias Variables"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 07](/cursos/matematicas-ii/matematicas-ii-07-clase-07-ecuaciones-diferenciales-y-modelos-exponenciales) cerramos la Unidad 3 con modelos dinámicos de una variable dependiente. Ahora iniciamos la **Unidad 4 —Derivadas para Funciones de Varias Variables—**, indispensable en economía porque la utilidad depende de múltiples bienes `$U(x, y)$` y la producción depende simultáneamente de capital y trabajo `$Q(K, L)$` —Zill & Wright, Cap. 13, Sec. 13.1–13.6—.
+> **Conexión previa:** En la [Clase 07](/cursos/matematicas-ii/matematicas-ii-07-clase-07-ecuaciones-diferenciales-y-modelos-exponenciales) cerramos la Unidad 3 con modelos dinámicos de una variable dependiente. Ahora iniciamos la **Unidad 4 —Derivadas para Funciones de Varias Variables—**, indispensable en economía porque la utilidad depende de múltiples bienes `$U(x, y)$` y la producción depende simultáneamente de capital y trabajo `$Q(K, L)$` (Zill & Wright, Cap. 13, Sec. 13.1–13.6).
 
 ## Definición de Variables y Supuestos
 
@@ -44,13 +44,13 @@ $$
 \lim_{(x,y)\to(0,0)} \frac{x^3 + y^3}{x^2 + y^2} = \lim_{r\to 0^+} \frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = \lim_{r\to 0^+} r(\cos^3\theta + \sin^3\theta) = 0.
 $$
 
-> **Common misconception:** Creer que probar el límite sobre los dos ejes (`$x = 0$` y `$y = 0$`) basta para garantizar la existencia del límite multivariable. Funciones como `$\frac{xy}{x^2 + y^2}$` dan `0` sobre ambos ejes pero dan `$\frac{1}{2}$` sobre la diagonal `$y = x$`, por lo que su límite en `$(0, 0)$` no existe —Zill & Wright, Fig. 13.2.2—.
+> **Common misconception:** Creer que probar el límite sobre los dos ejes (`$x = 0$` y `$y = 0$`) basta para garantizar la existencia del límite multivariable. Funciones como `$\frac{xy}{x^2 + y^2}$` dan `0` sobre ambos ejes pero dan `$\frac{1}{2}$` sobre la diagonal `$y = x$`, por lo que su límite en `$(0, 0)$` no existe (Zill & Wright, Fig. 13.2.2).
 
 ### Paso 3: Derivadas Parciales, Regla de la Cadena y Derivación Implícita
 
 La **derivada parcial** `$f_x(x, y)$` mide la razón de cambio instantánea de `$f$` respecto a `$x$` manteniendo `$y$` constante —*ceteris paribus*—. Por el **Teorema de Clairaut**, si las derivadas mixtas `$f_{xy}$` y `$f_{yx}$` son continuas en una región abierta, entonces `$f_{xy} = f_{yx}$`.
 
-Cuando `$z = f(x, y)$` depende de variables intermedias `$x = g(t)$` y `$y = h(t)$`, la **regla de la cadena** suma las contribuciones de cada rama del diagrama de árbol —Zill & Wright, Fig. 13.5.1—:
+Cuando `$z = f(x, y)$` depende de variables intermedias `$x = g(t)$` y `$y = h(t)$`, la **regla de la cadena** suma las contribuciones de cada rama del diagrama de árbol (Zill & Wright, Fig. 13.5.1):
 
 $$
 \frac{dz}{dt} = \frac{\partial z}{\partial x}\frac{dx}{dt} + \frac{\partial z}{\partial y}\frac{dy}{dt}.
@@ -72,7 +72,7 @@ $$
 D_{\mathbf{u}} f(x, y) = \nabla f(x, y) \cdot \mathbf{u} = f_x(x, y)u_1 + f_y(x, y)u_2 = \lVert \nabla f \rVert \cos\theta.
 $$
 
-De esta identidad geométrica —Zill & Wright, Sec. 13.6— se desprenden tres propiedades esenciales del vector gradiente `$\nabla f$`:
+De esta identidad geométrica (Zill & Wright, Sec. 13.6) se desprenden tres propiedades esenciales del vector gradiente `$\nabla f$`:
 
 1. `$D_{\mathbf{u}}f$` alcanza su **valor máximo** `$\lVert \nabla f \rVert$` cuando `$\mathbf{u}$` apunta en la misma dirección que `$\nabla f$` (`$\theta = 0$`).
 2. `$D_{\mathbf{u}}f$` alcanza su **valor mínimo** `$-\lVert \nabla f \rVert$` en la dirección opuesta `$-\nabla f$` (`$\theta = \pi$`).

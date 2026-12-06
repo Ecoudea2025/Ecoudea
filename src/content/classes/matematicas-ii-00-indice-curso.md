@@ -9,7 +9,7 @@ prerequisites: "matematicas-i"
 math: true
 ---
 
-## Estructura Oficial del Curso —1504102—
+## Estructura Oficial del Curso (1504102)
 
 Este curso cubre las cuatro unidades del programa oficial de **Matemáticas II** de la Facultad de Ciencias Económicas de la Universidad de Antioquia, integrando el rigor algebraico y visual de **Zill & Wright** (*Cálculo. Trascendentes Tempranas*, 4.ª ed.) con aplicaciones microeconómicas, macroeconómicas y financieras.
 
@@ -34,7 +34,7 @@ Este curso cubre las cuatro unidades del programa oficial de **Matemáticas II**
 8. [Clase 08: Funciones de Varias Variables, Límites y Derivadas Parciales](/cursos/matematicas-ii/matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales) — Dominios, curvas de nivel e isocuantas, límites por trayectorias y polares, derivadas parciales, regla de la cadena y gradiente.
 9. [Clase 09: Extremos Multivariables y Multiplicadores de Lagrange](/cursos/matematicas-ii/matematicas-ii-09-clase-09-extremos-multivariables-y-multiplicadores-de-lagrange) — Puntos críticos, determinante Hessiano, puntos silla, extremos absolutos y optimización restringida de Lagrange.
 
-## Prácticas de Parcial —Evaluación UdeA—
+## Prácticas de Parcial (Evaluación UdeA)
 
 | Práctica | Cobertura del Programa | Peso | Semana |
 | :--- | :--- | :--- | :--- |

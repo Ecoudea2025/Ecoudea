@@ -18,7 +18,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre la **Unidad 1, temas 1 a 5** —20%, Semana 4—: reglas básicas, integración por partes, integrales trigonométricas, sustituciones trigonométricas y fracciones parciales.
 
-### Ejercicio Modelo Resuelto —Fracción Impropia y Encubrimiento—
+### Ejercicio Modelo Resuelto (Fracción Impropia y Encubrimiento)
 
 Evalúe `$\int \frac{x^3 + 2x}{x^2 - 1}\,dx$`.
 
@@ -65,7 +65,7 @@ Evalúe `$\int \frac{4x}{(x^2 + 1)(x^2 + 2x + 3)}\,dx$`.
 - **Problema 1**: Tomando `$u = 200t$` y `$dv = e^{-0.06t}\,dt$`, se tiene `$du = 200\,dt$` y `$v = -\frac{e^{-0.06t}}{0.06}$`. Evaluando: `$VP = \left[-\frac{200t}{0.06}e^{-0.06t} - \frac{200}{0.0036}e^{-0.06t}\right]_0^5 \approx 2\,094.19$` dólares.
 - **Problema 2**: Las curvas se cruzan en `$x = \frac{\pi}{4}$`. Por simetría: `$A = 2\int_0^{\pi/4} (\cos^2 x - \sin^2 x)\,dx = 2\int_0^{\pi/4} \cos 2x\,dx = \big[\sin 2x\big]_0^{\pi/4} = 1$`.
 - **Problema 3**: Completamos cuadrado: `$x^2 + 6x + 13 = (x + 3)^2 + 2^2$`. Sea `$x + 3 = 2\tan\theta$`, `$dx = 2\sec^2\theta\,d\theta$`. La integral se reduce a `$\int \frac{2\sec^2\theta\,d\theta}{8\sec^3\theta} = \frac{1}{4}\int \cos\theta\,d\theta = \frac{1}{4}\sin\theta + C = \frac{x + 3}{4\sqrt{x^2 + 6x + 13}} + C$`.
-- **Problema 4**: Planteamos `$\frac{4x}{(x^2+1)(x^2+2x+3)} = \frac{Ax+B}{x^2+1} + \frac{Cx+D}{x^2+2x+3}$` —Zill & Wright, Sec. 7.6, Ej. 6—. Resolviendo el sistema se halla `$A = 1, B = 1, C = -1, D = -3$`. Separando numeradores y completando cuadrados en `$x^2 + 2x + 3 = (x+1)^2 + 2$`, el resultado es `$\frac{1}{2}\ln\left(\frac{x^2+1}{x^2+2x+3}\right) + \arctan x - \sqrt{2}\arctan\!\left(\frac{x+1}{\sqrt{2}}\right) + C$`.
+- **Problema 4**: Planteamos `$\frac{4x}{(x^2+1)(x^2+2x+3)} = \frac{Ax+B}{x^2+1} + \frac{Cx+D}{x^2+2x+3}$` (Zill & Wright, Sec. 7.6, Ej. 6). Resolviendo el sistema se halla `$A = 1, B = 1, C = -1, D = -3$`. Separando numeradores y completando cuadrados en `$x^2 + 2x + 3 = (x+1)^2 + 2$`, el resultado es `$\frac{1}{2}\ln\left(\frac{x^2+1}{x^2+2x+3}\right) + \arctan x - \sqrt{2}\arctan\!\left(\frac{x+1}{\sqrt{2}}\right) + C$`.
 
 > **Errores frecuentes:** Olvidar el diferencial `$dx$` en términos de `$\theta$` al hacer sustitución trigonométrica, o descomponer un factor cuadrático irreducible como si tuviera dos factores lineales.
 

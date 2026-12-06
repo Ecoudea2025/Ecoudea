@@ -19,7 +19,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre la **Unidad 1, temas 1 a 6** —20%, Semana 4—: repaso de derivación, método de Newton, extremos, monotonía, concavidad, optimización económica y gráficas mediante cálculo.
 
-### Ejercicio Modelo Resuelto —Lectura de Signos y Curva de Beneficio—
+### Ejercicio Modelo Resuelto (Lectura de Signos y Curva de Beneficio)
 
 Una firma enfrenta demanda `$p(q) = 24 - 0.5q$` y costo total `$C(q) = \frac{1}{6}q^3 - 3q^2 + 20q + 15$` para `$q \in [0, 20]$`. Halle el nivel de producción que maximiza el beneficio `$\pi(q)$` y clasifique su concavidad.
 

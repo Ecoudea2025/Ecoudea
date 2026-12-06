@@ -13,7 +13,7 @@ unit: "Unidad 2: Ecuaciones Diferenciales"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 04](/cursos/matematicas-iii/matematicas-iii-04-clase-04-formas-indeterminadas-lhopital-e-integrales-impropias) cerramos la Unidad 1 con L'Hôpital e integrales impropias. Ahora desarrollamos completa la **Unidad 2 —Ecuaciones Diferenciales—**, conectando las técnicas de integración recién aprendidas con modelos dinámicos analíticos, cualitativos y numéricos —Zill & Wright, Cap. 8, Sec. 8.1–8.5—.
+> **Conexión previa:** En la [Clase 04](/cursos/matematicas-iii/matematicas-iii-04-clase-04-formas-indeterminadas-lhopital-e-integrales-impropias) cerramos la Unidad 1 con L'Hôpital e integrales impropias. Ahora desarrollamos completa la **Unidad 2 —Ecuaciones Diferenciales—**, conectando las técnicas de integración recién aprendidas con modelos dinámicos analíticos, cualitativos y numéricos (Zill & Wright, Cap. 8, Sec. 8.1–8.5).
 
 ## Definición de Variables y Supuestos
 
@@ -27,7 +27,7 @@ Resolvemos ecuaciones separables y logísticas, aplicamos el factor integrante e
 
 ### Paso 1: Variables Separables y Ecuación Logística
 
-Una ecuación de la forma `$\frac{dy}{dx} = g(x)h(y)$` se resuelve separando diferenciales: `$\int \frac{dy}{h(y)} = \int g(x)\,dx + C$`. El caso emblemático en economía y demografía es la **ecuación logística** `$\frac{dP}{dt} = P(a - bP)$` con `$P(0) = P_0$` —Zill & Wright, Sec. 8.1 y 8.3—. Usando fracciones parciales se obtiene:
+Una ecuación de la forma `$\frac{dy}{dx} = g(x)h(y)$` se resuelve separando diferenciales: `$\int \frac{dy}{h(y)} = \int g(x)\,dx + C$`. El caso emblemático en economía y demografía es la **ecuación logística** `$\frac{dP}{dt} = P(a - bP)$` con `$P(0) = P_0$` (Zill & Wright, Sec. 8.1 y 8.3). Usando fracciones parciales se obtiene:
 
 $$
 P(t) = \frac{a P_0}{b P_0 + (a - b P_0)e^{-at}}, \qquad \lim_{t\to\infty} P(t) = \frac{a}{b}.
@@ -35,7 +35,7 @@ $$
 
 ### Paso 2: Ecuaciones Lineales de Primer Orden y Término Transitorio
 
-Toda ecuación lineal en forma normal `$\frac{dy}{dx} + P(x)y = f(x)$` se multiplica por el **factor integrante** `$\mu(x) = e^{\int P(x)\,dx}$`, convirtiendo el miembro izquierdo en `$\frac{d}{dx}[\mu(x)y] = \mu(x)f(x)$` —Zill & Wright, Sec. 8.2—.
+Toda ecuación lineal en forma normal `$\frac{dy}{dx} + P(x)y = f(x)$` se multiplica por el **factor integrante** `$\mu(x) = e^{\int P(x)\,dx}$`, convirtiendo el miembro izquierdo en `$\frac{d}{dx}[\mu(x)y] = \mu(x)f(x)$` (Zill & Wright, Sec. 8.2).
 
 Para el problema con valor inicial `$\frac{dy}{dx} + y = x$`, `$y(0) = 4$`, el factor integrante es `$\mu(x) = e^x$`:
 
@@ -46,7 +46,7 @@ e^x y &= x e^x - e^x + C \implies y(x) = x - 1 + C e^{-x}.
 \end{align*}
 $$
 
-Con `$y(0) = 4$` resulta `$C = 5$`, luego `$y(x) = x - 1 + 5e^{-x}$`. Cuando `$x \to \infty$`, el término `$5e^{-x} \to 0$` se denomina **término transitorio**, y todas las soluciones convergen asintóticamente a la recta `$y = x - 1$` —Zill & Wright, Fig. 8.2.1—.
+Con `$y(0) = 4$` resulta `$C = 5$`, luego `$y(x) = x - 1 + 5e^{-x}$`. Cuando `$x \to \infty$`, el término `$5e^{-x} \to 0$` se denomina **término transitorio**, y todas las soluciones convergen asintóticamente a la recta `$y = x - 1$` (Zill & Wright, Fig. 8.2.1).
 
 > **Intuición económica:** En un modelo de ajuste parcial de precios `$\frac{dp}{dt} = \alpha(p^* - p)$`, la parte homogénea `$Ce^{-\alpha t}$` representa el desequilibrio transitorio inicial, mientras que la solución particular `$p^*$` representa el equilibrio de estado estacionario hacia el que converge el mercado.
 
@@ -58,9 +58,9 @@ Con `$y(0) = 4$` resulta `$C = 5$`, luego `$y(x) = x - 1 + 5e^{-x}$`. Cuando `$x
 
 ### Paso 3: Campos Direccionales, Retratos de Fase y Método de Euler
 
-En ecuaciones autónomas `$\frac{dy}{dx} = f(y)$`, los ceros `$f(c) = 0$` son **puntos críticos** o soluciones de equilibrio. Evaluando el signo de `$f(y)$` en una línea vertical de fase se clasifica cada equilibrio como **atractor** —asintóticamente estable—, **repelente** —inestable— o **semiestable** —Zill & Wright, Sec. 8.4, Fig. 8.4.7 y 8.4.9—.
+En ecuaciones autónomas `$\frac{dy}{dx} = f(y)$`, los ceros `$f(c) = 0$` son **puntos críticos** o soluciones de equilibrio. Evaluando el signo de `$f(y)$` en una línea vertical de fase se clasifica cada equilibrio como **atractor** —asintóticamente estable—, **repelente** —inestable— o **semiestable** (Zill & Wright, Sec. 8.4, Fig. 8.4.7 y 8.4.9).
 
-Cuando no existe solución analítica cerrada, el **método de Euler** aproxima la curva solución avanzando por rectas tangentes con paso `$h$` —Zill & Wright, Sec. 8.5, Fig. 8.5.1—:
+Cuando no existe solución analítica cerrada, el **método de Euler** aproxima la curva solución avanzando por rectas tangentes con paso `$h$` (Zill & Wright, Sec. 8.5, Fig. 8.5.1):
 
 $$
 y_{n+1} = y_n + h\,F(x_n, y_n), \qquad x_n = x_0 + nh.

@@ -13,7 +13,7 @@ unit: "Unidad 3: Series Infinitas"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias) vimos cómo derivar e integrar series de potencias. Ahora cerramos la **Unidad 3** —subtemas `3.9` y `3.10`— respondiendo cómo representar cualquier función suave mediante **series de Taylor y Maclaurin** y extendiendo el teorema del binomio a exponentes reales arbitrarios —Zill & Wright, Sec. 9.10–9.11—.
+> **Conexión previa:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias) vimos cómo derivar e integrar series de potencias. Ahora cerramos la **Unidad 3** —subtemas `3.9` y `3.10`— respondiendo cómo representar cualquier función suave mediante **series de Taylor y Maclaurin** y extendiendo el teorema del binomio a exponentes reales arbitrarios (Zill & Wright, Sec. 9.10–9.11).
 
 La idea central de **Aproximación Local** que articula todo el ciclo de Matemáticas I, II y III alcanza aquí su forma general: pasar de aproximaciones lineales y cuadráticas a polinomios de grado `$n$` con cota exacta de error.
 
@@ -29,7 +29,7 @@ Deducimos las series de Taylor y Maclaurin, acotamos el error mediante el resto 
 
 ### Paso 1: Series de Taylor y Maclaurin y Residuo de Lagrange
 
-Si `$f$` posee derivadas de todos los órdenes en un intervalo alrededor de `$a$`, su **serie de Taylor** centrada en `$a$` —y de **Maclaurin** cuando `$a = 0$`— es —Zill & Wright, Teor. 9.10.1–9.10.3—:
+Si `$f$` posee derivadas de todos los órdenes en un intervalo alrededor de `$a$`, su **serie de Taylor** centrada en `$a$` —y de **Maclaurin** cuando `$a = 0$`— es (Zill & Wright, Teor. 9.10.1–9.10.3):
 
 $$
 f(x) = \sum_{k=0}^\infty \frac{f^{(k)}(a)}{k!}(x - a)^k, \qquad \text{siempre que } \lim_{n\to\infty} R_n(x) = 0.
@@ -52,17 +52,17 @@ Las expansiones de Maclaurin fundamentales que todo economista debe reconocer so
 
 ### Paso 2: Integrales No Elementales, Límites y la Regla del 70
 
-Funciones como `$e^{-x^2}$` —densidad normal— o `$\sin(x^2)$` carecen de antiderivada elemental, pero sus integrales definidas se aproximan con precisión arbitraria integrando término a término su serie de Maclaurin —Zill & Wright, Ej. 6—:
+Funciones como `$e^{-x^2}$` —densidad normal— o `$\sin(x^2)$` carecen de antiderivada elemental, pero sus integrales definidas se aproximan con precisión arbitraria integrando término a término su serie de Maclaurin (Zill & Wright, Ej. 6):
 
 $$
 \int_0^1 \sin(x^2)\,dx = \int_0^1 \left(x^2 - \frac{x^6}{3!} + \frac{x^{10}}{5!} - \cdots\right)dx = \frac{1}{3} - \frac{1}{7\cdot 3!} + \frac{1}{11\cdot 5!} - \cdots \approx 0.3103.
 $$
 
-> **Intuición económica:** En finanzas, la **regla del 70** estima los años `$m$` para duplicar un capital invertido a tasa anual `$r$`: como `$(1 + r)^m = 2$`, el tiempo exacto es `$m = \frac{\ln 2}{\ln(1 + r)}$`. Aproximando `$\ln(1 + r) \approx r$` mediante el primer término de Maclaurin y `$\ln 2 \approx 0.693 \approx 0.70$`, se obtiene `$m \approx \frac{70}{100r}$` —Zill & Wright, Cap. 9 Rev. Ej. 30—.
+> **Intuición económica:** En finanzas, la **regla del 70** estima los años `$m$` para duplicar un capital invertido a tasa anual `$r$`: como `$(1 + r)^m = 2$`, el tiempo exacto es `$m = \frac{\ln 2}{\ln(1 + r)}$`. Aproximando `$\ln(1 + r) \approx r$` mediante el primer término de Maclaurin y `$\ln 2 \approx 0.693 \approx 0.70$`, se obtiene `$m \approx \frac{70}{100r}$` (Zill & Wright, Cap. 9 Rev. Ej. 30).
 
 ### Paso 3: Serie Binomial y Aplicaciones Macroeconómicas
 
-Para cualquier número real `$r$` y `$\lvert x \rvert < 1$`, la **serie del binomio** generaliza el binomio de Newton —Zill & Wright, Teor. 9.11.1—:
+Para cualquier número real `$r$` y `$\lvert x \rvert < 1$`, la **serie del binomio** generaliza el binomio de Newton (Zill & Wright, Teor. 9.11.1):
 
 $$
 (1 + x)^r = \sum_{k=0}^\infty \binom{r}{k} x^k = 1 + rx + \frac{r(r-1)}{2!}x^2 + \frac{r(r-1)(r-2)}{3!}x^3 + \cdots

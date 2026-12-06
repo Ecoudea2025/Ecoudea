@@ -13,7 +13,7 @@ unit: "Unidad 1: Técnicas de Integración"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En Matemáticas II dominamos la integral definida, la sustitución `$u$` y las trascendentes elementales. Ahora iniciamos **Matemáticas III —Unidad 1: Técnicas de Integración—** ampliando nuestro repertorio hacia productos de funciones, integrales tabulares y algoritmos de despeje —Zill & Wright, Sec. 7.1–7.3—.
+> **Conexión previa:** En Matemáticas II dominamos la integral definida, la sustitución `$u$` y las trascendentes elementales. Ahora iniciamos **Matemáticas III —Unidad 1: Técnicas de Integración—** ampliando nuestro repertorio hacia productos de funciones, integrales tabulares y algoritmos de despeje (Zill & Wright, Sec. 7.1–7.3).
 
 En economía financiera y actuarial, muchos flujos de caja crecen linealmente mientras se descuentan exponencialmente —por ejemplo `$\int t e^{-rt}\,dt$`—, y las esperanzas matemáticas de distribuciones continuas requieren integrar productos de polinomios por exponenciales o logaritmos.
 
@@ -29,7 +29,7 @@ Consolidamos las fórmulas inmediatas, deducimos la regla de integración por pa
 
 ### Paso 1: Reglas Básicas y Sustitución Estratégica
 
-Antes de aplicar técnicas avanzadas, toda integral debe contrastarse contra las formas canónicas de la tabla básica —Zill & Wright, Tabla 7.1.1—. Cuando el integrando contiene una raíz lineal como `$\sqrt{2x + 1}$` multiplicada por `$x^2$`, una sustitución algebraica `$u = 2x + 1$` —o `$w = \sqrt{2x+1}$`— convierte el radical en potencias fraccionarias integrables término a término.
+Antes de aplicar técnicas avanzadas, toda integral debe contrastarse contra las formas canónicas de la tabla básica (Zill & Wright, Tabla 7.1.1). Cuando el integrando contiene una raíz lineal como `$\sqrt{2x + 1}$` multiplicada por `$x^2$`, una sustitución algebraica `$u = 2x + 1$` —o `$w = \sqrt{2x+1}$`— convierte el radical en potencias fraccionarias integrables término a término.
 
 > **Common misconception:** Intentar integrar por partes un producto cuando una sustitución `$u$` simple lo resuelve en un paso, como `$\int x e^{x^2}\,dx$`. Verifica siempre primero si la derivada de un factor aparece salvo constante multiplicando al otro.
 
@@ -43,7 +43,7 @@ $$
 
 Para integrales definidas sobre `$[a, b]$`, se evalúa el término integrado en los extremos: `$\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$`. La elección de `$u$` sigue la jerarquía práctica **ILATE** —Inversas trigonométricas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales—, buscando que `$du$` simplifique el integrando y `$dv$` sea integrable de forma inmediata.
 
-Calculemos el área bajo `$f(x) = \ln x$` en `$[1, e]$` —Zill & Wright, Ej. 7, Fig. 7.3.1— eligiendo `$u = \ln x$` y `$dv = dx$`:
+Calculemos el área bajo `$f(x) = \ln x$` en `$[1, e]$` (Zill & Wright, Ej. 7, Fig. 7.3.1) eligiendo `$u = \ln x$` y `$dv = dx$`:
 
 $$
 \begin{align*}
@@ -62,7 +62,7 @@ $$
 
 ### Paso 3: Integración Tabular e Integrales Cíclicas
 
-Cuando `$u = p(x)$` es un polinomio de grado `$n$` y `$dv$` es `$e^{kx}\,dx$`, `$\sin(kx)\,dx$` o `$\cos(kx)\,dx$`, la **integración tabular** ordena las derivadas sucesivas de `$p(x)$` hasta llegar a `0` frente a las antiderivadas sucesivas de `$dv$`, sumando productos diagonales con signos alternados `$+, -, +, \dots$` —Zill & Wright, Ej. 4—.
+Cuando `$u = p(x)$` es un polinomio de grado `$n$` y `$dv$` es `$e^{kx}\,dx$`, `$\sin(kx)\,dx$` o `$\cos(kx)\,dx$`, la **integración tabular** ordena las derivadas sucesivas de `$p(x)$` hasta llegar a `0` frente a las antiderivadas sucesivas de `$dv$`, sumando productos diagonales con signos alternados `$+, -, +, \dots$` (Zill & Wright, Ej. 4).
 
 Por otro lado, en integrales tipo `$\int e^{ax}\cos(bx)\,dx$` o `$\int \sec^3 x\,dx$`, ninguna de las dos funciones se anula al derivar. Al aplicar integración por partes **dos veces** reaparece la integral original `$I$` en el miembro derecho, permitiendo despejarla algebraicamente:
 

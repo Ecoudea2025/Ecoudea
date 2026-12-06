@@ -247,9 +247,85 @@
   class EcoLabElement extends HTMLElement {
     connectedCallback() {
       if (this._mounted) return;
+      const modelId = this.getAttribute('model');
+      if (!window.EcoLabModels) {
+        this._waitForModels(modelId);
+        return;
+      }
+      this._mountModel(modelId);
+    }
+
+    disconnectedCallback() {
+      this._clearWait();
+    }
+
+    _clearWait() {
+      if (this._waitTimer) {
+        clearTimeout(this._waitTimer);
+        this._waitTimer = null;
+      }
+      if (this._onModelsReady) {
+        window.removeEventListener('eco-lab:models-ready', this._onModelsReady);
+        this._onModelsReady = null;
+      }
+    }
+
+    _waitForModels(modelId) {
+      if (this._waiting) return;
+      this._waiting = true;
+      this.innerHTML = '<div class="p-4 rounded-xl border border-border-subtle bg-elevated/50 text-sm text-text-muted">Cargando modelo interactivo…</div>';
+
+      const tryMount = () => {
+        if (!this.isConnected || this._mounted) return true;
+        if (!window.EcoLabModels) return false;
+        this._waiting = false;
+        this._clearWait();
+        this._mountModel(modelId);
+        return true;
+      };
+
+      this._onModelsReady = () => { tryMount(); };
+      window.addEventListener('eco-lab:models-ready', this._onModelsReady);
+
+      let attempts = 0;
+      const poll = () => {
+        if (tryMount()) return;
+        attempts += 1;
+        if (attempts < 40) {
+          this._waitTimer = setTimeout(poll, 125);
+        } else {
+          this._waiting = false;
+          this._clearWait();
+          this.innerHTML =
+            '<div class="p-4 rounded-xl border border-rose-500/40 bg-elevated/60 text-sm flex flex-wrap items-center justify-between gap-3">' +
+              '<span>No se pudieron cargar los modelos del laboratorio (verifica tu conexión o descarga el sitio offline).</span>' +
+              '<button type="button" data-eco-retry class="px-3 py-1.5 rounded-lg border border-border-subtle bg-surface text-xs font-medium hover:border-accent">Reintentar</button>' +
+            '</div>';
+          const retryBtn = this.querySelector('[data-eco-retry]');
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              if (window.EcoLabModels) {
+                this._mountModel(modelId);
+              } else {
+                const baseMeta = document.querySelector('meta[name="astro-base"]');
+                const base = baseMeta ? baseMeta.content.replace(/\/$/, '') : '';
+                const s = document.createElement('script');
+                s.src = base + '/assets/js/eco-lab/models.js';
+                s.onload = () => this._mountModel(modelId);
+                document.head.appendChild(s);
+              }
+            });
+          }
+        }
+      };
+      this._waitTimer = setTimeout(poll, 50);
+    }
+
+    _mountModel(modelId) {
+      if (this._mounted) return;
+      this._clearWait();
       this._mounted = true;
 
-      const modelId = this.getAttribute('model');
       const models = window.EcoLabModels || {};
       const spec = models[modelId];
       if (!spec) {

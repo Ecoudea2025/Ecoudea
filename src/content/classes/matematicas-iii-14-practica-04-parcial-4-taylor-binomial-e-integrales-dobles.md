@@ -18,7 +18,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre desde **Unidad 3, temas 9 y 10 hasta Unidad 4 completa** —30%, Semana 16—: series de Taylor y Maclaurin, serie binomial, integrales iteradas, integrales dobles, coordenadas polares y aplicaciones a probabilidad y economía.
 
-### Ejercicio Modelo Resuelto —Probabilidad Conjunta sobre Región Triangular—
+### Ejercicio Modelo Resuelto (Probabilidad Conjunta sobre Región Triangular)
 
 Sea `$f(x, y) = k(x + y)$` una densidad conjunta sobre `$R = \{(x, y) : 0 \le x \le 1, \; 0 \le y \le x\}$`. Halle `$k$` y `$P(Y \le 0.5)$`.
 
@@ -59,7 +59,7 @@ Dibuje la región de integración y evalúe `$\int_0^1 \int_x^1 \sin(y^2)\,dy\,d
 
 Evalúe `$\int_0^3 \int_0^{\sqrt{9 - x^2}} \sqrt{x^2 + y^2}\,dy\,dx$` cambiando a coordenadas polares.
 
-### Problema 4: Aplicación Económica —Densidad Urbana y Valor Promedio—
+### Problema 4: Aplicación Económica (Densidad Urbana y Valor Promedio)
 
 Una ciudad circular de radio `$R = 4$` km tiene densidad poblacional `$D(r) = 1000 e^{-0.5r}$` habitantes por `$\text{km}^2$`. Calcule la población total `$P = \iint_C D(r)\,dA$` y la densidad promedio en la ciudad.
 

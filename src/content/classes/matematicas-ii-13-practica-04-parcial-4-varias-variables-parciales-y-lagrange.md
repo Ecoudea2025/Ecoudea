@@ -19,7 +19,7 @@ unit: "Prácticas de Parcial"
 
 Esta práctica cubre la **Unidad 4 completa** —30%, Semana 16—: funciones de varias variables, curvas de nivel, límites y continuidad, derivadas parciales, regla de la cadena, derivación implícita, gradiente, derivada direccional, extremos libres y multiplicadores de Lagrange.
 
-### Ejercicio Modelo Resuelto —Minimización de Costos por Lagrange—
+### Ejercicio Modelo Resuelto (Minimización de Costos por Lagrange)
 
 Una firma produce según `$Q(K, L) = 4 K^{1/2} L^{1/2}$` con precios de insumos `$r = 9$` y `$w = 4$`. Halle la combinación óptima `$(K^*, L^*)$` para producir `$Q_0 = 24$` al mínimo costo `$C(K, L) = 9K + 4L$`.
 

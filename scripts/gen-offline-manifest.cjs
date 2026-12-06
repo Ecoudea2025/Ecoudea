@@ -126,7 +126,7 @@ function main() {
   }
 
   // 1. Core URLs
-  const corePages = ['/', '/offline/', '/descargas/', '/glosario/', '/millonario/', '/tablero-latex/', '/acercade/']
+  const corePages = ['/', '/offline/', '/descargas/', '/glosario/', '/millonario/', '/tablero-latex/', '/laboratorio/', '/acercade/']
     .map((p) => base + p)
     .filter((u) => urlToDistPath(u));
 
@@ -141,6 +141,9 @@ function main() {
     '/assets/js/animations.js',
     '/assets/js/enhance.js',
     '/assets/js/eco-plot.js',
+    '/assets/js/eco-lab/labels.js',
+    '/assets/js/eco-lab/models.js',
+    '/assets/js/eco-lab/core.js',
     '/assets/js/offline-manager.js',
   ]) {
     const u = base + p;

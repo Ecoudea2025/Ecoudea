@@ -12,7 +12,7 @@ unit: "Unidad 3: Series Infinitas"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 06](/cursos/matematicas-iii/matematicas-iii-06-clase-06-sucesiones-y-series-geometrica-y-telescopica) analizamos series geométricas y telescópicas mediante sumas parciales explícitas. Ahora avanzamos a los subtemas `3.3` y `3.4` de la Unidad 3: **criterios de convergencia para series de términos positivos**, que determinan si una serie converge sin necesidad de hallar `$S_n$` —Zill & Wright, Sec. 9.4–9.5—.
+> **Conexión previa:** En la [Clase 06](/cursos/matematicas-iii/matematicas-iii-06-clase-06-sucesiones-y-series-geometrica-y-telescopica) analizamos series geométricas y telescópicas mediante sumas parciales explícitas. Ahora avanzamos a los subtemas `3.3` y `3.4` de la Unidad 3: **criterios de convergencia para series de términos positivos**, que determinan si una serie converge sin necesidad de hallar `$S_n$` (Zill & Wright, Sec. 9.4–9.5).
 
 ## Definición de Variables y Supuestos
 
@@ -27,13 +27,13 @@ Conectamos las series positivas con integrales impropias mediante la prueba de l
 
 ### Paso 1: Criterio de la Integral y Series `$p$`
 
-Si `$f(x)$` es continua, positiva y decreciente en `$[1, \infty)$` con `$f(k) = a_k$`, al comparar áreas de rectángulos inscritos y circunscritos —Zill & Wright, Fig. 9.4.1— se obtiene:
+Si `$f(x)$` es continua, positiva y decreciente en `$[1, \infty)$` con `$f(k) = a_k$`, al comparar áreas de rectángulos inscritos y circunscritos (Zill & Wright, Fig. 9.4.1) se obtiene:
 
 $$
 \int_1^{n+1} f(x)\,dx \le \sum_{k=1}^n a_k \le a_1 + \int_1^n f(x)\,dx.
 $$
 
-Por lo tanto, la serie `$\sum_{k=1}^\infty a_k$` y la integral impropia `$\int_1^\infty f(x)\,dx$` **convergen ambas o divergen ambas** —Zill & Wright, Teor. 9.4.1—. Aplicando este criterio a `$f(x) = x^{-p}$` deducimos la regla de la **serie `$p$`** —Teor. 9.4.2—:
+Por lo tanto, la serie `$\sum_{k=1}^\infty a_k$` y la integral impropia `$\int_1^\infty f(x)\,dx$` **convergen ambas o divergen ambas** (Zill & Wright, Teor. 9.4.1). Aplicando este criterio a `$f(x) = x^{-p}$` deducimos la regla de la **serie `$p$`** (Teor. 9.4.2):
 
 $$
 \sum_{k=1}^\infty \frac{1}{k^p} \quad \begin{cases} \text{converge} & \text{si } p > 1, \\ \text{diverge} & \text{si } p \le 1. \end{cases}
@@ -51,7 +51,7 @@ Además, cuando la serie converge, el residuo de truncamiento `$R_n = S - S_n$` 
 
 ### Paso 2: Prueba de Comparación Directa
 
-Sean `$\sum a_k$` y `$\sum b_k$` series de términos positivos —Zill & Wright, Teor. 9.5.1—:
+Sean `$\sum a_k$` y `$\sum b_k$` series de términos positivos (Zill & Wright, Teor. 9.5.1):
 
 | Desigualdad para `$k \ge N$` | Serie de prueba `$\sum b_k$` | Conclusión sobre `$\sum a_k$` |
 | :--- | :--- | :--- |
@@ -64,7 +64,7 @@ Sean `$\sum a_k$` y `$\sum b_k$` series de términos positivos —Zill & Wright,
 
 ### Paso 3: Prueba de Comparación del Límite
 
-Cuando las desigualdades algebraicas son incómodas —por ejemplo con signos menos en el denominador como `$\frac{1}{k^3 - 5k^2 + 1}$`—, comparamos los grados dominantes mediante un límite —Zill & Wright, Teor. 9.5.2—. Si `$a_n > 0$`, `$b_n > 0$` y:
+Cuando las desigualdades algebraicas son incómodas —por ejemplo con signos menos en el denominador como `$\frac{1}{k^3 - 5k^2 + 1}$`—, comparamos los grados dominantes mediante un límite (Zill & Wright, Teor. 9.5.2). Si `$a_n > 0$`, `$b_n > 0$` y:
 
 $$
 \lim_{n\to\infty} \frac{a_n}{b_n} = L, \qquad 0 < L < \infty,

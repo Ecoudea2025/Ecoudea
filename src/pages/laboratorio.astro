@@ -3,57 +3,113 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import { url } from '../lib/url';
 
+const subjects = [
+  { id: 'all', label: 'Todas' },
+  { id: 'macroeconomia-i', label: 'Macroeconomía I' },
+  { id: 'microeconomia-i', label: 'Microeconomía I' },
+  { id: 'matematicas-i', label: 'Matemáticas I' },
+  { id: 'matematicas-ii', label: 'Matemáticas II' },
+  { id: 'matematicas-iii', label: 'Matemáticas III' },
+  { id: 'estadistica-ii', label: 'Estadística II' },
+];
+
 const models = [
-  { id: 'equilibrio-general', label: 'Equilibrio General (Williamson)', layout: 'L' },
-  { id: 'mercado-laboral', label: 'Oferta y Demanda de Trabajo', layout: '3' },
-  { id: 'inversion-tobin', label: 'Inversión y q de Tobin', layout: '3' },
-  { id: 'fisher-intertemporal', label: 'Consumidor de Fisher', layout: '3' },
-  { id: 'deuda-sostenibilidad', label: 'Deuda / PIB', layout: '3' },
-  { id: 'hipotesis-potencia', label: 'Hipótesis y Potencia', layout: '3' },
-  { id: 'transformaciones-funciones', label: 'Transformaciones (Mat I)', layout: '3' },
-  { id: 'limites-epsilon-delta', label: 'Límites ε-δ (Mat I)', layout: '3' },
-  { id: 'derivada-optimizacion', label: 'Derivada y Óptimos (Mat I)', layout: '3' },
-  { id: 'newton-raphson', label: 'Newton-Raphson (Mat II)', layout: '3' },
-  { id: 'optimizacion-monopolio-impuesto', label: 'Monopolio e Impuesto (Mat II)', layout: '3' },
-  { id: 'riemann-tfc-excedentes', label: 'Riemann y Excedentes (Mat II)', layout: '3' },
-  { id: 'edos-crecimiento-logistico', label: 'EDOs y Logístico (Mat II)', layout: '3' },
-  { id: 'lagrange-curvas-nivel', label: 'Lagrange y Nivel (Mat II)', layout: '3' },
-  { id: 'flujo-partes-descuento', label: 'Partes y Flujo (Mat III)', layout: '3' },
-  { id: 'integrales-impropias-p', label: 'Impropias y Perpetuidad (Mat III)', layout: '3' },
-  { id: 'euler-edo-campo', label: 'Euler y EDOs (Mat III)', layout: '3' },
-  { id: 'serie-geometrica-multiplicador', label: 'Series y Multiplicador (Mat III)', layout: '3' },
-  { id: 'taylor-maclaurin-aprox', label: 'Taylor y Maclaurin (Mat III)', layout: '3' },
-  { id: 'integrales-dobles-regiones', label: 'Integrales Dobles (Mat III)', layout: '3' },
-  { id: 'slutsky-consumidor', label: 'Consumidor y Slutsky (Micro I)', layout: '3' },
-  { id: 'equilibrio-impuestos', label: 'Impuestos y PIE (Micro I)', layout: '3' },
+  { id: 'equilibrio-general', subject: 'macroeconomia-i', label: 'Equilibrio General (Williamson)', layout: 'L', youtubeId: '' },
+  { id: 'mercado-laboral', subject: 'macroeconomia-i', label: 'Oferta y Demanda de Trabajo', layout: '3', youtubeId: '' },
+  { id: 'inversion-tobin', subject: 'macroeconomia-i', label: 'Inversión y q de Tobin', layout: '3', youtubeId: '' },
+  { id: 'fisher-intertemporal', subject: 'macroeconomia-i', label: 'Consumidor de Fisher', layout: '3', youtubeId: '' },
+  { id: 'deuda-sostenibilidad', subject: 'macroeconomia-i', label: 'Deuda / PIB', layout: '3', youtubeId: '' },
+  { id: 'slutsky-consumidor', subject: 'microeconomia-i', label: 'Consumidor y Slutsky', layout: '3', youtubeId: '' },
+  { id: 'equilibrio-impuestos', subject: 'microeconomia-i', label: 'Impuestos y PIE', layout: '3', youtubeId: '' },
+  { id: 'transformaciones-funciones', subject: 'matematicas-i', label: 'Transformaciones', layout: '3', youtubeId: '' },
+  { id: 'limites-epsilon-delta', subject: 'matematicas-i', label: 'Límites ε-δ', layout: '3', youtubeId: '' },
+  { id: 'derivada-optimizacion', subject: 'matematicas-i', label: 'Derivada y Óptimos', layout: '3', youtubeId: '' },
+  { id: 'newton-raphson', subject: 'matematicas-ii', label: 'Newton-Raphson', layout: '3', youtubeId: '' },
+  { id: 'optimizacion-monopolio-impuesto', subject: 'matematicas-ii', label: 'Monopolio e Impuesto', layout: '3', youtubeId: '' },
+  { id: 'riemann-tfc-excedentes', subject: 'matematicas-ii', label: 'Riemann y Excedentes', layout: '3', youtubeId: '' },
+  { id: 'edos-crecimiento-logistico', subject: 'matematicas-ii', label: 'EDOs y Logístico', layout: '3', youtubeId: '' },
+  { id: 'lagrange-curvas-nivel', subject: 'matematicas-ii', label: 'Lagrange y Nivel', layout: '3', youtubeId: '' },
+  { id: 'flujo-partes-descuento', subject: 'matematicas-iii', label: 'Partes y Flujo', layout: '3', youtubeId: '' },
+  { id: 'integrales-impropias-p', subject: 'matematicas-iii', label: 'Impropias y Perpetuidad', layout: '3', youtubeId: '' },
+  { id: 'euler-edo-campo', subject: 'matematicas-iii', label: 'Euler y EDOs', layout: '3', youtubeId: '' },
+  { id: 'serie-geometrica-multiplicador', subject: 'matematicas-iii', label: 'Series y Multiplicador', layout: '3', youtubeId: '' },
+  { id: 'taylor-maclaurin-aprox', subject: 'matematicas-iii', label: 'Taylor y Maclaurin', layout: '3', youtubeId: '' },
+  { id: 'integrales-dobles-regiones', subject: 'matematicas-iii', label: 'Integrales Dobles', layout: '3', youtubeId: '' },
+  { id: 'hipotesis-potencia', subject: 'estadistica-ii', label: 'Hipótesis y Potencia', layout: '3', youtubeId: '' },
 ];
 ---
 
 <BaseLayout
   title="Laboratorio de Gráficas Simultáneas — Ecoudea"
-  description="Vista dedicada para explorar modelos macroeconómicos y estadísticos con múltiples ejes acoplados y animaciones en tiempo real."
+  description="Vista dedicada para explorar modelos macroeconómicos, microeconómicos y estadísticos con múltiples ejes acoplados y animaciones en tiempo real."
   interactive={true}
   showTools={false}
 >
   <Navbar slot="header" currentPath={url('/laboratorio')} />
 
   <section class="flex flex-col min-h-[calc(100vh-4rem)] bg-surface">
-    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border-subtle bg-elevated/80">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-soft text-accent">Laboratorio</span>
-        <span class="text-xs text-text-muted hidden sm:inline">Selecciona un modelo para graficación simultánea a pantalla completa:</span>
+    <div class="flex flex-col gap-2 px-4 py-2.5 border-b border-border-subtle bg-elevated/80">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-accent-soft text-accent">Laboratorio</span>
+          <div id="lab-subject-tabs" class="flex flex-wrap items-center gap-1" role="tablist" aria-label="Filtrar por materia">
+            {subjects.map((s, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${idx === 0 ? 'border-accent bg-accent-soft text-accent' : 'border-border-subtle bg-transparent text-text-muted hover:text-text'}`}
+                data-lab-subject={s.id}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <button
+          id="lab-video-btn"
+          type="button"
+          class="hidden px-3 py-1 rounded-lg text-xs font-semibold border border-accent/40 bg-accent-soft text-accent hover:bg-accent hover:text-white transition-colors cursor-pointer"
+        >
+          ▶ Ver video explicativo
+        </button>
       </div>
-      <div id="lab-model-tabs" class="flex flex-wrap items-center gap-1.5">
-        {models.map((m, idx) => (
-          <button
-            type="button"
-            class={`ep-btn ${idx === 0 ? 'is-active' : ''}`}
-            data-lab-model={m.id}
-            data-lab-layout={m.layout}
-          >
-            {m.label}
-          </button>
-        ))}
+      <div id="lab-model-tabs" class="flex flex-wrap items-stretch gap-2.5">
+        {subjects.filter((s) => s.id !== 'all').map((s) => {
+          const groupModels = models.filter((m) => m.subject === s.id);
+          return (
+            <div
+              class="flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-border-subtle bg-surface/60"
+              data-lab-group={s.id}
+            >
+              <span class="text-[11px] font-bold uppercase tracking-wider text-text-muted pr-1.5 mr-0.5 border-r border-border-subtle">
+                {s.label}
+              </span>
+              {groupModels.map((m) => (
+                <button
+                  type="button"
+                  class={`ep-btn ${m.id === models[0].id ? 'is-active' : ''}`}
+                  data-lab-model={m.id}
+                  data-lab-subject-item={m.subject}
+                  data-lab-layout={m.layout}
+                  data-lab-video={m.youtubeId}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div id="lab-video-box" class="hidden border-b border-border-subtle bg-elevated/60 px-4 py-3">
+      <div class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between mb-2">
+          <span id="lab-video-title" class="text-xs font-semibold text-text"></span>
+          <button id="lab-video-close" type="button" class="text-xs text-text-muted hover:text-text bg-transparent border-0 cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div id="lab-video-mount"></div>
       </div>
     </div>
 
@@ -64,41 +120,170 @@ const models = [
 
   <script is:inline>
     (function () {
-      const tabs = document.querySelectorAll('[data-lab-model]');
-      const stage = document.getElementById('lab-stage');
-      if (!tabs.length || !stage) return;
+      function initLab() {
+        const subjectTabs = document.querySelectorAll('[data-lab-subject]');
+        const modelTabs = document.querySelectorAll('[data-lab-model]');
+        const stage = document.getElementById('lab-stage');
+        const videoBtn = document.getElementById('lab-video-btn');
+        const videoBox = document.getElementById('lab-video-box');
+        const videoMount = document.getElementById('lab-video-mount');
+        const videoTitle = document.getElementById('lab-video-title');
+        const videoClose = document.getElementById('lab-video-close');
+        if (!modelTabs.length || !stage) return;
+        if (stage.dataset.labReady) return;
+        stage.dataset.labReady = '1';
 
-      function mount(id, layout) {
-        tabs.forEach((t) => t.classList.toggle('is-active', t.getAttribute('data-lab-model') === id));
-        const render = () => {
-          stage.innerHTML = '';
-          const el = document.createElement('eco-lab');
-          el.setAttribute('model', id);
-          if (layout) el.setAttribute('layout', layout);
-          el.setAttribute('studio', 'true');
-          stage.appendChild(el);
-        };
-        if (window.customElements && !customElements.get('eco-lab')) {
-          customElements.whenDefined('eco-lab').then(render);
-        } else {
-          render();
+        function ensureEcoLabScripts() {
+          if (window.EcoLabModels && window.EcoLabLabels && customElements.get('eco-lab')) {
+            return Promise.resolve();
+          }
+          const base = (document.querySelector('meta[name="astro-base"]')?.content || '').replace(/\/$/, '');
+          const loadSeq = (src) =>
+            new Promise((resolve) => {
+              const s = document.createElement('script');
+              s.src = base + src;
+              s.onload = () => resolve();
+              s.onerror = () => resolve();
+              document.head.appendChild(s);
+            });
+          let chain = Promise.resolve();
+          if (!window.EcoLabLabels) chain = chain.then(() => loadSeq('/assets/js/eco-lab/labels.js'));
+          if (!window.EcoLabModels) chain = chain.then(() => loadSeq('/assets/js/eco-lab/models.js'));
+          if (!customElements.get('eco-lab')) chain = chain.then(() => loadSeq('/assets/js/eco-lab/core.js'));
+          return chain;
+        }
+
+        setTimeout(() => {
+          if (!window.EcoLabModels || !customElements.get('eco-lab')) {
+            ensureEcoLabScripts();
+          }
+        }, 300);
+
+        let currentSubject = 'all';
+        let currentVideoId = '';
+
+        function syncVideoUi(btn) {
+          const vid = btn ? (btn.getAttribute('data-lab-video') || '') : '';
+          currentVideoId = vid;
+          if (videoBox) videoBox.classList.add('hidden');
+          if (videoMount) videoMount.innerHTML = '';
+          if (videoBtn) {
+            videoBtn.classList.toggle('hidden', !vid);
+            if (videoTitle && btn) videoTitle.textContent = btn.textContent.trim();
+          }
+        }
+
+        function mount(id, layout) {
+          let activeBtn = null;
+          modelTabs.forEach((t) => {
+            const match = t.getAttribute('data-lab-model') === id;
+            t.classList.toggle('is-active', match);
+            if (match) activeBtn = t;
+          });
+          syncVideoUi(activeBtn);
+          const render = () => {
+            stage.innerHTML = '';
+            const el = document.createElement('eco-lab');
+            el.setAttribute('model', id);
+            if (layout) el.setAttribute('layout', layout);
+            el.setAttribute('studio', 'true');
+            stage.appendChild(el);
+          };
+          if (window.customElements && !customElements.get('eco-lab')) {
+            customElements.whenDefined('eco-lab').then(render);
+          } else {
+            render();
+          }
+          try {
+            const u = new URL(location.href);
+            u.searchParams.set('model', id);
+            if (currentSubject !== 'all') u.searchParams.set('subject', currentSubject);
+            else u.searchParams.delete('subject');
+            history.replaceState(null, '', u.pathname + u.search);
+          } catch (e) {}
+        }
+
+        function setSubject(subj, autoSelectFirst) {
+          currentSubject = subj || 'all';
+          subjectTabs.forEach((t) => {
+            const active = t.getAttribute('data-lab-subject') === currentSubject;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('border-accent', active);
+            t.classList.toggle('bg-accent-soft', active);
+            t.classList.toggle('text-accent', active);
+            t.classList.toggle('border-border-subtle', !active);
+            t.classList.toggle('text-text-muted', !active);
+          });
+          let firstVisible = null;
+          let activeStillVisible = false;
+          document.querySelectorAll('[data-lab-group]').forEach((grp) => {
+            const showGrp = currentSubject === 'all' || grp.getAttribute('data-lab-group') === currentSubject;
+            grp.classList.toggle('hidden', !showGrp);
+          });
+          modelTabs.forEach((btn) => {
+            const show = currentSubject === 'all' || btn.getAttribute('data-lab-subject-item') === currentSubject;
+            btn.classList.toggle('hidden', !show);
+            if (show && !firstVisible) firstVisible = btn;
+            if (show && btn.classList.contains('is-active')) activeStillVisible = true;
+          });
+          if (autoSelectFirst && !activeStillVisible && firstVisible) {
+            mount(firstVisible.getAttribute('data-lab-model'), firstVisible.getAttribute('data-lab-layout'));
+          }
+        }
+
+        const params = new URLSearchParams(location.search);
+        const qSubject = params.get('subject');
+        const qModel = params.get('model');
+        if (qSubject) setSubject(qSubject, false);
+        if (qModel) {
+          const match = Array.from(modelTabs).find((t) => t.getAttribute('data-lab-model') === qModel);
+          if (match) mount(qModel, match.getAttribute('data-lab-layout'));
+        }
+
+        subjectTabs.forEach((btn) => {
+          btn.addEventListener('click', () => setSubject(btn.getAttribute('data-lab-subject'), true));
+        });
+
+        modelTabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            mount(btn.getAttribute('data-lab-model'), btn.getAttribute('data-lab-layout'));
+          });
+        });
+
+        if (videoBtn && videoBox && videoMount) {
+          videoBtn.addEventListener('click', () => {
+            if (!currentVideoId || !/^[A-Za-z0-9_-]{11}$/.test(currentVideoId)) return;
+            const opening = videoBox.classList.contains('hidden');
+            videoBox.classList.toggle('hidden', !opening);
+            if (opening && !videoMount.hasChildNodes()) {
+              if (!navigator.onLine) {
+                videoMount.innerHTML = '<div class="rounded-xl border border-border-subtle bg-surface p-6 text-center text-sm text-text-muted">Conéctate a internet para reproducir este video.</div>';
+                return;
+              }
+              const box = document.createElement('div');
+              box.className = 'relative w-full rounded-xl overflow-hidden border border-border-subtle bg-black aspect-video';
+              const iframe = document.createElement('iframe');
+              iframe.src = `https://www.youtube-nocookie.com/embed/${currentVideoId}?rel=0&autoplay=1`;
+              iframe.title = videoTitle ? videoTitle.textContent : 'Video explicativo';
+              iframe.className = 'absolute inset-0 w-full h-full border-0';
+              iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+              iframe.allowFullscreen = true;
+              iframe.loading = 'lazy';
+              box.appendChild(iframe);
+              videoMount.appendChild(box);
+            }
+          });
+        }
+        if (videoClose && videoBox && videoMount) {
+          videoClose.addEventListener('click', () => {
+            videoBox.classList.add('hidden');
+            videoMount.innerHTML = '';
+          });
         }
       }
 
-      const params = new URLSearchParams(location.search);
-      const qModel = params.get('model');
-      if (qModel) {
-        const match = Array.from(tabs).find((t) => t.getAttribute('data-lab-model') === qModel);
-        if (match) mount(qModel, match.getAttribute('data-lab-layout'));
-      }
-
-      tabs.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.getAttribute('data-lab-model');
-          const layout = btn.getAttribute('data-lab-layout');
-          mount(id, layout);
-        });
-      });
+      initLab();
+      document.addEventListener('astro:page-load', initLab);
     })();
   </script>
 </BaseLayout>

@@ -12,7 +12,7 @@ unit: "Unidad 1: Técnicas de Integración"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas) resolvimos integrales con radicales mediante sustituciones trigonométricas. Ahora cubrimos el subtema `1.5` de la Unidad 1: **integración por fracciones parciales**, que descompone cocientes de polinomios en términos logarítmicos y arcotangentes elementales —Zill & Wright, Sec. 7.6—.
+> **Conexión previa:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas) resolvimos integrales con radicales mediante sustituciones trigonométricas. Ahora cubrimos el subtema `1.5` de la Unidad 1: **integración por fracciones parciales**, que descompone cocientes de polinomios en términos logarítmicos y arcotangentes elementales (Zill & Wright, Sec. 7.6).
 
 ## Definición de Variables y Supuestos
 
@@ -26,7 +26,7 @@ Establecemos el paso previo obligatorio de división larga para fracciones impro
 
 ### Paso 1: División Larga y los Cuatro Casos de Descomposición
 
-Si `$\operatorname{grado}(p) \ge \operatorname{grado}(q)$`, **siempre** se ejecuta primero la división larga de polinomios para escribir `$\frac{p(x)}{q(x)} = c(x) + \frac{r(x)}{q(x)}$`, donde `$\operatorname{grado}(r) < \operatorname{grado}(q)$`. Luego se factoriza `$q(x)$` en factores lineales y cuadráticos irreducibles sobre `$\mathbb{R}$` —Zill & Wright, Sec. 7.6—:
+Si `$\operatorname{grado}(p) \ge \operatorname{grado}(q)$`, **siempre** se ejecuta primero la división larga de polinomios para escribir `$\frac{p(x)}{q(x)} = c(x) + \frac{r(x)}{q(x)}$`, donde `$\operatorname{grado}(r) < \operatorname{grado}(q)$`. Luego se factoriza `$q(x)$` en factores lineales y cuadráticos irreducibles sobre `$\mathbb{R}$` (Zill & Wright, Sec. 7.6):
 
 | Tipo de factor en `$q(x)$` | Términos en la descomposición parcial |
 | :--- | :--- |
@@ -43,7 +43,7 @@ Para factores lineales distintos, el **método de encubrimiento** evalúa cada c
 
 Cuando aparecen factores cuadráticos irreducibles —discriminante `$b^2 - 4ac < 0$`—, se separa el numerador `$Ax + B$` en un múltiplo de la derivada del denominador —que produce `$\ln$`— más una constante sobre el cuadrado completado —que produce `$\arctan$`—.
 
-Calculemos el área bajo `$f(x) = \frac{1}{x(x + 1)}$` sobre `$\left[\frac{1}{2}, 2\right]$` —Zill & Wright, Ej. 2, Fig. 7.6.1—:
+Calculemos el área bajo `$f(x) = \frac{1}{x(x + 1)}$` sobre `$\left[\frac{1}{2}, 2\right]$` (Zill & Wright, Ej. 2, Fig. 7.6.1):
 
 $$
 \begin{align*}
@@ -60,9 +60,9 @@ $$
   <figcaption>Figura: descomposición de 1/[x(x+1)] con asíntotas verticales en x = −1 y x = 0; el área sombreada en [0.5, 2] vale ln 2 ≈ 0.693.</figcaption>
 </figure>
 
-### Paso 3: Ejemplo Combinado —Fracción Impropia + Factores Lineales—
+### Paso 3: Ejemplo Combinado (Fracción Impropia + Factores Lineales)
 
-Evaluemos `$\int \frac{x^3 - 2x}{x^2 + 3x + 2}\,dx$` —Zill & Wright, Ej. 8—:
+Evaluemos `$\int \frac{x^3 - 2x}{x^2 + 3x + 2}\,dx$` (Zill & Wright, Ej. 8):
 
 1. **División larga**: `$\frac{x^3 - 2x}{x^2 + 3x + 2} = x - 3 + \frac{5x + 6}{(x + 1)(x + 2)}$`.
 2. **Encubrimiento en el residuo**: en `$x = -1$`, `$A = \frac{1}{1} = 1$`; en `$x = -2$`, `$B = \frac{-4}{-1} = 4$`.

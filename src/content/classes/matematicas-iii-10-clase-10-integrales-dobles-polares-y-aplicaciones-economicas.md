@@ -13,7 +13,7 @@ unit: "Unidad 4: Cálculo Integral en Varias Variables"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 09](/cursos/matematicas-iii/matematicas-iii-09-clase-09-series-de-taylor-maclaurin-y-serie-binomial) cerramos la Unidad 3 con series de Taylor y serie binomial. Ahora desarrollamos completa la **Unidad 4 —Cálculo Integral de Funciones en Varias Variables—**, extendiendo la integral definida al plano bidimensional para calcular volúmenes, probabilidades conjuntas y agregados económicos espaciales —Zill & Wright, Cap. 14, Sec. 14.1–14.3, 14.5—.
+> **Conexión previa:** En la [Clase 09](/cursos/matematicas-iii/matematicas-iii-09-clase-09-series-de-taylor-maclaurin-y-serie-binomial) cerramos la Unidad 3 con series de Taylor y serie binomial. Ahora desarrollamos completa la **Unidad 4 —Cálculo Integral de Funciones en Varias Variables—**, extendiendo la integral definida al plano bidimensional para calcular volúmenes, probabilidades conjuntas y agregados económicos espaciales (Zill & Wright, Cap. 14, Sec. 14.1–14.3, 14.5).
 
 ## Definición de Variables y Supuestos
 
@@ -28,9 +28,9 @@ Formulamos el Teorema de Fubini para regiones tipo I y tipo II, practicamos la i
 
 ### Paso 1: Integrales Iteradas y Teorema de Fubini
 
-Si `$f(x, y) \ge 0$` es continua sobre `$R$`, la integral doble `$\iint_R f(x, y)\,dA$` mide el **volumen** bajo la superficie `$z = f(x, y)$` sobre `$R$` —y cuando `$f(x, y) = 1$`, mide el **área** de `$R$`, Zill & Wright, Sec. 14.1—.
+Si `$f(x, y) \ge 0$` es continua sobre `$R$`, la integral doble `$\iint_R f(x, y)\,dA$` mide el **volumen** bajo la superficie `$z = f(x, y)$` sobre `$R$` (y cuando `$f(x, y) = 1$`, mide el **área** de `$R$`, Zill & Wright, Sec. 14.1).
 
-Por el **Teorema de Fubini** —Zill & Wright, Teor. 14.3.1—, toda región plana regular se integra iteradamente en dos órdenes:
+Por el **Teorema de Fubini** (Zill & Wright, Teor. 14.3.1), toda región plana regular se integra iteradamente en dos órdenes:
 
 1. **Región Tipo I** `$a \le x \le b, \; g_1(x) \le y \le g_2(x)$`: barrido vertical primero en `$y$`, luego horizontal en `$x$`: `$\int_a^b \int_{g_1(x)}^{g_2(x)} f(x, y)\,dy\,dx$`.
 2. **Región Tipo II** `$c \le y \le d, \; h_1(y) \le x \le h_2(y)$`: barrido horizontal primero en `$x$`, luego vertical en `$y$`: `$\int_c^d \int_{h_1(y)}^{h_2(y)} f(x, y)\,dx\,dy$`.
@@ -56,13 +56,13 @@ $$
 
 ### Paso 3: Integrales Dobles en Coordenadas Polares
 
-Cuando `$R$` es circular o el integrando contiene `$x^2 + y^2$`, pasamos a coordenadas polares `$x = r\cos\theta$`, `$y = r\sin\theta$`, `$x^2 + y^2 = r^2$`, sin olvidar el **factor jacobiano `$r$`** —Zill & Wright, Sec. 14.5, Fig. 14.5.1—:
+Cuando `$R$` es circular o el integrando contiene `$x^2 + y^2$`, pasamos a coordenadas polares `$x = r\cos\theta$`, `$y = r\sin\theta$`, `$x^2 + y^2 = r^2$`, sin olvidar el **factor jacobiano `$r$`** (Zill & Wright, Sec. 14.5, Fig. 14.5.1):
 
 $$
 \iint_R f(x, y)\,dA = \int_\alpha^\beta \int_{g_1(\theta)}^{g_2(\theta)} f(r\cos\theta, r\sin\theta)\,r\,dr\,d\theta.
 $$
 
-Por ejemplo, sobre el sector en el primer cuadrante entre `$y = x$` y el eje `$y$` dentro de `$x^2 + y^2 = 8$` —Zill & Wright, Ej. 2, Fig. 14.5.4—:
+Por ejemplo, sobre el sector en el primer cuadrante entre `$y = x$` y el eje `$y$` dentro de `$x^2 + y^2 = 8$` (Zill & Wright, Ej. 2, Fig. 14.5.4):
 
 $$
 \int_0^2 \int_x^{\sqrt{8-x^2}} \frac{1}{5 + x^2 + y^2}\,dy\,dx = \int_{\pi/4}^{\pi/2} \int_0^{\sqrt{8}} \frac{r}{5 + r^2}\,dr\,d\theta = \frac{\pi}{8}\ln\frac{13}{5}.
@@ -76,7 +76,7 @@ $$
 P\big((X, Y) \in A\big) = \iint_A f_{X,Y}(x, y)\,dA, \qquad E[g(X, Y)] = \iint_{\mathbb{R}^2} g(x, y) f_{X,Y}(x, y)\,dA.
 $$
 
-En **economía urbana y regional** —Zill & Wright, Sec. 14.5, Ej. 37—, si la densidad poblacional decae exponencialmente desde el distrito comercial central según `$D(r) = D_0 e^{-r/d}$`, la población total en un radio `$R$` es `$P = \int_0^{2\pi} \int_0^R D_0 e^{-r/d} r\,dr\,d\theta$`, integrando por partes en `$r$`. Asimismo, el **valor promedio** de una función de beneficio o utilidad sobre una región de parámetros `$R$` es `$f_{\text{pro}} = \frac{1}{\text{Área}(R)}\iint_R f(x, y)\,dA$`.
+En **economía urbana y regional** (Zill & Wright, Sec. 14.5, Ej. 37), si la densidad poblacional decae exponencialmente desde el distrito comercial central según `$D(r) = D_0 e^{-r/d}$`, la población total en un radio `$R$` es `$P = \int_0^{2\pi} \int_0^R D_0 e^{-r/d} r\,dr\,d\theta$`, integrando por partes en `$r$`. Asimismo, el **valor promedio** de una función de beneficio o utilidad sobre una región de parámetros `$R$` es `$f_{\text{pro}} = \frac{1}{\text{Área}(R)}\iint_R f(x, y)\,dA$`.
 
 > **Intuición económica:** En modelos de riesgo crediticio o portafolios con dos activos de rendimientos aleatorios `$(X, Y)$`, la probabilidad de incumplimiento conjunto o de superar un umbral de rentabilidad `$X + Y \ge k$` es exactamente una integral doble de `$f_{X,Y}$` sobre el semiplano correspondiente.
 
