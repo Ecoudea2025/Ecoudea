@@ -756,30 +756,376 @@
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
-    { "id": "matematicas-i/venn-operaciones", "script": "figures/mat1_venn_operaciones.py", "title": "Operaciones con conjuntos en diagramas de Venn 2x2", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/recta-real", "script": "figures/mat1_recta_real.py", "title": "Recta real graduada e inclusión de conjuntos numéricos", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/oferta-demanda-lineal", "script": "figures/mat1_oferta_demanda.py", "title": "Equilibrio de mercado oferta y demanda lineales", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/rectas-pendientes", "script": "figures/mat1_rectas_pendientes.py", "title": "Pendiente constante por semejanza y rectas perpendiculares", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/circunferencia-tangente", "script": "figures/mat1_circunferencia_tangente.py", "title": "Circunferencia y recta tangente perpendicular al radio", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/practica1-venn", "script": "figures/mat1_practica1_venn.py", "title": "Diagrama de Venn aplicado al Parcial 1", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/practica2-impuesto", "script": "figures/mat1_practica2_impuesto.py", "title": "Impuesto por unidad y cuña fiscal en equilibrio parcial", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/funciones-mayor-entero", "script": "figures/mat1_funciones_mayor_entero.py", "title": "Prueba de la recta vertical y función mayor entero", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/transformaciones-raiz", "script": "figures/mat1_transformaciones_raiz.py", "title": "Transformación de raíz cuadrada y = 2 - 2√(x-3)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/funcion-racional-hueco", "script": "figures/mat1_funcion_racional_hueco.py", "title": "Función racional con asíntotas y hueco removible", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/trigonometricas", "script": "figures/mat1_trigonometricas.py", "title": "Funciones trigonométricas sen(x), cos(x) y tan(x)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/inversas-trig", "script": "figures/mat1_inversas_trig.py", "title": "Trigonométricas inversas arcsen(x) y arctan(x)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/exp-log", "script": "figures/mat1_exp_log.py", "title": "Exponencial y logaritmo natural", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/emparedado-asintotas", "script": "figures/mat1_practica4_emparedado_asintota.py", "title": "Teorema del emparedado y asíntotas horizontales", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/limites-laterales", "script": "figures/mat1_limites_laterales.py", "title": "Límites laterales con salto frente a hueco removible", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/limite-epsilon-delta", "script": "figures/mat1_limite_epsilon_delta.py", "title": "Definición formal ε-δ de límite", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/secante-tangente", "script": "figures/mat1_secante_tangente.py", "title": "Recta secante convergiendo a recta tangente", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/derivada-no-existe", "script": "figures/mat1_derivada_no_existe.py", "title": "Esquina |x| y tangente vertical x^(1/3)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/gaussiana-extremos", "script": "figures/mat1_gaussiana_extremos.py", "title": "Tangentes horizontales de y = 3x²e^(-x²)", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/inversa-pendientes", "script": "figures/mat1_inversa_pendientes.py", "title": "Derivada de la función inversa y pendientes recíprocas", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/tvm-extremos", "script": "figures/mat1_tvm_extremos.py", "title": "Teorema del Valor Medio y extremos en [a, b]", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/concavidad-inflexion", "script": "figures/mat1_concavidad_inflexion.py", "title": "Concavidad y punto de inflexión", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/optimizacion-cerca", "script": "figures/mat1_optimizacion_cerca.py", "title": "Optimización económica: cerca mínima L(x) = 2x + 4500/x", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/diferencial-newton", "script": "figures/mat1_diferencial_newton.py", "title": "Aproximación diferencial y método de Newton", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" },
-    { "id": "matematicas-i/descartes-cubica", "script": "figures/mat1_practica5_descartes_cubica.py", "title": "Hoja de Descartes y análisis de función cúbica", "seed": "determinista (sin aleatoriedad)", "updated": "2026-12-06" }
+    {
+      "id": "matematicas-i/venn-operaciones",
+      "script": "figures/mat1_venn_operaciones.py",
+      "title": "Operaciones con conjuntos en diagramas de Venn 2x2",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/recta-real",
+      "script": "figures/mat1_recta_real.py",
+      "title": "Recta real graduada e inclusión de conjuntos numéricos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/oferta-demanda-lineal",
+      "script": "figures/mat1_oferta_demanda.py",
+      "title": "Equilibrio de mercado oferta y demanda lineales",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/rectas-pendientes",
+      "script": "figures/mat1_rectas_pendientes.py",
+      "title": "Pendiente constante por semejanza y rectas perpendiculares",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/circunferencia-tangente",
+      "script": "figures/mat1_circunferencia_tangente.py",
+      "title": "Circunferencia y recta tangente perpendicular al radio",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/practica1-venn",
+      "script": "figures/mat1_practica1_venn.py",
+      "title": "Diagrama de Venn aplicado al Parcial 1",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/practica2-impuesto",
+      "script": "figures/mat1_practica2_impuesto.py",
+      "title": "Impuesto por unidad y cuña fiscal en equilibrio parcial",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/funciones-mayor-entero",
+      "script": "figures/mat1_funciones_mayor_entero.py",
+      "title": "Prueba de la recta vertical y función mayor entero",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/transformaciones-raiz",
+      "script": "figures/mat1_transformaciones_raiz.py",
+      "title": "Transformación de raíz cuadrada y = 2 - 2√(x-3)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/funcion-racional-hueco",
+      "script": "figures/mat1_funcion_racional_hueco.py",
+      "title": "Función racional con asíntotas y hueco removible",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/trigonometricas",
+      "script": "figures/mat1_trigonometricas.py",
+      "title": "Funciones trigonométricas sen(x), cos(x) y tan(x)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/inversas-trig",
+      "script": "figures/mat1_inversas_trig.py",
+      "title": "Trigonométricas inversas arcsen(x) y arctan(x)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/exp-log",
+      "script": "figures/mat1_exp_log.py",
+      "title": "Exponencial y logaritmo natural",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/emparedado-asintotas",
+      "script": "figures/mat1_practica4_emparedado_asintota.py",
+      "title": "Teorema del emparedado y asíntotas horizontales",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/limites-laterales",
+      "script": "figures/mat1_limites_laterales.py",
+      "title": "Límites laterales con salto frente a hueco removible",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/limite-epsilon-delta",
+      "script": "figures/mat1_limite_epsilon_delta.py",
+      "title": "Definición formal ε-δ de límite",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/secante-tangente",
+      "script": "figures/mat1_secante_tangente.py",
+      "title": "Recta secante convergiendo a recta tangente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/derivada-no-existe",
+      "script": "figures/mat1_derivada_no_existe.py",
+      "title": "Esquina |x| y tangente vertical x^(1/3)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/gaussiana-extremos",
+      "script": "figures/mat1_gaussiana_extremos.py",
+      "title": "Tangentes horizontales de y = 3x²e^(-x²)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/inversa-pendientes",
+      "script": "figures/mat1_inversa_pendientes.py",
+      "title": "Derivada de la función inversa y pendientes recíprocas",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/tvm-extremos",
+      "script": "figures/mat1_tvm_extremos.py",
+      "title": "Teorema del Valor Medio y extremos en [a, b]",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/concavidad-inflexion",
+      "script": "figures/mat1_concavidad_inflexion.py",
+      "title": "Concavidad y punto de inflexión",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/optimizacion-cerca",
+      "script": "figures/mat1_optimizacion_cerca.py",
+      "title": "Optimización económica: cerca mínima L(x) = 2x + 4500/x",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/diferencial-newton",
+      "script": "figures/mat1_diferencial_newton.py",
+      "title": "Aproximación diferencial y método de Newton",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/descartes-cubica",
+      "script": "figures/mat1_practica5_descartes_cubica.py",
+      "title": "Hoja de Descartes y análisis de función cúbica",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c01-ln-area",
+      "script": "figures/mat3_c01_ln_area.py",
+      "title": "Área bajo y = ln x en [1, e] mediante integración por partes",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c01-ciclico-amortiguado",
+      "script": "figures/mat3_c01_ciclico_amortiguado.py",
+      "title": "Flujo cíclico amortiguado y = e^{-0.2t} cos(2t) con envolvente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c02-cos3-sin3",
+      "script": "figures/mat3_c02_cos3_sin3.py",
+      "title": "Área encerrada entre cos^3(x) y sin^3(x) en [-3pi/4, pi/4]",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c02-triangulos-sustitucion",
+      "script": "figures/mat3_c02_triangulos_sustitucion.py",
+      "title": "Triángulos de sustitución trigonométrica y f(x) = sqrt(x^2-1)/x",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c03-fracciones-parciales",
+      "script": "figures/mat3_c03_fracciones_parciales.py",
+      "title": "Fracciones parciales y = 1/(x(x+1)) con área ln 2",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c03-racional-impropia",
+      "script": "figures/mat3_c03_racional_impropia.py",
+      "title": "Fracción impropia (x^3-2x)/(x^2+3x+2) y asíntota oblicua",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c04-impropias-dual",
+      "script": "figures/mat3_c04_impropias_dual.py",
+      "title": "Integrales impropias: Tipo I convergente vs Tipo II divergente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c04-ln-impropia-cero",
+      "script": "figures/mat3_c04_ln_impropia_cero.py",
+      "title": "Integral impropia de ln(x) en (0, e] con área neta cero",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c05-campo-direcciones",
+      "script": "figures/mat3_c05_campo_direcciones.py",
+      "title": "Campo de direcciones de dy/dx = x - y y curvas solución",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c05-logistica-euler",
+      "script": "figures/mat3_c05_logistica_euler.py",
+      "title": "Retrato de fase logístico y comparación exacta vs Euler",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c06-sucesion-epsilon",
+      "script": "figures/mat3_c06_sucesion_epsilon.py",
+      "title": "Definición epsilon-N de límite de sucesión y función continua",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c06-multiplicador-keynesiano",
+      "script": "figures/mat3_c06_multiplicador_keynesiano.py",
+      "title": "Multiplicador keynesiano como serie geométrica acumulada",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c07-criterio-integral",
+      "script": "figures/mat3_c07_criterio_integral.py",
+      "title": "Criterio de la integral: serie p=2 vs serie armónica",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c07-comparacion-lenta",
+      "script": "figures/mat3_c07_comparacion_lenta.py",
+      "title": "Comparación asintótica entre 1/(x ln x) y 1/x^1.0001",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c08-serie-alternada",
+      "script": "figures/mat3_c08_serie_alternada.py",
+      "title": "Sumas parciales de serie alternada armónica y cota de error",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c08-radio-potencias",
+      "script": "figures/mat3_c08_radio_potencias.py",
+      "title": "Intervalo de convergencia [2, 8) y aproximación de 1/(1-x)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c09-taylor-cos",
+      "script": "figures/mat3_c09_taylor_cos.py",
+      "title": "Polinomios de Maclaurin P0, P2, P4, P10 para cos(x)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c09-taylor-utilidad",
+      "script": "figures/mat3_c09_taylor_utilidad.py",
+      "title": "Aproximación de Taylor a U(c) = ln(1+c) y brecha de riesgo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c10-regiones-tipo1-tipo2",
+      "script": "figures/mat3_c10_regiones_tipo1_tipo2.py",
+      "title": "Regiones de integración Tipo I y Tipo II para Teorema de Fubini",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c10-region-polar",
+      "script": "figures/mat3_c10_region_polar.py",
+      "title": "Región polar 0 <= r <= sqrt(8), pi/4 <= theta <= pi/2",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p01-flujo-descontado",
+      "script": "figures/mat3_p01_flujo_descontado.py",
+      "title": "Flujo nominal vs flujo descontado 200t e^{-0.06t}",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p01-cos2-sin2",
+      "script": "figures/mat3_p01_cos2_sin2.py",
+      "title": "Área simétrica entre cos^2(x) y sin^2(x) en [0, pi/2]",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p02-impropia-lhopital",
+      "script": "figures/mat3_p02_impropia_lhopital.py",
+      "title": "Integral impropia convergente de (t+2)e^{-0.5t}",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p02-logistica-euler",
+      "script": "figures/mat3_p02_logistica_euler.py",
+      "title": "Ecuación logística dy/dx = y(4-y): exacta vs Euler",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p03-alternada-k2",
+      "script": "figures/mat3_p03_alternada_k2.py",
+      "title": "Sumas parciales alternantes hacia pi^2/12",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p03-intervalo-multiplicador",
+      "script": "figures/mat3_p03_intervalo_multiplicador.py",
+      "title": "Intervalo de convergencia (-1, 3) y multiplicador 50(0.6)^k",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p04-binomial-taylor",
+      "script": "figures/mat3_p04_binomial_taylor.py",
+      "title": "Serie binomial (1+2x)^{-1/2} vs P1 y P3",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/p04-triangulo-fubini",
+      "script": "figures/mat3_p04_triangulo_fubini.py",
+      "title": "Triángulo R e inversión del orden de integración",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    }
   ]
 }

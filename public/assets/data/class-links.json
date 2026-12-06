@@ -641,6 +641,96 @@
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro guiado del Parcial 4: dominios e isocuantas, límites multivariables, derivadas parciales y regla de la cadena, gradiente, Hessiano y multiplicadores de Lagrange."
   },
+  "matematicas-iii-00-indice-curso": {
+    "course": "matematicas-iii",
+    "title": "Matemáticas III (1504103) — Índice del Curso Ecoudea",
+    "unit": "",
+    "summary": "Mapa curricular de Matemáticas III para Economía UdeA: 10 clases y 4 prácticas de parcial alineadas al programa oficial 1504103 y Zill & Wright."
+  },
+  "matematicas-iii-01-clase-01-reglas-basicas-e-integracion-por-partes": {
+    "course": "matematicas-iii",
+    "title": "Clase 01: Reglas Básicas e Integración por Partes",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Repaso de reglas básicas de integración, sustitución algebraica, integración por partes, integración tabular y despeje de integrales cíclicas."
+  },
+  "matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas": {
+    "course": "matematicas-iii",
+    "title": "Clase 02: Integrales y Sustituciones Trigonométricas",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Potencias de funciones trigonométricas, identidades de ángulo mitad y sustituciones trigonométricas para radicales cuadráticos."
+  },
+  "matematicas-iii-03-clase-03-integracion-por-fracciones-parciales": {
+    "course": "matematicas-iii",
+    "title": "Clase 03: Integración por Fracciones Parciales",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Descomposición en fracciones parciales para factores lineales y cuadráticos irreducibles, división larga en fracciones impropias y método de encubrimiento."
+  },
+  "matematicas-iii-04-clase-04-formas-indeterminadas-lhopital-e-integrales-impropias": {
+    "course": "matematicas-iii",
+    "title": "Clase 04: Formas Indeterminadas, L'Hôpital e Integrales Impropias",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Regla de L'Hôpital para formas indeterminadas, integrales impropias de primera y segunda especie, criterio de comparación y valor presente a perpetuidad."
+  },
+  "matematicas-iii-05-clase-05-ecuaciones-diferenciales-y-metodo-de-euler": {
+    "course": "matematicas-iii",
+    "title": "Clase 05: Ecuaciones Diferenciales y Método de Euler",
+    "unit": "Unidad 2: Ecuaciones Diferenciales",
+    "summary": "Ecuaciones diferenciales separables y logística, ecuaciones lineales con factor integrante, campos direccionales, retratos de fase y método numérico de Euler."
+  },
+  "matematicas-iii-06-clase-06-sucesiones-y-series-geometrica-y-telescopica": {
+    "course": "matematicas-iii",
+    "title": "Clase 06: Sucesiones y Series Geométrica y Telescópica",
+    "unit": "Unidad 3: Series Infinitas",
+    "summary": "Sucesiones convergentes, teorema de compresión, sucesiones monótonas acotadas, sumas parciales, serie geométrica, serie telescópica y multiplicador keynesiano."
+  },
+  "matematicas-iii-07-clase-07-criterios-de-convergencia-para-series-positivas": {
+    "course": "matematicas-iii",
+    "title": "Clase 07: Criterios de Convergencia para Series Positivas",
+    "unit": "Unidad 3: Series Infinitas",
+    "summary": "Criterio de la integral, series p, cota de error residual, prueba de comparación directa y prueba de comparación del límite para series de términos positivos."
+  },
+  "matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias": {
+    "course": "matematicas-iii",
+    "title": "Clase 08: Series Alternadas, Cociente, Raíz y Potencias",
+    "unit": "Unidad 3: Series Infinitas",
+    "summary": "Prueba de Leibniz para series alternadas, convergencia absoluta y condicional, criterios del cociente y la raíz, radio e intervalo de convergencia y operaciones con series de potencias."
+  },
+  "matematicas-iii-09-clase-09-series-de-taylor-maclaurin-y-serie-binomial": {
+    "course": "matematicas-iii",
+    "title": "Clase 09: Series de Taylor, Maclaurin y Serie Binomial",
+    "unit": "Unidad 3: Series Infinitas",
+    "summary": "Polinomios y series de Taylor y Maclaurin, forma de Lagrange del residuo, integrales no elementales, serie binomial y aplicaciones económicas como la regla del 70."
+  },
+  "matematicas-iii-10-clase-10-integrales-dobles-polares-y-aplicaciones-economicas": {
+    "course": "matematicas-iii",
+    "title": "Clase 10: Integrales Dobles, Polares y Aplicaciones Económicas",
+    "unit": "Unidad 4: Cálculo Integral en Varias Variables",
+    "summary": "Integrales iteradas en regiones rectangulares y generales, Teorema de Fubini, volúmenes, cambio a coordenadas polares y aplicaciones a probabilidad y economía."
+  },
+  "matematicas-iii-11-practica-01-parcial-1-tecnicas-de-integracion": {
+    "course": "matematicas-iii",
+    "title": "Práctica 01: Parcial 1 —Técnicas de Integración—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro del Parcial 1: integración por partes, potencias trigonométricas, sustituciones trigonométricas y fracciones parciales."
+  },
+  "matematicas-iii-12-practica-02-parcial-2-lhopital-impropias-y-edos": {
+    "course": "matematicas-iii",
+    "title": "Práctica 02: Parcial 2 —L'Hôpital, Impropias y EDOs—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro del Parcial 2: formas indeterminadas, regla de L'Hôpital, integrales impropias, EDOs separables, logística, lineales, campos direccionales y Euler."
+  },
+  "matematicas-iii-13-practica-03-parcial-3-sucesiones-y-series-de-potencias": {
+    "course": "matematicas-iii",
+    "title": "Práctica 03: Parcial 3 —Sucesiones y Series de Potencias—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro del Parcial 3: sucesiones, series geométrica y telescópica, criterios de convergencia, series alternadas y series de potencias."
+  },
+  "matematicas-iii-14-practica-04-parcial-4-taylor-binomial-e-integrales-dobles": {
+    "course": "matematicas-iii",
+    "title": "Práctica 04: Parcial 4 —Taylor, Binomial e Integrales Dobles—",
+    "unit": "Prácticas de Parcial",
+    "summary": "Simulacro del Parcial 4: series de Taylor y Maclaurin, serie binomial, integrales iteradas, inversión de orden, polares, probabilidad y economía."
+  },
   "microeconomia-ii-clase-01-mano-invisible": {
     "course": "microeconomia-ii",
     "title": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones",
