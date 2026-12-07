@@ -136,7 +136,7 @@ A `$\mathbf{B}$` se le denomina **matriz sociotécnica** porque fusiona una real
 
 ### Paso 3: Aplicación Numérica Completa (Ejemplo 2 de Cartelier-Bolaños)
 
-Consideremos la economía bisectorial de trigo (bien 1, en quintales) y hierro (bien 2, en toneladas) tomada de [@cartelier1981; @bolanos2012]:
+Consideremos la economía bisectorial de trigo (bien 1, en quintales) y hierro (bien 2, en toneladas) tomada de Cartelier (1981) y Bolaños (2012):
 
 $$
 \begin{align*}
@@ -306,7 +306,7 @@ $$
 El excedente social `$\mathbf{E}$` admite dos destinos fundamentales: consumo improductivo final `$\mathbf{F}$` y acumulación productiva `$\mathbf{G}$`, de modo que `$\mathbf{E} = \mathbf{G} + \mathbf{F}$`.
 
 - **Reproducción simple `($\mathbf{E} = \mathbf{F}$)`:** Todo el excedente se consume improductivamente; el sistema se repite indefinidamente a la misma escala.
-- **Reproducción ampliada,`$\mathbf{E} = \mathbf{G}$` o `$\mathbf{E} = \mathbf{G} + \mathbf{F}$`, :** Parte o todo el excedente se invierte en medios de producción y subsistencias adicionales. La **tasa física de excedente** del bien `$j$` es `$e_j = E_j / \sum_{i=1}^n y_{ij}^+$`. Bajo rendimientos constantes, el sistema crece a la tasa mínima de excedente `$\min_j(e_j)$`, salvo que se reajuste la estructura productiva hasta igualar todas las tasas físicas sectoriales `($e_1 = e_2 = \dots = e_n = g^*$)`, caso que estudiaremos en profundidad con el modelo de Torrens [@spaventa1984; @bolanos2012].
+- **Reproducción ampliada (`$\mathbf{E} = \mathbf{G}$` o `$\mathbf{E} = \mathbf{G} + \mathbf{F}$`):** Parte o todo el excedente se invierte en medios de producción y subsistencias adicionales. La **tasa física de excedente** del bien `$j$` es `$e_j = E_j / \sum_{i=1}^n y_{ij}^+$`. Bajo rendimientos constantes, el sistema crece a la tasa mínima de excedente `$\min_j(e_j)$`, salvo que se reajuste la estructura productiva hasta igualar todas las tasas físicas sectoriales `($e_1 = e_2 = \dots = e_n = g^*$)`, caso que estudiaremos en profundidad con el modelo de Torrens (Spaventa, 1984; Bolaños, 2012).
 
 > **Advertencia metodológica:** En un sistema **estrictamente viable sin excedente**,`$\mathbf{E} = \mathbf{0}$`, es decir, `$\mathbf{y}[\mathbf{I}-\mathbf{B}] = \mathbf{0}$` con `$\det(\mathbf{I}-\mathbf{B}) = 0$`, la proporción entre las producciones sectoriales es única (definida por una homotecia): cualquier alteración de escala en un sector destruiría la viabilidad del sistema. Solo la presencia de un excedente positivo otorga grados de libertad para cambiar la estructura productiva.
 

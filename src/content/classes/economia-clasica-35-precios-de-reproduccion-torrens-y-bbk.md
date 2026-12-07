@@ -14,7 +14,7 @@ unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la **Clase 7** vimos que el programa tradicional clásico separa en dos teorías distintas el equilibrio (precios de producción) y el desequilibrio (gravitación). En esta clase final estudiamos una ruta alternativa y unificada: la **teoría de los precios de reproducción**, iniciada por **Robert Torrens** y generalizada por **Benetti, Bidard y Klimovsky (BBK)** [@torrens1821; @bidard2006; @bolanos2012].
+> **Conexión previa:** En la **Clase 7** vimos que el programa tradicional clásico separa en dos teorías distintas el equilibrio (precios de producción) y el desequilibrio (gravitación). En esta clase final estudiamos una ruta alternativa y unificada: la **teoría de los precios de reproducción**, iniciada por **Robert Torrens** y generalizada por **Benetti, Bidard y Klimovsky (BBK)** (Torrens, 1821; Bidard, 2006; Bolaños, 2012).
 
 En lugar de postular dos lógicas separadas, la teoría de los precios de reproducción formula un único sistema matricial capaz de determinar simultáneamente precios relativos, tasas de ganancia sectoriales y tasas de acumulación tanto en desequilibrio como en equilibrio. La clave de esta unificación reside en las decisiones capitalistas de reinversión del excedente físico para ampliar la escala productiva de un período a otro, integrando en un solo esquema formal la formación de los precios relativos, la distribución del ingreso entre sectores y la dinámica del crecimiento económico a lo largo de períodos sucesivos de producción.
 

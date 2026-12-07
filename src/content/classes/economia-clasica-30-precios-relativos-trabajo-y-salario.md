@@ -111,9 +111,9 @@ $$
 
 ## Definición Económica del Trabajo y Homogenización
 
-En la economía clásica, el **trabajo** no es cualquier esfuerzo físico humano, sino exclusivamente la actividad productora de bienes remunerada mediante **salario** (`trabajo asalariado`). Quedan fuera del campo analítico las labores domésticas o informales no asalariadas [@smith1958; @bolanos2012]. Asimismo, la **división técnica del trabajo** (cooperación planificada dentro de la fábrica) se distingue de la **división social del trabajo** (interdependencia involuntaria entre industrias mediada por el mercado).
+En la economía clásica, el **trabajo** no es cualquier esfuerzo físico humano, sino exclusivamente la actividad productora de bienes remunerada mediante **salario** (`trabajo asalariado`). Quedan fuera del campo analítico las labores domésticas o informales no asalariadas (Smith, 1958; Bolaños, 2012). Asimismo, la **división técnica del trabajo** (cooperación planificada dentro de la fábrica) se distingue de la **división social del trabajo** (interdependencia involuntaria entre industrias mediada por el mercado).
 
-Dado que los trabajos concretos son heterogéneos (un ingeniero metalúrgico y un jornalero agrícola no realizan la misma labor), no pueden sumarse directamente. Los clásicos resuelven este problema mediante la **homogenización por la escala salarial**: suponiendo que las proporciones salariales `$w_i / w_j$` son estables y conocidas exógenamente antes de los precios [@ricardo1959; @garegnani1984], la cantidad de trabajo homogéneo `$L_i$` asignada al sector `$i$` dentro de una jornada social total `$L = \sum_{i=1}^n L_i$` se calcula como la fracción de la masa salarial total `$W$` pagada en dicho sector:
+Dado que los trabajos concretos son heterogéneos (un ingeniero metalúrgico y un jornalero agrícola no realizan la misma labor), no pueden sumarse directamente. Los clásicos resuelven este problema mediante la **homogenización por la escala salarial**: suponiendo que las proporciones salariales `$w_i / w_j$` son estables y conocidas exógenamente antes de los precios (Ricardo, 1959; Garegnani, 1984), la cantidad de trabajo homogéneo `$L_i$` asignada al sector `$i$` dentro de una jornada social total `$L = \sum_{i=1}^n L_i$` se calcula como la fracción de la masa salarial total `$W$` pagada en dicho sector:
 
 $$
 \begin{align*}

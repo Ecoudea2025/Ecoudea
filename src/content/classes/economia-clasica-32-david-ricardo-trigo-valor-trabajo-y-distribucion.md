@@ -14,7 +14,7 @@ unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la **Clase 4** vimos que Adam Smith quedó atrapado en un razonamiento circular al intentar explicar los precios sumando salarios, beneficios y rentas. **David Ricardo** inicia su obra criticando esa circularidad y buscando la causa objetiva del valor en las condiciones técnicas de producción [@ricardo1959; @bolanos2012].
+> **Conexión previa:** En la **Clase 4** vimos que Adam Smith quedó atrapado en un razonamiento circular al intentar explicar los precios sumando salarios, beneficios y rentas. **David Ricardo** inicia su obra criticando esa circularidad y buscando la causa objetiva del valor en las condiciones técnicas de producción (Ricardo, 1959; Bolaños, 2012).
 
 Ricardo rechaza dos explicaciones: la teoría aditiva de Smith (donde el solo pago de utilidades alteraría los precios) y la idea embrionaria de que oferta y demanda fijan el precio natural. Para Ricardo, la demanda solo determina las cantidades producidas en equilibrio, mientras que el **costo o dificultad de producción** regula los precios naturales. Para romper la circularidad heredada de Smith, Ricardo explora sucesivamente dos caminos analíticos rigurosos: primero intenta medir la dificultad de producción en términos puramente físicos mediante el modelo trigo-trigo con renta diferencial, y luego intenta medirla en cantidades de trabajo incorporado directo e indirecto, descubriendo finalmente el papel decisivo de las distintas composiciones de capital.
 

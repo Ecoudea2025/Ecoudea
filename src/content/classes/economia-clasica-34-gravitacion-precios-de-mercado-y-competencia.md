@@ -15,7 +15,7 @@ unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la **Clase 6** cerramos la teoría de los precios de producción de equilibrio en Sraffa. Sin embargo, en una sociedad descentralizada sería un azar extraordinario que los mercados operen exactamente al nivel de equilibrio. En esta clase abordamos el problema dinámico central: ¿cómo se forman los **precios de mercado** en desequilibrio y por qué gravitan en torno a los precios naturales [@smith1958; @bolanos2012]?
+> **Conexión previa:** En la **Clase 6** cerramos la teoría de los precios de producción de equilibrio en Sraffa. Sin embargo, en una sociedad descentralizada sería un azar extraordinario que los mercados operen exactamente al nivel de equilibrio. En esta clase abordamos el problema dinámico central: ¿cómo se forman los **precios de mercado** en desequilibrio y por qué gravitan en torno a los precios naturales (Smith, 1958; Bolaños, 2012)?
 
 La teoría de los precios naturales describe un estado de reposo donde la rentabilidad es uniforme `($r_1 = r_2 = \dots = r_n$)` y los capitalistas no compiten entre ramas. Lo cotidiano en el capitalismo es el desequilibrio: decisiones privadas incompatibles generan precios corrientes distintos a los naturales y tasas de ganancia desiguales. Para demostrar que el mercado descentralizado no es caótico sino un sistema autorregulado *a posteriori*, los economistas clásicos formulan la **teoría de la gravitación** alrededor de los precios naturales, evaluando tanto las condiciones de competencia teórica perfecta como los obstáculos de la competencia real y su formalización dinámica moderna.
 

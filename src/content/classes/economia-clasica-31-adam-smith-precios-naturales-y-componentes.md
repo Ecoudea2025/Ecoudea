@@ -14,7 +14,7 @@ unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la **Clase 3** formalizamos los precios de equilibrio y distinguimos el precio relativo del precio monetario. Ahora examinamos cómo **Adam Smith**, fundador de la economía política moderna, intentó responder por primera vez a los dos grandes interrogantes sobre el valor de cambio de las mercancías [@smith1958; @bolanos2012].
+> **Conexión previa:** En la **Clase 3** formalizamos los precios de equilibrio y distinguimos el precio relativo del precio monetario. Ahora examinamos cómo **Adam Smith**, fundador de la economía política moderna, intentó responder por primera vez a los dos grandes interrogantes sobre el valor de cambio de las mercancías (Smith, 1958; Bolaños, 2012).
 
 Para Smith, la riqueza de una nación es real y está constituida por el flujo anual de bienes producidos gracias a la división del trabajo y la extensión de los mercados. En una sociedad mercantil donde cada individuo produce apenas una fracción mínima de lo que consume, el poder económico se mide por la capacidad de adquirir el producto del trabajo ajeno en los mercados. Sin embargo, al intentar construir una ciencia cuantitativa de los precios naturales, Smith se enfrenta a dos problemas inseparables:
 
@@ -39,7 +39,7 @@ Si en el período `$t$` se tiene `$p_{a(t)} = 10$` unidades de oro con salario `
 
 ## La Teoría de los Componentes y el Paso a la Sociedad Civilizada
 
-Para explicar la causa del precio natural, Smith descarta primero la utilidad subjetiva mediante la **paradoja del valor** (el agua tiene altísimo valor de uso y bajo valor de cambio; el diamante, al revés). Descartada la utilidad, busca la causa en los ingresos generados durante la producción: salarios, beneficios y rentas de la tierra a sus tasas naturales. A esta formulación se le conoce como **teoría de los componentes** o teoría aditiva del valor [@smith1988; @sraffa1966].
+Para explicar la causa del precio natural, Smith descarta primero la utilidad subjetiva mediante la **paradoja del valor** (el agua tiene altísimo valor de uso y bajo valor de cambio; el diamante, al revés). Descartada la utilidad, busca la causa en los ingresos generados durante la producción: salarios, beneficios y rentas de la tierra a sus tasas naturales. A esta formulación se le conoce como **teoría de los componentes** o teoría aditiva del valor (Smith, 1988; Sraffa, 1966).
 
 ### Definición Formal de la Teoría de los Componentes
 
@@ -99,7 +99,7 @@ donde `$L_{a1}$` es el trabajo directo en la fábrica de alfileres, `$L_{a2}$` e
 
 ## Crítica Lógica: El Círculo Vicioso de la Teoría de los Componentes
 
-Aunque Smith pretende explicar los precios naturales a partir de las tasas naturales de salario, beneficio y renta determinadas previamente en la sociedad, su construcción colapsa en una **causalidad circular** que deja indeterminada la tasa de ganancia [@deleplace2007; @bolanos2012].
+Aunque Smith pretende explicar los precios naturales a partir de las tasas naturales de salario, beneficio y renta determinadas previamente en la sociedad, su construcción colapsa en una **causalidad circular** que deja indeterminada la tasa de ganancia (Deleplace, 2007; Bolaños, 2012).
 
 Observemos la contradicción algebraica comparando la ecuación `(5)` con la definición de la tasa de ganancia:
 

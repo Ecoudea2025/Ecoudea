@@ -22,7 +22,7 @@ El punto de partida es la **sociedad de mercado** o sociedad capitalista. A dife
 
 ## El Método de las Ciencias Económicas
 
-Para transformar la observación caótica de precios monetarios, deudas y transacciones en leyes científicas inteligibles, la economía emplea el método hipotético-deductivo bajo una epistemología constructivista [@bunge2001; @bolanos2012]. Este método no consiste en contemplar pasivamente los datos, sino en ejecutar tres fases articuladas que conectan la realidad observada con el modelo teórico.
+Para transformar la observación caótica de precios monetarios, deudas y transacciones en leyes científicas inteligibles, la economía emplea el método hipotético-deductivo bajo una epistemología constructivista (Bunge, 2001; Bolaños, 2012). Este método no consiste en contemplar pasivamente los datos, sino en ejecutar tres fases articuladas que conectan la realidad observada con el modelo teórico.
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-metodo-cientifico-light.svg" alt="Diagrama de flujo del método científico clásico en cuatro etapas." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -46,9 +46,9 @@ Una teoría general es deliberadamente ideal y genérica: sus factores exógenos
 
 ## Teorías Generales Ortodoxas: Enfoque Real y Equilibrio
 
-Dentro de las teorías económicas simplificadas, las **teorías generales** explican el funcionamiento global de la sociedad de mercado. La tradición distingue entre teorías **heterodoxas** (que parten de un enfoque monetario desde el inicio, como Keynes y parte de Marx) y teorías **ortodoxas**, que adoptan un **enfoque real**: eliminan provisionalmente el dinero, conciben el intercambio inicial como relaciones entre bienes físicos (precios relativos) y analizan el equilibrio antes que el desequilibrio [@schumpeter1994; @bolanos2012].
+Dentro de las teorías económicas simplificadas, las **teorías generales** explican el funcionamiento global de la sociedad de mercado. La tradición distingue entre teorías **heterodoxas** (que parten de un enfoque monetario desde el inicio, como Keynes y parte de Marx) y teorías **ortodoxas**, que adoptan un **enfoque real**: eliminan provisionalmente el dinero, conciben el intercambio inicial como relaciones entre bienes físicos (precios relativos) y analizan el equilibrio antes que el desequilibrio (Schumpeter, 1994; Bolaños, 2012).
 
-Las dos grandes teorías generales ortodoxas son la **teoría clásica de los precios de producción** y la **teoría neoclásica del equilibrio general** [@arrow1977; @walras1987]. Ambas buscan demostrar cómo un sistema descentralizado alcanza la coherencia mutua (equilibrio), pero difieren radicalmente en su visión de la sociedad, los agentes, la producción y la distribución.
+Las dos grandes teorías generales ortodoxas son la **teoría clásica de los precios de producción** y la **teoría neoclásica del equilibrio general** (Arrow, 1977; Walras, 1987). Ambas buscan demostrar cómo un sistema descentralizado alcanza la coherencia mutua (equilibrio), pero difieren radicalmente en su visión de la sociedad, los agentes, la producción y la distribución.
 
 | Dimensión Analítica | Enfoque Clásico (Smith, Ricardo, Sraffa) | Enfoque Neoclásico (Walras, Arrow-Debreu) |
 | :--- | :--- | :--- |
