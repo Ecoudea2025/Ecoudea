@@ -3,97 +3,100 @@ title: "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad"
 course: "microeconomia-i"
 order: 16
 classType: "clase"
-description: "Costos económicos vs. contables, rectas isocosto, minimización de costos, senda de expansión, demandas condicionadas de factores y Lema de Shephard."
-unit: "Unidad 3: Teoría del Productor"
+description: "Costo económico vs contable, isocostos, minimización de costos, senda de expansión, factores inferiores, demandas condicionadas y Shephard."
 math: true
-conceptos: ["Isocosto", "Demanda condicionada", "Senda de expansión"]
+unit: "Unidad 3: Teoría del Productor"
+conceptos: ["Minimización de costos", "Isocosto", "Demanda condicionada", "Senda de expansión"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-14"
 ---
 
-Conocida la tecnología, la empresa debe elegir la combinación de factores que permita producir un nivel objetivo `$q$` al menor costo económico posible (Varian, 2014). Este problema constituye el análogo exacto del Problema de Minimización del Gasto del consumidor.
+## Motivación y Puente Conceptual
 
-## Costo económico, costo de oportunidad y rectas isocosto
+> **Conexión previa:** En la [Clase 14](/cursos/microeconomia-i/microeconomia-i-clase-14) caracterizamos las isocuantas posibles. Ahora introducimos los precios de los factores $(w, r)$ para resolver cómo producir una meta $q$ al **menor costo económico posible**.
 
-La economía mide los costos mediante el **costo de oportunidad**: el valor de la mejor alternativa sacrificada al asignar un recurso a su uso actual (Nicholson y Snyder, 2018). A diferencia del costo contable (que solo registra desembolsos explícitos y depreciación histórica), el **costo económico** incluye el costo implícito del capital propio y del tiempo del empresario, y excluye los **costos hundidos** (desembolsos pasados irrecuperables que nunca deben influir en decisiones marginales presentes).
+Este problema constituye el análogo exacto de la minimización del gasto del consumidor y permite construir la función de costo total que gobierna las decisiones de oferta (Varian, 2014; Nicholson & Snyder, 2018).
 
-Si la empresa contrata trabajo a salario `$w$` y capital a costo de alquiler `$r$` en mercados competitivos de factores, el costo total es `$C = w L + r K$`. Despejando `$K$` se obtiene la ecuación de la **recta isocosto** para un nivel de gasto `$C_0$`:
+## Definición de Variables y Supuestos
 
-$$
-\begin{align*}
-K &= \frac{C_0}{r} - \frac{w}{r} L
-\end{align*}
-$$
+- $w, r > 0$: salario por unidad de trabajo y costo de alquiler del capital (precios competitivos).
+- $C = wL + rK$: costo económico total (incluye costos de oportunidad implícitos; excluye costos hundidos).
+- $L^c(w, r, q), K^c(w, r, q)$: **demandas condicionadas** de factores para producir $q$.
+- $C(w, r, q) = wL^c + rK^c$: función de costo mínimo.
 
-Su pendiente es `$-w/r$`, el precio relativo del trabajo frente al capital.
+## Desarrollo Analítico y Ejemplos Resueltos
 
+### Paso 1: Costo Económico, Rectas Isocosto y Tangencia
 
-Esta distinción explica por qué dos empresas con idénticos registros contables pueden enfrentar decisiones de cierre o permanencia completamente distintas: una firma que utiliza un local propio sacrifica el canon de arrendamiento que podría cobrar en el mercado, costo implícito que el análisis económico computa íntegramente. Por el contrario, una inversión especializada ya ejecutada y sin valor de reventa constituye un costo hundido que no altera el costo marginal futuro ni la elección óptima de factores.
-
-## Problema de minimización de costos y demandas condicionadas
-
-El problema de minimización de costos de largo plazo para una meta de producción `$q$` es:
+Despejando $K$ de $C_0 = wL + rK$ obtenemos la **recta isocosto** $K = \frac{C_0}{r} - \frac{w}{r}L$ con pendiente $-w/r$. Al minimizar $wL + rK$ sujeto a $f(K, L) = q$ mediante el lagrangiano $\mathcal{L} = wL + rK + \lambda(q - f(K, L))$, las CPO interiores exigen:
 
 $$
-\begin{align*}
-\min_{L, K \ge 0} \; w L + r K \qquad \text{sujeto a} \qquad f(K, L) = q
-\end{align*}
+TMST_{L,K} = \frac{PMg_L}{PMg_K} = \frac{w}{r} \iff \frac{PMg_L}{w} = \frac{PMg_K}{r} = \frac{1}{\lambda^*} \tag{MIC1-15.1}
 $$
 
-Formulando el lagrangiano `$\mathcal{L}(L, K, \lambda) = w L + r K + \lambda\bigl(q - f(K, L)\bigr)$`, las condiciones de primer orden interiores exigen:
-
-$$
-\begin{align*}
-\frac{\partial \mathcal{L}}{\partial L} &= w - \lambda PMg_L = 0 \implies \frac{PMg_L}{w} = \frac{1}{\lambda} \\
-\frac{\partial \mathcal{L}}{\partial K} &= r - \lambda PMg_K = 0 \implies \frac{PMg_K}{r} = \frac{1}{\lambda} \\
-\frac{\partial \mathcal{L}}{\partial \lambda} &= q - f(K, L) = 0
-\end{align*}
-$$
-
-Dividiendo ambas ecuaciones se obtiene la condición de tangencia entre la isocuanta `$q$` y la isocosto más baja posible:
-
-$$
-\begin{align*}
-TMST_{L,K} &= \frac{PMg_L}{PMg_K} = \frac{w}{r} \iff \frac{PMg_L}{w} = \frac{PMg_K}{r}
-\end{align*}
-$$
-
-> **Intuición económica:** En el óptimo, el último peso invertido en trabajo debe generar exactamente la misma producción adicional que el último peso invertido en capital. Además, el multiplicador de Lagrange `$\lambda^*$` coincide con el **costo marginal , `$CMg$`,** de expandir la producción en una unidad adicional.
-
-Resolviendo este sistema se obtienen las **demandas condicionadas de factores** `$L^c(w, r, q)$` y `$K^c(w, r, q)$`. Para una función Cobb-Douglas `$q = A K^{\alpha} L^{\beta}$`:
-- De `$\frac{\beta K}{\alpha L} = \frac{w}{r}$` despejamos `$K = \frac{\alpha w}{\beta r} L$`.
-- Sustituimos en `$q = A \left(\frac{\alpha w}{\beta r} L\right)^{\alpha} L^{\beta}$` y despejamos `$L^c$` y `$K^c$`:
-
-$$
-\begin{align*}
-L^c(w, r, q) &= \left(\frac{q}{A}\right)^{\frac{1}{\alpha+\beta}} \left(\frac{\beta r}{\alpha w}\right)^{\frac{\alpha}{\alpha+\beta}}, \qquad K^c(w, r, q) = \left(\frac{q}{A}\right)^{\frac{1}{\alpha+\beta}} \left(\frac{\alpha w}{\beta r}\right)^{\frac{\beta}{\alpha+\beta}}
-\end{align*}
-$$
-
-Al mantener `$(w, r)$` fijos y variar `$q$`, los puntos de tangencia trazan la **senda de expansión** de la empresa. Si ambos factores crecen con `$q$`, son factores normales; si el uso de algún insumo cae al expandirse la producción (como maquinaria obsoleta reemplazada por automatización), se trata de un **factor inferior**.
+El multiplicador $\lambda^*$ coincide exactamente con el **costo marginal ($CMg = \partial C / \partial q$)**. Al variar $q$ con $(w, r)$ fijos, los puntos óptimos trazan la **senda de expansión**.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-19-minimizacion-costos-senda-light.svg" alt="Minimización de costos mediante tangencia isocuanta-isocosto y senda de expansión" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-19-minimizacion-costos-senda-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/minimizacion-costos-senda-light.svg" alt="Isocuantas tangentes a rectas isocosto paralelas trazando la senda de expansión de largo plazo." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/minimizacion-costos-senda-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: minimización de costos mediante tangencia isocuanta-isocosto y senda de expansión.</figcaption>
 </figure>
 
-## Función de costo mínimo y Lema de Shephard
+#### Ejemplo resuelto 1: Demandas condicionadas Cobb-Douglas
 
-Sustituyendo las demandas condicionadas en el gasto total se obtiene la **función de costo mínimo** `$C(w, r, q) = w L^c(w, r, q) + r K^c(w, r, q)$` (Mas-Colell et al., 1995). Esta función cumple propiedades duales simétricas a `$e(p, \bar{U})$`: es no decreciente en `$(w, r, q)$`, homogénea de grado 1 en `$(w, r)$` y **cóncava** en `$(w, r)$`. Por el Teorema de la Envolvente (**Lema de Shephard del productor**):
+Minimice $wL + rK$ sujeto a $q = K^{0.5} L^{0.5}$.
+1. **Tangencia:** $TMST = \frac{K}{L} = \frac{w}{r} \implies K = \frac{w}{r}L$.
+2. **Sustitución en la isocuanta:** $q = \left(\frac{w}{r}L\right)^{0.5} L^{0.5} = \left(\frac{w}{r}\right)^{0.5} L$.
+3. **Demandas condicionadas y costo mínimo:**
+   $$
+   L^c = q\left(\frac{r}{w}\right)^{0.5}, \qquad K^c = q\left(\frac{w}{r}\right)^{0.5}, \qquad C(w, r, q) = 2q\sqrt{wr}
+   $$
+
+> **Intuición económica:** En el óptimo, el último peso gastado en trabajo aporta la misma producción adicional que el último peso gastado en capital ($PMg_L/w = PMg_K/r$).
+
+### Paso 2: Factores Inferiores y Caso Leontief sin Tangencia
+
+Cuando ambos insumos crecen con $q$, son **factores normales**; si algún insumo cae al expandirse la producción (por ejemplo, mano de obra no calificada sustituida por automatización a gran escala), se trata de un **factor inferior** ($\partial L^c / \partial q < 0$). En tecnología Leontief $q = \min\{aK, bL\}$, no hay tangencia y el óptimo está siempre en el vértice $aK = bL$.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/costos-factor-inferior-y-esquina-light.svg" alt="Panel doble: senda de expansión doblada hacia atrás con factor inferior a la izquierda y vértices Leontief sin tangencia a la derecha." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/costos-factor-inferior-y-esquina-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: senda de expansión con factor inferior (izquierda) y minimización de costos en tecnología Leontief (derecha).</figcaption>
+</figure>
+
+#### Ejemplo resuelto 2: Función de costo en Leontief
+
+Para $q = \min\{2K, L\}$ con $w = 4, r = 6$, igualamos $2K = L = q$, luego $L^c = q$ y $K^c = 0.5q$. El costo mínimo es $C(w, r, q) = 4q + 6(0.5q) = 7q$.
+
+### Paso 3: Lema de Shephard y Concavidad de $C(w, r, q)$
+
+La función de costo mínimo $C(w, r, q)$ es homogénea de grado $1$ y **cóncava** en $(w, r)$ (Mas-Colell et al., 1995). Por el **Lema de Shephard del productor**:
 
 $$
-\begin{align*}
-\frac{\partial C(w, r, q)}{\partial w} &= L^c(w, r, q), \qquad \frac{\partial C(w, r, q)}{\partial r} = K^c(w, r, q)
-\end{align*}
+\frac{\partial C(w, r, q)}{\partial w} = L^c(w, r, q), \qquad \frac{\partial C(w, r, q)}{\partial r} = K^c(w, r, q) \tag{MIC1-15.2}
 $$
 
-La concavidad en precios de factores garantiza además que `$\frac{\partial L^c}{\partial w} = \frac{\partial^2 C}{\partial w^2} \le 0$`: las demandas condicionadas de factores nunca tienen pendiente positiva respecto a su propio precio. Por último, la **minimización revelada del costo** establece que si la empresa elige `$(L^1, K^1)$` a precios `$(w^1, r^1)$` y `$(L^2, K^2)$` a precios `$(w^2, r^2)$` para el mismo `$q$`, entonces `$\Delta w \Delta L + \Delta r \Delta K \le 0$`.
+Por concavidad, $\frac{\partial L^c}{\partial w} = \frac{\partial^2 C}{\partial w^2} \le 0$: las demandas condicionadas nunca tienen pendiente positiva respecto a su propio precio.
 
-> **Error común:** Multiplicar la producción por los precios de factores cuando la tecnología es Leontief buscando una tangencia con derivadas. Al igual que en el consumidor, con `$q = \min\{aK, bL\}$` la elección mínima de costos ocurre directamente en el vértice `$aK = bL$`, lo que arroja `$C(w, r, q) = \left(\frac{w}{b} + \frac{r}{a}\right) q$`.
+| Aspecto | Consumidor (PMG) | Productor (Minimización de costos) |
+| :--- | :--- | :--- |
+| **Objetivo** | $\min p_1 x_1 + p_2 x_2$ | $\min wL + rK$ |
+| **Restricción** | $U(x_1, x_2) = \bar{U}$ (ordinal) | $f(K, L) = q$ (cardinal) |
+| **Función valor** | Gasto $e(p, \bar{U})$ | Costo mínimo $C(w, r, q)$ |
+| **Lema de Shephard** | $\partial e / \partial p_i = x_i^h$ | $\partial C / \partial w = L^c,\; \partial C / \partial r = K^c$ |
+
+> **Intuición económica:** Un local propio sacrifica el alquiler de mercado que podría cobrarse (costo implícito incluido en $C$); en cambio, una máquina especializada ya pagada y sin reventa es un costo hundido que no entra en $C(w, r, q)$.
+
+> **Error común:** Buscar derivadas parciales en una tecnología Leontief $\min\{aK, bL\}$ para igualar $TMST = w/r$. En Leontief los factores no son sustituibles en el margen y el costo mínimo se obtiene directamente en el vértice $aK = bL$.
+
+> **Advertencia metodológica:** Verifica siempre que tu función de costo mínimo $C(w, r, q)$ sea homogénea de grado $1$ en $(w, r)$: si duplicas $w$ y $r$ manteniendo $q$ fijo, el costo mínimo debe duplicarse exactamente.
 
 ## Mini-glosario
 
-- **Isocosto:** Recta que representa todas las combinaciones de capital y trabajo que implican exactamente un mismo desembolso total de dinero.
-- **Demanda condicionada:** Cantidad óptima de un factor que minimiza el costo total para un nivel fijo de producción dados los precios de los insumos.
-- **Senda de expansión:** Lugar geométrico de las combinaciones óptimas de factores a medida que aumenta el nivel de producción manteniendo constantes los precios de los insumos.
+- **Isocosto:** Recta que agrupa todas las combinaciones $(L, K)$ con el mismo desembolso total $C_0$.
+- **Demanda condicionada:** Cantidad óptima de un insumo que minimiza costos para producir una meta fija $q$.
+- **Senda de expansión:** Trayectoria de combinaciones óptimas de factores al variar $q$ con $(w, r)$ constantes.
+- **Equilibrio:** Elección interna de factores donde el producto marginal por peso invertido se iguala entre insumos.
 
-> **Siguiente clase:** En la Clase 16 derivaremos y graficaremos las curvas de costos medios, variables medios y marginales a corto y largo plazo, demostrando cómo `$CMe_{LP}$` envuelve a las curvas de corto plazo.
+> **Siguiente paso:** En la [Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente](/cursos/microeconomia-i/microeconomia-i-clase-16) derivamos las curvas unitarias y la envolvente de largo plazo.

@@ -3,74 +3,87 @@ title: "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
 course: "microeconomia-i"
 order: 15
 classType: "clase"
-description: "Producción a largo plazo: mapas de isocuantas, Tasa Marginal de Sustitución Técnica, elasticidad de sustitución, escala y progreso técnico."
-unit: "Unidad 3: Teoría del Productor"
+description: "Mapas de isocuantas, Tasa Marginal de Sustitución Técnica (TMST), elasticidad de sustitución, rendimientos a escala y progreso técnico."
 math: true
-conceptos: ["Rendimientos constantes a escala (RCE)", "Rendimientos crecientes a escala (RCRE)", "Rendimientos decrecientes a escala (RDE)", "Isocuanta", "Tasa Marginal de Sustitución Técnica (TMST)"]
+unit: "Unidad 3: Teoría del Productor"
+conceptos: ["Isocuanta", "TMST", "Elasticidad de sustitución", "Rendimientos a escala"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-13"
 ---
 
-Cuando la empresa opera a largo plazo puede ajustar libremente tanto el capital , `$K$`, como el trabajo , `$L$`. El análisis geométrico de la tecnología se construye entonces mediante curvas de nivel en el plano de factores `$(L, K)$` denominadas **isocuantas** (Nicholson y Snyder, 2018; Varian, 2014).
+## Motivación y Puente Conceptual
 
-## Isocuantas y Tasa Marginal de Sustitución Técnica (TMST)
+> **Conexión previa:** En la [Clase 13](/cursos/microeconomia-i/microeconomia-i-clase-13) mantuvimos fijo el capital $\bar{K}$. En el **largo plazo**, la firma puede redimensionar libremente planta, maquinaria y empleo, sustituyendo capital por trabajo según la tecnología disponible.
 
-Una **isocuanta** de nivel `$q_0$` es el conjunto de todas las combinaciones eficientes de trabajo y capital capaces de generar exactamente `$q_0$` unidades de producto:
+El análisis geométrico de esa sustitución técnica se articula mediante **isocuantas**, cuya curvatura y separación radial determinan tanto la flexibilidad ante cambios salariales como las economías de escala (Nicholson & Snyder, 2018; Varian, 2014).
 
-$$
-\begin{align*}
-I(q_0) &= \bigl\{(L, K) \in \mathbb{R}_+^2 : f(K, L) = q_0\bigr\}
-\end{align*}
-$$
+## Definición de Variables y Supuestos
 
-En la región económica relevante (donde `$PMg_L > 0$` y `$PMg_K > 0$` en este caso), las isocuantas tienen pendiente negativa, no se cortan entre sí y son convexas hacia el origen. Diferenciando `$f(K, L) = q_0$` totalmente , `$dq = 0$`, se define la **Tasa Marginal de Sustitución Técnica , `$TMST_{L,K}$`,**:
+- $I(q_0) = \{(L, K) \in \mathbb{R}_+^2 : f(K, L) = q_0\}$: isocuanta de nivel $q_0$.
+- $TMST_{L,K} = -\left.\frac{dK}{dL}\right|_{q_0} = \frac{PMg_L}{PMg_K}$: Tasa Marginal de Sustitución Técnica.
+- $\sigma = \frac{\partial \ln(K/L)}{\partial \ln(TMST_{L,K})} \ge 0$: elasticidad de sustitución entre capital y trabajo.
+- $t > 1$: factor de escalamiento proporcional de todos los insumos $(tK, tL)$.
 
-$$
-\begin{align*}
-PMg_L \, dL + PMg_K \, dK &= 0 \implies TMST_{L,K} = -\left.\frac{dK}{dL}\right|_{q = q_0} = \frac{PMg_L}{PMg_K}
-\end{align*}
-$$
+## Desarrollo Analítico y Ejemplos Resueltos
 
-> **Intuición económica:** La `$TMST_{L,K}$` mide cuántas unidades de capital puede ahorrar la empresa al contratar una unidad adicional de trabajo sin alterar su volumen de producción. A diferencia de la `$TMS$` del consumidor (que solo refleja un ordenamiento ordinal), la `$TMST$` se asocia a niveles de producción cardinalmente observables en unidades físicas.
+### Paso 1: Isocuantas, $TMST$ y Elasticidad de Sustitución ($\sigma$)
 
-## Elasticidad de sustitución , `$\sigma$`, y tecnologías paramétricas
+Diferenciando $f(K, L) = q_0$ ($dq = 0$) se obtiene $PMg_L dL + PMg_K dK = 0$, de donde $TMST_{L,K} = \frac{PMg_L}{PMg_K}$. Cuanto mayor es la **elasticidad de sustitución $\sigma$**, más fácil es reemplazar capital por trabajo sin perder producción (Arrow et al., 1961):
 
-Para medir qué tan fácil resulta sustituir capital por trabajo a lo largo de una misma isocuanta, se define la **elasticidad de sustitución , `$\sigma$`,** como el cambio porcentual en la razón capital-trabajo frente a un cambio porcentual del 1% en la `$TMST$` (Arrow et al., 1961; Nicholson y Snyder, 2018):
-
-$$
-\begin{align*}
-\sigma &= \frac{\partial \ln(K / L)}{\partial \ln(TMST_{L,K})} = \frac{d(K/L)/(K/L)}{d(TMST)/TMST} \ge 0
-\end{align*}
-$$
-
-Cuanto mayor es `$\sigma$`, más plana es la isocuanta y mayor flexibilidad tiene la empresa para reemplazar un factor encarecido por otro. Las cuatro tecnologías clásicas abarcan todo el rango de `$\sigma$`:
-1. **Tecnología lineal (sustitutos perfectos):** `$q = a K + b L$` , `$\sigma = \infty$`, isocuantas rectas con `$TMST = b/a$` constante.
-2. **Tecnología de Leontief (proporciones fijas):** `$q = \min\{a K, b L\}$` , `$\sigma = 0$`, isocuantas en ángulo recto donde los factores deben combinarse exactamente en la proporción `$a K = b L$`.
-3. **Cobb-Douglas:** `$q = A K^{\alpha} L^{\beta}$` , `$\sigma = 1$`, con `$TMST = \frac{\beta K}{\alpha L}$` independiente de la escala `$A$`.
-4. **Función CES (Elasticidad de Sustitución Constante):** `$q = \left[a K^{\rho} + (1-a) L^{\rho}\right]^{\gamma/\rho}$` con `$\rho \le 1, \rho \neq 0$`, cuya elasticidad de sustitución es constante e igual a `$\sigma = \frac{1}{1 - \rho}$` (Arrow et al., 1961).
+| Tecnología | Forma funcional $q = f(K, L)$ | $TMST_{L,K}$ | Elasticidad $\sigma$ |
+| :--- | :--- | :--- | :--- |
+| **Lineal** | $aK + bL$ | $b/a$ (constante) | $\sigma = \infty$ |
+| **Cobb-Douglas** | $AK^\alpha L^\beta$ | $\frac{\beta K}{\alpha L}$ | $\sigma = 1$ |
+| **CES** | $[aK^\rho + (1-a)L^\rho]^{\gamma/\rho}$ | $\frac{1-a}{a}\left(\frac{K}{L}\right)^{1-\rho}$ | $\sigma = \frac{1}{1-\rho}$ |
+| **Leontief** | $\min\{aK, bL\}$ | No dif. en vértice ($aK = bL$) | $\sigma = 0$ |
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-18-isocuantas-y-elasticidad-sustitucion-light.svg" alt="Mapa de isocuantas, TMST y comparación de curvatura según elasticidad de sustitución" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-18-isocuantas-y-elasticidad-sustitucion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: mapa de isocuantas, TMST y comparación de curvatura según elasticidad de sustitución.</figcaption>
+  <img src="/assets/figures/microeconomia-i/isocuantas-y-elasticidad-sustitucion-light.svg" alt="Panel doble: mapa de isocuantas convexas con tangente de TMST a la izquierda y comparación de curvatura (lineal, Cobb-Douglas, Leontief) a la derecha." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/isocuantas-y-elasticidad-sustitucion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: mapa de isocuantas y curvatura según la elasticidad de sustitución σ.</figcaption>
 </figure>
 
-## Rendimientos a escala y progreso tecnológico
+#### Ejemplo resuelto 1: Cálculo de $TMST$ y $\sigma$ en CES
 
-Mientras la `$TMST$` estudia el intercambio de factores manteniendo `$q$` fijo, los **rendimientos a escala** evalúan cómo cambia la producción cuando todos los insumos aumentan simultáneamente en una misma proporción `$t > 1$` (Varian, 2014):
+Sea $q = (K^{0.5} + L^{0.5})^2$, una función CES con $\rho = 0.5$.
+1. **Elasticidad de sustitución:** $\sigma = \frac{1}{1 - \rho} = \frac{1}{1 - 0.5} = 2 > 1$ (factores más sustituibles que en Cobb-Douglas).
+2. **Tasa Marginal de Sustitución Técnica:** $TMST_{L,K} = \frac{L^{-0.5}}{K^{-0.5}} = \left(\frac{K}{L}\right)^{0.5}$. Si $K/L = 4$, entonces $TMST_{L,K} = 2$.
 
-- **Rendimientos constantes a escala (RCE):** `$f(t K, t L) = t f(K, L)$`. Duplicar todos los insumos duplica exactamente la producción.
-- **Rendimientos crecientes a escala (RCRE):** `$f(t K, t L) > t f(K, L)$`. Duplicar los insumos más que duplica el producto (economías de escala por especialización o geometría de planta).
-- **Rendimientos decrecientes a escala (RDE):** `$f(t K, t L) < t f(K, L)$`. Duplicar los insumos genera menos del doble de producto (deseconomías por complejidad de coordinación).
+> **Intuición económica:** A diferencia de la $TMS$ del consumidor (que solo refleja un ordenamiento ordinal), la $TMST$ está ligada a niveles de producción cardinalmente medibles en unidades físicas y permite ahorrar capital al incorporar trabajo.
 
-Para una función homogénea de grado `$k$`, `$f(tK, tL) = t^k f(K, L)$`: si `$k = 1$` presenta RCE; si `$k > 1$`, RCRE; si `$k < 1$`, RDE. En el caso Cobb-Douglas `$q = A K^{\alpha} L^{\beta}$`, el grado de homogeneidad es exactamente `$\alpha + \beta$`.
+### Paso 2: Rendimientos a Escala y Progreso Tecnológico
 
-Por último, el **progreso tecnológico** permite obtener mayor producción con los mismos insumos desplazando todas las isocuantas hacia el origen. En forma neutral de Hicks, `$q = A(t) f(K, L)$`, donde `$A(t)$` captura la Productividad Total de los Factores (PTF) empleada en contabilidad del crecimiento (Nicholson y Snyder, 2018).
+Al multiplicar todos los insumos por $t > 1$:
+- **Constantes (RCE):** $f(tK, tL) = tf(K, L)$ (isocuantas igualmente espaciadas sobre cualquier rayo).
+- **Crecientes (RCRE):** $f(tK, tL) > tf(K, L)$ (isocuantas cada vez más juntas hacia afuera).
+- **Decrecientes (RDE):** $f(tK, tL) < tf(K, L)$ (isocuantas cada vez más separadas).
 
-> **Error común:** Suponer que si una función tiene rendimientos marginales decrecientes en cada factor , `$f_{LL} < 0, f_{KK} < 0$`, entonces tiene rendimientos decrecientes a escala. Por ejemplo, `$q = K^{0{,}5} L^{0{,}5}$` tiene rendimientos marginales decrecientes en cada factor por separado, pero presenta rendimientos **constantes** a escala , `$0{,}5 + 0{,}5 = 1$`.
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/rendimientos-a-escala-light.svg" alt="Panel triple mostrando la separación radial de isocuantas q=2,4,6 bajo rendimientos constantes, crecientes y decrecientes a escala." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/rendimientos-a-escala-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: lectura radial de los rendimientos constantes, crecientes y decrecientes a escala.</figcaption>
+</figure>
+
+#### Ejemplo resuelto 2: Clasificación de escala en Cobb-Douglas
+
+Para $q = 5 K^{0.4} L^{0.8}$, escalamos por $t > 1$:
+$$
+f(tK, tL) = 5(tK)^{0.4}(tL)^{0.8} = t^{0.4 + 0.8}\bigl(5K^{0.4}L^{0.8}\bigr) = t^{1.2} q > t q
+$$
+Como $\alpha + \beta = 1.2 > 1$, la tecnología exhibe **rendimientos crecientes a escala**. En cambio, cada factor por separado tiene rendimientos marginales decrecientes ($0.4 < 1$ y $0.8 < 1$).
+
+> **Intuición económica:** El progreso tecnológico neutral de Hicks, $q = A(t)f(K, L)$, desplaza las isocuantas hacia el origen: una mejora organizacional o de ingeniería permite producir la misma cantidad $q_0$ con menos capital y menos trabajo.
+
+> **Error común:** Creer que rendimientos marginales decrecientes en cada factor ($f_{LL} < 0, f_{KK} < 0$) implican rendimientos decrecientes a escala. Una función como $q = K^{0.5}L^{0.5}$ tiene productividad marginal decreciente en cada insumo, pero rendimientos **constantes** a escala ($0.5 + 0.5 = 1$).
+
+> **Advertencia metodológica:** Nunca evalúes los rendimientos a escala multiplicando solo un factor por $t$; la definición exige escalar **todos** los insumos en la misma proporción $t > 1$.
 
 ## Mini-glosario
 
-- **Isocuanta:** Curva que agrupa todas las combinaciones técnicamente eficientes de factores capaces de generar un mismo nivel de producción.
-- **Tasa Marginal de Sustitución Técnica (TMST):** Pendiente absoluta de una isocuanta, igual al cociente de los productos marginales de ambos factores.
-- **Elasticidad de sustitución:** Medida adimensional del grado de curvatura de una isocuanta que cuantifica la facilidad técnica para sustituir capital por trabajo.
+- **Isocuanta:** Curva de nivel que reúne las combinaciones eficientes de factores que generan un mismo volumen de producto.
+- **Tasa Marginal de Sustitución Técnica (TMST):** Pendiente absoluta de la isocuanta, igual a $PMg_L / PMg_K$.
+- **Elasticidad:** Medida adimensional; aquí $\sigma$ cuantifica la sensibilidad porcentual de $K/L$ ante cambios en la $TMST$.
+- **Convexidad:** Propiedad geométrica de las isocuantas que garantiza una $TMST$ decreciente conforme aumenta $L$.
 
-> **Siguiente clase:** En la Clase 15 introduciremos los precios de los factores , `$w, r$`, para resolver el problema de minimización de costos, deducir la senda de expansión, las demandas condicionadas y el Lema de Shephard del productor.
+> **Siguiente paso:** En la [Clase 15: Minimización de Costos, Senda de Expansión y Dualidad](/cursos/microeconomia-i/microeconomia-i-clase-15) introducimos los precios de los factores $(w, r)$ para elegir la combinación más barata.

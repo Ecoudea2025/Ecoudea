@@ -3,84 +3,95 @@ title: "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
 course: "microeconomia-i"
 order: 11
 classType: "clase"
-description: "Axiomas WARP y SARP de preferencias reveladas, índices de precios de Laspeyres y Paasche, elección con dotaciones iniciales y curva de oferta de trabajo."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Axiomas WARP y SARP de preferencias reveladas, índices de precios y cantidades de Laspeyres y Paasche, dotaciones iniciales y oferta de trabajo."
 math: true
-conceptos: ["Índice de cantidades de Laspeyres , `$L_Q$`", "Índice de cantidades de Paasche , `$P_Q$`", "Preferencia revelada", "Dotación inicial", "Demanda neta"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Preferencias reveladas", "WARP y SARP", "Índices Laspeyres y Paasche", "Oferta de trabajo"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-10"
 ---
 
-¿Es posible contrastar la consistencia racional de un consumidor observando únicamente sus precios y cestas compradas, sin asumir ninguna función de utilidad? La teoría de las **Preferencias Reveladas** responde afirmativamente, y su combinación con el análisis de **dotaciones iniciales** permite modelar el mercado laboral desde la elección entre consumo y ocio (Varian, 2014).
+## Motivación y Puente Conceptual
 
-## Preferencias reveladas: WARP y SARP
+> **Conexión previa:** En la [Clase 10](/cursos/microeconomia-i/microeconomia-i-clase-10) descompusimos las variaciones de demanda conociendo las preferencias. ¿Podemos contrastar la racionalidad de un consumidor observando únicamente sus precios y compras, sin conocer su función de utilidad?
 
-Sean `$x^0$` la cesta elegida bajo los precios `$p^0$` y `$x^1$` una cesta distinta asequible bajo `$p^0$`, es decir, `$p^0 \cdot x^0 \ge p^0 \cdot x^1$`. Decimos que `$x^0$` se **revela directamente preferida** a `$x^1$` , `$x^0 R^D x^1$`, porque el consumidor pudo comprar `$x^1$` pero eligió `$x^0$` (Mas-Colell et al., 1995).
+La teoría de las **Preferencias Reveladas** responde afirmativamente, fundamenta los **números índice** de inflación y bienestar, y se combina con las **dotaciones iniciales** para modelar la oferta laboral (Varian, 2014; Mas-Colell et al., 1995).
 
-El **Axioma Débil de las Preferencias Reveladas (WARP)** exige que si `$x^0$` se revela directamente preferida a `$x^1$` (con `$x^0 \neq x^1$` en este caso), entonces `$x^1$` nunca puede revelarse directamente preferida a `$x^0$`:
+## Definición de Variables y Supuestos
 
-$$
-\begin{align*}
-p^0 \cdot x^0 \ge p^0 \cdot x^1 \quad \text{y} \quad x^0 \neq x^1 \implies p^1 \cdot x^1 < p^1 \cdot x^0
-\end{align*}
-$$
+- $p^t = (p_1^t, p_2^t)$ y $x^t = (x_1^t, x_2^t)$: vectores de precios y cantidades elegidas en el periodo $t$.
+- $x^0 R^D x^1$: $x^0$ se **revela directamente preferida** a $x^1$ ($p^0 \cdot x^0 \ge p^0 \cdot x^1$ y $x^0 \ne x^1$).
+- $\omega = (\omega_1, \omega_2)$: **dotación inicial** física antes del intercambio.
+- $\bar{R}, R, L = \bar{R} - R$: dotación total de tiempo, horas de ocio y horas trabajadas al salario $w$.
 
-Una violación de WARP indica inconsistencia en dos observaciones. Para tres o más periodos, la consistencia exige el **Axioma Fuerte de las Preferencias Reveladas (SARP)**: si `$x^0$` se revela indirectamente preferida a `$x^k$` a través de una cadena , `$x^0 R^D x^1 R^D \dots R^D x^k$`, entonces `$x^k$` no puede revelarse preferida a `$x^0$` (Varian, 2014). El Teorema de Afriat demuestra que un conjunto finito de datos puede ser generado por la maximización de una utilidad bien comportada si y solo si satisface SARP.
+## Desarrollo Analítico y Ejemplos Resueltos
 
-<figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-13-preferencia-revelada-warp-light.svg" alt="Violación gráfica del Axioma Débil de Preferencias Reveladas (WARP)" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-13-preferencia-revelada-warp-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: violación gráfica del Axioma Débil de Preferencias Reveladas (WARP).</figcaption>
-</figure>
+### Paso 1: Axiomas WARP y SARP
 
-## Números índice: Laspeyres, Paasche e indiciación de pensiones
-
-Las preferencias reveladas fundamentan la evaluación del bienestar mediante índices de precios entre un periodo base `$(p^0, x^0)$` y un periodo actual `$(p^1, x^1)$` (Varian, 2014):
-- **Índice de cantidades de Laspeyres , `$L_Q$`:** `$L_Q = \frac{p^0 \cdot x^1}{p^0 \cdot x^0}$`. Si `$L_Q < 1$`, entonces `$p^0 \cdot x^1 < p^0 \cdot x^0$` y `$x^0$` es estrictamente mejor que `$x^1$`.
-- **Índice de cantidades de Paasche , `$P_Q$`:** `$P_Q = \frac{p^1 \cdot x^1}{p^1 \cdot x^0}$`. Si `$P_Q > 1$`, entonces `$p^1 \cdot x^1 > p^1 \cdot x^0$` y `$x^1$` es estrictamente mejor que `$x^0$`.
-
-En la práctica, ajustar una pensión multiplicándola por el índice de precios de Laspeyres , `$L_P = \frac{p^1 \cdot x^0}{p^0 \cdot x^0}$`, sobrecompensa al pensionado, porque le permite seguir comprando su cesta antigua `$x^0$` y además sustituir hacia bienes que se abarataron relativamente.
-
-## Elección con dotaciones iniciales y oferta de trabajo
-
-Hasta aquí el ingreso `$W$` era exógeno. Cuando el consumidor posee una **dotación inicial** física `$\omega = (\omega_1, \omega_2)$` que puede vender o comprar a precios `$(p_1, p_2)$`, su ingreso monetario se vuelve endógeno al valor de mercado de su dotación:
-
-$$
-\begin{align*}
-p_1 x_1 + p_2 x_2 &= p_1 \omega_1 + p_2 \omega_2 \iff p_1(x_1 - \omega_1) + p_2(x_2 - \omega_2) = 0
-\end{align*}
-$$
-
-La cantidad `$x_1 - \omega_1$` representa la **demanda neta**: si `$x_1 > \omega_1$`, el individuo es comprador neto del bien 1; si `$x_1 < \omega_1$`, es vendedor neto. Gráficamente, cualquier cambio en `$p_1$` hace rotar la recta presupuestaria alrededor del punto fijo `$\omega$`. Al incorporar este efecto riqueza de la dotación en la **Ecuación de Slutsky con dotaciones**, resulta (Varian, 2014):
-
-$$
-\begin{align*}
-\frac{\partial x_1^*}{\partial p_1} &= \frac{\partial x_1^h}{\partial p_1} + (\omega_1 - x_1^*) \frac{\partial x_1^*}{\partial W}
-\end{align*}
-$$
-
-> **Intuición económica:** Si un hogar es vendedor neto de un bien , `$\omega_1 > x_1^*$`, un aumento en `$p_1$` eleva el valor de su dotación, generando un efecto riqueza positivo adicional que aumenta su consumo si el bien es normal.
-
-Esta estructura modela directamente la **oferta de trabajo**. Sea `$C$` el consumo de bienes (precio `$p$` en este caso), `$R$` las horas de ocio y `$\bar{R}$` la dotación total de tiempo disponible (por ejemplo 24 horas diarias o 168 semanales), mientras las horas trabajadas son `$L = \bar{R} - R$` al salario nominal `$w$` (Varian, 2014). La restricción presupuestaria completa es:
-
-$$
-\begin{align*}
-p C + w R &= w \bar{R} + M_0
-\end{align*}
-$$
-
-donde `$M_0$` es el ingreso no laboral y `$w$` representa el costo de oportunidad de una hora de ocio. Si el salario `$w$` sube, el individuo es vendedor neto de ocio , `$\bar{R} - R > 0$`: el efecto sustitución reduce el ocio (aumenta `$L$` en este caso), pero si el ocio es un bien normal, el efecto riqueza positivo lo incentiva a disfrutar más ocio (reduce `$L$` en este caso). Cuando a salarios muy altos predomina el efecto riqueza, la curva de oferta de trabajo se **dobla hacia atrás**. Asimismo, pagar una prima por horas extra eleva el salario marginal solo después de cierto umbral, generando un quiebre en la restricción que estimula trabajar más sin el efecto riqueza sobre las horas base.
+- **WARP (Axioma Débil):** Si $x^0$ era preferida a $x^1$ ($p^0 \cdot x^0 \ge p^0 \cdot x^1$, $x^0 \ne x^1$), entonces $x^1$ no puede revelarse directamente preferida a $x^0$: necesariamente $p^1 \cdot x^1 < p^1 \cdot x^0$.
+- **SARP (Axioma Fuerte):** Extiende WARP a cadenas indirectas ($x^0 R^D x^1 R^D \dots R^D x^k$). Por el Teorema de Afriat, los datos son racionalizables por una utilidad bien comportada si y solo si cumplen SARP.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-14-dotaciones-y-oferta-trabajo-light.svg" alt="Elección con dotaciones iniciales y curva de oferta de trabajo doblada hacia atrás" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-14-dotaciones-y-oferta-trabajo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: elección con dotaciones iniciales y curva de oferta de trabajo doblada hacia atrás.</figcaption>
+  <img src="/assets/figures/microeconomia-i/preferencia-revelada-warp-light.svg" alt="Dos rectas presupuestarias cruzadas donde A es asequible bajo pB y B es asequible bajo pA, violando el Axioma Débil WARP." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/preferencia-revelada-warp-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: violación gráfica de WARP al cruzarse las rectas presupuestarias entre cestas elegidas.</figcaption>
 </figure>
 
-> **Error común:** Evaluar el bienestar tras un aumento de salario únicamente por el cambio en las horas trabajadas. Si un trabajador decide trabajar menos horas cuando su salario sube, no está peor: está utilizando parte de su mayor riqueza real para comprar más ocio.
+#### Ejemplo resuelto 1: Prueba algebraica de WARP
+
+En el periodo $0$, $p^0 = (2, 1)$ y el consumidor elige $x^0 = (3, 4)$ (gasto $10$). En el periodo $1$, $p^1 = (1, 2)$ y elige $x^1 = (4, 2)$ (gasto $8$).
+1. Costo de $x^1$ a precios $p^0$: $2(4) + 1(2) = 10 \le 10$ ($x^0 R^D x^1$).
+2. Costo de $x^0$ a precios $p^1$: $1(3) + 2(4) = 11 > 8$.
+3. Como $x^0$ era inasequible en $1$, no hay contradicción: los datos **satisfacen WARP**.
+
+### Paso 2: Números Índice de Laspeyres y Paasche
+
+| Índice | Fórmula | Criterio de bienestar |
+| :--- | :--- | :--- |
+| **Cantidades de Laspeyres ($L_Q$)** | $\frac{p^0 \cdot x^1}{p^0 \cdot x^0}$ | Si $L_Q < 1 \implies x^0 \succ x^1$ (empeoró) |
+| **Cantidades de Paasche ($P_Q$)** | $\frac{p^1 \cdot x^1}{p^1 \cdot x^0}$ | Si $P_Q > 1 \implies x^1 \succ x^0$ (mejoró) |
+| **Precios de Laspeyres ($L_P$)** | $\frac{p^1 \cdot x^0}{p^0 \cdot x^0}$ | Sobrecompensa al ajustar pensiones |
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/indices-laspeyres-paasche-light.svg" alt="Evaluación de bienestar entre x0 y xt usando el costo de x0 a precios pt para mostrar que LQ > 1 implica mejora de bienestar." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/indices-laspeyres-paasche-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: evaluación de cambios de bienestar mediante índices de cantidades y rectas presupuestarias.</figcaption>
+</figure>
+
+> **Intuición económica:** Indexar salarios o pensiones usando el IPC de Laspeyres ($L_P$) sobrecompensa al hogar porque le permite comprar su cesta antigua completa y además sustituir hacia los bienes que se abarataron relativamente.
+
+### Paso 3: Dotaciones Iniciales y Oferta de Trabajo
+
+Con dotación $\omega = (\omega_1, \omega_2)$, el ingreso depende de los precios: $p_1 x_1 + p_2 x_2 = p_1 \omega_1 + p_2 \omega_2$. La **demanda neta** es $x_1 - \omega_1$. Al variar $p_1$, la recta pivota sobre $\omega$ y la **Ecuación de Slutsky con dotaciones** añade el efecto riqueza de la dotación (Varian, 2014):
+
+$$
+\frac{\partial x_1^*}{\partial p_1} = \frac{\partial x_1^h}{\partial p_1} + (\omega_1 - x_1^*)\frac{\partial x_1^*}{\partial W} \tag{MIC1-11.1}
+$$
+
+En la **oferta de trabajo**, el agente vende ocio ($L = \bar{R} - R > 0$) sujeto a $pC + wR = w\bar{R} + M_0$. Si $w$ sube, el efecto sustitución encarece el ocio (sube $L$), pero el efecto riqueza como vendedor neto de ocio lo incentiva a disfrutar más ocio (baja $L$); cuando este último domina a salarios altos, la oferta laboral se **dobla hacia atrás**.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/dotaciones-y-oferta-trabajo-light.svg" alt="Panel doble: rotación de la restricción sobre la dotación ω a la izquierda y curva de oferta de trabajo doblada hacia atrás a la derecha." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/dotaciones-y-oferta-trabajo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: restricción presupuestaria con dotación inicial (izquierda) y oferta de trabajo doblada hacia atrás (derecha).</figcaption>
+</figure>
+
+#### Ejemplo resuelto 2: Demanda neta ante cambio de precio
+
+Un agricultor tiene dotación $\omega = (10, 2)$ de maíz y tela, con $U(x_1, x_2) = x_1^{0.5} x_2^{0.5}$. Si $p_1 = 2, p_2 = 1$, su riqueza es $W = 2(10) + 1(2) = 22$, por lo que consume $x_1^* = \frac{0.5(22)}{2} = 5.5 < 10$ (vendedor neto de $4.5$ unidades de maíz) y $x_2^* = 11$ (comprador neto de $9$ unidades de tela).
+
+> **Intuición económica:** Para un vendedor neto de vivienda o trabajo, una subida en el precio del bien que vende eleva su riqueza real y mejora su bienestar, a diferencia de un comprador neto.
+
+> **Error común:** Evaluar el bienestar tras un alza salarial únicamente por si aumentan las horas trabajadas. Si un trabajador trabaja menos horas cuando sube su salario, no está peor: está usando parte de su mayor riqueza real para comprar más ocio.
+
+> **Advertencia metodológica:** En el análisis con dotaciones, distingue siempre entre **demanda bruta** ($x_1^*$) y **demanda neta** ($x_1^* - \omega_1$); esta última es la que entra en el equilibrio de mercado.
 
 ## Mini-glosario
 
-- **Preferencia revelada:** Criterio empírico según el cual una cesta elegida frente a otra alternativa igualmente asequible demuestra ser preferida a esta última.
-- **Dotación inicial:** Cesta física de bienes o tiempo que el agente posee antes de participar en el intercambio de mercado.
-- **Demanda neta:** Diferencia entre la cantidad final consumida de un bien y su dotación inicial; positiva para compradores netos y negativa para vendedores netos.
+- **Preferencia revelada:** Criterio empírico donde una cesta elegida frente a otra asequible demuestra ser preferida.
+- **Consistencia:** Cumplimiento de WARP y SARP que garantiza que las elecciones observadas provienen de un agente racional.
+- **Dotación inicial:** Cesta física de bienes o tiempo poseída antes de intercambiar en el mercado.
+- **Utilidad:** Ordenamiento de bienestar que puede inferirse parcialmente mediante índices de Laspeyres y Paasche sin observar $U$ directamente.
 
-> **Siguiente clase:** En la Clase 12 aplicaremos el modelo de dotaciones al tiempo mediante la elección intertemporal (prestamistas, prestatarios e inflación) y estudiaremos las medidas monetarias de bienestar: Excedente del Consumidor, Variación Compensatoria y Variación Equivalente.
+> **Siguiente paso:** En la [Clase 12: Elección Intertemporal y Medidas de Bienestar](/cursos/microeconomia-i/microeconomia-i-clase-12) aplicamos el modelo de dotaciones al tiempo y comparamos $EC$, $VC$ y $VE$.

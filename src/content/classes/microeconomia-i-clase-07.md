@@ -3,107 +3,107 @@ title: "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas"
 course: "microeconomia-i"
 order: 7
 classType: "clase"
-description: "Resolución del Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas marshallianas."
 math: true
-conceptos: ["Demanda marshalliana", "Solución de esquina", "Lagrangiano"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Demanda marshalliana", "Multiplicador de Lagrange", "Solución de esquina", "Vértice Leontief"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-06"
 ---
 
-El **Problema de Maximización de la Utilidad (PMU)** formaliza la decisión del consumidor racional: elegir la cesta `$(x_1, x_2) \in \mathbb{R}_+^2$` que maximiza `$U(x_1, x_2)$` sin exceder el presupuesto disponible `$W$` (Varian, 2014):
+## Motivación y Puente Conceptual
+
+> **Conexión previa:** Tras construir la restricción presupuestaria en la [Clase 03](/cursos/microeconomia-i/microeconomia-i-clase-03) y las familias de utilidad en la [Clase 06](/cursos/microeconomia-i/microeconomia-i-clase-06), unimos ambas piezas en el **Problema de Maximización de la Utilidad (PMU)** para derivar qué elige realmente el consumidor.
+
+Resolver el PMU de forma paramétrica genera las **funciones de demanda marshalliana** $x_i^*(p_1, p_2, W)$, que conectan precios e ingreso con las cantidades observadas en los mercados (Varian, 2014).
+
+## Definición de Variables y Supuestos
+
+- $x_1, x_2 \ge 0$: cantidades demandadas de cada bien.
+- $p_1, p_2 > 0$ y $W > 0$: precios exógenos e ingreso nominal.
+- $x_i^*(p_1, p_2, W)$: función de **demanda marshalliana** (u ordinaria) del bien $i$.
+- $\lambda > 0$: multiplicador de Lagrange o **utilidad marginal del ingreso**.
+- Supuesto de **continuidad y compacidad**: por el Teorema de Weierstrass, si $U$ es continua y $p \gg 0$, existe al menos una cesta óptima.
+
+## Desarrollo Analítico y Ejemplos Resueltos
+
+### Paso 1: Soluciones Interiores y Regla de Tangencia
+
+Cuando el óptimo es interior ($x_1^* > 0, x_2^* > 0$) y $U$ es diferenciable y estrictamente cuasicóncava, planteamos el lagrangiano:
 
 $$
-\begin{align*}
-\max_{x_1, x_2 \ge 0} \; U(x_1, x_2) \qquad \text{sujeto a} \qquad p_1 x_1 + p_2 x_2 = W
-\end{align*}
+\mathcal{L}(x_1, x_2, \lambda) = U(x_1, x_2) + \lambda(W - p_1 x_1 - p_2 x_2) \tag{MIC1-7.1}
 $$
 
-Por el Teorema de Weierstrass, si `$U$` es continua y los precios son estrictamente positivos, el conjunto presupuestario es compacto y siempre existe al menos una cesta óptima `$(x_1^*, x_2^*)$`.
-
-## Soluciones interiores: tangencia y método de Lagrange
-
-Cuando la cesta óptima consume cantidades positivas de ambos bienes , `$x_1^* > 0, x_2^* > 0$`, y la función de utilidad es diferenciable y estrictamente cuasicóncava, la curva de indiferencia más alta alcanzable es **tangente** a la recta presupuestaria. Formulando el lagrangiano:
+Las condiciones de primer orden arrojan la igualdad de utilidades marginales por peso gastado y la condición de tangencia (Nicholson & Snyder, 2018):
 
 $$
-\begin{align*}
-\mathcal{L}(x_1, x_2, \lambda) &= U(x_1, x_2) + \lambda (W - p_1 x_1 - p_2 x_2)
-\end{align*}
+\frac{UMg_1}{p_1} = \frac{UMg_2}{p_2} = \lambda \iff TMS_{1,2} = \frac{p_1}{p_2} \tag{MIC1-7.2}
 $$
 
-Las condiciones de primer orden son:
+> **Intuición económica:** La igualdad $\frac{UMg_1}{p_1} = \frac{UMg_2}{p_2}$ indica que el último peso destinado al bien 1 debe aportar exactamente la misma utilidad adicional que el último peso destinado al bien 2; de lo contrario convendría reasignar gasto hacia el bien más rentable en utilidad.
 
-$$
-\begin{align*}
-\frac{\partial \mathcal{L}}{\partial x_1} &= UMg_1 - \lambda p_1 = 0 \implies \frac{UMg_1}{p_1} = \lambda \\
-\frac{\partial \mathcal{L}}{\partial x_2} &= UMg_2 - \lambda p_2 = 0 \implies \frac{UMg_2}{p_2} = \lambda \\
-\frac{\partial \mathcal{L}}{\partial \lambda} &= W - p_1 x_1 - p_2 x_2 = 0
-\end{align*}
-$$
+#### Ejemplo resuelto 1: Demandas marshallianas Cobb-Douglas
 
-Dividiendo la primera ecuación por la segunda se obtiene la regla de oro de la elección interior:
+Maximice $U(x_1, x_2) = x_1^\alpha x_2^\beta$ ($\alpha, \beta > 0$) sujeto a $p_1 x_1 + p_2 x_2 = W$.
 
-$$
-\begin{align*}
-TMS_{1,2} &= \frac{UMg_1}{UMg_2} = \frac{p_1}{p_2}
-\end{align*}
-$$
+1. **Tangencia ($TMS = p_1/p_2$):**
+   $$
+   \frac{\alpha x_2}{\beta x_1} = \frac{p_1}{p_2} \implies p_2 x_2 = \frac{\beta}{\alpha} p_1 x_1
+   $$
 
-> **Intuición económica:** La condición `$\frac{UMg_1}{p_1} = \frac{UMg_2}{p_2} = \lambda$` establece que el último peso gastado en el bien 1 debe rendir exactamente la misma utilidad adicional que el último peso gastado en el bien 2. Si el primer cociente fuera mayor, el consumidor podría aumentar su utilidad transfiriendo gasto del bien 2 hacia el bien 1 sin gastar un peso extra. El multiplicador `$\lambda$` mide precisamente la utilidad marginal del ingreso.
+2. **Sustitución en la restricción presupuestaria:**
+   $$
+   p_1 x_1 + \frac{\beta}{\alpha} p_1 x_1 = W \implies p_1 x_1 \left(\frac{\alpha + \beta}{\alpha}\right) = W
+   $$
 
-## Soluciones de esquina y vértices
+3. **Demandas marshallianas:**
+   $$
+   x_1^*(p_1, p_2, W) = \frac{\alpha}{\alpha + \beta}\frac{W}{p_1}, \qquad x_2^*(p_1, p_2, W) = \frac{\beta}{\alpha + \beta}\frac{W}{p_2}
+   $$
+   Con estas funciones, el gasto en cada bien es una proporción fija del ingreso total.
 
-La condición de tangencia `$TMS = p_1/p_2$` no es universal: falla cuando las preferencias no son estrictamente convexas (sustitutos perfectos), cuando la curva de indiferencia corta los ejes con pendiente moderada (preferencias cuasilineales con ingreso bajo) o cuando la utilidad tiene vértices (Leontief) (Nicholson y Snyder, 2018).
+### Paso 2: Soluciones de Esquina y Vértices Leontief
 
-1. **Soluciones de esquina:** Si en un punto de los ejes se verifica `$TMS_{1,2} > p_1/p_2$` para todo `$x_1$`, el consumidor valora el bien 1 por encima de su costo relativo en el mercado, por lo que gasta todo su presupuesto en el bien 1 , `$x_1^* = W/p_1, x_2^* = 0$`. En sustitutos perfectos `$U = a x_1 + b x_2$`:
-   - Si `$a/b > p_1/p_2$`, elige `$(W/p_1, 0)$`.
-   - Si `$a/b < p_1/p_2$`, elige `$(0, W/p_2)$`.
-   - Si `$a/b = p_1/p_2$`, toda la recta presupuestaria es óptima.
-2. **Vértices (Leontief):** Para `$U = \min\{a x_1, b x_2\}$`, el consumidor nunca desperdicia unidades en proporciones inútiles, por lo que sitúa su elección sobre la bisectriz `$a x_1 = b x_2$`. Sustituyendo `$x_2 = (a/b) x_1$` en la recta presupuestaria `$p_1 x_1 + p_2 x_2 = W$` resulta:
-
-$$
-\begin{align*}
-x_1^*(p, W) &= \frac{b W}{b p_1 + a p_2}, \qquad x_2^*(p, W) = \frac{a W}{b p_1 + a p_2}
-\end{align*}
-$$
+| Tipología de óptimo | Condición matemática | Geometría característica | Familia típica |
+| :--- | :--- | :--- | :--- |
+| **Interior** | $TMS = p_1/p_2$ con $x_1^*, x_2^* > 0$ | Tangencia suave dentro del cuadrante | Cobb-Douglas, CES ($\rho < 1$) |
+| **Esquina** | $TMS > p_1/p_2$ (o $<$) en la frontera | Corte sobre uno de los ejes | Sustitutos perfectos, cuasilineal (bajo $W$) |
+| **Vértice** | Proporción fija $a x_1 = b x_2$ | Intersección de recta con rayo de vértices | Complementos perfectos (Leontief) |
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-07-eleccion-optima-casos-light.svg" alt="Tipologías de elección óptima del consumidor: interior, esquina y vértice" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-07-eleccion-optima-casos-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: tipologías de elección óptima del consumidor: interior, esquina y vértice.</figcaption>
+  <img src="/assets/figures/microeconomia-i/eleccion-optima-casos-light.svg" alt="Panel triple comparando solución interior tangente, solución de esquina con curvas lineales y óptimo en el vértice de Leontief." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/eleccion-optima-casos-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: las tres tipologías de elección óptima del consumidor (interior, esquina y vértice).</figcaption>
 </figure>
 
-## Derivación explícita de las demandas marshallianas (caso Cobb-Douglas)
+#### Ejemplo resuelto 2: Óptimo en sustitutos perfectos y en Leontief
 
-Al resolver el PMU dejando los precios `$(p_1, p_2)$` y el ingreso `$W$` como parámetros simbólicos, se obtienen las **funciones de demanda marshalliana** (u ordinaria) `$x_1^*(p_1, p_2, W)$` y `$x_2^*(p_1, p_2, W)$`. Para `$U(x_1, x_2) = x_1^{\alpha} x_2^{\beta}$`:
+1. **Sustitutos perfectos:** Sea $U = 2x_1 + x_2$ con $W = 10$ y $p_1 = p_2 = 1$. Como $TMS = 2 > 1 = p_1/p_2$, cada peso rinde más utilidad en $x_1$, luego el óptimo es la esquina $(x_1^*, x_2^*) = (10, 0)$.
+2. **Complementos perfectos:** Sea $U = \min\{x_1, 2x_2\}$ con $W = 10, p_1 = 1, p_2 = 3$. Igualamos $x_1 = 2x_2$ y sustituimos en $x_1 + 3x_2 = 10$: $2x_2 + 3x_2 = 10 \implies x_2^* = 2,\; x_1^* = 4$.
 
-1. Igualamos la `$TMS$` al precio relativo:
-   $$
-   \begin{align*}
-   \frac{\alpha x_2}{\beta x_1} &= \frac{p_1}{p_2} \implies p_2 x_2 = \frac{\beta}{\alpha} p_1 x_1
-   \end{align*}
-   $$
+### Paso 3: Solución Interior frente a Esquina en Preferencias Cuasilineales
 
-2. Sustituimos en la restricción presupuestaria `$p_1 x_1 + p_2 x_2 = W$`:
-   $$
-   \begin{align*}
-   p_1 x_1 + \frac{\beta}{\alpha} p_1 x_1 &= W \implies p_1 x_1 \left(\frac{\alpha + \beta}{\alpha}\right) = W
-   \end{align*}
-   $$
+En $U(x_1, x_2) = 4\sqrt{x_1} + x_2$, la tangencia exige $TMS = \frac{2}{\sqrt{x_1}} = \frac{p_1}{p_2}$, de donde $x_1^* = 4\left(\frac{p_2}{p_1}\right)^2$, independiente del ingreso $W$. Sin embargo, esta fórmula solo es factible si $W \ge p_1 x_1^*$; si el ingreso cae por debajo de ese umbral, el óptimo choca contra el eje horizontal en la esquina $(W/p_1, 0)$.
 
-3. Despejamos `$x_1^*$` y `$x_2^*$`:
-   $$
-   \begin{align*}
-   x_1^*(p_1, p_2, W) &= \frac{\alpha}{\alpha + \beta}\frac{W}{p_1}, \qquad x_2^*(p_1, p_2, W) = \frac{\beta}{\alpha + \beta}\frac{W}{p_2}
-   \end{align*}
-   $$
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/cuasilineal-interior-vs-esquina-light.svg" alt="Panel doble para U = 4√x1 + x2: con W=8 se alcanza el óptimo interior (4,4), mientras con W=2.5 se alcanza la esquina (2.5, 0)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/cuasilineal-interior-vs-esquina-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: efecto umbral del ingreso en preferencias cuasilineales (interior frente a solución de esquina).</figcaption>
+</figure>
 
-Obsérvese que en las preferencias Cobb-Douglas el gasto en cada bien es una fracción constante del ingreso total (siendo `$\frac{\alpha}{\alpha+\beta}$` y `$\frac{\beta}{\alpha+\beta}$` en este caso), y ambas demandas son homogéneas de grado cero en `$(p_1, p_2, W)$`.
+> **Error común:** Aplicar ciegamente $TMS = p_1/p_2$ en preferencias cuasilineales sin comprobar si $x_2^* = (W - p_1 x_1^*)/p_2 \ge 0$. Cuando el despeje arroja $x_2^* < 0$, el verdadero óptimo es la esquina $(W/p_1, 0)$.
 
-> **Error común:** Aplicar ciegamente la condición `$TMS = p_1/p_2$` sin verificar que `$x_1^* \ge 0$` y `$x_2^* \ge 0$`. Con preferencias cuasilineales `$U = 2\sqrt{x_1} + x_2$`, la tangencia arroja `$x_1^* = (p_2/p_1)^2$`; si `$W$` es menor que `$p_1 x_1^*$`, el despeje da `$x_2^* < 0$`, indicando que el verdadero óptimo es una solución de esquina `$(W/p_1, 0)$`.
+> **Advertencia metodológica:** Verifica siempre si la función objetivo es diferenciable y estrictamente cuasicóncava antes de usar Lagrange; en funciones Leontief o lineales, Lagrange falla y debes resolver por comparación de pendientes o igualdad de argumentos.
+
+> **Intuición económica:** Las soluciones de esquina explican por qué los consumidores no compran todos los bienes existentes en la economía: si el precio relativo supera su valoración marginal incluso en la primera unidad, la demanda óptima es exactamente cero.
 
 ## Mini-glosario
 
-- **Demanda marshalliana:** Función que expresa la cantidad óptima consumida de cada bien en función de los precios de mercado y el ingreso monetario nominal.
-- **Solución de esquina:** Óptimo del consumidor en el cual al menos uno de los bienes se consume en cantidad nula porque su valoración marginal relativa no supera su precio relativo.
-- **Lagrangiano:** Herramienta analítica empleada para transformar la restricción presupuestaria en un término aditivo y deducir las condiciones de tangencia interior.
+- **Demanda marshalliana:** Cantidad óptima elegida como función de precios e ingreso nominal en el problema de maximización de utilidad.
+- **Utilidad:** Medida ordinal del bienestar maximizada por el consumidor sujeto a su presupuesto.
+- **Convexidad:** Propiedad que garantiza que la condición de tangencia interior corresponda a un máximo global y no a un mínimo.
+- **Solución de esquina:** Óptimo situado sobre un eje donde el consumo de uno de los bienes es nulo.
 
-> **Siguiente clase:** En la Clase 8 abordaremos el enfoque dual del consumidor: el Problema de Minimización del Gasto (PMG), las demandas hicksianas, la función de utilidad indirecta, la Identidad de Roy y el Lema de Shephard.
+> **Siguiente paso:** En la [Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard](/cursos/microeconomia-i/microeconomia-i-clase-08) invertimos el problema para minimizar el gasto dada una meta de utilidad y conectamos ambas perspectivas mediante la dualidad.

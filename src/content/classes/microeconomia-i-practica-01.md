@@ -3,118 +3,105 @@ title: "Práctica 01: Taller Integral de Teoría del Consumidor"
 course: "microeconomia-i"
 order: 13
 classType: "practica"
-description: "Taller resuelto de Teoría del Consumidor: tarifas por tramos, cupones, utilidad, descomposición de Slutsky, WARP, intertemporal y excedentes."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Taller resuelto de Teoría del Consumidor: tarifas por tramos, subsidios vs transferencias, Slutsky y Hicks, WARP, intertemporal y V/F/I."
 math: true
-conceptos: ["Plan A", "Plan B", "Conclusión"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Tarifas por tramos", "Slutsky y Hicks", "WARP", "Elección intertemporal"]
+bibliography: "../../referencias.bib"
+bloom: "aplicar, analizar, evaluar"
+prerequisites: "microeconomia-i-clase-12"
+exam_patterns: "tarifas-por-tramos, lagrangiano-cpo, slutsky-hicks, warp-sarp, vfi-consumidor"
 ---
 
-Esta práctica reúne problemas representativos del curso oficial de Principios de Microeconomía para ejercitar el planteamiento de restricciones no lineales, la resolución del PMU y PMG, la descomposición de Slutsky, los tests de preferencias reveladas y el cálculo de medidas monetarias de bienestar (Cano, 2006; Varian, 2014).
+## Problemas Propuestos
 
-## Ejercicio 1: Tarifas telefónicas por bloques y restricción quebrada
+Resuelve cada bloque avanzando desde el análisis de restricciones quebradas hasta la dualidad, la descomposición de Slutsky, las preferencias reveladas y el bienestar (Cano, 2006; Varian, 2014).
 
-Un estudiante universitario dispone de un ingreso semanal `$W = 100$` para gastar en minutos de telefonía , `$x$`, y un bien compuesto , `$y$`, cuyo precio es `$p_y = 1$`. La operadora ofrece dos planes:
-- **Plan A:** Cargo fijo de `$20$` que incluye gratis los primeros `$30$` minutos, y cada minuto adicional cuesta `$p_x = 1$`.
-- **Plan B:** Sin cargo fijo, con tarifa plana `$p_x = 1{,}5$` por minuto desde el minuto cero.
+### Bloque 1: Restricciones Quebradas y Elección Óptima
 
-**Se pide:** Escriba la ecuación presupuestaria de ambos planes, determine el punto de cruce y analice qué plan domina según el volumen de consumo.
+> **Consejo de parcial:** En restricciones por tramos o con cargo fijo, calcula siempre primero el ingreso disponible después del cargo fijo y verifica en qué segmento ocurre el cruce o la tangencia antes de despejar.
+
+1. **(Ejemplo modelo — Tarifas telefónicas por tramos):** Un estudiante dispone de un ingreso semanal $W = 100$ para gastar en minutos de telefonía ($x$) y un bien compuesto ($y$, con $p_y = 1$). El Plan A cobra un cargo fijo de $20$ que incluye gratis los primeros $30$ minutos y $p_x = 1$ por minuto adicional. El Plan B no tiene cargo fijo y cobra $p_x = 1.5$ por minuto desde el minuto cero. Escriba ambas ecuaciones presupuestarias y determine qué plan conviene según el nivel de consumo.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-28-practica-tarifas-tramos-light.svg" alt="Restricción presupuestaria comparada para planes telefónicos por tramos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-28-practica-tarifas-tramos-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/practica-tarifas-tramos-light.svg" alt="Comparación de restricción presupuestaria entre Plan A con cargo fijo 20 y 30 minutos incluidos frente a Plan B lineal con pendiente -1.5." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/practica-tarifas-tramos-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: restricción presupuestaria comparada para planes telefónicos por tramos.</figcaption>
 </figure>
 
-**Solución paso a paso:**
-1. En el **Plan A**, al pagar el cargo fijo de `$20$`, el ingreso remanente para el bien compuesto es `$100 - 20 = 80$`. Durante los primeros `$30$` minutos no hay cobro marginal , `$y = 80$`. Para `$x > 30$`, cada minuto extra cuesta `$1$`:
-   $$
-   \begin{align*}
-   y_A(x) &= \begin{cases}
-   80, & \text{si } 0 \le x \le 30 \\
-   110 - x, & \text{si } 30 < x \le 110
-   \end{cases}
-   \end{align*}
-   $$
+2. **(Ejercicio guiado — Preferencias culposas de JuanMa):** JuanMa tiene preferencias $U(x_1, x_2) = 4\sqrt{x_1} + x_2$ con $p_1 = 2$ y $p_2 = 1$. Determine su cesta óptima si su ingreso es $W = 10$, y luego si su ingreso cae a $W = 1.5$.
+   *Pista: Calcula primero el óptimo interior $x_1^*$ igualando $TMS = p_1/p_2$, y verifica si $p_1 x_1^* \le W$.*
 
-2. En el **Plan B**, la recta presupuestaria es lineal: `$y_B(x) = 100 - 1{,}5 x$` para `$0 \le x \le 66{,}67$`.
-3. Igualamos `$y_A(x) = y_B(x)$` en el segundo tramo , `$x > 30$`:
-   $$
-   \begin{align*}
-   110 - x &= 100 - 1{,}5 x \implies 0{,}5 x = -10 \quad (\text{imposible? Revisemos: } 1{,}5 x - x = 100 - 110)
-   \end{align*}
-   $$
-   Verificando en `$x = 30$`: `$y_A(30) = 80$` y `$y_B(30) = 100 - 45 = 55$`. El Plan A ya supera al Plan B en `$x = 30$`! El cruce real ocurre en el tramo horizontal , `$y_A = 80$`:
-   $$
-   \begin{align*}
-   80 &= 100 - 1{,}5 x \implies 1{,}5 x = 20 \implies x^* = \frac{40}{3} \approx 13{,}33 \text{ minutos}
-   \end{align*}
-   $$
-   Si el estudiante consume menos de `$13{,}33$` minutos, le conviene el Plan B; si consume más de `$13{,}33$` minutos, el Plan A expande estrictamente su conjunto presupuestario.
+### Bloque 2: Dualidad, Slutsky, Hicks y Subsidios
 
-## Ejercicio 2: Dualidad, Cobb-Douglas y Descomposición de Slutsky
+> **Consejo de parcial:** Para comparar un subsidio específico frente a una transferencia monetaria equivalente, calcula primero el costo fiscal del subsidio ($s \cdot x_1^{\text{sub}}$) y evalúa la utilidad con esa misma suma entregada en efectivo.
 
-Un consumidor tiene preferencias representadas por `$U(x_1, x_2) = x_1^{1/2} x_2^{1/2}$`, ingreso `$W = 120$` y precios iniciales `$p_1 = 4$`, `$p_2 = 1$`. Suponga que `$p_1$` cae a `$p_1' = 1$` manteniendo constantes `$p_2$` y `$W$`.
+3. **(Ejemplo modelo — Descomposición de Slutsky y Hicks):** Un consumidor con $U(x_1, x_2) = x_1^{1/2} x_2^{1/2}$, ingreso $W = 120$ y precios $p_1 = 4, p_2 = 1$ enfrenta una caída del precio a $p_1' = 1$. Halle las cestas $A, C, B_S, B_H$ y descomponga el efecto total en $ES$ y $EI$ por ambos métodos.
 
-**Se pide:** Halle las cestas inicial `$A$` y final `$C$`, calcule la cesta intermedia de Slutsky `$B_S$` y la de Hicks `$B_H$`, y separe el efecto sustitución del efecto ingreso por ambos métodos.
+4. **(Problema independiente — Nico y Chico: subsidio a la gasolina vs. transferencia):** Nico tiene $U(x_1, x_2) = x_1 x_2$, $W = 12$, $p_1 = 2$ (gasolina) y $p_2 = 1$ (otros bienes). El gobierno subsidia la gasolina con $s = 1$ por galón ($p_1' = 1$). Compare la utilidad alcanzada con el subsidio frente a una transferencia directa en efectivo de igual costo fiscal ($T = s \cdot x_1^{\text{sub}}$) manteniendo $p_1 = 2$.
 
-**Solución paso a paso:**
-1. **Demandas marshallianas:** Como `$\alpha = \beta = 1/2$`, `$x_1^* = \frac{W}{2 p_1}$` y `$x_2^* = \frac{W}{2 p_2}$`.
-   - En `$A$` , `$p_1 = 4, p_2 = 1, W = 120$`: `$x_1^A = 120 / 8 = 15$`, `$x_2^A = 120 / 2 = 60$`. Utilidad inicial `$U_0 = \sqrt{15 \cdot 60} = \sqrt{900} = 30$`.
-   - En `$C$` , `$p_1' = 1, p_2 = 1, W = 120$`: `$x_1^C = 120 / 2 = 60$`, `$x_2^C = 60$`. Efecto total: `$\Delta x_1 = 60 - 15 = +45$`.
-2. **Descomposición de Slutsky:** Calculamos el ingreso compensado que hace asequible `$A = (15, 60)$` a los nuevos precios `$(1, 1)$`:
-   $$
-   \begin{align*}
-   W' &= p_1' x_1^A + p_2 x_2^A = 1(15) + 1(60) = 75
-   \end{align*}
-   $$
-   Evaluando la demanda marshalliana en `$(1, 1, 75)$`: `$x_1^{B_S} = 75 / 2 = 37{,}5$`. Por tanto:
-   - `$ES_S = 37{,}5 - 15 = +22{,}5$`
-   - `$EI_S = 60 - 37{,}5 = +22{,}5$`
-3. **Descomposición de Hicks:** Resolvemos el PMG para `$U_0 = 30$` con `$(p_1', p_2) = (1, 1)$`. Por tangencia `$x_2/x_1 = p_1'/p_2 = 1 \implies x_2 = x_1$`. Sustituyendo en `$x_1^{1/2} x_2^{1/2} = 30$`:
-   $$
-   \begin{align*}
-   x_1^{B_H} &= 30, \qquad x_2^{B_H} = 30, \qquad e(p', U_0) = 1(30) + 1(30) = 60
-   \end{align*}
-   $$
-   Por tanto:
-   - `$ES_H = 30 - 15 = +15$`
-   - `$EI_H = 60 - 30 = +30$`
-   Ambos efectos son positivos porque el bien 1 es normal, y `$ES_S + EI_S = ES_H + EI_H = 45$`.
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/practica-slutsky-gasolina-light.svg" alt="Comparación entre equilibrio con subsidio específico E_sub(6,6) y transferencia equivalente E_transf(4.5,9) alcanzando mayor utilidad." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/practica-slutsky-gasolina-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: superioridad en bienestar de la transferencia monetaria directa frente al subsidio específico.</figcaption>
+</figure>
 
-## Ejercicio 3: Test de Preferencias Reveladas (WARP)
+### Bloque 3: Preferencias Reveladas, Intertemporal y Verdadero/Falso
 
-Un consumidor adquiere la cesta `$x^A = (10, 20)$` cuando los precios son `$p^A = (2, 4)$` y la cesta `$x^B = (25, 10)$` cuando los precios son `$p^B = (4, 2)$`.
+5. **(Problema independiente — Test de WARP):** Un consumidor elige $x^A = (10, 20)$ bajo $p^A = (2, 4)$ y elige $x^B = (25, 10)$ bajo $p^B = (4, 2)$. Verifique si satisface el Axioma Débil de Preferencias Reveladas (WARP).
 
-**Se pide:** Verifique si el comportamiento satisface WARP y determine qué cesta es revelada preferida.
+6. **(Problema independiente — Intertemporal y bienestar cuasilineal):**
+   a) Con dotación $(m_1, m_2) = (100, 110)$, $r = 0.10$ y $U = c_1 c_2$, halle $(c_1^*, c_2^*)$.
+   b) Para $U = 10x_1 - 0.5x_1^2 + x_2$ con $p_2 = 1, W = 100$, calcule $VC$, $\Delta EC$ y $VE$ si $p_1$ cae de $4$ a $2$.
 
-**Solución paso a paso:**
-Calculamos la matriz de gastos `$p^i \cdot x^j$`:
-- Gasto en el periodo A: `$p^A \cdot x^A = 2(10) + 4(20) = 100$`. Costo de `$x^B$` a precios `$p^A$`: `$p^A \cdot x^B = 2(25) + 4(10) = 90$`. Como `$100 \ge 90$`, `$x^A$` se revela directamente preferida a `$x^B$` , `$x^A R^D x^B$`.
-- Gasto en el periodo B: `$p^B \cdot x^B = 4(25) + 2(10) = 120$`. Costo de `$x^A$` a precios `$p^B$`: `$p^B \cdot x^A = 4(10) + 2(20) = 80$`. Como `$120 \ge 80$`, `$x^B$` también se revela directamente preferida a `$x^A$` , `$x^B R^D x^A$`.
-- **Conclusión:** El consumidor viola WARP porque cada cesta elegida era estrictamente más barata en el otro periodo de observación; sus elecciones no son consistentes con la maximización de preferencias estables.
+7. **(Verdadero, Falso o Incierto — Justificación analítica):** Indique si cada enunciado es verdadero o falso y justifique brevemente:
+   a) Si un bien es inferior, necesariamente su curva de demanda tiene pendiente positiva (bien Giffen).
+   b) Para preferencias cuasilineales en solución interior, el efecto ingreso sobre el bien no lineal es nulo y $VC = \Delta EC = VE$.
 
-## Ejercicio 4: Elección intertemporal y medidas de bienestar
+---
 
-Un agente recibe ingresos `$(m_1, m_2) = (100, 110)$` y enfrenta una tasa de interés `$r = 0{,}10$`. Sus preferencias intertemporales son `$U(c_1, c_2) = c_1 c_2$`.
+## Solucionario y Guía Analítica Paso a Paso
 
-**Se pide:** Determine el consumo óptimo `$(c_1^*, c_2^*)$`, identifique si es prestamista o prestatario, y calcule `$VC$`, `$\Delta EC$` y `$VE$` si el consumidor tiene preferencias cuasilineales `$U(x_1, x_2) = 10 x_1 - 0{,}5 x_1^2 + x_2$` y el precio `$p_1$` cae de `$4$` a `$2$` con `$p_2 = 1$` y `$W = 100$`.
+### Solución 1
+1. **Plan A:** Tras pagar el cargo fijo de $20$, quedan $80$ para otros bienes durante los primeros $30$ minutos ($y_A = 80$ si $0 \le x \le 30$). Para $x > 30$, cada minuto cuesta $1$: $y_A(x) = 110 - x$ (hasta $x = 110$).
+2. **Plan B:** $y_B(x) = 100 - 1.5x$ para $0 \le x \le 66.67$.
+3. **Cruce:** En $x = 30$, $y_A(30) = 80 > 55 = y_B(30)$, por lo que el cruce ocurre sobre el tramo horizontal: $80 = 100 - 1.5x \implies x = \frac{40}{3} \approx 13.33$ minutos. Para consumos superiores a $13.33$ minutos domina el Plan A.
 
-**Solución paso a paso:**
-1. **Intertemporal:** El valor presente de la riqueza es `$VP = 100 + \frac{110}{1{,}10} = 200$`. Con `$U = c_1 c_2$`, la condición de tangencia es `$c_2 / c_1 = 1 + r = 1{,}10 \implies c_2 = 1{,}10 c_1$`. Sustituyendo en `$c_1 + \frac{c_2}{1{,}10} = 200$`:
-   $$
-   \begin{align*}
-   2 c_1 &= 200 \implies c_1^* = 100, \qquad c_2^* = 110
-   \end{align*}
-   $$
-   Como `$c_1^* = m_1 = 100$`, el agente no ahorra ni se endeuda en el equilibrio inicial.
-2. **Bienestar cuasilineal:** Con `$U = 10 x_1 - 0{,}5 x_1^2 + x_2$` y `$p_2 = 1$`, la condición `$TMS = p_1$` da `$10 - x_1 = p_1 \implies x_1^*(p_1) = 10 - p_1$`.
-   - Para `$p_1^0 = 4$`: `$x_1^0 = 6$`. Para `$p_1^1 = 2$`: `$x_1^1 = 8$`.
-   - El área del trapecio bajo la demanda entre `$p_1 = 2$` y `$p_1 = 4$` es:
-   $$
-   \begin{align*}
-   \Delta EC &= \frac{(6 + 8) \cdot (4 - 2)}{2} = 14
-   \end{align*}
-   $$
-   Dado que las preferencias son cuasilineales y ambos óptimos son interiores, el efecto ingreso es nulo y se verifica `$VC = \Delta EC = VE = 14$`.
+### Solución 2
+La $TMS$ es $\frac{2}{\sqrt{x_1}}$. Igualando a $p_1/p_2 = 2$: $\frac{2}{\sqrt{x_1}} = 2 \implies x_1^* = 1$, cuyo costo es $p_1 x_1^* = 2$.
+- **Con $W = 10$:** como $10 \ge 2$, la solución es **interior**: $(x_1^*, x_2^*) = (1, 8)$.
+- **Con $W = 1.5$:** como $1.5 < 2$, el despeje daría $x_2 < 0$, luego el óptimo es la **esquina** $(x_1^*, x_2^*) = (0.75, 0)$.
 
-> **Siguiente clase:** En la Clase 13 iniciaremos la Unidad 3 (Teoría del Productor) analizando la tecnología de la empresa, el conjunto de producción y las curvas de producto total, medio y marginal a corto plazo.
+> **Errores frecuentes:** Reportar valores negativos de $x_2^*$ en preferencias cuasilineales cuando el ingreso es inferior al costo del umbral $p_1 x_1^*$.
+
+### Solución 3
+Las demandas marshallianas son $x_1^* = \frac{W}{2p_1}$ y $x_2^* = \frac{W}{2p_2}$.
+- **Inicial $A$:** $(15, 60)$, con $U_0 = \sqrt{15 \cdot 60} = 30$.
+- **Final $C$:** $(60, 60)$, efecto total $\Delta x_1 = +45$.
+- **Slutsky ($B_S$):** $W' = 1(15) + 1(60) = 75 \implies x_1^{B_S} = 37.5$. Así, $ES_S = +22.5$ y $EI_S = +22.5$.
+- **Hicks ($B_H$):** Minimizar $x_1 + x_2$ sujeto a $\sqrt{x_1 x_2} = 30$ da $x_1^{B_H} = x_2^{B_H} = 30$ ($e = 60$). Así, $ES_H = +15$ y $EI_H = +30$.
+
+### Solución 4
+1. **Con subsidio ($p_1' = 1$):** elige $x_1^{\text{sub}} = \frac{12}{2(1)} = 6$ y $x_2^{\text{sub}} = 6$, con utilidad $U_{\text{sub}} = 36$. El costo fiscal del subsidio es $T = 1 \times 6 = 6$.
+2. **Con transferencia directa ($W' = 12 + 6 = 18$, $p_1 = 2$):** elige $x_1^{\text{tr}} = \frac{18}{2(2)} = 4.5$ y $x_2^{\text{tr}} = \frac{18}{2(1)} = 9$, logrando $U_{\text{tr}} = 4.5 \times 9 = 40.5 > 36$. La transferencia directa domina en bienestar al subsidio específico porque no distorsiona precios relativos.
+
+### Solución 5
+- En A: $p^A \cdot x^A = 100$ y $p^A \cdot x^B = 2(25) + 4(10) = 90 \le 100$ ($x^A R^D x^B$).
+- En B: $p^B \cdot x^B = 120$ y $p^B \cdot x^A = 4(10) + 2(20) = 80 \le 120$ ($x^B R^D x^A$).
+- **Conclusión:** Viola WARP (elecciones inconsistentes).
+
+### Solución 6
+1. **Intertemporal:** $VP = 100 + \frac{110}{1.10} = 200$. Con $U = c_1 c_2$, $c_1^* = \frac{200}{2} = 100 = m_1$ y $c_2^* = 110$ (ni prestamista ni prestatario).
+2. **Bienestar:** $TMS = 10 - x_1 = p_1 \implies x_1^*(p_1) = 10 - p_1$. Para $p_1^0 = 4$ ($x_1^0 = 6$) y $p_1^1 = 2$ ($x_1^1 = 8$), el trapecio da $\Delta EC = \frac{(6 + 8)(4 - 2)}{2} = 14$. Como el efecto ingreso es nulo, $VC = \Delta EC = VE = 14$.
+
+### Solución 7
+a) **Falsa.** Un bien inferior tiene $EI < 0$ al bajar el precio, pero solo es Giffen si $|EI| > |ES|$; la mayoría de bienes inferiores obedecen la Ley de la Demanda.
+b) **Verdadera.** En solución interior de $v(x_1) + x_2$, la demanda de $x_1$ es independiente de $W$, luego las demandas marshalliana y hicksianas coinciden.
+
+## Ejercicios Reto Adicionales
+
+1. **Reto 1 (Toto y el racionamiento con cupones):** Un consumidor con $U(x_1, x_2) = x_1^{0.5} x_2^{0.5}$, $W = 40$, $p_1 = 2, p_2 = 1$ recibe un cupón no revendible de $\bar{x}_1 = 15$ unidades del bien $1$. Halle su cesta óptima.
+   - **Solución:** Sin cupón (o si el cupón pudiera canjearse por efectivo $2 \times 15 = 30$), su riqueza equivalente sería $W_{\text{eq}} = 40 + 30 = 70$, y desearía $x_1 = \frac{0.5(70)}{2} = 17.5 > 15$. Como $17.5$ supera el umbral del cupón $\bar{x}_1 = 15$, la cesta $(17.5, 35)$ cae sobre el tramo lineal $x_1 > 15$ y es plenamente factible: el óptimo es $(17.5, 35)$.
+
+2. **Reto 2 (Identidad de Roy y Shephard inverso):** Dada la utilidad indirecta $v(p_1, p_2, W) = \frac{W}{p_1 + 2p_2}$, halle las demandas marshallianas por la Identidad de Roy y la función de gasto $e(p_1, p_2, \bar{U})$.
+   - **Solución:** Por Roy: $\frac{\partial v}{\partial W} = \frac{1}{p_1 + 2p_2}$ y $\frac{\partial v}{\partial p_1} = -\frac{W}{(p_1 + 2p_2)^2}$, luego $x_1^* = \frac{W}{p_1 + 2p_2}$ y $x_2^* = \frac{2W}{p_1 + 2p_2}$ (preferencias Leontief $x_2 = 2x_1$). Invirtiendo $v = \bar{U}$ resulta $e(p_1, p_2, \bar{U}) = (p_1 + 2p_2)\bar{U}$.

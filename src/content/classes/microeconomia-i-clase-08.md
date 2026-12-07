@@ -3,95 +3,112 @@ title: "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard"
 course: "microeconomia-i"
 order: 8
 classType: "clase"
-description: "Dualidad del consumidor: utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas y Lema de Shephard."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas, función de gasto y Lema de Shephard."
 math: true
-conceptos: ["Utilidad indirecta", "Demanda hicksiana", "Función de gasto"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Utilidad indirecta", "Identidad de Roy", "Demanda hicksiana", "Lema de Shephard"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-07"
 ---
 
-En la Clase 7 resolvimos el problema primal del consumidor (maximizar utilidad sujeto a un presupuesto dado). Sin embargo, todo problema de optimización económica posee una perspectiva dual igualmente informativa: alcanzar una meta de bienestar fijada al menor costo monetario posible (Mas-Colell et al., 1995; Nicholson y Snyder, 2018).
+## Motivación y Puente Conceptual
 
-## Función de utilidad indirecta e Identidad de Roy
+> **Conexión previa:** En la [Clase 07](/cursos/microeconomia-i/microeconomia-i-clase-07) maximizamos la utilidad dado un presupuesto (problema primal). Ahora abordamos el enfoque dual: alcanzar una meta de bienestar fijada $\bar{U}$ con el **menor desembolso monetario posible**.
 
-Al sustituir las demandas marshallianas `$x^*(p, W)$` dentro de la función de utilidad directa `$U(x_1, x_2)$`, se obtiene la **función de utilidad indirecta** `$v(p_1, p_2, W)$`, que indica el máximo nivel de bienestar alcanzable a los precios `$(p_1, p_2)$` y con el ingreso `$W$`:
+La dualidad del consumidor es el puente entre la teoría pura y la evaluación de políticas públicas: la función de gasto permite medir en dinero cuánto cuesta compensar a un hogar tras una subida de precios (Mas-Colell et al., 1995; Nicholson & Snyder, 2018).
 
-$$
-\begin{align*}
-v(p_1, p_2, W) &= U\bigl(x_1^*(p_1, p_2, W),\; x_2^*(p_1, p_2, W)\bigr)
-\end{align*}
-$$
+## Definición de Variables y Supuestos
 
-Para la utilidad Cobb-Douglas `$U = x_1^{\alpha} x_2^{1-\alpha}$` con demandas `$x_1^* = \alpha W / p_1$` y `$x_2^* = (1-\alpha) W / p_2$`, la función de utilidad indirecta es:
+- $v(p_1, p_2, W)$: **función de utilidad indirecta**, máximo bienestar alcanzable dados $(p_1, p_2, W)$.
+- $\bar{U}$: nivel objetivo de utilidad fijado en el Problema de Minimización del Gasto (PMG).
+- $x_i^h(p_1, p_2, \bar{U})$: **demanda hicksiana** (o compensada) del bien $i$.
+- $e(p_1, p_2, \bar{U})$: **función de gasto mínimo** para alcanzar $\bar{U}$ a precios $(p_1, p_2)$.
 
-$$
-\begin{align*}
-v(p_1, p_2, W) &= \alpha^{\alpha} (1-\alpha)^{1-\alpha} \frac{W}{p_1^{\alpha} p_2^{1-\alpha}}
-\end{align*}
-$$
+## Desarrollo Analítico y Ejemplos Resueltos
 
-Sus propiedades fundamentales son: es homogénea de grado cero en `$(p, W)$`, estrictamente creciente en `$W$`, no creciente en cada precio `$p_i$`, continua y cuasiconvexa en los precios (Mas-Colell et al., 1995). Además, aplicando el Teorema de la Envolvente al lagrangiano del PMU se deduce la **Identidad de Roy**, que permite recuperar las demandas marshallianas sin resolver sistemas de ecuaciones:
+### Paso 1: Utilidad Indirecta e Identidad de Roy
+
+Sustituyendo las demandas marshallianas $x^*(p, W)$ en $U(x_1, x_2)$ obtenemos la **utilidad indirecta** $v(p, W)$. Es homogénea de grado $0$ en $(p, W)$, creciente en $W$, no creciente en $p_i$ y cuasiconvexa en precios. Aplicando el Teorema de la Envolvente al PMU se deduce la **Identidad de Roy**:
 
 $$
-\begin{align*}
-x_i^*(p, W) &= -\frac{\partial v(p, W) / \partial p_i}{\partial v(p, W) / \partial W}
-\end{align*}
+x_i^*(p, W) = -\frac{\partial v(p, W) / \partial p_i}{\partial v(p, W) / \partial W} \tag{MIC1-8.1}
 $$
 
-> **Intuición económica:** Un alza marginal en `$p_i$` reduce la utilidad indirecta a tasa `$\partial v / \partial p_i = -\lambda x_i^*$`. Al dividir por la utilidad marginal del ingreso , `$\partial v / \partial W = \lambda$`, se convierte esa pérdida de utilidad en unidades monetarias y luego en unidades físicas del bien `$i$`.
+> **Intuición económica:** Un alza marginal de $p_i$ reduce la utilidad indirecta a tasa $-\lambda x_i^*$. Dividir por $\partial v / \partial W = \lambda$ convierte esa pérdida de utilidad en unidades monetarias y recupera exactamente la cantidad consumida $x_i^*$.
 
-## Problema de Minimización del Gasto (PMG) y demandas hicksianas
+#### Ejemplo resuelto 1: Identidad de Roy en Cobb-Douglas
 
-El problema dual o **Problema de Minimización del Gasto (PMG)** consiste en elegir `$(x_1, x_2)$` para minimizar el desembolso total necesario para alcanzar al menos el nivel de utilidad objetivo `$\bar{U}$` (Nicholson y Snyder, 2018):
-
+Para $U = x_1^{0.5} x_2^{0.5}$, sabemos que $v(p_1, p_2, W) = \frac{W}{2\sqrt{p_1 p_2}}$. Calculamos sus derivadas parciales:
 $$
-\begin{align*}
-\min_{x_1, x_2 \ge 0} \; p_1 x_1 + p_2 x_2 \qquad \text{sujeto a} \qquad U(x_1, x_2) \ge \bar{U}
-\end{align*}
+\frac{\partial v}{\partial p_1} = -\frac{W}{4 p_1^{3/2} p_2^{1/2}}, \qquad \frac{\partial v}{\partial W} = \frac{1}{2\sqrt{p_1 p_2}}
 $$
-
-Geométricamente, se buscan las rectas **isogasto** más cercanas al origen que toquen la curva de indiferencia `$\bar{U}$`. En una solución interior, la tangencia exige nuevamente `$TMS_{1,2} = p_1/p_2$` junto con `$U(x_1, x_2) = \bar{U}$`. Resolviendo para `$(x_1, x_2)$` se obtienen las **demandas hicksianas** (o compensadas) `$x_i^h(p_1, p_2, \bar{U})$`.
-
-Sustituyendo las demandas hicksianas en la función objetivo se define la **función de gasto mínimo** `$e(p_1, p_2, \bar{U})$`:
-
+Aplicando (MIC1-8.1):
 $$
-\begin{align*}
-e(p_1, p_2, \bar{U}) &= p_1 x_1^h(p_1, p_2, \bar{U}) + p_2 x_2^h(p_1, p_2, \bar{U})
-\end{align*}
+x_1^*(p, W) = -\frac{-W / (4 p_1^{3/2} p_2^{1/2})}{1 / (2 p_1^{1/2} p_2^{1/2})} = \frac{W}{2p_1}
 $$
 
-La función `$e(p, \bar{U})$` es homogénea de grado 1 en precios, no decreciente en `$p_i$`, estrictamente creciente en `$\bar{U}$`, continua y **cóncava** en precios (porque el consumidor sustituye los bienes que se encarecen por otros relativamente más baratos, por lo que el gasto crece menos que proporcionalmente) (Varian, 2014).
+### Paso 2: Problema de Minimización del Gasto (PMG) y Función de Gasto
+
+El **PMG** elige $(x_1, x_2)$ para minimizar $p_1 x_1 + p_2 x_2$ sujeto a $U(x_1, x_2) \ge \bar{U}$ (Nicholson & Snyder, 2018). En una solución interior, la tangencia $TMS = p_1/p_2$ junto con la restricción $U = \bar{U}$ determinan las **demandas hicksianas** $x_i^h(p, \bar{U})$ y la **función de gasto mínimo** $e(p, \bar{U}) = p_1 x_1^h + p_2 x_2^h$.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-08-dualidad-pmu-pmg-light.svg" alt="Dualidad del consumidor: coincidencia geométrica del PMU y el PMG en el óptimo" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-08-dualidad-pmu-pmg-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: dualidad del consumidor: coincidencia geométrica del PMU y el PMG en el óptimo.</figcaption>
+  <img src="/assets/figures/microeconomia-i/dualidad-pmu-pmg-light.svg" alt="Tangencia común entre la curva de indiferencia U=36 y la recta isogasto mínima E*=12 en el punto (6,6)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/dualidad-pmu-pmg-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: coincidencia geométrica del óptimo primal (PMU) y dual (PMG) en la misma cesta (6, 6).</figcaption>
 </figure>
 
-## Lema de Shephard y las cuatro identidades de dualidad
+#### Ejemplo resuelto 2: Demandas hicksianas y función de gasto
 
-Aplicando el Teorema de la Envolvente al PMG, la derivada parcial de la función de gasto respecto al precio del bien `$i$` es igual a su demanda hicksiana (**Lema de Shephard**):
+Minimice $p_1 x_1 + p_2 x_2$ sujeto a $x_1^{0.5} x_2^{0.5} = \bar{U}$.
+1. **Tangencia:** $\frac{x_2}{x_1} = \frac{p_1}{p_2} \implies x_2 = \frac{p_1}{p_2} x_1$.
+2. **Sustitución en la meta $\bar{U}$:** $x_1^{0.5}\left(\frac{p_1}{p_2} x_1\right)^{0.5} = \bar{U} \implies x_1^h = \bar{U}\left(\frac{p_2}{p_1}\right)^{0.5}$ y $x_2^h = \bar{U}\left(\frac{p_1}{p_2}\right)^{0.5}$.
+3. **Función de gasto:** $e(p_1, p_2, \bar{U}) = p_1 x_1^h + p_2 x_2^h = 2\bar{U}\sqrt{p_1 p_2}$.
+
+### Paso 3: Lema de Shephard, Concavidad e Identidades de Dualidad
+
+Por el Teorema de la Envolvente aplicado al PMG, la derivada de $e(p, \bar{U})$ respecto a $p_i$ entrega la demanda hicksiana (**Lema de Shephard**):
+
+$$
+\frac{\partial e(p, \bar{U})}{\partial p_i} = x_i^h(p, \bar{U}) \tag{MIC1-8.2}
+$$
+
+Además, $e(p, \bar{U})$ es homogénea de grado $1$ y **cóncava** en precios (Varian, 2014). Por concavidad, $\frac{\partial^2 e}{\partial p_i^2} = \frac{\partial x_i^h}{\partial p_i} \le 0$: las demandas hicksianas siempre tienen pendiente no positiva respecto a su propio precio.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/concavidad-funcion-gasto-light.svg" alt="Curva cóncava de la función de gasto e(p1, p2, U) debajo de la recta lineal de gasto sin reajuste, tangentes en p1=2 con pendiente igual a x1^h." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/concavidad-funcion-gasto-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: concavidad de la función de gasto respecto a p1 y pendiente igual a la demanda hicksiana (Lema de Shephard).</figcaption>
+</figure>
+
+> **Intuición económica:** ¿Por qué $e(p, \bar{U})$ es cóncava en precios? Porque si sube $p_1$, el consumidor reajusta su cesta sustituyendo el bien encarecido por $x_2$, por lo que su gasto mínimo crece menos rápido que si mantuviera fija la cesta inicial.
+
+Las cuatro identidades de dualidad conectan ambos mundos (Mas-Colell et al., 1995):
 
 $$
 \begin{align*}
-\frac{\partial e(p, \bar{U})}{\partial p_i} &= x_i^h(p, \bar{U})
-\end{align*}
+e\bigl(p, v(p, W)\bigr) &= W, & v\bigl(p, e(p, \bar{U})\bigr) &= \bar{U} \\
+x_i^*(p, W) &= x_i^h\bigl(p, v(p, W)\bigr), & x_i^h(p, \bar{U}) &= x_i^*\bigl(p, e(p, \bar{U})\bigr)
+\end{align*} \tag{MIC1-8.3}
 $$
 
-Como `$e(p, \bar{U})$` es cóncava en precios, su segunda derivada cumple `$\frac{\partial^2 e}{\partial p_i^2} = \frac{\partial x_i^h}{\partial p_i} \le 0$`: las demandas compensadas siempre tienen pendiente no positiva respecto a su propio precio.
+| Concepto | Problema Primal (PMU) | Problema Dual (PMG) |
+| :--- | :--- | :--- |
+| **Objetivo** | $\max U(x)$ | $\min p \cdot x$ |
+| **Restricción** | Presupuesto $p \cdot x \le W$ | Utilidad $U(x) \ge \bar{U}$ |
+| **Demanda resultante** | Marshalliana $x^*(p, W)$ | Hicksiana $x^h(p, \bar{U})$ |
+| **Función valor** | Utilidad indirecta $v(p, W)$ | Gasto mínimo $e(p, \bar{U})$ |
+| **Teorema envolvente** | Identidad de Roy (con signo $-$) | Lema de Shephard (directo) |
 
-Finalmente, los dos problemas están ligados por cuatro identidades de dualidad que permiten transitar libremente entre el mundo marshalliano y el hicksiano (Mas-Colell et al., 1995):
+> **Error común:** Confundir la Identidad de Roy con el Lema de Shephard. Roy deriva $v(p, W)$ con signo negativo y divide por $\partial v/\partial W$ para hallar demandas marshallianas; Shephard deriva directamente $e(p, \bar{U})$ sin cociente ni signo menos para hallar demandas hicksianas.
 
-1. `$e\bigl(p, v(p, W)\bigr) = W$` (el gasto mínimo para lograr la máxima utilidad que da `$W$` es `$W$` en este caso).
-2. `$v\bigl(p, e(p, \bar{U})\bigr) = \bar{U}$` (la máxima utilidad que da el gasto mínimo para `$\bar{U}$` es `$\bar{U}$` en este caso).
-3. `$x_i^*(p, W) = x_i^h\bigl(p, v(p, W)\bigr)$`.
-4. `$x_i^h(p, \bar{U}) = x_i^*\bigl(p, e(p, \bar{U})\bigr)$`.
-
-> **Error común:** Confundir la Identidad de Roy con el Lema de Shephard. La Identidad de Roy deriva la utilidad indirecta `$v(p, W)$` (con signo negativo y dividiendo por `$\partial v/\partial W$` en este caso) para obtener demandas marshallianas; el Lema de Shephard deriva directamente la función de gasto `$e(p, \bar{U})$` sin cociente ni signo menos para obtener demandas hicksianas.
+> **Advertencia metodológica:** Nunca sustituyas una demanda hicksiana dentro de un problema donde $W$ está fijo sin pasar antes por $e(p, \bar{U}) = W$; las demandas compensadas dependen de $\bar{U}$, no del ingreso nominal.
 
 ## Mini-glosario
 
-- **Utilidad indirecta:** Función que indica el máximo nivel de utilidad alcanzable por un consumidor dados los precios de mercado y su ingreso nominal.
-- **Demanda hicksiana:** Cantidad demandada que minimiza el gasto requerido para alcanzar un nivel fijo de utilidad ante los precios vigentes.
-- **Función de gasto:** Mínimo desembolso monetario necesario para alcanzar un nivel objetivo de utilidad a unos precios dados.
+- **Utilidad indirecta:** Máximo nivel de utilidad alcanzable dados los precios y el ingreso nominal.
+- **Demanda hicksiana:** Cantidad demandada que minimiza el gasto para lograr una utilidad objetivo $\bar{U}$.
+- **Función de gasto:** Mínimo desembolso necesario para alcanzar $\bar{U}$ a precios dados.
+- **Utilidad:** Medida ordinal del bienestar que actúa como función objetivo en el PMU y como restricción en el PMG.
 
-> **Siguiente clase:** En la Clase 9 analizaremos la relación entre demanda e ingreso (curvas de Engel), la agregación de demandas individuales al mercado y el sistema completo de elasticidades.
+> **Siguiente paso:** En la [Clase 09: Curvas de Engel, Agregación y Elasticidades](/cursos/microeconomia-i/microeconomia-i-clase-09) analizamos cómo responden las demandas al ingreso y al precio y cómo se agregan al mercado.

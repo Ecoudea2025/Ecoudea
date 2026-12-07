@@ -3,77 +3,85 @@ title: "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
 course: "microeconomia-i"
 order: 6
 classType: "clase"
-description: "Utilidad ordinal, transformaciones monótonas crecientes, utilidad marginal y familias funcionales Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Utilidad ordinal, invariancia ante transformaciones monótonas crecientes, utilidad marginal y familias Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
 math: true
-conceptos: ["Utilidad", "Transformación monótona", "Homoteticidad"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Utilidad ordinal", "Transformación monótona", "Cobb-Douglas", "Preferencias cuasilineales"]
+bibliography: "../../referencias.bib"
+bloom: "recordar, entender, aplicar"
+prerequisites: "microeconomia-i-clase-05"
 ---
 
-Trabajar directamente con relaciones binarias `$\succsim$` resulta engorroso cuando se busca calcular demandas exactas mediante cálculo diferencial. Una **función de utilidad** `$U : X \to \mathbb{R}$` traduce el ordenamiento de preferencias a números reales de modo que:
+## Motivación y Puente Conceptual
+
+> **Conexión previa:** En la [Clase 05](/cursos/microeconomia-i/microeconomia-i-clase-05) definimos las preferencias mediante la relación $\succsim$ y sus axiomas. Ahora traducimos ese ordenamiento a una **función de utilidad** numérica que permite usar cálculo diferencial para hallar demandas.
+
+El Teorema de Representación de Debreu garantiza que si las preferencias son completas, transitivas y continuas, existe una función continua $U: X \to \mathbb{R}$ tal que $x \succsim y \iff U(x) \ge U(y)$ (Mas-Colell et al., 1995).
+
+## Definición de Variables y Supuestos
+
+- $U(x_1, x_2)$: función de utilidad ordinal ($x \succsim y \iff U(x) \ge U(y)$).
+- $f(U)$: transformación monótona estrictamente creciente ($f'(U) > 0$).
+- $UMg_i = \frac{\partial U}{\partial x_i}$: utilidad marginal respecto al bien $i$.
+- $\alpha, \beta, a, b > 0$ y $\rho \le 1$ ($\rho \ne 0$): parámetros tecnológicos o de gusto en cada familia.
+
+## Desarrollo Analítico y Ejemplos Resueltos
+
+### Paso 1: Utilidad Ordinal y Transformaciones Monótonas
+
+Bajo certidumbre, la utilidad es estrictamente **ordinal**, no cardinal: el número $U(x)$ solo ordena cestas, no mide unidades psicológicas absolutas (Varian, 2014). Si $f'(u) > 0$, la función compuesta $V(x_1, x_2) = f(U(x_1, x_2))$ preserva el mismo ordenamiento y la misma $TMS$:
 
 $$
-\begin{align*}
-x \succsim y &\iff U(x_1, x_2) \ge U(y_1, y_2)
-\end{align*}
+TMS_{1,2}^V = \frac{\partial V / \partial x_1}{\partial V / \partial x_2} = \frac{f'(U)\,UMg_1}{f'(U)\,UMg_2} = \frac{UMg_1}{UMg_2} = TMS_{1,2}^U \tag{MIC1-6.1}
 $$
-
-El Teorema de Representación de Debreu garantiza que si las preferencias son completas, transitivas y continuas, siempre existe una función de utilidad continua que las representa (Mas-Colell et al., 1995).
-
-## Utilidad ordinal y transformaciones monótonas
-
-En la teoría moderna del consumidor bajo certidumbre, la utilidad tiene carácter estrictamente **ordinal** y no **cardinal**. El número `$U(x)$` carece de unidades físicas comparables entre personas; únicamente importa si una cesta recibe un número mayor o menor que otra (Varian, 2014).
-
-Como consecuencia, si `$U(x_1, x_2)$` representa unas preferencias dadas y `$f : \mathbb{R} \to \mathbb{R}$` es cualquier **transformación monótona estrictamente creciente** , `$f'(u) > 0$`, entonces la función compuesta `$V(x_1, x_2) = f(U(x_1, x_2))$` representa exactamente las mismas preferencias y genera idénticas curvas de indiferencia. Por el contrario, una transformación decreciente invierte el ordenamiento y destruye la representación.
-
-Para verificar que la `$TMS$` es invariante ante transformaciones monótonas crecientes, diferenciemos `$U(x_1, x_2) = \bar{U}$` totalmente:
-
-$$
-\begin{align*}
-\frac{\partial U}{\partial x_1} dx_1 + \frac{\partial U}{\partial x_2} dx_2 &= 0 \implies TMS_{1,2} = -\frac{dx_2}{dx_1} = \frac{UMg_1}{UMg_2}
-\end{align*}
-$$
-
-Si aplicamos `$V = f(U)$`, por la regla de la cadena la nueva `$TMS$` es:
-
-$$
-\begin{align*}
-TMS_{1,2}^{V} &= \frac{f'(U) \cdot UMg_1}{f'(U) \cdot UMg_2} = \frac{UMg_1}{UMg_2} = TMS_{1,2}^{U}
-\end{align*}
-$$
-
-El factor `$f'(U)$` se cancela por completo, demostrando que aunque las utilidades marginales individuales cambian tras una transformación monótona, su cociente , `$TMS$`, permanece inalterado (Nicholson y Snyder, 2018).
-
-> **Intuición económica:** La utilidad marginal por sí sola es una magnitud ordinalmente arbitraria, pero el cociente de utilidades marginales mide cuántos bienes reales está dispuesto a intercambiar el individuo, una cantidad observable y estable.
-
-## Las cinco familias funcionales fundamentales
-
-La práctica microeconómica utiliza cinco familias paramétricas que cubren todo el espectro de sustituibilidad entre bienes (Varian, 2014; Arrow et al., 1961):
-
-1. **Sustitutos perfectos (lineal):** `$U(x_1, x_2) = a x_1 + b x_2$` con `$a, b > 0$`. Sus curvas de indiferencia son rectas paralelas con `$TMS = a/b$` constante. El consumidor intercambia ambos bienes a una razón fija sin valorar la variedad.
-2. **Complementos perfectos (Leontief):** `$U(x_1, x_2) = \min\{a x_1, b x_2\}$` con `$a, b > 0$`. Sus curvas de indiferencia tienen forma de ángulo recto con vértices sobre el rayo `$a x_1 = b x_2$`. No es diferenciable en el vértice, por lo que no admite `$TMS$` única allí.
-3. **Cobb-Douglas:** `$U(x_1, x_2) = A x_1^{\alpha} x_2^{\beta}$` con `$A, \alpha, \beta > 0$`. Mediante la transformación monótona creciente `$\ln(\cdot)$` se expresa equivalentemente como `$\alpha \ln x_1 + \beta \ln x_2$`. Su `$TMS$` es:
-
-$$
-\begin{align*}
-TMS_{1,2} &= \frac{\alpha A x_1^{\alpha - 1} x_2^{\beta}}{\beta A x_1^{\alpha} x_2^{\beta - 1}} = \frac{\alpha}{\beta}\frac{x_2}{x_1}
-\end{align*}
-$$
-
-4. **Preferencias cuasilineales:** `$U(x_1, x_2) = v(x_1) + x_2$` con `$v'(x_1) > 0$` y `$v''(x_1) < 0$`. Sus curvas de indiferencia son desplazamientos verticales paralelos entre sí. Su `$TMS = v'(x_1)$` depende exclusivamente de `$x_1$`, eliminando el efecto ingreso sobre el bien 1 en soluciones interiores.
-5. **Elasticidad de Sustitución Constante (CES):** `$U(x_1, x_2) = \left[a x_1^{\rho} + (1-a) x_2^{\rho}\right]^{1/\rho}$` con `$\rho \le 1, \rho \neq 0$`. Agrupa como casos límite a los sustitutos perfectos , `$\rho \to 1$`, la función Cobb-Douglas , `$\rho \to 0$`, y la función Leontief , `$\rho \to -\infty$`, (Arrow et al., 1961).
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-06-familias-utilidad-light.svg" alt="Comparación geométrica de las principales familias de funciones de utilidad" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-06-familias-utilidad-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: comparación geométrica de las principales familias de funciones de utilidad.</figcaption>
+  <img src="/assets/figures/microeconomia-i/transformacion-monotona-invariancia-light.svg" alt="Comparación de U(x1,x2)=x1*x2 y su transformación monótona V=ln(U) mostrando curvas de indiferencia idénticas y misma TMS=2.25 en (4,9)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/transformacion-monotona-invariancia-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: invariancia geométrica del mapa de indiferencia y la TMS ante una transformación monótona creciente.</figcaption>
 </figure>
 
-> **Error común:** Intentar aplicar derivadas parciales a una función de Leontief `$\min\{a x_1, b x_2\}$` para hallar la `$TMS$`. En los tramos rectos la pendiente es cero o infinita, y en los vértices la función no es diferenciable; el óptimo se halla siempre igualando los argumentos dentro del operador mínimo , `$a x_1 = b x_2$`.
+#### Ejemplo resuelto 1: Invariancia de la $TMS$ bajo logaritmos
+
+Considere $U(x_1, x_2) = x_1^{0.4} x_2^{0.6}$ y su transformación monótona creciente $V = \ln U = 0.4 \ln x_1 + 0.6 \ln x_2$.
+- Con $U$: $TMS = \frac{0.4 x_1^{-0.6} x_2^{0.6}}{0.6 x_1^{0.4} x_2^{-0.4}} = \frac{2}{3}\frac{x_2}{x_1}$.
+- Con $V$: $TMS = \frac{0.4/x_1}{0.6/x_2} = \frac{2}{3}\frac{x_2}{x_1}$. Ambas producen exactamente las mismas elecciones óptimas.
+
+> **Intuición económica:** Aunque $UMg_1$ y $UMg_2$ cambian tras aplicar una transformación monótona, su cociente ($TMS$) mide cuántos bienes reales sacrifica el consumidor por otro bien, una magnitud observable e invariante.
+
+### Paso 2: Las Cinco Familias Funcionales Fundamentales
+
+| Familia funcional | Fórmula $U(x_1, x_2)$ | $TMS_{1,2}$ | Sustituibilidad ($\sigma$) |
+| :--- | :--- | :--- | :--- |
+| **Sustitutos perfectos** | $a x_1 + b x_2$ | $a/b$ (constante) | $\sigma = \infty$ |
+| **Complementos perfectos** | $\min\{a x_1, b x_2\}$ | No dif. en vértice ($a x_1 = b x_2$) | $\sigma = 0$ |
+| **Cobb-Douglas** | $A x_1^\alpha x_2^\beta$ | $\frac{\alpha}{\beta}\frac{x_2}{x_1}$ | $\sigma = 1$ |
+| **Cuasilineal** | $v(x_1) + x_2$ ($v'>0, v''<0$) | $v'(x_1)$ (independiente de $x_2$) | Variable |
+| **CES** | $[a x_1^\rho + (1-a)x_2^\rho]^{1/\rho}$ | $\frac{a}{1-a}\left(\frac{x_2}{x_1}\right)^{1-\rho}$ | $\sigma = \frac{1}{1 - \rho}$ |
+
+La familia CES (Elasticidad de Sustitución Constante) unifica los casos extremos: $\rho \to 1$ reproduce sustitutos perfectos, $\rho \to 0$ converge a Cobb-Douglas y $\rho \to -\infty$ converge a Leontief (Arrow et al., 1961).
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/familias-utilidad-light.svg" alt="Cuadrícula 2x2 con mapas de indiferencia para Cobb-Douglas, sustitutos perfectos, complementos perfectos de Leontief y preferencias cuasilineales." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/familias-utilidad-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: comparación geométrica de las cuatro familias de utilidad más frecuentes en microeconomía.</figcaption>
+</figure>
+
+#### Ejemplo resuelto 2: Cálculo de $TMS$ en preferencias cuasilineales
+
+Sea $U(x_1, x_2) = 4\sqrt{x_1} + x_2$. Sus utilidades marginales son $UMg_1 = \frac{2}{\sqrt{x_1}}$ y $UMg_2 = 1$, luego $TMS_{1,2} = \frac{2}{\sqrt{x_1}}$. Observe que la $TMS$ no depende de $x_2$: todas las curvas de indiferencia son copias desplazadas verticalmente.
+
+> **Intuición económica:** En las preferencias cuasilineales, si el consumidor tiene suficiente ingreso para comprar ambos bienes, todo ingreso adicional se destina íntegramente al bien $2$ (bien compuesto), anulando el efecto ingreso sobre $x_1$.
+
+> **Error común:** Aplicar derivadas parciales a una función de Leontief $\min\{a x_1, b x_2\}$ para igualar $TMS = p_1/p_2$. En los tramos rectos la pendiente es cero o infinita, y en el vértice no es diferenciable; el óptimo siempre se encuentra igualando $a x_1 = b x_2$.
+
+> **Advertencia metodológica:** Una transformación monótona **decreciente** (como multiplicar $U$ por $-1$) invierte las preferencias y transforma máximos en mínimos; verifica siempre que $f'(u) > 0$ en todo el dominio relevante.
 
 ## Mini-glosario
 
-- **Utilidad:** Función numérica que asigna un valor real a cada cesta de consumo preservando el orden de preferencias del individuo.
-- **Transformación monótona:** Función estrictamente creciente aplicada sobre una función de utilidad que conserva intactas las curvas de indiferencia y las elecciones óptimas.
-- **Homoteticidad:** Propiedad compartida por las funciones Cobb-Douglas, lineales, Leontief y CES según la cual la `$TMS$` depende únicamente de la razón `$x_2/x_1$`.
+- **Utilidad:** Función numérica ordinal que asigna un valor real a cada cesta preservando el ordenamiento de preferencias.
+- **Transformación monótona:** Función estrictamente creciente aplicada sobre $U$ que conserva intactas las curvas de indiferencia.
+- **Homoteticidad:** Propiedad de Cobb-Douglas, lineales, Leontief y CES por la cual la $TMS$ depende solo del cociente $x_2/x_1$.
+- **Convexidad:** Propiedad geométrica reflejada en $TMS$ decreciente o no creciente a lo largo de la curva de indiferencia.
 
-> **Siguiente clase:** En la Clase 7 combinaremos la restricción presupuestaria con la función de utilidad para resolver el Problema de Maximización de la Utilidad (PMU) en soluciones interiores, de esquina y vértices, derivando las demandas marshallianas.
+> **Siguiente paso:** En la [Clase 07: Problema de Maximización de la Utilidad y Demanda Marshalliana](/cursos/microeconomia-i/microeconomia-i-clase-07) combinamos presupuesto y preferencias para hallar cestas óptimas interiores, de esquina y en vértices.

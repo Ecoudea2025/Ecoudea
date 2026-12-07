@@ -3,80 +3,98 @@ title: "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)"
 course: "microeconomia-i"
 order: 12
 classType: "clase"
-description: "Consumo intertemporal, tasa real e inflación, prestamistas vs. prestatarios, valor presente y comparación entre EC, VC y VE."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Consumo intertemporal, tasa de interés real e inflación, prestamistas vs prestatarios, valor presente y comparación de EC, VC y VE."
 math: true
-conceptos: ["Valor presente", "Variación compensatoria", "Variación equivalente"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Elección intertemporal", "Tasa real de Fisher", "Variación compensatoria", "Variación equivalente"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-11"
 ---
 
-La teoría del consumidor se extiende de forma natural a decisiones que involucran distintos periodos del tiempo —ahorro, endeudamiento e inversión— y proporciona herramientas exactas para traducir variaciones de precios en ganancias o pérdidas monetarias de bienestar (Varian, 2014; Nicholson y Snyder, 2018).
+## Motivación y Puente Conceptual
 
-## Elección intertemporal: prestamistas, prestatarios e inflación
+> **Conexión previa:** En la [Clase 11](/cursos/microeconomia-i/microeconomia-i-clase-11) estudiamos las dotaciones físicas y el tiempo. Ahora cerramos la **Unidad 2** trasladando ese marco a decisiones entre presente y futuro (ahorro y crédito) y midiendo en dinero las ganancias o pérdidas de bienestar ante cambios de precios.
 
-Considérese un consumidor que vive dos periodos, presente , `$1$`, y futuro , `$2$`, con dotaciones de ingreso `$(m_1, m_2)$` y niveles de consumo `$(c_1, c_2)$`. Si puede prestar o pedir prestado a una tasa de interés nominal `$r$`, su restricción presupuestaria intertemporal expresada en **valor presente** es:
+Estas herramientas permiten evaluar desde el impacto de una reforma tributaria o arancelaria sobre los hogares hasta la rentabilidad de proyectos mediante el Valor Actual Neto (Varian, 2014; Mas-Colell et al., 1995).
+
+## Definición de Variables y Supuestos
+
+- $(m_1, m_2)$ y $(c_1, c_2)$: dotaciones de ingreso y consumos en periodo presente ($1$) y futuro ($2$).
+- $r, \pi, \rho$: tasa de interés nominal, tasa de inflación y tasa de interés real.
+- $\Delta EC$: variación del Excedente del Consumidor (área bajo demanda marshalliana).
+- $VC, VE$: Variación Compensatoria y Variación Equivalente (áreas bajo demandas hicksianas).
+
+## Desarrollo Analítico y Ejemplos Resueltos
+
+### Paso 1: Restricción Intertemporal, Prestamistas, Prestatarios y Fisher
+
+Con tasa nominal $r$, la restricción presupuestaria intertemporal en valor presente (pendiente $-(1+r)$ pasando por $(m_1, m_2)$) es:
 
 $$
-\begin{align*}
-c_1 + \frac{c_2}{1 + r} &= m_1 + \frac{m_2}{1 + r}
-\end{align*}
+c_1 + \frac{c_2}{1 + r} = m_1 + \frac{m_2}{1 + r} \tag{MIC1-12.1}
 $$
 
-Y expresada en **valor futuro** equivale a `$c_1(1 + r) + c_2 = m_1(1 + r) + m_2$` (Varian, 2014). La pendiente de la recta es `$-(1+r)$` y pasa siempre por la dotación `$(m_1, m_2)$`:
-- Si en el óptimo `$c_1^* < m_1$`, el individuo ahorra , `$m_1 - c_1^* > 0$`, y es un **prestamista**.
-- Si `$c_1^* > m_1$`, el individuo se endeuda , `$c_1^* - m_1 > 0$`, y es un **prestatario**.
+- Si $c_1^* < m_1$: el hogar ahorra y es **prestamista** (mejora si sube $r$).
+- Si $c_1^* > m_1$: el hogar se endeuda y es **prestatario** (mejora si baja $r$).
 
-Por el argumento de preferencias reveladas, si un individuo es prestamista y la tasa de interés `$r$` aumenta, su bienestar mejora y necesariamente seguirá siendo prestamista (aunque el efecto sobre `$c_1$` es ambiguo por efectos sustitución e ingreso opuestos). Si es prestatario y `$r$` baja, mejora; si `$r$` sube, empeora y puede permanecer prestatario o cambiar a prestamista si el aumento es suficientemente alto.
+Con inflación $\pi$, la tasa de interés real $\rho$ obedece la **ecuación de Fisher**: $1 + \rho = \frac{1 + r}{1 + \pi} \implies \rho = \frac{r - \pi}{1 + \pi} \approx r - \pi$. Un flujo futuro $(M_0, \dots, M_T)$ se valora por su $VAN = \sum_{t=0}^T \frac{M_t}{(1+r)^t}$, y una perpetuidad de cupón $C$ vale $VP = C/r$.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-15-eleccion-intertemporal-light.svg" alt="Elección intertemporal: dotación, prestamistas, prestatarios y cambio en la tasa de interés" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-15-eleccion-intertemporal-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: elección intertemporal: dotación, prestamistas, prestatarios y cambio en la tasa de interés.</figcaption>
+  <img src="/assets/figures/microeconomia-i/eleccion-intertemporal-light.svg" alt="Restricción intertemporal pasando por la dotación (50, 55), distinguiendo zona de prestamista (c1 < m1) y prestatario (c1 > m1) y rotación al subir r." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/eleccion-intertemporal-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: elección intertemporal con dotación de ingresos y efecto de un alza en la tasa de interés.</figcaption>
 </figure>
 
-Cuando existe inflación a tasa `$\pi$` (los precios del periodo 2 son `$(1+\pi)$` veces los del periodo 1), la tasa de interés real `$\rho$` que mide el retorno en poder adquisitivo satisface la ecuación exacta de Fisher:
+#### Ejemplo resuelto 1: Óptimo intertemporal y tasa real
 
-$$
-\begin{align*}
-1 + \rho &= \frac{1 + r}{1 + \pi} \implies \rho = \frac{r - \pi}{1 + \pi} \approx r - \pi
-\end{align*}
-$$
-
-Asimismo, en horizontes de `$T$` periodos, un flujo de ingresos `$(M_0, M_1, \dots, M_T)$` se evalúa mediante su **Valor Actual Neto (VAN)** `$VAN = \sum_{t=0}^{T} \frac{M_t}{(1+r)^t}$`, y un bono a perpetuidad que paga un cupón fijo `$C$` cada periodo tiene valor presente exacto igual a `$VP = C / r$` (Varian, 2014).
-
-## Excedente del Consumidor, Variación Compensatoria y Variación Equivalente
-
-Para medir en dinero cuánto gana o pierde un consumidor cuando el precio de un bien cambia de `$p_1^0$` a `$p_1^1$` (manteniendo `$p_2$` y `$W$` fijos, con utilidad inicial `$U_0 = v(p^0, W)$` y final `$U_1 = v(p^1, W)$` en este caso), se emplean tres medidas monetarias (Mas-Colell et al., 1995; Varian, 2014):
-
-1. **Excedente del Consumidor , `$\Delta EC$`:** Es el área situada a la izquierda de la curva de demanda marshalliana entre `$p_1^0$` y `$p_1^1$`. Para una demanda lineal, se calcula exactamente mediante el área del trapecio correspondiente.
-2. **Variación Compensatoria , `$VC$`:** Cantidad de dinero que habría que quitarle (o darle) al consumidor *después* del cambio de precio para devolverlo exactamente a su nivel de utilidad inicial `$U_0$`:
+Un hogar con $U(c_1, c_2) = \ln c_1 + 0.9 \ln c_2$ tiene dotación $m_1 = 50, m_2 = 55$ y enfrenta $r = 0.10$.
+1. **Riqueza en valor presente:** $W_{VP} = 50 + \frac{55}{1.10} = 100$.
+2. **Demandas óptimas** (Cobb-Douglas con $\alpha = 1, \beta = 0.9$ y precios $1$ y $\frac{1}{1.1}$):
    $$
-   \begin{align*}
-   VC &= e(p^0, U_0) - e(p^1, U_0) = W - e(p^1, U_0)
-   \end{align*}
+   c_1^* = \frac{1}{1.9}(100) \approx 52.63 > 50, \qquad c_2^* = \frac{0.9}{1.9}(100)(1.10) \approx 52.11
    $$
-   Geométricamente, corresponde al área a la izquierda de la demanda hicksiana evaluada en `$U_0$`.
-3. **Variación Equivalente , `$VE$`:** Cantidad de dinero que habría que darle (o quitarle) al consumidor *antes* del cambio de precio para que alcance el nuevo nivel de utilidad `$U_1$` sin que cambien los precios:
-   $$
-   \begin{align*}
-   VE &= e(p^0, U_1) - e(p^0, U_0) = e(p^0, U_1) - W
-   \end{align*}
-   $$
-   Geométricamente, corresponde al área a la izquierda de la demanda hicksiana evaluada en `$U_1$`.
+   Como $c_1^* > m_1$, el hogar es **prestatario** de $2.63$ unidades en el periodo $1$.
 
-> **Intuición económica:** Cuando el precio cae , `$p_1^1 < p_1^0$`, y el bien es normal, la demanda marshalliana es más sensible que la hicksiana en `$U_0$` y menos que la hicksiana en `$U_1$`, por lo que siempre se cumple el ordenamiento estricto `$|VC| < |\Delta EC| < |VE|$`. Cuando el precio sube , `$p_1^1 > p_1^0$`, el ordenamiento de magnitudes se invierte , `$|VE| < |\Delta EC| < |VC|$`. Si las preferencias son **cuasilineales**, el efecto ingreso es nulo, las dos curvas hicksianas coinciden con la marshalliana y se cumple `$VC = \Delta EC = VE$`.
+### Paso 2: Excedente del Consumidor, $VC$ y $VE$
+
+Cuando el precio cambia de $p_1^0$ a $p_1^1$ (con utilidades $U_0 = v(p^0, W)$ y $U_1 = v(p^1, W)$):
+
+| Medida de bienestar | Definición formal | Curva asociada | Relación con caída de $p_1$ (bien normal) |
+| :--- | :--- | :--- | :--- |
+| **$\Delta EC$** | Área izquierda de $x_1^*(p_1, W)$ | Marshalliana | Intermedia: $|VC| < |\Delta EC| < |VE|$ |
+| **Variación Compensatoria ($VC$)** | $W - e(p^1, U_0)$ | Hicksiana en $U_0$ | Menor en magnitud ($|VC|$) |
+| **Variación Equivalente ($VE$)** | $e(p^0, U_1) - W$ | Hicksiana en $U_1$ | Mayor en magnitud ($|VE|$) |
+
+Cuando el precio **sube** ($p_1^1 > p_1^0$) en un bien normal, el orden se invierte ($|VE| < |\Delta EC| < |VC|$). Si las preferencias son **cuasilineales**, $EI = 0$ y las tres medidas coinciden exactamente: $VC = \Delta EC = VE$.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-16-excedente-vc-ve-light.svg" alt="Comparación geométrica de VC, Excedente del Consumidor y VE ante caída de precio" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-16-excedente-vc-ve-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: comparación geométrica de VC, Excedente del Consumidor y VE ante caída de precio.</figcaption>
+  <img src="/assets/figures/microeconomia-i/excedente-vc-ve-light.svg" alt="Demanda marshalliana flanqueada por las dos demandas hicksianas en U0 y U1 con el área sombreada de ΔEC entre p0=5 y p1=2." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/excedente-vc-ve-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: comparación geométrica de VC, ΔEC y VE ante una caída de precio.</figcaption>
 </figure>
 
-> **Error común:** Calcular `$\Delta EC$` como si el consumidor siempre mantuviera constante su utilidad a lo largo de la demanda marshalliana. La demanda marshalliana mezcla sustitución e ingreso; únicamente las curvas hicksianas mantienen la utilidad constante y miden cambios de bienestar exactos (siendo `$VC$` y `$VE$` en este caso).
+#### Ejemplo resuelto 2: Cálculo exacto de $VC$ y $VE$ en Cobb-Douglas
+
+Con $U = x_1^{0.5} x_2^{0.5}$, $W = 100$, $p_2 = 1$, el precio $p_1$ cae de $p_1^0 = 4$ a $p_1^1 = 1$. Sabemos que $e(p_1, p_2, U) = 2U\sqrt{p_1 p_2}$ y $v(p_1, p_2, W) = \frac{W}{2\sqrt{p_1 p_2}}$.
+1. **Utilidades:** $U_0 = \frac{100}{2\sqrt{4}} = 25$ y $U_1 = \frac{100}{2\sqrt{1}} = 50$.
+2. **Variación Compensatoria ($VC$):** $e(1, 1, 25) = 2(25)(1) = 50 \implies VC = 100 - 50 = 50$.
+3. **Variación Equivalente ($VE$):** $e(4, 1, 50) = 2(50)\sqrt{4} = 200 \implies VE = 200 - 100 = 100$.
+   En efecto, $VC = 50 < \Delta EC < VE = 100$.
+
+> **Intuición económica:** La $VC$ responde cuánto dinero habría que quitarle al consumidor *después* del cambio para dejarlo en $U_0$, mientras que la $VE$ mide cuánto dinero adicional habría que darle *antes* del cambio para que alcance $U_1$ sin bajar el precio.
+
+> **Intuición económica:** En evaluación de proyectos públicos, la $VE$ tiene una ventaja clave sobre la $VC$: usa siempre los precios iniciales $p^0$ como referencia común cuando se comparan varias políticas alternativas.
+
+> **Error común:** Calcular $\Delta EC$ suponiendo que la demanda marshalliana mantiene la utilidad constante. La demanda marshalliana mezcla sustitución e ingreso; solo las demandas hicksianas mantienen fija la utilidad y producen medidas exactas de bienestar ($VC$ y $VE$).
+
+> **Advertencia metodológica:** Al aplicar la ecuación de Fisher con inflación alta, evita usar la aproximación lineal $\rho \approx r - \pi$ y utiliza la fórmula exacta $\rho = \frac{r - \pi}{1 + \pi}$.
 
 ## Mini-glosario
 
-- **Valor presente:** Equivalente monetario hoy de un flujo de ingresos o pagos futuros descontados por el factor `$(1+r)^t$`.
-- **Variación compensatoria:** Ajuste monetario requerido tras un cambio de precios para restituir al consumidor su nivel de utilidad original.
-- **Variación equivalente:** Ajuste monetario hipotético a los precios originales que produciría el mismo cambio de utilidad que la variación de precios.
+- **Valor presente:** Equivalente monetario actual de un flujo futuro descontado a la tasa $(1+r)^t$.
+- **Variación compensatoria:** Ajuste de ingreso tras un cambio de precio para devolver al agente a su utilidad inicial $U_0$.
+- **Variación equivalente:** Ajuste de ingreso a precios iniciales para lograr la utilidad final $U_1$.
+- **Utilidad:** Nivel de bienestar que permanece constante en las medidas compensadas $VC$ y $VE$.
 
-> **Siguiente clase:** Antes de iniciar la Unidad 3 (Clase 13), consolidaremos toda la Teoría del Consumidor en la Práctica 01 con ejercicios resueltos paso a paso del programa oficial.
+> **Siguiente paso:** Antes de pasar a la Unidad 3 (Teoría del Productor), consolida todo el bloque del consumidor en la [Práctica 01: Consumidor, Dualidad, Slutsky y Bienestar](/cursos/microeconomia-i/microeconomia-i-practica-01) o inicia directamente la [Clase 13: Función de Producción a Corto Plazo](/cursos/microeconomia-i/microeconomia-i-clase-13).

@@ -3,83 +3,90 @@ title: "Clase 13: Tecnología y Producción a Corto Plazo"
 course: "microeconomia-i"
 order: 14
 classType: "clase"
-description: "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas de producción."
-unit: "Unidad 3: Teoría del Productor"
+description: "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas."
 math: true
-conceptos: ["Etapa I , `$0 < L < L_{\\max PMe}$`", "Etapa II , `$L_{\\max PMe} \\le L \\le L_{\\max PT}$`", "Etapa III , `$L > L_{\\max PT}$`", "Función de producción", "Producto marginal"]
+unit: "Unidad 3: Teoría del Productor"
+conceptos: ["Función de producción", "Producto marginal", "Rendimientos decrecientes", "Etapas de producción"]
+bibliography: "../../referencias.bib"
+bloom: "recordar, entender, aplicar"
+prerequisites: "microeconomia-i-clase-12"
 ---
 
-En la Unidad 3 trasladamos el análisis desde las decisiones de consumo hacia las decisiones de producción de la empresa (Varian, 2014). La firma actúa como una unidad organizativa que transforma insumos (factores productivos como trabajo `$L$`, capital `$K$`, tierra y materias primas) en bienes o servicios finales `$q$`, sujeta a las restricciones impuestas por la tecnología disponible.
+## Motivación y Puente Conceptual
 
-## Conjunto de producción y función de producción
+> **Conexión previa:** Concluida la Teoría del Consumidor en la [Clase 12](/cursos/microeconomia-i/microeconomia-i-clase-12) (y tras ejercitarla en la [Práctica 01](/cursos/microeconomia-i/microeconomia-i-practica-01)), iniciamos la **Unidad 3 (Teoría del Productor)** estudiando cómo una empresa transforma insumos en bienes finales.
 
-El **conjunto de producción** reúne todas las combinaciones técnicamente factibles de insumos y productos. Para dos factores , `$K, L$`, y un producto único , `$q$`, la frontera eficiente de ese conjunto se representa mediante la **función de producción** `$q = f(K, L)$`, que indica la máxima cantidad de producto obtenible a partir de cada combinación de capital y trabajo (Nicholson y Snyder, 2018).
+Así como la utilidad ordena las decisiones del hogar, la **función de producción** delimita las posibilidades técnicas de la firma y explica por qué los costos marginales terminan creciendo en el corto plazo (Varian, 2014; Nicholson & Snyder, 2018).
 
-La distinción entre **corto plazo** y **largo plazo** es tecnológica y operativa, no cronológica:
-- En el **corto plazo**, al menos un factor permanece fijo (habitualmente el capital `$K = \bar{K}$` en este caso), de modo que la producción solo puede ajustarse variando el factor variable , `$L$`.
-- En el **largo plazo**, todos los factores son plenamente variables y la empresa puede redimensionar su planta o tecnología.
+## Definición de Variables y Supuestos
 
+- $L \ge 0$ y $K = \bar{K} > 0$: trabajo variable y capital fijo en el corto plazo.
+- $q = f(\bar{K}, L) = PT(L)$: producto total técnicamente eficiente (sin desperdicio de insumos).
+- $PMe_L = \frac{PT(L)}{L}$ y $PMg_L = \frac{\partial PT(L)}{\partial L}$: producto medio y producto marginal del trabajo.
 
-Es importante subrayar que la función de producción `$q = f(K, L)$` presupone eficiencia técnica previa: de todas las maneras posibles de combinar capital y trabajo, la empresa ya descartó los métodos que desperdician insumos y retiene únicamente la frontera máxima de producto alcanzable. Cualquier mejora organizacional o innovación de ingeniería desplazará hacia arriba esta frontera, permitiendo obtener un mayor volumen de producto con exactamente la misma dotación de factores productivos.
+## Desarrollo Analítico y Ejemplos Resueltos
 
-## Producto Total, Producto Medio y Producto Marginal
+### Paso 1: Corto frente a Largo Plazo y Productividades
 
-Manteniendo el capital fijo en `$\bar{K}$`, la función `$PT(L) = f(\bar{K}, L)$` describe el **Producto Total**. A partir de ella se definen dos indicadores fundamentales de productividad (Nicholson y Snyder, 2018):
+La diferencia entre **corto plazo** y **largo plazo** es operativa: en el corto plazo al menos un factor permanece fijo ($K = \bar{K}$), mientras en el largo plazo todos los insumos son ajustables. Con $\bar{K}$ fijo:
+- El **Producto Medio ($PMe_L$)** es la pendiente del rayo desde el origen a $PT(L)$.
+- El **Producto Marginal ($PMg_L$)** es la pendiente de la recta tangente a $PT(L)$.
 
-1. **Producto Medio del trabajo , `$PMe_L$`:** Producción promedio por trabajador empleado:
-   $$
-   \begin{align*}
-   PMe_L &= \frac{f(\bar{K}, L)}{L}
-   \end{align*}
-   $$
-   Geométricamente, equivale a la pendiente del rayo que une el origen con el punto correspondiente sobre la curva `$PT(L)$`.
-2. **Producto Marginal del trabajo , `$PMg_L$`:** Variación del producto total ante una unidad adicional infinitesimal de trabajo:
-   $$
-   \begin{align*}
-   PMg_L &= \frac{\partial f(\bar{K}, L)}{\partial L}
-   \end{align*}
-   $$
-   Geométricamente, equivale a la pendiente de la recta tangente a la curva `$PT(L)$`.
-
-
-Desde la perspectiva de la toma de decisiones empresariales, el producto medio mide el rendimiento promedio de la plantilla contratada, mientras que el producto marginal responde la pregunta económica crucial en el margen: cuánto producto adicional aporta el último trabajador incorporado al proceso. Como veremos de inmediato al conectar la tecnología con los costos de corto plazo, la evolución de ambas productividades determina directamente la forma en U de las curvas de costos medios y marginales.
-
-## Ley de los rendimientos marginales decrecientes y etapas
-
-La **Ley de los Rendimientos Marginales Decrecientes** (formulada originalmente en torno al análisis agrario de Malthus y Ricardo) establece que, si se mantiene fijo al menos un factor , `$\bar{K}$`, llega un punto a partir del cual incrementos sucesivos del factor variable , `$L$`, generan aumentos cada vez menores en el producto total , `$\partial PMg_L / \partial L < 0$`, (Ricardo, 1817; Varian, 2014).
-
-La relación matemática entre `$PMg_L$` y `$PMe_L$` se obtiene derivando `$PMe_L$` respecto a `$L$`:
+Derivando $PMe_L$ respecto a $L$:
 
 $$
-\begin{align*}
-\frac{\partial PMe_L}{\partial L} &= \frac{L \cdot PMg_L - PT(L)}{L^2} = \frac{1}{L}\bigl(PMg_L - PMe_L\bigr)
-\end{align*}
+\frac{\partial PMe_L}{\partial L} = \frac{1}{L}\bigl(PMg_L - PMe_L\bigr) \tag{MIC1-13.1}
 $$
 
-De esta identidad se deducen tres reglas exactas:
-- Cuando `$PMg_L > PMe_L$`, el producto medio es creciente , `$\partial PMe_L / \partial L > 0$`.
-- Cuando `$PMg_L < PMe_L$`, el producto medio es decreciente , `$\partial PMe_L / \partial L < 0$`.
-- El `$PMg_L$` corta al `$PMe_L$` exactamente en el **máximo** del producto medio , `$PMg_L = PMe_L$`.
+Por tanto, $PMg_L$ corta a $PMe_L$ exactamente en el máximo de $PMe_L$.
 
-> **Intuición económica:** Si cada nuevo trabajador contratado aporta más que el promedio del equipo actual , `$PMg_L > PMe_L$`, inevitablemente eleva el promedio; si aporta menos que el promedio, lo arrastra hacia abajo.
+### Paso 2: Ley de Rendimientos Marginales Decrecientes y Etapas
+
+La **Ley de los Rendimientos Marginales Decrecientes** establece que, manteniendo fijo $\bar{K}$, a partir de cierto nivel de empleo los incrementos sucesivos de trabajo generan aumentos cada vez menores de producto ($\partial PMg_L / \partial L < 0$) (Ricardo, 1817; Varian, 2014).
+
+| Etapa | Rango de $L$ | Comportamiento de $PMe_L$ y $PMg_L$ | Decisión racional |
+| :--- | :--- | :--- | :--- |
+| **Etapa I** | $0 < L < L_{\max PMe}$ | $PMe_L$ creciente; $PMg_L > PMe_L$ | Capital subutilizado; conviene expandir $L$ |
+| **Etapa II** | $L_{\max PMe} \le L \le L_{\max PT}$ | $PMe_L$ decreciente; $PMg_L \ge 0$ | **Región eficiente de operación** |
+| **Etapa III** | $L > L_{\max PT}$ | $PMg_L < 0$; $PT$ cae | Congestión; nunca conviene operar aquí |
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-17-produccion-corto-plazo-light.svg" alt="Producto Total, Medio, Marginal y las tres etapas de producción a corto plazo" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-17-produccion-corto-plazo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: producto Total, Medio, Marginal y las tres etapas de producción a corto plazo.</figcaption>
+  <img src="/assets/figures/microeconomia-i/produccion-corto-plazo-light.svg" alt="Panel vertical alineado con Producto Total arriba y PMgL y PMeL abajo delimitando las Etapas I, II y III." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/produccion-corto-plazo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: producto total, medio y marginal junto con las tres etapas de la producción.</figcaption>
 </figure>
 
-Estas relaciones dividen el corto plazo en tres **etapas de producción**:
-- **Etapa I , `$0 < L < L_{\max PMe}$`:** `$PMe_L$` es creciente y el capital fijo está subutilizado respecto al trabajo.
-- **Etapa II , `$L_{\max PMe} \le L \le L_{\max PT}$`:** Tanto `$PMe_L$` como `$PMg_L$` son positivos pero decrecientes. Toda empresa racional que maximiza beneficios opera dentro de esta región eficiente.
-- **Etapa III , `$L > L_{\max PT}$`:** `$PMg_L < 0$`, de modo que contratar más trabajo reduce la producción total por congestión.
+#### Ejemplo resuelto 1: Delimitación exacta de las tres etapas
 
-> **Error común:** Confundir los rendimientos marginales decrecientes (que ocurren en el corto plazo manteniendo un factor fijo) con los rendimientos decrecientes a escala (que ocurren en el largo plazo cuando todos los factores aumentan simultáneamente en igual proporción).
+Sea $PT(L) = 6L^2 - 0.5L^3$ para $L \ge 0$.
+1. **Productividades:** $PMe_L = 6L - 0.5L^2$ y $PMg_L = 12L - 1.5L^2$.
+2. **Máximo de $PMg_L$ (punto de inflexión):** $\frac{dPMg_L}{dL} = 12 - 3L = 0 \implies L = 4$, donde $PMg_L(4) = 24$.
+3. **Frontera Etapa I – Etapa II (máximo de $PMe_L$):** $12L - 1.5L^2 = 6L - 0.5L^2 \implies L^2 = 6L \implies L = 6$, donde $PMe_L(6) = PMg_L(6) = 18$.
+4. **Frontera Etapa II – Etapa III (máximo de $PT$):** $PMg_L = 12L - 1.5L^2 = 0 \implies L = 8$, donde $PT(8) = 128$. La Etapa II eficiente es $6 \le L \le 8$.
+
+> **Intuición económica:** Si cada trabajador adicional aporta más que el promedio del equipo ($PMg_L > PMe_L$), eleva el promedio; si aporta menos ($PMg_L < PMe_L$), lo arrastra hacia abajo.
+
+### Paso 3: Dualidad Inversa entre Productividad y Costos
+
+Cuando el salario $w$ es constante, el costo marginal es $CMg = w / PMg_L$ y el costo variable medio es $CVMe = w / PMe_L$. Así, la forma de campana invertida de $PMg_L$ y $PMe_L$ se refleja como curvas en forma de U para $CMg$ y $CVMe$.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/dualidad-producto-costo-cp-light.svg" alt="Panel vertical comparando máximos de PMgL (L=4) y PMeL (L=6) arriba con mínimos reflejados de CMg y CVMe abajo." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/dualidad-producto-costo-cp-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: dualidad inversa entre las productividades del trabajo y los costos unitarios de corto plazo.</figcaption>
+</figure>
+
+> **Intuición económica:** La eficiencia técnica de la Etapa II en el corto plazo es la contrapartida exacta de operar en el tramo creciente del costo marginal por encima del mínimo del costo variable medio.
+
+> **Error común:** Confundir los rendimientos marginales decrecientes (corto plazo, con un factor fijo $\bar{K}$) con los rendimientos decrecientes a escala (largo plazo, cuando $K$ y $L$ crecen en igual proporción).
+
+> **Advertencia metodológica:** Nunca supongas que el máximo de $PT$ ($L = 8$) es el óptimo económico de la empresa: maximizar producción ignora los costos salariales. La empresa maximizadora de beneficios elegirá un punto dentro de la Etapa II donde $p \cdot PMg_L = w$.
 
 ## Mini-glosario
 
-- **Función de producción:** Relación matemática que especifica el máximo nivel de producto obtenible para cada combinación de insumos dada la tecnología.
-- **Producto marginal:** Incremento en la producción total derivado de emplear una unidad adicional de un factor, manteniendo constantes los demás insumos.
-- **Corto plazo:** Horizonte operativo en el cual al menos un factor de producción permanece fijo y restringe el ajuste técnico de la firma.
+- **Función de producción:** Relación que indica el máximo producto obtenible a partir de cada combinación de insumos.
+- **Producto marginal:** Aumento de la producción ante una unidad adicional de un insumo manteniendo fijos los demás.
+- **Corto plazo:** Horizonte en el que al menos un factor productivo está fijo.
+- **Equilibrio:** Situación en que la firma no tiene incentivos para contratar más ni menos trabajo dado el salario y el precio del bien.
 
-> **Siguiente clase:** En la Clase 14 pasaremos al largo plazo para estudiar las isocuantas, la Tasa Marginal de Sustitución Técnica , `$TMST$`, la elasticidad de sustitución , `$\sigma$`, los rendimientos a escala y el progreso tecnológico.
+> **Siguiente paso:** En la [Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala](/cursos/microeconomia-i/microeconomia-i-clase-14) permitimos que ambos factores varíen simultáneamente.

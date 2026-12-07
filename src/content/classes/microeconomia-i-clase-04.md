@@ -1,66 +1,99 @@
 ---
-title: "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas"
+title: "Clase 04: Restricciones No Lineales, Impuestos y Tarifas"
 course: "microeconomia-i"
 order: 4
 classType: "clase"
-description: "Análisis de restricciones presupuestarias quebradas y no lineales: impuestos, subsidios, racionamiento, cupones de alimentos y tarifas por bloques."
-unit: "Unidad 2: Teoría del Consumidor"
+description: "Impuestos específicos, ad valorem y de suma fija, racionamiento, subsidios en especie (cupones) y tarifas escalonadas por tramos."
 math: true
-conceptos: ["Racionamiento", "Subsidio en especie", "Impuesto específico"]
+unit: "Unidad 2: Teoría del Consumidor"
+conceptos: ["Impuesto específico", "Impuesto ad valorem", "Subsidio en especie", "Tarifas por tramos"]
+bibliography: "../../referencias.bib"
+bloom: "entender, aplicar, analizar"
+prerequisites: "microeconomia-i-clase-03"
 ---
 
-En las economías reales, los consumidores no siempre enfrentan un único precio lineal por cada unidad adquirida. La intervención estatal mediante impuestos, transferencias condicionadas o racionamiento, así como las estrategias comerciales de descuentos por volumen y tarifas escalonadas en servicios públicos, quiebran la linealidad de la recta presupuestaria (Varian, 2014).
+## Motivación y Puente Conceptual
 
-## Impuestos y subsidios sobre precios y rentas
+> **Conexión previa:** En la [Clase 03](/cursos/microeconomia-i/microeconomia-i-clase-03) construimos la recta presupuestaria lineal bajo precios constantes. Sin embargo, los hogares enfrentan impuestos, racionamientos, cupones y tarifas escalonadas de servicios públicos que quiebran esa linealidad.
 
-Las políticas fiscales alteran el conjunto presupuestario por dos vías principales: modificando el ingreso disponible o modificando el precio efectivo de un bien.
+Comprender cómo la política fiscal y los esquemas tarifarios deforman el conjunto presupuestario permite predecir cambios en el consumo, comparar la eficiencia entre impuestos y transferencias, y resolver problemas reales de tarifas eléctricas o telefónicas (Varian, 2014).
 
-1. **Impuesto sobre la cantidad (específico) `$t > 0$`:** Obliga al consumidor a pagar `$t$` unidades monetarias por cada unidad de `$x_1$`. El precio efectivo sube a `$p_1 + t$`, rotando la recta presupuestaria hacia adentro con pendiente `$-(p_1 + t)/p_2$`.
-2. **Impuesto sobre el valor (*ad valorem*, como el IVA) `$\tau \in (0, 1)$`:** Grava un porcentaje del precio, elevando el costo por unidad a `$(1 + \tau)p_1$`. La nueva recta es `$(1 + \tau)p_1 x_1 + p_2 x_2 = W$`.
-3. **Impuesto de suma fija `$T > 0$`:** Retira un monto fijo independientemente del consumo, desplazando la recta paralelamente hacia adentro a `$p_1 x_1 + p_2 x_2 = W - T$`.
-4. **Subsidios:** Operan con signo inverso. Un subsidio por unidad `$s$` reduce el precio efectivo a `$p_1 - s$` (rotación hacia afuera), mientras una transferencia monetaria fija aumenta el ingreso a `$W + S$` (desplazamiento paralelo hacia afuera).
+## Definición de Variables y Supuestos
 
-> **Intuición económica:** A diferencia de un impuesto específico o *ad valorem*, un impuesto de suma fija no distorsiona el precio relativo entre los bienes , `$p_1/p_2$`, razón por la cual constituye la referencia de eficiencia en la teoría de la imposición óptima.
+- $t > 0$: impuesto específico por unidad física de $x_1$.
+- $\tau \in (0, 1)$: tasa de impuesto *ad valorem* sobre el precio de $x_1$ (por ejemplo, IVA).
+- $T > 0$: impuesto de suma fija independiente del consumo.
+- $\bar{x}_1 > 0$: cuota máxima de racionamiento, monto de cupón gratuito o umbral entre tramos tarifarios.
+- $p_1' \ne p_1$: precio marginal en el segundo tramo de una tarifa escalonada.
 
-## Racionamiento y subsidios en especie (cupones)
+## Desarrollo Analítico y Ejemplos Resueltos
 
-Cuando el Estado impone una cuota máxima de consumo `$\bar{x}_1$` (racionamiento), ninguna cesta con `$x_1 > \bar{x}_1$` es factible aunque el consumidor tenga dinero suficiente. Geométricamente, el conjunto presupuestario sufre un corte vertical en `$x_1 = \bar{x}_1$`.
+### Paso 1: Impuestos Específicos, *Ad Valorem* y de Suma Fija
 
-Por otro lado, un **subsidio en especie** o programa de cupones (como los *Food Stamps*) entrega gratuitamente al hogar `$\bar{x}_1$` unidades del bien 1 que no pueden revenderse por dinero en efectivo (Varian, 2014). Hasta alcanzar `$\bar{x}_1$`, el consumidor no gasta ingreso monetario en el bien 1 y conserva todo su presupuesto `$W$` para adquirir `$W/p_2$` unidades del bien 2. A partir de `$x_1 > \bar{x}_1$`, cada unidad adicional cuesta `$p_1$`. La restricción resultante presenta un tramo horizontal seguido de un quiebre en `$\left(\bar{x}_1, W/p_2\right)$`:
+| Instrumento fiscal | Nueva ecuación presupuestaria | Efecto sobre pendiente | Efecto sobre bienestar (a igual recaudación) |
+| :--- | :--- | :--- | :--- |
+| **Impuesto específico ($t$)** | $(p_1 + t)x_1 + p_2 x_2 = W$ | Empina a $-\frac{p_1+t}{p_2}$ | Distorsiona precios relativos |
+| **Impuesto *ad valorem* ($\tau$)** | $(1 + \tau)p_1 x_1 + p_2 x_2 = W$ | Empina a $-\frac{(1+\tau)p_1}{p_2}$ | Distorsiona precios relativos |
+| **Impuesto suma fija ($T$)** | $p_1 x_1 + p_2 x_2 = W - T$ | Sin cambio ($-\frac{p_1}{p_2}$) | **Mayor utilidad** que $t$ o $\tau$ |
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-i/impuestos-especifico-advalorem-sumafija-light.svg" alt="Comparación entre impuesto específico/ad valorem (óptimo Et=(3,6) con U=18) e impuesto de suma fija de igual recaudación (óptimo ESF=(4.5,4.5) con U=20.25)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/impuestos-especifico-advalorem-sumafija-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: superioridad en bienestar del impuesto de suma fija frente a impuestos distorsivos a igual recaudación.</figcaption>
+</figure>
+
+#### Ejemplo resuelto 1: Comparación a igual recaudación
+
+Un consumidor con $U(x_1, x_2) = x_1 x_2$, $W = 12$ y $p_1 = p_2 = 1$ enfrenta un impuesto específico $t = 1$ sobre $x_1$ (precio efectivo $p_1' = 2$).
+
+1. **Con impuesto específico ($t = 1$):** elige $x_1^t = \frac{12}{2(2)} = 3$ y $x_2^t = \frac{12}{2(1)} = 6$. Su utilidad es $U_t = 3 \times 6 = 18$, y el Estado recauda $R = t x_1^t = 1 \times 3 = 3$.
+2. **Con impuesto de suma fija equivalente ($T = R = 3$):** el ingreso neto baja a $W' = 12 - 3 = 9$ manteniendo $p_1 = p_2 = 1$. Elige $(4.5, 4.5)$ y alcanza $U_{SF} = 20.25 > 18$.
+
+> **Intuición económica:** A igual recaudación, el impuesto específico encarece relativamente el bien 1 e induce al consumidor a sustituirlo ineficientemente; el impuesto de suma fija extrae la misma renta sin distorsionar precios relativos.
+
+### Paso 2: Racionamiento y Subsidios en Especie (Cupones)
+
+- **Racionamiento ($x_1 \le \bar{x}_1$):** impide consumir por encima de $\bar{x}_1$, recortando verticalmente el conjunto presupuestario.
+- **Subsidio en especie (cupones de $\bar{x}_1$ unidades no revendibles):** el consumidor recibe $\bar{x}_1$ gratis, por lo que para $0 \le x_1 \le \bar{x}_1$ conserva todo su ingreso $W/p_2$ en el bien 2 (tramo horizontal). Para $x_1 > \bar{x}_1$ paga $p_1$ por unidad adicional (Varian, 2014):
 
 $$
-\begin{align*}
-x_2 &= \begin{cases}
+x_2 = \begin{cases}
 \dfrac{W}{p_2}, & \text{si } 0 \le x_1 \le \bar{x}_1 \\
 \dfrac{W + p_1 \bar{x}_1}{p_2} - \dfrac{p_1}{p_2} x_1, & \text{si } x_1 > \bar{x}_1
-\end{cases}
-\end{align*}
+\end{cases} \tag{MIC1-4.1}
 $$
 
 <figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-i/fig-04-restricciones-no-lineales-light.svg" alt="Restricciones presupuestarias no lineales: racionamiento, cupones y tarifas por bloques" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-i/fig-04-restricciones-no-lineales-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: restricciones presupuestarias no lineales: racionamiento, cupones y tarifas por bloques.</figcaption>
+  <img src="/assets/figures/microeconomia-i/restricciones-no-lineales-light.svg" alt="Panel triple: (a) racionamiento con corte vertical, (b) subsidio en especie con tramo horizontal, (c) descuento por bloques con quiebre no convexo." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-i/restricciones-no-lineales-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: restricciones presupuestarias quebradas por racionamiento, cupones y descuentos por volumen.</figcaption>
 </figure>
 
-## Tarifas por tramos y descuentos por volumen
+### Paso 3: Tarifas por Tramos y Descuentos por Volumen
 
-Numerosos servicios públicos (energía eléctrica, agua potable, telefonía) cobran precios marginales crecientes o decrecientes según el nivel de consumo. Si la tarifa eléctrica cobra `$p_1$` por los primeros `$\bar{x}_1$` kilovatios y un recargo `$p_1' > p_1$` por el consumo excedente, la recta presenta un quiebre cóncavo (pendiente más empinada después de `$\bar{x}_1$` en este caso):
+En servicios públicos con recargo por alto consumo ($p_1' > p_1$ para $x_1 > \bar{x}_1$), la recta se vuelve más empinada tras $\bar{x}_1$ (conjunto convexo). En descuentos por volumen ($p_1' < p_1$), la recta se aplana tras $\bar{x}_1$ (conjunto **no convexo**, donde pueden aparecer múltiples tangencias locales):
 
 $$
-\begin{align*}
-p_1 \bar{x}_1 + p_1' (x_1 - \bar{x}_1) + p_2 x_2 &= W \qquad \text{para } x_1 > \bar{x}_1
-\end{align*}
+p_1 \bar{x}_1 + p_1'(x_1 - \bar{x}_1) + p_2 x_2 = W \qquad (x_1 > \bar{x}_1) \tag{MIC1-4.2}
 $$
 
-En contraste, cuando una empresa ofrece descuentos por volumen (siendo `$p_1' < p_1$` después de `$\bar{x}_1$` en este caso) o un plan con cargo fijo `$F$` que incluye un bloque gratuito de unidades, la pendiente se aplana tras el umbral, generando un conjunto presupuestario no convexo. Esta distinción es crucial porque en conjuntos no convexos pueden existir múltiples puntos de tangencia local con las curvas de indiferencia.
+#### Ejemplo resuelto 2: Factura eléctrica por tramos
 
-> **Error común:** Evaluar el gasto en tarifas escalonadas multiplicando el consumo total `$x_1$` por el precio del último tramo. Si un consumidor supera `$\bar{x}_1$`, las primeras `$\bar{x}_1$` unidades se facturan al precio base `$p_1$` y únicamente el excedente `$(x_1 - \bar{x}_1)$` paga el precio marginal del segundo tramo `$p_1'$`.
+Un hogar con $W = 100$ y $p_2 = 1$ paga $p_1 = 2$ por los primeros $\bar{x}_1 = 20\text{ kWh}$ y $p_1' = 4$ por cada kWh adicional.
+- Si consume $x_1 \le 20$: $x_2 = 100 - 2x_1$ (en el quiebre $x_1 = 20$, queda $x_2 = 60$).
+- Si consume $x_1 > 20$: ya gastó $2(20) = 40$, luego $40 + 4(x_1 - 20) + x_2 = 100 \implies x_2 = 140 - 4x_1$, con intercepto horizontal máximo en $x_1 = 35$.
+
+> **Error común:** Multiplicar todo el consumo $x_1$ por el precio del último tramo ($4x_1$). Solo el excedente $(x_1 - \bar{x}_1)$ paga la tarifa marginal superior; las primeras $\bar{x}_1$ unidades siguen pagándose al precio base.
+
+> **Advertencia metodológica:** Cuando una tarifa por bloques genera un conjunto presupuestario no convexo (descuentos por volumen o cargos fijos), las condiciones de primer orden no bastan: debes comparar directamente el nivel de utilidad en cada tramo candidato.
+
+> **Intuición económica:** Un subsidio en especie (cupones) siempre es al menos tan malo como una transferencia en efectivo equivalente: si el hogar deseaba consumir menos de $\bar{x}_1$, el cupón lo obliga a sobreconsumir el bien subsidiado, alcanzando menor utilidad que con efectivo.
 
 ## Mini-glosario
 
-- **Racionamiento:** Límite físico máximo impuesto sobre la cantidad de un bien que un agente puede adquirir, independientemente de su ingreso.
-- **Subsidio en especie:** Transferencia de una cantidad fija de un bien específico no canjeable por dinero, que genera un tramo horizontal en la frontera presupuestaria.
-- **Impuesto específico:** Gravamen de cuantía monetaria fija por cada unidad física comprada o vendida de un bien.
+- **Racionamiento:** Límite físico máximo sobre la cantidad adquirible de un bien.
+- **Subsidio en especie:** Entrega gratuita de una cantidad fija de un bien no revendible, generando un tramo horizontal en la frontera presupuestaria.
+- **Impuesto específico:** Tributo monetario fijo por unidad física vendida o comprada.
+- **Utilidad:** Medida ordinal del bienestar usada para comparar si una política fiscal perjudica menos al consumidor a igual recaudación.
 
-> **Siguiente clase:** En la Clase 5 modelaremos el lado subjetivo del consumidor: las relaciones de preferencia, los axiomas de racionalidad, las curvas de indiferencia y la tasa marginal de sustitución.
+> **Siguiente paso:** En la [Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS](/cursos/microeconomia-i/microeconomia-i-clase-05) modelamos el ordenamiento subjetivo de las cestas y su geometría en el plano.

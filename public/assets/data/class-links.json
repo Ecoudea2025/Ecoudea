@@ -1,4 +1,64 @@
 {
+  "economia-clasica-28-objeto-metodo-enfoque-clasico": {
+    "course": "economia-clasica",
+    "title": "Clase 01: Objeto, Método y Enfoque Clásico vs. Neoclásico",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Objeto de la economía política, método de abstracción progresiva y contraste estructural entre los enfoques clásico y neoclásico."
+  },
+  "economia-clasica-29-estructura-productiva-y-matrices": {
+    "course": "economia-clasica",
+    "title": "Clase 02: Estructura Productiva, Matrices A y B e Inversa de Leontief",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Formalización matricial del sistema productivo clásico: matriz técnica A, matriz sociotécnica B, excedente social e inversa de Leontief."
+  },
+  "economia-clasica-30-precios-relativos-trabajo-y-salario": {
+    "course": "economia-clasica",
+    "title": "Clase 03: Precios Relativos, Sistemas Matriciales, Trabajo y Salario",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Precios relativos y absolutos, ausencia del dinero, formas matriciales del sistema de precios, homogenización del trabajo y salario natural."
+  },
+  "economia-clasica-31-adam-smith-precios-naturales-y-componentes": {
+    "course": "economia-clasica",
+    "title": "Clase 04: Adam Smith, Trabajo Comandado y Teoría de los Componentes",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Los dos problemas del valor en Adam Smith: trabajo comandado como patrón, teoría de los componentes y la circularidad lógica en el beneficio."
+  },
+  "economia-clasica-32-david-ricardo-trigo-valor-trabajo-y-distribucion": {
+    "course": "economia-clasica",
+    "title": "Clase 05: David Ricardo, Trigo-Trigo, Valor-Trabajo y Distribución",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Teoría ricardiana de los precios: modelo del cereal con renta diferencial, valor-trabajo, composiciones de capital y relación inversa w-r."
+  },
+  "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron": {
+    "course": "economia-clasica",
+    "title": "Clase 06: Piero Sraffa, Precios de Producción y Mercancía Patrón",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Sistema sraffiano provisional y definitivo, matrices descomponibles, frontera salario-beneficio y construcción matricial de la MCP."
+  },
+  "economia-clasica-34-gravitacion-precios-de-mercado-y-competencia": {
+    "course": "economia-clasica",
+    "title": "Clase 07: Gravitación, Precios de Mercado y Modelo de Boggio",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Regla Cantillon-Smith, gravitación y mano invisible en competencia real vs. teórica, aportes de Ricardo y Marx, y modelo dinámico de Boggio."
+  },
+  "economia-clasica-35-precios-de-reproduccion-torrens-y-bbk": {
+    "course": "economia-clasica",
+    "title": "Clase 08: Precios de Reproducción: Modelos de Torrens y BBK",
+    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "summary": "Unificación de equilibrio y desequilibrio mediante precios de reproducción: despliegue matricial de Torrens y modelo BBK con consumo."
+  },
+  "economia-clasica-36-practica-01-matrices-produccion-y-ricardo": {
+    "course": "economia-clasica",
+    "title": "Práctica 01: Matrices Productivas, Trabajo y Teoría Ricardiana",
+    "unit": "Módulo II: Prácticas Matriciales",
+    "summary": "Ejercicios resueltos paso a paso sobre matrices A, B, inversa de Leontief, homogenización laboral, Smith y Ricardo."
+  },
+  "economia-clasica-37-practica-02-sraffa-mcp-gravitacion-y-reproduccion": {
+    "course": "economia-clasica",
+    "title": "Práctica 02: Sraffa, Mercancía Patrón, Gravitación y Reproducción",
+    "unit": "Módulo II: Prácticas Matriciales",
+    "summary": "Ejercicios resueltos sobre sistema sraffiano, bienes no básicos, construcción de la MCP, modelo de Boggio, Torrens y BBK."
+  },
   "economia-clasica-clase-02-sociedad-mercado": {
     "course": "economia-clasica",
     "title": "Clase 02: La sociedad de mercado",
@@ -819,139 +879,139 @@
     "course": "microeconomia-i",
     "title": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio",
     "unit": "Unidad 1: Introducción a la Microeconomía",
-    "summary": "Introducción a la microeconomía: evolución histórica de Smith a Marshall, construcción de modelos, optimización, equilibrio y el mercado de apartamentos."
+    "summary": "Evolución histórica del valor, construcción de modelos, optimización, equilibrio, mercado de apartamentos y eficiencia de Pareto."
   },
   "microeconomia-i-clase-02": {
     "course": "microeconomia-i",
-    "title": "Clase 02: Herramientas Matemáticas para la Optimización Microeconómica",
+    "title": "Clase 02: Herramientas Matemáticas para la Optimización",
     "unit": "Unidad 1: Introducción a la Microeconomía",
-    "summary": "Cálculo de optimización libre y restringida con multiplicadores de Lagrange, Teorema de la Envolvente, concavidad, cuasicontracción y funciones homogéneas."
+    "summary": "Optimización libre y restringida con multiplicadores de Lagrange, Teorema de la Envolvente, concavidad, cuasicóncavidad y homogeneidad."
   },
   "microeconomia-i-clase-03": {
     "course": "microeconomia-i",
-    "title": "Clase 03: Restricción Presupuestaria y Estática de Precios y Renta",
+    "title": "Clase 03: Restricción Presupuestaria y Estática Comparativa",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Análisis formal del conjunto de consumo, la recta presupuestaria, el bien compuesto, el numerario y los efectos de cambios en precios e ingreso."
+    "summary": "Conjunto de consumo, recta presupuestaria, bien compuesto, numerario, ausencia de ilusión monetaria y estática de precios y renta."
   },
   "microeconomia-i-clase-04": {
     "course": "microeconomia-i",
-    "title": "Clase 04: Restricciones No Lineales, Impuestos, Subsidios y Tarifas",
+    "title": "Clase 04: Restricciones No Lineales, Impuestos y Tarifas",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Análisis de restricciones presupuestarias quebradas y no lineales: impuestos, subsidios, racionamiento, cupones de alimentos y tarifas por bloques."
+    "summary": "Impuestos específicos, ad valorem y de suma fija, racionamiento, subsidios en especie (cupones) y tarifas escalonadas por tramos."
   },
   "microeconomia-i-clase-05": {
     "course": "microeconomia-i",
     "title": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Fundamentos axiomáticos de la elección del consumidor: completitud, reflexividad, transitividad, monotonicidad, convexidad y tasa marginal de sustitución."
+    "summary": "Relación de preferencia, axiomas de racionalidad (completitud y transitividad), curvas de indiferencia, convexidad y Tasa Marginal de Sustitución."
   },
   "microeconomia-i-clase-06": {
     "course": "microeconomia-i",
     "title": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Utilidad ordinal, transformaciones monótonas crecientes, utilidad marginal y familias funcionales Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
+    "summary": "Utilidad ordinal, invariancia ante transformaciones monótonas crecientes, utilidad marginal y familias Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
   },
   "microeconomia-i-clase-07": {
     "course": "microeconomia-i",
     "title": "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Resolución del Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas."
+    "summary": "Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas marshallianas."
   },
   "microeconomia-i-clase-08": {
     "course": "microeconomia-i",
     "title": "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Dualidad del consumidor: utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas y Lema de Shephard."
+    "summary": "Utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas, función de gasto y Lema de Shephard."
   },
   "microeconomia-i-clase-09": {
     "course": "microeconomia-i",
-    "title": "Clase 09: Curvas de Engel, Agregación y Elasticidades de la Demanda",
+    "title": "Clase 09: Curvas de Engel, Agregación y Elasticidades",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Estática comparativa: senda de expansión del ingreso, curvas de Engel, bienes normales e inferiores, agregación de demanda y elasticidades."
+    "summary": "Senda de expansión del ingreso, curvas de Engel, bienes normales e inferiores, agregación horizontal de demanda, elasticidades y Curva de Laffer."
   },
   "microeconomia-i-clase-10": {
     "course": "microeconomia-i",
     "title": "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Separación del efecto sustitución y efecto ingreso mediante Slutsky y Hicks, bienes normales, inferiores y Giffen, y ecuación de Slutsky."
+    "summary": "Separación del efecto sustitución y efecto ingreso por Slutsky y Hicks, bienes normales, inferiores y Giffen, y Ecuación de Slutsky."
   },
   "microeconomia-i-clase-11": {
     "course": "microeconomia-i",
     "title": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Axiomas WARP y SARP de preferencias reveladas, índices de precios de Laspeyres y Paasche, elección con dotaciones iniciales y curva de oferta de trabajo."
+    "summary": "Axiomas WARP y SARP de preferencias reveladas, índices de precios y cantidades de Laspeyres y Paasche, dotaciones iniciales y oferta de trabajo."
   },
   "microeconomia-i-clase-12": {
     "course": "microeconomia-i",
     "title": "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Consumo intertemporal, tasa real e inflación, prestamistas vs. prestatarios, valor presente y comparación entre EC, VC y VE."
+    "summary": "Consumo intertemporal, tasa de interés real e inflación, prestamistas vs prestatarios, valor presente y comparación de EC, VC y VE."
   },
   "microeconomia-i-clase-13": {
     "course": "microeconomia-i",
     "title": "Clase 13: Tecnología y Producción a Corto Plazo",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas de producción."
+    "summary": "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas."
   },
   "microeconomia-i-clase-14": {
     "course": "microeconomia-i",
     "title": "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Producción a largo plazo: mapas de isocuantas, Tasa Marginal de Sustitución Técnica, elasticidad de sustitución, escala y progreso técnico."
+    "summary": "Mapas de isocuantas, Tasa Marginal de Sustitución Técnica (TMST), elasticidad de sustitución, rendimientos a escala y progreso técnico."
   },
   "microeconomia-i-clase-15": {
     "course": "microeconomia-i",
     "title": "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Costos económicos vs. contables, rectas isocosto, minimización de costos, senda de expansión, demandas condicionadas de factores y Lema de Shephard."
+    "summary": "Costo económico vs contable, isocostos, minimización de costos, senda de expansión, factores inferiores, demandas condicionadas y Shephard."
   },
   "microeconomia-i-clase-16": {
     "course": "microeconomia-i",
-    "title": "Clase 16: Curvas de Costos a Corto y Largo Plazo y la Envolvente",
+    "title": "Clase 16: Curvas de Costos a Corto y Largo Plazo y Envolvente",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Costos fijos, variables, medios y marginales a corto plazo, área bajo el costo marginal, relación con rendimientos a escala y envolvente de largo plazo."
+    "summary": "Costos fijos, variables, medios y marginales a corto plazo, área bajo CMg, rendimientos a escala, envolvente LP y asignación entre dos plantas."
   },
   "microeconomia-i-clase-17": {
     "course": "microeconomia-i",
     "title": "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Maximización del beneficio a corto y largo plazo, rectas isobeneficio, Lema de Hotelling, Excedente del Productor y descomposición de la demanda de factores."
+    "summary": "Maximización del beneficio a corto y largo plazo, rectas isobeneficio, Lema de Hotelling, Excedente del Productor y descomposición de demanda."
   },
   "microeconomia-i-clase-18": {
     "course": "microeconomia-i",
     "title": "Clase 18: La Empresa Competitiva y la Oferta de la Industria",
     "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
-    "summary": "Supuestos de competencia perfecta, condición de cierre a corto plazo, oferta de la empresa y de la industria a largo plazo, libre entrada y renta ricardiana."
+    "summary": "Competencia perfecta, condición de cierre a corto plazo, oferta de la empresa y de la industria a largo plazo, libre entrada y renta ricardiana."
   },
   "microeconomia-i-clase-19": {
     "course": "microeconomia-i",
     "title": "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña",
     "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
-    "summary": "Equilibrio de mercado en muy corto, corto y largo plazo, estática comparativa en derivadas y elasticidades, teorema de la telaraña y eficiencia paretiana."
+    "summary": "Equilibrio en muy corto, corto y largo plazo, estática comparativa diferencial y en elasticidades, teorema de la telaraña y eficiencia."
   },
   "microeconomia-i-clase-20": {
     "course": "microeconomia-i",
     "title": "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos",
     "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
-    "summary": "Intervención estatal en mercados competitivos: precios máximos y mínimos, cuotas de producción, incidencia fiscal y pérdida de eficiencia."
+    "summary": "Precios máximos y mínimos, cuotas de producción, invariancia legal de impuestos, traslación fiscal por elasticidades y triángulo de Harberger (PIE)."
   },
   "microeconomia-i-practica-01": {
     "course": "microeconomia-i",
     "title": "Práctica 01: Taller Integral de Teoría del Consumidor",
     "unit": "Unidad 2: Teoría del Consumidor",
-    "summary": "Taller resuelto de Teoría del Consumidor: tarifas por tramos, cupones, utilidad, descomposición de Slutsky, WARP, intertemporal y excedentes."
+    "summary": "Taller resuelto de Teoría del Consumidor: tarifas por tramos, subsidios vs transferencias, Slutsky y Hicks, WARP, intertemporal y V/F/I."
   },
   "microeconomia-i-practica-02": {
     "course": "microeconomia-i",
     "title": "Práctica 02: Taller de Teoría del Productor y Costos",
     "unit": "Unidad 3: Teoría del Productor",
-    "summary": "Taller resuelto paso a paso de Teoría del Productor: productos medios y marginales, elasticidad de sustitución, minimización de costos, envolvente y beneficio."
+    "summary": "Taller resuelto de Teoría del Productor: etapas de producción, CES, minimización de costos, envolvente LP, dos plantas, beneficio y V/F/I."
   },
   "microeconomia-i-practica-03": {
     "course": "microeconomia-i",
     "title": "Práctica 03: Taller de Competencia Perfecta y Equilibrio Parcial",
     "unit": "Unidad 4: Equilibrio del Mercado Competitivo",
-    "summary": "Taller resuelto de Unidad 4: oferta a corto y largo plazo, subsidios con libre entrada, equilibrio parcial, impuestos y bienestar en Frijolandia."
+    "summary": "Taller resuelto de Unidad 4: punto de cierre, subsidios con libre entrada, chorizos, chicharrón, Frijolandia con arancel, telaraña y V/F/I."
   },
   "microeconomia-i-presentacion": {
     "course": "microeconomia-i",
