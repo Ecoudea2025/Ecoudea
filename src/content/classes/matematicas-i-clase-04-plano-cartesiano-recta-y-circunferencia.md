@@ -1,7 +1,7 @@
 ---
 title: "Clase 04: Plano Cartesiano, Línea Recta y Circunferencia"
 course: "matematicas-i"
-order: 4
+order: 6
 classType: "clase"
 description: "Coordenadas cartesianas, distancia, punto medio, pendiente, ecuaciones de la recta, paralelismo, perpendicularidad y circunferencia."
 math: true
@@ -36,11 +36,11 @@ $$
 
 ### Paso 2: Pendiente y Ecuaciones de la Recta
 
-La pendiente `$m = \frac{y_2 - y_1}{x_2 - x_1}$` es invariante ante la elección de cualquier par de puntos sobre la recta (por semejanza de triángulos). Si `$m > 0$`, la recta asciende; si `$m < 0$`, desciende; si `$m = 0$`, es horizontal `$(y = b)$`; y si `$x_1 = x_2$`, es vertical —`$x = a$`, con pendiente indefinida).
+La pendiente `$m = \frac{y_2 - y_1}{x_2 - x_1}$` es invariante ante la elección de cualquier par de puntos sobre la recta (por semejanza de triángulos). Si `$m > 0$`, la recta asciende; si `$m < 0$`, desciende; si `$m = 0$`, es horizontal `$(y = b)$`; y si `$x_1 = x_2$`, es vertical ($x = a$, con pendiente indefinida).
 
 1. **Punto-pendiente:** `$y - y_1 = m(x - x_1)$`.
 2. **Pendiente-intercepto:** `$y = mx + b$`.
-3. **Ecuación lineal general:** `$Ax + By + C = 0$` —`$A, B$` no ambos cero).
+3. **Ecuación lineal general:** `$Ax + By + C = 0$` ($A, B$ no ambos cero).
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/rectas-pendientes-light.svg" alt="Panel doble con triángulos semejantes para la pendiente constante m y rectas perpendiculares a 90°." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -67,9 +67,9 @@ $$
 (x - h)^2 + (y - k)^2 = r^2 \tag{M1-4.2}
 $$
 
-Al desarrollar `(2)` se obtiene la forma general `$x^2 + y^2 + Dx + Ey + F = 0$`, desde la cual se recuperan centro y radio **completando los cuadrados** en `$x$` y en `$y$`.
+Al desarrollar (M1-4.2) se obtiene la forma general `$x^2 + y^2 + Dx + Ey + F = 0$`, desde la cual se recuperan centro y radio **completando los cuadrados** en `$x$` y en `$y$`.
 
-> **Common misconception:** Asumir que toda ecuación cuadrática `$x^2 + y^2 + Dx + Ey + F = 0$` representa una circunferencia real. Si al completar cuadrados el término derecho resulta negativo `$(r^2 < 0)$`, el conjunto solución es vacío; si es cero `$(r^2 = 0)$`, degenera en un único punto `$(h, k)$`.
+> **Error común:** Asumir que toda ecuación cuadrática `$x^2 + y^2 + Dx + Ey + F = 0$` representa una circunferencia real. Si al completar cuadrados el término derecho resulta negativo `$(r^2 < 0)$`, el conjunto solución es vacío; si es cero `$(r^2 = 0)$`, degenera en un único punto `$(h, k)$`.
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/circunferencia-tangente-light.svg" alt="Circunferencia (x-3)^2 + (y-4)^2 = 4 con centro (3, 4), radio r = 2 y recta tangente perpendicular en P." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -83,4 +83,4 @@ Al desarrollar `(2)` se obtiene la forma general `$x^2 + y^2 + Dx + Ey + F = 0$`
 - **Rectas perpendiculares:** Rectas cuyo ángulo de intersección es `$90^\circ$`, cumpliendo `$m_1 m_2 = -1$` cuando ninguna es vertical.
 - **Circunferencia:** Lugar geométrico de puntos equidistantes de un centro fijo `$(h, k)$` a distancia `$r > 0$`.
 
-> **What's next:** En la [Clase 05: Desigualdades, Valor Absoluto y Funciones](/cursos/matematicas-i/matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones) iniciamos la Unidad 3 estudiando el orden en `$\mathbb{R}$` y el concepto formal de función y sus transformaciones.
+> **Siguiente paso:** En la [Clase 05A: Desigualdades y Valor Absoluto](/cursos/matematicas-i/matematicas-i-clase-05a-desigualdades-y-valor-absoluto) iniciamos la Unidad 3 estudiando el orden en `$\mathbb{R}$`, el método de signos y las inecuaciones con valor absoluto.

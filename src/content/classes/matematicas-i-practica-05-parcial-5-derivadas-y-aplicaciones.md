@@ -1,9 +1,9 @@
 ---
 title: "Práctica 05 (Parcial 5): Derivadas y Aplicaciones"
 course: "matematicas-i"
-order: 14
+order: 19
 classType: "practica"
-description: "Taller integrador tipo parcial UdeA con ejemplos resueltos, problemas guiados, solucionario completo y rúbrica."
+description: "Taller integrador tipo parcial UdeA con ejemplos resueltos, problemas guiados, solucionario completo y ejercicios reto."
 math: true
 unit: "Prácticas por Parcial"
 conceptos: ["Parcial 5: Derivadas y Optimización"]
@@ -15,7 +15,7 @@ Resuelve cada bloque avanzando desde el ejemplo resuelto hacia el ejercicio guia
 
 ### Bloque 1: Límites, Indeterminaciones y Continuidad
 
-> **Exam tip:** Antes de factorizar o aplicar L'Hôpital, evalúa mentalmente el cociente para confirmar si realmente es `$0/0$` o `$\infty/\infty$`. Si el numerador es distinto de cero y el denominador es cero, el límite no existe.
+> **Consejo de parcial:** Antes de factorizar o aplicar L'Hôpital, evalúa mentalmente el cociente para confirmar si realmente es `$0/0$` o `$\infty/\infty$`. Si el numerador es distinto de cero y el denominador es cero, el límite no existe.
 
 1. **(Ejemplo resuelto — Racionalización y hueco):** Evalúe `$\lim_{x \to 4} \frac{\sqrt{x} - 2}{x^2 - 16}$` e identifique el tipo de discontinuidad en `$x = 4$`.
 
@@ -32,7 +32,7 @@ Resuelve cada bloque avanzando desde el ejemplo resuelto hacia el ejercicio guia
 
 ### Bloque 2: La Derivada y Reglas de Derivación
 
-> **Exam tip:** En derivación implícita, marca cada término que contenga `$y$` antes de derivar para no olvidar multiplicar por `$\frac{dy}{dx}$`.
+> **Consejo de parcial:** En derivación implícita, marca cada término que contenga `$y$` antes de derivar para no olvidar multiplicar por `$\frac{dy}{dx}$`.
 
 4. **(Ejemplo resuelto — Recta tangente):** Encuentre la ecuación de la recta tangente a `$f(x) = \sqrt{x - 1}$` en `$x = 5$`.
 
@@ -51,9 +51,9 @@ Resuelve cada bloque avanzando desde el ejemplo resuelto hacia el ejercicio guia
 
 ### Bloque 3: Análisis Gráfico, L'Hôpital y Optimización
 
-> **Exam tip:** En optimización económica sobre intervalos abiertos como `$(0, \infty)$`, verifica siempre la condición de segundo orden `$(f''(c))$` o el cambio de signo de `$f'$` para garantizar que el punto crítico es un máximo o mínimo real.
+> **Consejo de parcial:** En optimización económica sobre intervalos abiertos como `$(0, \infty)$`, verifica siempre la condición de segundo orden `$(f''(c))$` o el cambio de signo de `$f'$` para garantizar que el punto crítico es un máximo o mínimo real.
 
-7. **(Ejemplo resuelto — L'Hôpital `$1^\infty$`—:** Calcule `$\lim_{x \to \infty} \left(1 - \frac{3}{x}\right)^{2x}$`.
+7. **(Ejemplo resuelto — L'Hôpital $1^\infty$):** Calcule `$\lim_{x \to \infty} \left(1 - \frac{3}{x}\right)^{2x}$`.
 
 8. **(Ejercicio guiado — Análisis completo con primera y segunda derivada):** Para `$f(x) = x^3 - 3x^2 - 9x + 2$`, halle los números críticos, los intervalos de crecimiento y decrecimiento, la concavidad y el punto de inflexión.
    *Pista: Factoriza `$f'(x) = 3(x + 1)(x - 3)$` y resuelve `$f''(x) = 0$`.*
@@ -90,11 +90,7 @@ Para continuidad en `$x = 1$` se exige `$\lim_{x \to 1^-} f(x) = \lim_{x \to 1^+
 
 ### Solución 3
 
-a) Mediante el cambio `$t = 5x$` y factorizando `$
-rac{5}{3}$`, el límite se reduce a `$
-rac{5}{3} \lim_{t 	o 0} 
-rac{\sin t}{t} = 
-rac{5}{3}$`.
+a) Mediante el cambio `$t = 5x$` y factorizando `$\frac{5}{3}$`, el límite se reduce a `$\frac{5}{3} \lim_{t \to 0} \frac{\sin t}{t} = \frac{5}{3}$`.
 b) Para `$x < 0$`, `$\sqrt{x^2} = |x| = -x$`:
 
 $$
@@ -156,12 +152,18 @@ b) El beneficio es `$\Pi(q) = I(q) - C(q) = -2.5q^2 + 100q - 100$`. La C.P.O. `$
 a) Con `$f(3) = 2$` y `$f'(3) = \frac{1}{2\sqrt{4}} = \frac{1}{4}$`, la linealización es `$L(x) = 2 + \frac{1}{4}(x - 3)$`. Evaluando en `$x = 3.95$` `$(\Delta x = -0.05)$`: `$\sqrt{3.95} \approx 2 - \frac{0.05}{4} = 1.9875$`.
 b) La fórmula iterativa simplificada es `$x_{n+1} = \frac{2x_n^3 - 1}{3x_n^2 - 1}$`. Partiendo de `$x_0 = -1.5$` se obtiene `$x_1 = \frac{-7.75}{5.75} \approx -1.3478$` y, en la segunda iteración, `$x_2 \approx -1.3252$`.
 
-## Rúbrica de autoevaluación
+## Ejercicios Reto Adicionales
 
-| Criterio | Peso | Indicador de Logro Esperado | 
-| ----- | ----- | ----- | 
-| Rigor algebraico | 35% | Factorizaciones, conjugados, cadena e implícita sin errores de signo | 
-| Interpretación económica | 20% | Traducción correcta de `$I'(q) = C'(q)$`, discontinuidades y unidades | 
-| Coherencia dimensional y de dominio | 15% | Verificación de `$\sqrt{x^2} = \lvert x \rvert$`, dominios de `$\ln$` y restricciones | 
-| Criterios gráficos y de orden superior | 15% | Uso correcto de `$f''(c)$`, concavidad y puntos de inflexión | 
-| Presentación KaTeX y orden | 15% | Fórmulas claras, pasos numerados y justificación explícita | 
+1. **Reto 1 (Elasticidad precio de la demanda):** Dada la función de demanda $q(p) = 500 e^{-0.02p}$, calcule la elasticidad precio $\eta(p) = \dfrac{p}{q}\dfrac{dq}{dp}$ y determine el precio $p^*$ donde la demanda es de elasticidad unitaria ($|\eta| = 1$), es decir, donde se maximiza el ingreso total $I(p) = p \cdot q(p)$.
+   - **Solución:** Derivamos $q'(p) = 500(-0.02)e^{-0.02p} = -0.02\,q(p)$. Sustituyendo en la fórmula de elasticidad:
+     $$
+     \eta(p) = \frac{p}{q(p)}\big(-0.02\,q(p)\big) = -0.02\,p
+     $$
+     La elasticidad es unitaria cuando $|-0.02\,p| = 1 \implies p^* = \frac{1}{0.02} = 50$. En ese punto, $I'(50) = q(50) + 50\,q'(50) = 0$.
+
+2. **Reto 2 (Indeterminación $0 \cdot \infty$ y $0^0$ con L'Hôpital):** Calcule $\lim_{x \to 0^+} x^x$.
+   - **Solución:** Sea $y = x^x$ ($0^0$). Tomando logaritmo natural: $\ln y = x \ln x = \frac{\ln x}{1/x}$, que tiene forma $\frac{-\infty}{\infty}$ cuando $x \to 0^+$. Aplicamos L'Hôpital:
+     $$
+     \lim_{x \to 0^+} \ln y = \lim_{x \to 0^+} \frac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0
+     $$
+     Por continuidad de la función exponencial, $\lim_{x \to 0^+} x^x = e^0 = 1$.

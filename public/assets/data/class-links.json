@@ -473,11 +473,23 @@
     "unit": "Práctica y Ejercicios",
     "summary": "Compendio completo y solucionario riguroso de los 14 problemas del Capítulo 11 de Stephen D. Williamson con fórmulas específicas por enunciado, figuras duales y enlaces directos con recordatorios a…"
   },
-  "matematicas-i-clase-01-logica-conjuntos-y-demostraciones": {
+  "matematicas-i-clase-01a-logica-proposicional-tablas": {
     "course": "matematicas-i",
-    "title": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos",
+    "title": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad",
     "unit": "Unidad 1: Lógica, Conjuntos y Demostraciones",
-    "summary": "Proposiciones, tablas de verdad, cuantificadores, reglas de inferencia, métodos de demostración y teoría de conjuntos."
+    "summary": "Proposiciones, conectivos lógicos, tablas de verdad completas, tautologías, contradicciones, equivalencias de De Morgan y cuantificadores."
+  },
+  "matematicas-i-clase-01b-inferencia-y-demostraciones": {
+    "course": "matematicas-i",
+    "title": "Clase 01B: Reglas de Inferencia y Métodos de Demostración",
+    "unit": "Unidad 1: Lógica, Conjuntos y Demostraciones",
+    "summary": "Reglas de inferencia lógica (Modus Ponens, Modus Tollens, silogismos) aplicadas paso a paso y métodos de demostración directa, contrarrecíproca y por contradicción."
+  },
+  "matematicas-i-clase-01c-conjuntos-y-cardinalidad": {
+    "course": "matematicas-i",
+    "title": "Clase 01C: Teoría de Conjuntos, Leyes y Cardinalidad",
+    "unit": "Unidad 1: Lógica, Conjuntos y Demostraciones",
+    "summary": "Operaciones entre conjuntos (unión, intersección, diferencia, complemento y diferencia simétrica), leyes de De Morgan con diagramas de Venn y problemas de cardinalidad."
   },
   "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios": {
     "course": "matematicas-i",
@@ -497,23 +509,41 @@
     "unit": "Unidad 2: Álgebra Real y Geometría Analítica",
     "summary": "Coordenadas cartesianas, distancia, punto medio, pendiente, ecuaciones de la recta, paralelismo, perpendicularidad y circunferencia."
   },
-  "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones": {
+  "matematicas-i-clase-05a-desigualdades-y-valor-absoluto": {
     "course": "matematicas-i",
-    "title": "Clase 05: Desigualdades, Valor Absoluto y Funciones",
+    "title": "Clase 05A: Desigualdades y Valor Absoluto",
     "unit": "Unidad 3: Desigualdades y Funciones",
-    "summary": "Orden en los reales, desigualdades lineales y no lineales, valor absoluto, dominio, funciones por partes, transformaciones y composición."
+    "summary": "Orden en los reales, desigualdades lineales, polinomiales y racionales (método de signos), y ecuaciones e inecuaciones con valor absoluto."
   },
-  "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log": {
+  "matematicas-i-clase-05b-funciones-y-transformaciones": {
     "course": "matematicas-i",
-    "title": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos",
+    "title": "Clase 05B: Funciones Reales y Transformaciones",
     "unit": "Unidad 3: Desigualdades y Funciones",
-    "summary": "Funciones circulares, gráficas e identidades trigonométricas, funciones inversas, exponenciales, logarítmicas y ecuaciones."
+    "summary": "Definición de función, dominio natural, prueba de la recta vertical, funciones por partes, simetría, transformaciones geométricas y composición."
   },
-  "matematicas-i-clase-07-limites-y-continuidad": {
+  "matematicas-i-clase-06a-exponenciales-y-logaritmos": {
     "course": "matematicas-i",
-    "title": "Clase 07: Límites, Continuidad y Comportamiento Asintótico",
+    "title": "Clase 06A: Funciones Exponenciales y Logarítmicas",
+    "unit": "Unidad 3: Desigualdades y Funciones",
+    "summary": "Función exponencial de base b y base e, capitalización continua, función logarítmica como inversa, leyes de los logaritmos y ecuaciones."
+  },
+  "matematicas-i-clase-06b-trigonometricas-e-inversas": {
+    "course": "matematicas-i",
+    "title": "Clase 06B: Funciones Trigonométricas e Inversas",
+    "unit": "Unidad 3: Desigualdades y Funciones",
+    "summary": "Círculo unitario, funciones trigonométricas, amplitud y periodo, identidades fundamentales y funciones trigonométricas inversas."
+  },
+  "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas": {
+    "course": "matematicas-i",
+    "title": "Clase 07A: Límites, Laterales y Formas Indeterminadas",
     "unit": "Unidad 4: Límites y Continuidad",
-    "summary": "Límites laterales, indeterminaciones, teorema de compresión, definición épsilon-delta, asíntotas y continuidad."
+    "summary": "Definición intuitiva y formal (ε-δ) de límite, límites laterales, álgebra de límites, indeterminaciones 0/0 y límites trigonométricos."
+  },
+  "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad": {
+    "course": "matematicas-i",
+    "title": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad",
+    "unit": "Unidad 4: Límites y Continuidad",
+    "summary": "Teorema del emparedado, límites infinitos y asíntotas verticales, límites al infinito y asíntotas horizontales, continuidad y Teorema del Valor Intermedio."
   },
   "matematicas-i-clase-08-la-derivada-y-reglas": {
     "course": "matematicas-i",
@@ -555,13 +585,13 @@
     "course": "matematicas-i",
     "title": "Práctica 05 (Parcial 5): Derivadas y Aplicaciones",
     "unit": "Prácticas por Parcial",
-    "summary": "Taller integrador tipo parcial UdeA con ejemplos resueltos, problemas guiados, solucionario completo y rúbrica."
+    "summary": "Taller integrador tipo parcial UdeA con ejemplos resueltos, problemas guiados, solucionario completo y ejercicios reto."
   },
   "matematicas-ii-00-indice-curso": {
     "course": "matematicas-ii",
     "title": "Matemáticas II (1504102) — Índice del Curso Ecoudea",
     "unit": "",
-    "summary": "Mapa curricular completo de Matemáticas II para Economía UdeA: 9 clases magistrales y 4 prácticas de parcial alineadas al programa oficial 1504102 y Zill & Wright."
+    "summary": "Mapa curricular completo de Matemáticas II para Economía UdeA: 13 clases magistrales y 4 prácticas de parcial alineadas al programa oficial 1504102 y Zill y Wright."
   },
   "matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton": {
     "course": "matematicas-ii",
@@ -581,23 +611,41 @@
     "unit": "Unidad 1: Aplicaciones a la Derivada",
     "summary": "Problemas de optimización en economía, criterio del único número crítico, Teorema de Rolle y Teorema del Valor Medio."
   },
-  "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann": {
+  "matematicas-ii-04a-clase-04-antiderivadas-integracion-indefinida": {
     "course": "matematicas-ii",
-    "title": "Clase 04: Antiderivadas, Área y Sumas de Riemann",
+    "title": "Clase 04A: Antiderivadas e Integración Indefinida",
     "unit": "Unidad 1: Aplicaciones a la Derivada",
-    "summary": "Antiderivadas e integral indefinida, notación sigma, aproximación de áreas, sumas de Riemann e integral definida."
+    "summary": "Definición de antiderivada, familia de soluciones, tabla básica de integración indefinida y problemas de valor inicial en economía."
   },
-  "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas": {
+  "matematicas-ii-04b-clase-05-notacion-sigma-area-y-riemann": {
     "course": "matematicas-ii",
-    "title": "Clase 05: Teorema Fundamental, Sustitución y Área entre Curvas",
+    "title": "Clase 04B: Notación Sigma, Área y Sumas de Riemann",
+    "unit": "Unidad 1: Aplicaciones a la Derivada",
+    "summary": "Propiedades de la notación sigma, aproximación de áreas bajo curvas, límite de sumas de Riemann, área neta con signo y propiedades de la integral definida."
+  },
+  "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion": {
+    "course": "matematicas-ii",
+    "title": "Clase 05A: Teorema Fundamental del Cálculo y Sustitución u",
     "unit": "Unidad 2: La Integral Definida",
-    "summary": "Primer y segundo Teoremas Fundamentales del Cálculo, TVM para integrales, sustitución u, área entre curvas y excedentes económicos."
+    "summary": "Primer y Segundo Teoremas Fundamentales del Cálculo, derivación con límites variables, TVM integral y regla de sustitución u con cambio de límites."
   },
-  "matematicas-ii-06-clase-06-integracion-trascendentes-y-trig-inversas": {
+  "matematicas-ii-05b-clase-07-area-entre-curvas-y-excedentes": {
     "course": "matematicas-ii",
-    "title": "Clase 06: Integración de Trascendentes y Trigonométricas Inversas",
+    "title": "Clase 05B: Área entre Curvas y Excedentes Económicos",
+    "unit": "Unidad 2: La Integral Definida",
+    "summary": "Cálculo de áreas entre gráficas integrando respecto a x o respecto a y, regiones con múltiples cruces, y excedente del consumidor (EC) y del productor (EP)."
+  },
+  "matematicas-ii-06a-clase-08-integracion-logaritmicas-y-exponenciales": {
+    "course": "matematicas-ii",
+    "title": "Clase 06A: Integración de Logarítmicas y Exponenciales",
     "unit": "Unidad 3: Funciones Trascendentes",
-    "summary": "Integración de funciones logarítmicas y exponenciales, derivación e integración de trigonométricas inversas y modelos de capitalización."
+    "summary": "Integrales de 1/u, e^u, b^u, tangente, cotangente y secante, división larga previa en funciones racionales y cálculo de valor presente continuo."
+  },
+  "matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion": {
+    "course": "matematicas-ii",
+    "title": "Clase 06B: Funciones Trigonométricas Inversas: Derivación e Integración",
+    "unit": "Unidad 3: Funciones Trascendentes",
+    "summary": "Restricción de dominios, deducción implícita de derivadas de arcsin, arctan y arcsec, fórmulas integrales con parámetro a y completación de cuadrados."
   },
   "matematicas-ii-07-clase-07-ecuaciones-diferenciales-y-modelos-exponenciales": {
     "course": "matematicas-ii",
@@ -605,11 +653,17 @@
     "unit": "Unidad 3: Funciones Trascendentes",
     "summary": "Ecuaciones diferenciales separables y lineales de primer orden, campos de dirección, crecimiento malthusiano, decaimiento y modelo logístico."
   },
-  "matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales": {
+  "matematicas-ii-08a-clase-11-varias-variables-curvas-nivel-y-limites": {
     "course": "matematicas-ii",
-    "title": "Clase 08: Funciones de Varias Variables, Límites y Derivadas Parciales",
+    "title": "Clase 08A: Funciones de Varias Variables, Curvas de Nivel y Límites",
     "unit": "Unidad 4: Varias Variables",
-    "summary": "Dominios, curvas de nivel e isocuantas, límites multivariables, derivadas parciales, regla de la cadena, derivación implícita, gradiente y derivada direccional."
+    "summary": "Dominios en R², mapas de contorno, curvas de indiferencia e isocuantas, inexistencia de límites por trayectorias y existencia en coordenadas polares."
+  },
+  "matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente": {
+    "course": "matematicas-ii",
+    "title": "Clase 08B: Derivadas Parciales, Cadena, Implícita y Gradiente",
+    "unit": "Unidad 4: Varias Variables",
+    "summary": "Derivadas parciales de primer y segundo orden, Teorema de Clairaut, regla de la cadena con diagramas de árbol, derivación implícita (TMST), gradiente y derivada direccional."
   },
   "matematicas-ii-09-clase-09-extremos-multivariables-y-multiplicadores-de-lagrange": {
     "course": "matematicas-ii",
@@ -619,25 +673,25 @@
   },
   "matematicas-ii-10-practica-01-parcial-1-newton-analisis-grafico-y-optimizacion": {
     "course": "matematicas-ii",
-    "title": "Práctica 01: Parcial 1 —Newton, Análisis Gráfico y Optimización—",
+    "title": "Práctica 01: Parcial 1 (Newton, Análisis Gráfico y Optimización)",
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro guiado del Parcial 1: método de Newton-Raphson, criterio de primera y segunda derivada, trazado completo y optimización económica."
   },
   "matematicas-ii-11-practica-02-parcial-2-tvm-riemann-y-teorema-fundamental": {
     "course": "matematicas-ii",
-    "title": "Práctica 02: Parcial 2 —TVM, Riemann y Teorema Fundamental—",
+    "title": "Práctica 02: Parcial 2 (TVM, Riemann y Teorema Fundamental)",
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro guiado del Parcial 2: Teorema de Rolle y TVM, antiderivadas, sumas de Riemann, TFC I y II, TVM integral e integración por sustitución."
   },
   "matematicas-ii-12-practica-03-parcial-3-areas-trascendentes-y-ecuaciones-diferenciales": {
     "course": "matematicas-ii",
-    "title": "Práctica 03: Parcial 3 —Áreas, Trascendentes y Ecuaciones Diferenciales—",
+    "title": "Práctica 03: Parcial 3 (Áreas, Trascendentes y Ecuaciones Diferenciales)",
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro guiado del Parcial 3: área entre curvas, excedentes del consumidor y productor, integración de trascendentes, trigonométricas inversas y EDOs."
   },
   "matematicas-ii-13-practica-04-parcial-4-varias-variables-parciales-y-lagrange": {
     "course": "matematicas-ii",
-    "title": "Práctica 04: Parcial 4 —Varias Variables, Parciales y Lagrange—",
+    "title": "Práctica 04: Parcial 4 (Varias Variables, Parciales y Lagrange)",
     "unit": "Prácticas de Parcial",
     "summary": "Simulacro guiado del Parcial 4: dominios e isocuantas, límites multivariables, derivadas parciales y regla de la cadena, gradiente, Hessiano y multiplicadores de Lagrange."
   },
@@ -645,7 +699,7 @@
     "course": "matematicas-iii",
     "title": "Matemáticas III (1504103) — Índice del Curso Ecoudea",
     "unit": "",
-    "summary": "Mapa curricular de Matemáticas III para Economía UdeA: 10 clases y 4 prácticas de parcial alineadas al programa oficial 1504103 y Zill & Wright."
+    "summary": "Mapa curricular de Matemáticas III para Economía UdeA: 15 clases magistrales y 4 prácticas de parcial alineadas al programa oficial 1504103 y Zill & Wright."
   },
   "matematicas-iii-01-clase-01-reglas-basicas-e-integracion-por-partes": {
     "course": "matematicas-iii",
@@ -653,11 +707,17 @@
     "unit": "Unidad 1: Técnicas de Integración",
     "summary": "Repaso de reglas básicas de integración, sustitución algebraica, integración por partes, integración tabular y despeje de integrales cíclicas."
   },
-  "matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas": {
+  "matematicas-iii-02a-clase-02a-potencias-e-integrales-trigonometricas": {
     "course": "matematicas-iii",
-    "title": "Clase 02: Integrales y Sustituciones Trigonométricas",
+    "title": "Clase 02A: Potencias e Integrales Trigonométricas",
     "unit": "Unidad 1: Técnicas de Integración",
-    "summary": "Potencias de funciones trigonométricas, identidades de ángulo mitad y sustituciones trigonométricas para radicales cuadráticos."
+    "summary": "Integrales de potencias de seno y coseno, identidades de ángulo mitad, y los tres casos de tangente y secante con ejemplos resueltos paso a paso."
+  },
+  "matematicas-iii-02b-clase-02b-sustituciones-trigonometricas": {
+    "course": "matematicas-iii",
+    "title": "Clase 02B: Sustituciones Trigonométricas",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Eliminación de radicales cuadráticos mediante sustituciones seno, tangente y secante, restricciones angulares, completación de cuadrados y triángulos de referencia."
   },
   "matematicas-iii-03-clase-03-integracion-por-fracciones-parciales": {
     "course": "matematicas-iii",
@@ -665,17 +725,29 @@
     "unit": "Unidad 1: Técnicas de Integración",
     "summary": "Descomposición en fracciones parciales para factores lineales y cuadráticos irreducibles, división larga en fracciones impropias y método de encubrimiento."
   },
-  "matematicas-iii-04-clase-04-formas-indeterminadas-lhopital-e-integrales-impropias": {
+  "matematicas-iii-04a-clase-04a-formas-indeterminadas-lhopital": {
     "course": "matematicas-iii",
-    "title": "Clase 04: Formas Indeterminadas, L'Hôpital e Integrales Impropias",
+    "title": "Clase 04A: Formas Indeterminadas y Regla de L'Hôpital",
     "unit": "Unidad 1: Técnicas de Integración",
-    "summary": "Regla de L'Hôpital para formas indeterminadas, integrales impropias de primera y segunda especie, criterio de comparación y valor presente a perpetuidad."
+    "summary": "Desarrollo completo de las siete formas indeterminadas con la regla de L'Hôpital y al menos un ejemplo resuelto paso a paso por cada familia."
   },
-  "matematicas-iii-05-clase-05-ecuaciones-diferenciales-y-metodo-de-euler": {
+  "matematicas-iii-04b-clase-04b-integrales-impropias-y-criterio-de-comparacion": {
     "course": "matematicas-iii",
-    "title": "Clase 05: Ecuaciones Diferenciales y Método de Euler",
+    "title": "Clase 04B: Integrales Impropias y Criterio de Comparación",
+    "unit": "Unidad 1: Técnicas de Integración",
+    "summary": "Integrales impropias Tipo I y Tipo II, integrales p, criterio de comparación, Trompeta de Gabriel y valor presente de perpetuidades continuas."
+  },
+  "matematicas-iii-05a-clase-05a-edos-separables-logistica-y-lineales": {
+    "course": "matematicas-iii",
+    "title": "Clase 05A: EDOs Separables, Logística y Lineales",
     "unit": "Unidad 2: Ecuaciones Diferenciales",
-    "summary": "Ecuaciones diferenciales separables y logística, ecuaciones lineales con factor integrante, campos direccionales, retratos de fase y método numérico de Euler."
+    "summary": "Resolución paso a paso de ecuaciones diferenciales separables, deducción completa de la ecuación logística de Verhulst y método del factor integrante en EDOs lineales."
+  },
+  "matematicas-iii-05b-clase-05b-campos-direccionales-retratos-de-fase-y-euler": {
+    "course": "matematicas-iii",
+    "title": "Clase 05B: Campos Direccionales, Retratos de Fase y Método de Euler",
+    "unit": "Unidad 2: Ecuaciones Diferenciales",
+    "summary": "Construcción de campos de direcciones, clasificación de equilibrios autónomos en retratos de fase y método numérico de Euler con tabla paso a paso."
   },
   "matematicas-iii-06-clase-06-sucesiones-y-series-geometrica-y-telescopica": {
     "course": "matematicas-iii",
@@ -689,11 +761,17 @@
     "unit": "Unidad 3: Series Infinitas",
     "summary": "Criterio de la integral, series p, cota de error residual, prueba de comparación directa y prueba de comparación del límite para series de términos positivos."
   },
-  "matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias": {
+  "matematicas-iii-08a-clase-08a-series-alternadas-cociente-raiz": {
     "course": "matematicas-iii",
-    "title": "Clase 08: Series Alternadas, Cociente, Raíz y Potencias",
+    "title": "Clase 08A: Series Alternadas, Cociente y Raíz",
     "unit": "Unidad 3: Series Infinitas",
-    "summary": "Prueba de Leibniz para series alternadas, convergencia absoluta y condicional, criterios del cociente y la raíz, radio e intervalo de convergencia y operaciones con series de potencias."
+    "summary": "Criterio de Leibniz y cota de error para series alternadas, convergencia absoluta frente a condicional y pruebas del cociente y la raíz."
+  },
+  "matematicas-iii-08b-clase-08b-series-de-potencias-y-operaciones-termino-a-termino": {
+    "course": "matematicas-iii",
+    "title": "Clase 08B: Series de Potencias y Operaciones Término a Término",
+    "unit": "Unidad 3: Series Infinitas",
+    "summary": "Radio e intervalo de convergencia con prueba explícita de extremos, derivación e integración término a término y expansión mediante serie geométrica."
   },
   "matematicas-iii-09-clase-09-series-de-taylor-maclaurin-y-serie-binomial": {
     "course": "matematicas-iii",
@@ -701,11 +779,17 @@
     "unit": "Unidad 3: Series Infinitas",
     "summary": "Polinomios y series de Taylor y Maclaurin, forma de Lagrange del residuo, integrales no elementales, serie binomial y aplicaciones económicas como la regla del 70."
   },
-  "matematicas-iii-10-clase-10-integrales-dobles-polares-y-aplicaciones-economicas": {
+  "matematicas-iii-10a-clase-10a-integrales-iteradas-fubini-e-inversion-del-orden": {
     "course": "matematicas-iii",
-    "title": "Clase 10: Integrales Dobles, Polares y Aplicaciones Económicas",
+    "title": "Clase 10A: Integrales Iteradas, Fubini e Inversión del Orden",
     "unit": "Unidad 4: Cálculo Integral en Varias Variables",
-    "summary": "Integrales iteradas en regiones rectangulares y generales, Teorema de Fubini, volúmenes, cambio a coordenadas polares y aplicaciones a probabilidad y economía."
+    "summary": "Integración parcial, Teorema de Fubini en regiones rectangulares y generales Tipo I y Tipo II, volúmenes entre superficies e inversión del orden de integración."
+  },
+  "matematicas-iii-10b-clase-10b-coordenadas-polares-probabilidad-y-economia": {
+    "course": "matematicas-iii",
+    "title": "Clase 10B: Coordenadas Polares y Aplicaciones a Probabilidad y Economía",
+    "unit": "Unidad 4: Cálculo Integral en Varias Variables",
+    "summary": "Cambio de variables a coordenadas polares con jacobiano r, áreas y volúmenes polares, densidad de probabilidad conjunta y economía espacial urbana."
   },
   "matematicas-iii-11-practica-01-parcial-1-tecnicas-de-integracion": {
     "course": "matematicas-iii",

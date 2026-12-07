@@ -103,13 +103,25 @@
     "course": "macroeconomia-i",
     "class": "macroeconomia-i-practica-04"
   },
-  "M1-1.1": {
+  "M1-1A.1": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones"
+    "class": "matematicas-i-clase-01a-logica-proposicional-tablas"
   },
-  "M1-1.2": {
+  "M1-1A.2": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones"
+    "class": "matematicas-i-clase-01a-logica-proposicional-tablas"
+  },
+  "M1-1C.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad"
+  },
+  "M1-1C.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad"
+  },
+  "M1-1C.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad"
   },
   "M1-2.1": {
     "course": "matematicas-i",
@@ -131,41 +143,57 @@
     "course": "matematicas-i",
     "class": "matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia"
   },
-  "M1-5.1": {
+  "M1-5A.1": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones"
+    "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto"
   },
-  "M1-6.1": {
+  "M1-5A.2": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log"
+    "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto"
   },
-  "M1-6.2": {
+  "M1-5A.3": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log"
+    "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto"
   },
-  "M1-7.1": {
+  "M1-6A.1": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos"
   },
-  "M1-7.2": {
+  "M1-6A.2": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos"
   },
-  "M1-7.3": {
+  "M1-6A.3": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos"
   },
-  "M1-7.4": {
+  "M1-6B.1": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-06b-trigonometricas-e-inversas"
   },
-  "M1-7.5": {
+  "M1-6B.2": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-06b-trigonometricas-e-inversas"
   },
-  "M1-7.6": {
+  "M1-7A.1": {
     "course": "matematicas-i",
-    "class": "matematicas-i-clase-07-limites-y-continuidad"
+    "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas"
+  },
+  "M1-7A.2": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas"
+  },
+  "M1-7A.3": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas"
+  },
+  "M1-7A.4": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas"
+  },
+  "M1-7B.1": {
+    "course": "matematicas-i",
+    "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad"
   },
   "M1-8.1": {
     "course": "matematicas-i",
@@ -259,33 +287,77 @@
     "course": "matematicas-ii",
     "class": "matematicas-ii-03-clase-03-optimizacion-economica-y-teorema-valor-medio"
   },
-  "m2-04-1": {
+  "m2-04a-1": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+    "class": "matematicas-ii-04a-clase-04-antiderivadas-integracion-indefinida"
   },
-  "m2-04-2": {
+  "m2-04a-2": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+    "class": "matematicas-ii-04a-clase-04-antiderivadas-integracion-indefinida"
   },
-  "m2-04-3": {
+  "m2-04b-1": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann"
+    "class": "matematicas-ii-04b-clase-05-notacion-sigma-area-y-riemann"
   },
-  "m2-05-1": {
+  "m2-04b-2": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+    "class": "matematicas-ii-04b-clase-05-notacion-sigma-area-y-riemann"
   },
-  "m2-05-2": {
+  "m2-05a-1": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+    "class": "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion"
   },
-  "m2-05-3": {
+  "m2-05a-2": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+    "class": "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion"
   },
-  "m2-05-4": {
+  "m2-05a-3": {
     "course": "matematicas-ii",
-    "class": "matematicas-ii-05-clase-05-teorema-fundamental-sustitucion-y-area-entre-curvas"
+    "class": "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion"
+  },
+  "m2-05a-4": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion"
+  },
+  "m2-05a-5": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion"
+  },
+  "m2-05b-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05b-clase-07-area-entre-curvas-y-excedentes"
+  },
+  "m2-05b-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-05b-clase-07-area-entre-curvas-y-excedentes"
+  },
+  "m2-06a-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-06a-clase-08-integracion-logaritmicas-y-exponenciales"
+  },
+  "m2-06a-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-06a-clase-08-integracion-logaritmicas-y-exponenciales"
+  },
+  "m2-06b-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion"
+  },
+  "m2-06b-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion"
+  },
+  "m2-08b-1": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente"
+  },
+  "m2-08b-2": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente"
+  },
+  "m2-08b-3": {
+    "course": "matematicas-ii",
+    "class": "matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente"
   },
   "TJ-7.1": {
     "course": "teoria-de-juegos",

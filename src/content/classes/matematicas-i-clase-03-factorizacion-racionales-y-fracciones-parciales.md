@@ -1,7 +1,7 @@
 ---
 title: "Clase 03: Factorización, Racionales y Fracciones Parciales"
 course: "matematicas-i"
-order: 3
+order: 5
 classType: "clase"
 description: "Factorización, expresiones racionales, racionalización, división sintética, sistemas lineales y fracciones parciales."
 math: true
@@ -32,7 +32,7 @@ Factorizar consiste en expresar un polinomio como producto de factores irreducib
 
 Para grados `$n \ge 3$`, la **división sintética** entre `$(x - c)$` entrega simultáneamente el cociente y el residuo `$R = p(c)$` (**Teorema del Residuo**). Por el **Teorema del Factor**, `$(x - c)$` es factor de `$p(x)$` si y solo si `$p(c) = 0$`.
 
-> **Common misconception:** Cancelar sumandos en una fracción racional, como escribir `$\frac{x^2 + 3}{x} = x + 3$`. Solo pueden cancelarse **factores multiplicativos comunes** al numerador y al denominador completos, nunca términos aislados de una suma.
+> **Error común:** Cancelar sumandos en una fracción racional, como escribir `$\frac{x^2 + 3}{x} = x + 3$`. Solo pueden cancelarse **factores multiplicativos comunes** al numerador y al denominador completos, nunca términos aislados de una suma.
 
 ### Paso 2: Expresiones Racionales y Racionalización
 
@@ -60,7 +60,7 @@ $$
 
 ### Paso 4: Descomposición en Fracciones Parciales
 
-Una fracción racional propia `$\frac{p(x)}{q(x)}$` —con `$\text{grado}(p) < \text{grado}(q)$`; si no, se divide primero— se descompone en suma de fracciones simples según los factores de `$q(x)$`:
+Una fracción racional propia `$\frac{p(x)}{q(x)}$` (con `$\text{grado}(p) < \text{grado}(q)$`; si no, se divide primero) se descompone en suma de fracciones simples según los factores de `$q(x)$`:
 
 1. **Factores lineales distintos:** Cada `$(ax + b)$` aporta `$\frac{A}{ax + b}$`.
 2. **Factores lineales repetidos:** Cada `$(ax + b)^k$` aporta `$\sum_{j=1}^k \frac{A_j}{(ax + b)^j}$`.
@@ -77,4 +77,4 @@ Una fracción racional propia `$\frac{p(x)}{q(x)}$` —con `$\text{grado}(p) < \
 - **Racionalización:** Transformación algebraica que elimina radicales del numerador o denominador mediante multiplicación por el conjugado.
 - **Fracción racional propia:** Cociente `$p(x)/q(x)$` donde el grado de `$p(x)$` es estrictamente menor que el de `$q(x)$`.
 
-> **What's next:** En la [Clase 04: Plano Cartesiano, Línea Recta y Circunferencia](/cursos/matematicas-i/matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia) trasladamos las ecuaciones algebraicas al plano geométrico.
+> **Siguiente paso:** En la [Clase 04: Plano Cartesiano, Línea Recta y Circunferencia](/cursos/matematicas-i/matematicas-i-clase-04-plano-cartesiano-recta-y-circunferencia) trasladamos las ecuaciones algebraicas al plano geométrico.

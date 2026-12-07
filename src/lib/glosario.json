@@ -149,6 +149,16 @@
       }
     ]
   },
+  "asintotas": {
+    "label": "Asíntotas",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad",
+        "classTitle": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad"
+      }
+    ]
+  },
   "autarquia": {
     "label": "Autarquía",
     "refs": [
@@ -319,6 +329,26 @@
       }
     ]
   },
+  "capitalizacion-continua": {
+    "label": "Capitalización continua",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos",
+        "classTitle": "Clase 06A: Funciones Exponenciales y Logarítmicas"
+      }
+    ]
+  },
+  "cardinalidad": {
+    "label": "Cardinalidad",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad",
+        "classTitle": "Clase 01C: Teoría de Conjuntos, Leyes y Cardinalidad"
+      }
+    ]
+  },
   "cash-in-advance": {
     "label": "Cash-in-Advance",
     "refs": [
@@ -349,6 +379,16 @@
       }
     ]
   },
+  "circulo-unitario": {
+    "label": "Círculo unitario",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06b-trigonometricas-e-inversas",
+        "classTitle": "Clase 06B: Funciones Trigonométricas e Inversas"
+      }
+    ]
+  },
   "circunferencia": {
     "label": "Circunferencia",
     "refs": [
@@ -366,6 +406,26 @@
         "course": "estadistica-ii",
         "class": "estadistica-ii-clase-20",
         "classTitle": "Clase 20"
+      }
+    ]
+  },
+  "complemento": {
+    "label": "Complemento",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad",
+        "classTitle": "Clase 01C: Teoría de Conjuntos, Leyes y Cardinalidad"
+      }
+    ]
+  },
+  "composicion": {
+    "label": "Composición",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
+        "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
       }
     ]
   },
@@ -409,6 +469,26 @@
       }
     ]
   },
+  "condicional": {
+    "label": "Condicional",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01a-logica-proposicional-tablas",
+        "classTitle": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad"
+      }
+    ]
+  },
+  "conjunto": {
+    "label": "Conjunto",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad",
+        "classTitle": "Clase 01C: Teoría de Conjuntos, Leyes y Cardinalidad"
+      }
+    ]
+  },
   "conjunto-de-informacion": {
     "label": "Conjunto de información",
     "refs": [
@@ -434,13 +514,23 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-07-limites-y-continuidad",
-        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+        "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad",
+        "classTitle": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad"
       },
       {
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-clase-02-fundamentos-intercambio",
         "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción"
+      }
+    ]
+  },
+  "contrarreciproca": {
+    "label": "Contrarrecíproca",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01b-inferencia-y-demostraciones",
+        "classTitle": "Clase 01B: Reglas de Inferencia y Métodos de Demostración"
       }
     ]
   },
@@ -549,8 +639,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
-        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+        "class": "matematicas-i-clase-01a-logica-proposicional-tablas",
+        "classTitle": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad"
       }
     ]
   },
@@ -589,8 +679,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-07-limites-y-continuidad",
-        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+        "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas",
+        "classTitle": "Clase 07A: Límites, Laterales y Formas Indeterminadas"
       }
     ]
   },
@@ -674,8 +764,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
-        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+        "class": "matematicas-i-clase-01b-inferencia-y-demostraciones",
+        "classTitle": "Clase 01B: Reglas de Inferencia y Métodos de Demostración"
       }
     ]
   },
@@ -729,13 +819,33 @@
       }
     ]
   },
+  "desigualdad-triangular": {
+    "label": "Desigualdad triangular",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto",
+        "classTitle": "Clase 05A: Desigualdades y Valor Absoluto"
+      }
+    ]
+  },
   "desigualdades": {
     "label": "Desigualdades",
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
-        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+        "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto",
+        "classTitle": "Clase 05A: Desigualdades y Valor Absoluto"
+      }
+    ]
+  },
+  "diferencia-simetrica": {
+    "label": "Diferencia simétrica",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01c-conjuntos-y-cardinalidad",
+        "classTitle": "Clase 01C: Teoría de Conjuntos, Leyes y Cardinalidad"
       }
     ]
   },
@@ -786,6 +896,16 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-23",
         "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "dominio-y-rango": {
+    "label": "Dominio y rango",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
+        "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
       }
     ]
   },
@@ -1274,6 +1394,16 @@
       }
     ]
   },
+  "forma-indeterminada-0-0": {
+    "label": "Forma indeterminada 0/0",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas",
+        "classTitle": "Clase 07A: Límites, Laterales y Formas Indeterminadas"
+      }
+    ]
+  },
   "forma-normal": {
     "label": "Forma normal",
     "refs": [
@@ -1369,8 +1499,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
-        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+        "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos",
+        "classTitle": "Clase 06A: Funciones Exponenciales y Logarítmicas"
       }
     ]
   },
@@ -1379,18 +1509,18 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
-        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+        "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
+        "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
       }
     ]
   },
-  "funciones-inversas": {
-    "label": "Funciones inversas",
+  "funcion-real": {
+    "label": "Función real",
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
-        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+        "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
+        "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
       }
     ]
   },
@@ -1399,8 +1529,18 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
-        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
+        "class": "matematicas-i-clase-06b-trigonometricas-e-inversas",
+        "classTitle": "Clase 06B: Funciones Trigonométricas e Inversas"
+      }
+    ]
+  },
+  "funciones-trigonometricas-inversas": {
+    "label": "Funciones trigonométricas inversas",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06b-trigonometricas-e-inversas",
+        "classTitle": "Clase 06B: Funciones Trigonométricas e Inversas"
       }
     ]
   },
@@ -1426,6 +1566,16 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-06",
         "classTitle": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
+      }
+    ]
+  },
+  "identidades-trigonometricas": {
+    "label": "Identidades trigonométricas",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06b-trigonometricas-e-inversas",
+        "classTitle": "Clase 06B: Funciones Trigonométricas e Inversas"
       }
     ]
   },
@@ -1734,6 +1884,16 @@
       }
     ]
   },
+  "leyes-de-de-morgan": {
+    "label": "Leyes de De Morgan",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01a-logica-proposicional-tablas",
+        "classTitle": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad"
+      }
+    ]
+  },
   "leyes-de-exponentes": {
     "label": "Leyes de exponentes",
     "refs": [
@@ -1744,13 +1904,43 @@
       }
     ]
   },
+  "leyes-de-los-logaritmos": {
+    "label": "Leyes de los logaritmos",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos",
+        "classTitle": "Clase 06A: Funciones Exponenciales y Logarítmicas"
+      }
+    ]
+  },
   "limite-lateral": {
     "label": "Límite lateral",
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-07-limites-y-continuidad",
-        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+        "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas",
+        "classTitle": "Clase 07A: Límites, Laterales y Formas Indeterminadas"
+      }
+    ]
+  },
+  "limites-al-infinito": {
+    "label": "Límites al infinito",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad",
+        "classTitle": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad"
+      }
+    ]
+  },
+  "limites-trigonometricos": {
+    "label": "Límites trigonométricos",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas",
+        "classTitle": "Clase 07A: Límites, Laterales y Formas Indeterminadas"
       }
     ]
   },
@@ -1759,18 +1949,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-06-funciones-trigonometricas-inversas-exp-log",
-        "classTitle": "Clase 06: Trigonométricas, Inversas, Exponenciales y Logaritmos"
-      }
-    ]
-  },
-  "logica-proposicional": {
-    "label": "Lógica proposicional",
-    "refs": [
-      {
-        "course": "matematicas-i",
-        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
-        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
+        "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos",
+        "classTitle": "Clase 06A: Funciones Exponenciales y Logarítmicas"
       }
     ]
   },
@@ -1859,6 +2039,16 @@
       }
     ]
   },
+  "metodo-del-cementerio": {
+    "label": "Método del cementerio",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto",
+        "classTitle": "Clase 05A: Desigualdades y Valor Absoluto"
+      }
+    ]
+  },
   "metodos-de-produccion": {
     "label": "Métodos de producción",
     "refs": [
@@ -1896,6 +2086,26 @@
         "course": "economia-clasica",
         "class": "economia-clasica-clase-15-trigo-trigo",
         "classTitle": "Clase 15: Ricardo y el modelo trigo-trigo"
+      }
+    ]
+  },
+  "modus-ponens": {
+    "label": "Modus Ponens",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01b-inferencia-y-demostraciones",
+        "classTitle": "Clase 01B: Reglas de Inferencia y Métodos de Demostración"
+      }
+    ]
+  },
+  "modus-tollens": {
+    "label": "Modus Tollens",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01b-inferencia-y-demostraciones",
+        "classTitle": "Clase 01B: Reglas de Inferencia y Métodos de Demostración"
       }
     ]
   },
@@ -1991,16 +2201,6 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-07-cournot-bertrand",
         "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
-      }
-    ]
-  },
-  "operaciones-con-conjuntos": {
-    "label": "Operaciones con conjuntos",
-    "refs": [
-      {
-        "course": "matematicas-i",
-        "class": "matematicas-i-clase-01-logica-conjuntos-y-demostraciones",
-        "classTitle": "Clase 01: Lógica Matemática, Demostraciones y Conjuntos"
       }
     ]
   },
@@ -2254,6 +2454,16 @@
       }
     ]
   },
+  "proposicion-logica": {
+    "label": "Proposición lógica",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01a-logica-proposicional-tablas",
+        "classTitle": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad"
+      }
+    ]
+  },
   "prueba-de-hipotesis": {
     "label": "Prueba de hipótesis",
     "refs": [
@@ -2489,6 +2699,16 @@
       }
     ]
   },
+  "silogismo-disyuntivo": {
+    "label": "Silogismo disyuntivo",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01b-inferencia-y-demostraciones",
+        "classTitle": "Clase 01B: Reglas de Inferencia y Métodos de Demostración"
+      }
+    ]
+  },
   "sistema-de-precios": {
     "label": "Sistema de precios",
     "refs": [
@@ -2639,6 +2859,16 @@
       }
     ]
   },
+  "tautologia": {
+    "label": "Tautología",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-01a-logica-proposicional-tablas",
+        "classTitle": "Clase 01A: Lógica Proposicional, Conectivos y Tablas de Verdad"
+      }
+    ]
+  },
   "teorema-de-arrow": {
     "label": "Teorema de Arrow",
     "refs": [
@@ -2684,8 +2914,18 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-07-limites-y-continuidad",
-        "classTitle": "Clase 07: Límites, Continuidad y Comportamiento Asintótico"
+        "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad",
+        "classTitle": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad"
+      }
+    ]
+  },
+  "teorema-del-valor-intermedio": {
+    "label": "Teorema del Valor Intermedio",
+    "refs": [
+      {
+        "course": "matematicas-i",
+        "class": "matematicas-i-clase-07b-limites-infinito-asintotas-continuidad",
+        "classTitle": "Clase 07B: Límites al Infinito, Asíntotas y Continuidad"
       }
     ]
   },
@@ -2774,8 +3014,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
-        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+        "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
+        "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
       }
     ]
   },
@@ -2804,8 +3044,8 @@
     "refs": [
       {
         "course": "matematicas-i",
-        "class": "matematicas-i-clase-05-desigualdades-valor-absoluto-y-funciones",
-        "classTitle": "Clase 05: Desigualdades, Valor Absoluto y Funciones"
+        "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto",
+        "classTitle": "Clase 05A: Desigualdades y Valor Absoluto"
       }
     ]
   },

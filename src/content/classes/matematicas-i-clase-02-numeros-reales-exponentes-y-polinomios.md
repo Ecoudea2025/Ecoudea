@@ -1,7 +1,7 @@
 ---
 title: "Clase 02: Números Reales, Exponentes y Polinomios"
 course: "matematicas-i"
-order: 2
+order: 4
 classType: "clase"
 description: "Conjuntos numéricos, axiomas de campo de los reales, leyes de exponentes y radicales, polinomios y productos notables."
 math: true
@@ -11,7 +11,7 @@ conceptos: ["Números reales", "Leyes de exponentes", "Radicales", "Productos no
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** Con las herramientas de demostración de la [Clase 01](/cursos/matematicas-i/matematicas-i-clase-01-logica-conjuntos-y-demostraciones) abordamos la primera parte de la **Unidad 2 (Elementos de álgebra)** del programa oficial de Matemáticas I (Grajales et al., 2015).
+> **Conexión previa:** Con las herramientas de demostración de la [Clase 01B](/cursos/matematicas-i/matematicas-i-clase-01b-inferencia-y-demostraciones) abordamos la primera parte de la **Unidad 2 (Elementos de álgebra)** del programa oficial de Matemáticas I (Grajales et al., 2015).
 
 Toda ecuación económica —desde el interés compuesto `$A = P(1 + r)^t$` hasta una función de producción Cobb-Douglas `$Y = A K^\alpha L^{1-\alpha}$`— depende de manipular con precisión exponentes fraccionarios, radicales y expansiones polinomiales. Un error de signo o de potencia en estas operaciones invalida cualquier cálculo posterior de límites o derivadas.
 
@@ -28,7 +28,7 @@ Recorremos la estructura algebraica de `$\mathbb{R}$`, las leyes de exponentes y
 
 ### Paso 1: Conjuntos Numéricos y Axiomas de Campo
 
-Los números reales se clasifican en **racionales** —`$\mathbb{Q}$`, cocientes `$p/q$` con `$q \ne 0$` y expansión decimal finita o periódica) e **irracionales** —`$\mathbb{Q}^*$`, como `$\sqrt{2}, \pi, e$`, con expansión decimal infinita no periódica). Sobre `$\mathbb{R}$` rigen los axiomas de campo (clausura, asociatividad, conmutatividad, neutro `$0$` y `$1$`, inversos `$-a$` y `$a^{-1}$` para `$a \ne 0$`, y distributividad `$a(b+c) = ab + ac$`—.
+Los números reales se clasifican en **racionales** ($\mathbb{Q}$, cocientes $p/q$ con $q \ne 0$ y expansión decimal finita o periódica) e **irracionales** ($\mathbb{Q}^*$, como $\sqrt{2}, \pi, e$, con expansión decimal infinita no periódica). Sobre $\mathbb{R}$ rigen los axiomas de campo (clausura, asociatividad, conmutatividad, neutros $0$ y $1$, inversos $-a$ y $a^{-1}$ para $a \ne 0$, y distributividad $a(b+c) = ab + ac$).
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/recta-real-light.svg" alt="Diagrama de inclusión N ⊂ Z ⊂ Q ⊂ R y recta real graduada ubicando racionales e irracionales (√2, e, π)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -44,9 +44,9 @@ $$
 a^m a^n = a^{m+n}, \qquad \frac{a^m}{a^n} = a^{m-n}, \qquad (a^m)^n = a^{mn}, \qquad (ab)^n = a^n b^n \tag{M1-2.1}
 $$
 
-> **Common misconception:** Escribir `$\sqrt{a^2 + b^2} = a + b$` o `$(a + b)^2 = a^2 + b^2$`. La radicación y la potenciación **no** son distributivas respecto a la suma ni a la resta. Además, para todo real `$x$` se cumple `$\sqrt{x^2} = |x|$`, no `$x$`.
+> **Error común:** Escribir `$\sqrt{a^2 + b^2} = a + b$` o `$(a + b)^2 = a^2 + b^2$`. La radicación y la potenciación **no** son distributivas respecto a la suma ni a la resta. Además, para todo real `$x$` se cumple `$\sqrt{x^2} = |x|$`, no `$x$`.
 
-> **Intuición económica:** En modelos de crecimiento y funciones de producción con rendimientos constantes a escala, verificar que `$F(\lambda K, \lambda L) = \lambda^\alpha K^\alpha \lambda^{1-\alpha} L^{1-\alpha} = \lambda F(K, L)$` depende directamente de las leyes `(1)`.
+> **Intuición económica:** En modelos de crecimiento y funciones de producción con rendimientos constantes a escala, verificar que `$F(\lambda K, \lambda L) = \lambda^\alpha K^\alpha \lambda^{1-\alpha} L^{1-\alpha} = \lambda F(K, L)$` depende directamente de las leyes de exponentes (M1-2.1).
 
 ### Paso 3: Polinomios y Productos Notables
 
@@ -69,4 +69,4 @@ Un **polinomio** de grado `$n$` en `$x$` es una suma finita de potencias enteras
 - **Axioma de campo:** Propiedad básica que rige la suma y la multiplicación en `$\mathbb{R}$`, garantizando existencia de neutros e inversos.
 - **Producto notable:** Multiplicación algebraica con estructura fija que se expande por inspección sin efectuar la distribución término a término.
 
-> **What's next:** En la [Clase 03: Factorización, Expresiones Racionales y Fracciones Parciales](/cursos/matematicas-i/matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales) revertimos los productos notables para factorizar polinomios, simplificar cocientes, resolver sistemas lineales y descomponer fracciones racionales.
+> **Siguiente paso:** En la [Clase 03: Factorización, Expresiones Racionales y Fracciones Parciales](/cursos/matematicas-i/matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales) revertimos los productos notables para factorizar polinomios, simplificar cocientes, resolver sistemas lineales y descomponer fracciones racionales.

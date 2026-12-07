@@ -1,7 +1,7 @@
 ---
 title: "Práctica 03 (Parcial 3): Geometría Analítica y Funciones"
 course: "matematicas-i"
-order: 12
+order: 17
 classType: "practica"
 description: "Práctica del Parcial 3 (U2.12 a U3.4) con rectas tangentes a círculos, desigualdades, transformaciones y gráficas de Zill."
 math: true
@@ -15,10 +15,10 @@ Prepara el **Parcial 3** (Plano cartesiano hasta Operaciones con funciones) expl
 
 ### Bloque 1: Rectas, Circunferencias y Desigualdades
 
-> **Exam tip:** La recta tangente a una circunferencia en un punto `$P$` siempre es perpendicular al radio que une el centro `$C$` con `$P$`.
+> **Consejo de parcial:** La recta tangente a una circunferencia en un punto `$P$` siempre es perpendicular al radio que une el centro `$C$` con `$P$`.
 
-1. **(Ejemplo resuelto — Tangente a circunferencia, Zill Autoevaluación #41):** Halle la ecuación de la recta tangente `$L$` a la circunferencia `$(x - 3)^2 + (y - 4)^2 = 4$` en el punto `$P(4, 4 - \sqrt{3})$`.
-2. **(Ejercicio guiado — Desigualdad racional):** Resuelva `$\frac{x}{x + 2} \le 3 - \frac{6}{x + 2}$`? Mejor aún: resuelva `$x \le 3 - \frac{6}{x + 2}$` y escriba la solución en notación de intervalos (Zill, Autoevaluación #22).
+1. **(Ejemplo resuelto — Tangente a circunferencia):** Halle la ecuación de la recta tangente `$L$` a la circunferencia `$(x - 3)^2 + (y - 4)^2 = 4$` en el punto `$P(4, 4 - \sqrt{3})$`.
+2. **(Ejercicio guiado — Desigualdad racional):** Resuelva `$x \le 3 - \frac{6}{x + 2}$` y escriba la solución en notación de intervalos (Zill & Wright, 2011).
    *Pista: Pasa todo al lado izquierdo, reduce a común denominador `$(x + 2)$` y aplica tabla de signos.*
 
 <figure class="eco-figure">
@@ -29,12 +29,16 @@ Prepara el **Parcial 3** (Plano cartesiano hasta Operaciones con funciones) expl
 
 ### Bloque 2: Funciones, Dominio y Transformaciones Gráficas
 
-> **Exam tip:** Al transformar `$y = f(x)$` en `$y = D + A\,f(Bx + C)$`, aplica primero escalamiento y reflexión, y al final los desplazamientos.
+> **Consejo de parcial:** Al transformar `$y = f(x)$` en `$y = D + A\,f(Bx + C)$`, aplica primero escalamiento y reflexión, y al final los desplazamientos.
 
 3. **(Ejemplo resuelto — Dominio y rango):** Determine el dominio y el rango de `$f(x) = 4 + \sqrt{x - 3}$` y `$g(x) = \sqrt{x^2 + 2x - 15}$`.
-4. **(Problema independiente — Transformaciones y simetría, Zill Sec. 1.2):**
+4. **(Problema independiente — Transformaciones y simetría):**
    a) Grafique paso a paso `$y = 2 - 2\sqrt{x - 3}$` indicando vértice e intersecciones.
    b) Determine la paridad de `$f(x) = x^3$` y `$g(x) = x^{2/3}$` y halle `$(f \circ g)(x)$` con su dominio para `$f(x) = \sqrt{x - 3}$` y `$g(x) = x^2 + 2$`.
+5. **(Verdadero, Falso o Incierto — Justificación geométrica):** Indique si cada afirmación es verdadera o falsa y justifique:
+   a) La ecuación $x^2 + y^2 - 4x + 6y + 15 = 0$ representa una circunferencia real.
+   b) Si $f$ es una función par y $g$ es impar, entonces el producto $h(x) = f(x)g(x)$ es una función impar.
+6. **(Aplicación económica — Restricción presupuestaria):** Un consumidor dispone de un ingreso $I = 120$ para gastar en el bien $1$ ($p_1 = 4$) y el bien $2$ ($p_2 = 6$). Escriba la ecuación de la recta presupuestaria, halle su pendiente e interprétela económicamente.
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/transformaciones-raiz-light.svg" alt="Transformación de la raíz cuadrada hasta y = 2 - 2√(x-3) desde el vértice (3, 2)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -68,11 +72,21 @@ Los puntos críticos son `$x = -2$` (abierto, anula denominador), `$x = 0$` y `$
 a) Parte de `$(0, 0)$` en `$\sqrt{x}$`, estira por `$2$`, refleja en el eje `$x$`, traslada `$3$` a la derecha y `$2$` arriba: vértice en `$(3, 2)$`, corte en `$x$` en `$(4, 0)$`, dominio `$[3, \infty)$`, rango `$(-\infty, 2]$`.
 b) `$x^3$` es impar y `$x^{2/3}$` es par. Para `$(f \circ g)(x) = \sqrt{(x^2 + 2) - 3} = \sqrt{x^2 - 1}$`, se requiere `$x^2 - 1 \ge 0$`, luego su dominio es `$(-\infty, -1] \cup [1, \infty)$`.
 
-## Rúbrica de autoevaluación
+### Solución 5
+a) **Falsa.** Completando cuadrados: $(x - 2)^2 + (y + 3)^2 = 4 + 9 - 15 = -2 < 0$. Como $r^2 = -2 < 0$, no existen puntos reales $(x, y)$ que satisfagan la ecuación.
+b) **Verdadera.** $h(-x) = f(-x)g(-x) = f(x)\big(-g(x)\big) = -f(x)g(x) = -h(x)$.
 
-| Criterio | Peso | Indicador de Logro Esperado |
-| :--- | :--- | :--- |
-| Geometría analítica | 25% | Aplica perpendicularidad y punto-pendiente con exactitud |
-| Desigualdades | 25% | Usa tabla de signos excluyendo ceros del denominador |
-| Transformaciones y dominio | 35% | Traza traslaciones/reflexiones y calcula dominios compuestos |
-| Presentación KaTeX | 15% | Notación de intervalos y gráficas bien especificadas |
+### Solución 6
+La ecuación es $4x_1 + 6x_2 = 120$. Despejando $x_2$: $x_2 = 20 - \frac{2}{3}x_1$. La pendiente es $m = -\frac{2}{3}$, lo que significa que para adquirir $1$ unidad adicional del bien $1$ el consumidor debe renunciar a $\frac{2}{3}$ de unidad del bien $2$.
+
+## Ejercicios Reto Adicionales
+
+1. **Reto 1 (Inecuación con doble valor absoluto):** Resuelva $|2x - 1| > |x + 2|$.
+   - **Solución:** Como ambos lados son no negativos, elevamos al cuadrado preservando la desigualdad:
+     $$
+     (2x - 1)^2 > (x + 2)^2 \implies 4x^2 - 4x + 1 > x^2 + 4x + 4 \implies 3x^2 - 8x - 3 > 0
+     $$
+     Factorizando: $(3x + 1)(x - 3) > 0$. Con valores críticos $x = -1/3$ y $x = 3$, la tabla de signos muestra que la parábola es positiva en $(-\infty, -1/3) \cup (3, \infty)$.
+
+2. **Reto 2 (Dominio compuesto con restricción implícita):** Sean $f(x) = \dfrac{1}{x - 2}$ y $g(x) = \sqrt{x + 1}$. Determine $(f \circ g)(x)$ y su dominio exacto.
+   - **Solución:** $(f \circ g)(x) = \dfrac{1}{\sqrt{x + 1} - 2}$. Primero exigimos $x \in \text{Dom}(g)$, es decir $x + 1 \ge 0 \implies x \ge -1$. Segundo exigimos que el denominador no se anule: $\sqrt{x + 1} \ne 2 \implies x + 1 \ne 4 \implies x \ne 3$. Por tanto, $\text{Dom}(f \circ g) = [-1, 3) \cup (3, \infty)$.
