@@ -329,6 +329,24 @@
       const models = window.EcoLabModels || {};
       const spec = models[modelId];
       if (!spec) {
+        if (!this._retriedFreshModels && navigator.onLine) {
+          this._retriedFreshModels = true;
+          this._mounted = false;
+          this.innerHTML = '<div class="p-4 rounded-xl border border-border-subtle bg-elevated/50 text-sm text-text-muted">Actualizando catálogo de modelos…</div>';
+          const baseMeta = document.querySelector('meta[name="astro-base"]');
+          const base = baseMeta ? baseMeta.content.replace(/\/$/, '') : '';
+          const s = document.createElement('script');
+          s.src = base + '/assets/js/eco-lab/models.js?v=' + Date.now();
+          s.onload = () => { if (this.isConnected) this._mountModel(modelId); };
+          s.onerror = () => {
+            if (this.isConnected) {
+              this._mounted = true;
+              this.innerHTML = `<div class="p-4 rounded-xl border border-rose-500/40 text-sm">Modelo no encontrado: <code>${modelId}</code></div>`;
+            }
+          };
+          document.head.appendChild(s);
+          return;
+        }
         this.innerHTML = `<div class="p-4 rounded-xl border border-rose-500/40 text-sm">Modelo no encontrado: <code>${modelId}</code></div>`;
         return;
       }

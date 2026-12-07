@@ -115,7 +115,8 @@ async function cacheUrlsInBatches({ cacheName, urls, id, force, refreshHtml }, s
       slice.map(async (u) => {
         try {
           const isHtml = u.endsWith('/') || u.endsWith('.html');
-          if (!force && !(refreshHtml && isHtml)) {
+          const isMutable = isHtml || u.indexOf('/assets/js/') !== -1 || u.endsWith('.json');
+          if (!force && !(refreshHtml && isMutable)) {
             const existing = await cache.match(u);
             if (existing) {
               ok++;
@@ -160,7 +161,7 @@ self.addEventListener('message', (e) => {
   } else if (data.type === 'CACHE_CORE' && Array.isArray(data.urls)) {
     e.waitUntil(
       cacheUrlsInBatches(
-        { cacheName: CORE_CACHE, urls: data.urls, id: 'core', force: !!data.force },
+        { cacheName: CORE_CACHE, urls: data.urls, id: 'core', force: !!data.force, refreshHtml: true },
         e.source
       )
     );
@@ -285,7 +286,31 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 5. pagefind/*, assets/* -> stale-while-revalidate
+  // 5. /assets/js/* -> network-first (1.5s timeout) para evitar modelos/scripts obsoletos en móvil
+  if (path.indexOf('/assets/js/') !== -1) {
+    e.respondWith(
+      (async () => {
+        const core = await caches.open(CORE_CACHE);
+        try {
+          const res = await Promise.race([
+            fetch(req),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 1500)),
+          ]);
+          if (res && res.ok) {
+            core.put(req, res.clone());
+            return res;
+          }
+        } catch (err) {}
+        const coreCached = await core.match(req);
+        if (coreCached) return coreCached;
+        const dlHit = await findInDownloadedCaches(req);
+        return dlHit || fetch(req);
+      })()
+    );
+    return;
+  }
+
+  // 6. pagefind/*, resto de assets/* -> stale-while-revalidate
   if (
     path.indexOf('/pagefind/') !== -1 ||
     path.indexOf('/assets/') !== -1
