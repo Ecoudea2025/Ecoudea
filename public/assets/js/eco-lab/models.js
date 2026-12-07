@@ -2306,6 +2306,193 @@
     },
   };
 
+  // =========================================================================
+  // 23. SRAFFA: FRONTERA w-r Y MERCANCÍA COMPUESTA PATRÓN (Economía Clásica)
+  // =========================================================================
+  const SRAFFA_MCP = {
+    id: 'sraffa-mcp-frontera',
+    title: 'Sraffa: Frontera Salario–Beneficio y Mercancía Compuesta Patrón',
+    caption: 'Explora cómo la composición relativa de capital γ = a₁₂l₂ − a₂₂l₁ curva la frontera w–r, mientras que en el Producto Neto Patrón (PNP) la relación r = R(1 − ω) es siempre lineal.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { omega: 0.60, a12: 0.10, a22: 0.30 },
+    sliders: [
+      { key: 'omega', label: 'Salario en PNP (ω)', min: 0.0, max: 1.0, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'a12', label: 'Insumo a₁₂ (hierro en trigo)', min: 0.02, max: 0.45, step: 0.02, fmt: (v) => v.toFixed(2) },
+      { key: 'a22', label: 'Insumo a₂₂ (hierro en hierro)', min: 0.15, max: 0.45, step: 0.02, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Sraffa ω=0.60', params: { omega: 0.60, a12: 0.10, a22: 0.30 } },
+      { label: 'Composiciones iguales (γ≈0)', params: { omega: 0.50, a12: 0.15, a22: 0.30 } },
+      { label: 'Alta intensidad hierro (γ>0)', params: { omega: 0.40, a12: 0.40, a22: 0.20 } },
+    ],
+    solve(p) {
+      // Matriz A 2x2 con a11 = 0.12, a21 = 0.40, l1 = 0.20, l2 = 0.40
+      const a11 = 0.12, a21 = 0.40, l1 = 0.20, l2 = 0.40;
+      const tr = a11 + p.a22;
+      const det = a11 * p.a22 - p.a12 * a21;
+      const disc = Math.max(0, tr * tr - 4 * det);
+      const lambdaMax = 0.5 * (tr + Math.sqrt(disc));
+      const R = (1 - lambdaMax) / lambdaMax;
+      const rStar = R * (1 - p.omega);
+      const gamma = p.a12 * l2 - p.a22 * l1;
+      // Frontera w(r) = (1 - (a11 + a22)(1+r) + det*(1+r)^2) / (l1 + gamma*(1+r)) aprox normalizado p1=1:
+      const wFn = (r) => {
+        const u = 1 + r;
+        const num = 1 - tr * u + det * u * u;
+        const den = l1 + (p.a12 * l2 - p.a22 * l1) * u;
+        return den > 0.02 ? Math.max(0, num / den) : 0;
+      };
+      const wStar = wFn(rStar);
+      // Precio relativo p2/p1 en r:
+      const p2Fn = (r) => {
+        const u = 1 + r;
+        const den = 1 - p.a22 * u;
+        return den > 0.05 ? (a21 * u + l2 * wFn(r)) / den : 6.0;
+      };
+      return { p, lambdaMax, R, rStar, gamma, wFn, wStar, p2Fn };
+    },
+    buildPanels(st) {
+      const rg = linspace(0, st.R * 0.99, 100);
+      const og = linspace(0, 1, 60);
+      const wMax = st.wFn(0);
+      const ymax1 = Math.max(3.5, wMax * 1.15);
+
+      return [
+        {
+          id: 'sraffa-wr',
+          title: '1. Frontera w(r) (Numerario bien 1)',
+          domain: { xmin: 0, xmax: Math.max(1.2, st.R * 1.1), ymin: 0, ymax: ymax1, xlabel: 'Tasa r', ylabel: 'Salario w' },
+          curves: [
+            { id: 'wr', pts: rg.map((r) => [r, Math.min(ymax1, st.wFn(r))]), color: C.primary, width: 2.7, label: 'w(r)' },
+          ],
+          guides: [{ x1: st.rStar, y1: 0, x2: st.rStar, y2: st.wStar, color: C.amber }],
+          points: [{ x: st.rStar, y: st.wStar, color: C.amber, label: `r*=${(st.rStar * 100).toFixed(1)}%`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'sraffa-pnp',
+          title: '2. Recta Patrón r = R(1 − ω)',
+          domain: { xmin: 0, xmax: 1.05, ymin: 0, ymax: Math.max(1.5, st.R * 1.15), xlabel: 'Participación ω', ylabel: 'Tasa r' },
+          curves: [
+            { id: 'lin', pts: og.map((o) => [o, st.R * (1 - o)]), color: C.macro, width: 2.8, label: 'R(1−ω)' },
+          ],
+          guides: [{ x1: st.p.omega, y1: 0, x2: st.p.omega, y2: st.rStar, color: C.amber }],
+          points: [{ x: st.p.omega, y: st.rStar, color: C.amber, label: `ω=${st.p.omega.toFixed(2)}`, r: 6.5, priority: 10 }],
+          labels: [],
+        },
+        {
+          id: 'sraffa-px',
+          title: '3. Precio Relativo p₂/p₁ y MCP',
+          domain: { xmin: 0, xmax: Math.max(1.2, st.R * 1.1), ymin: 0, ymax: 4.5, xlabel: 'Tasa r', ylabel: 'Precios' },
+          curves: [
+            { id: 'p2', pts: rg.map((r) => [r, Math.min(4.5, st.p2Fn(r))]), color: C.amber, width: 2.5, label: 'p₂/p₁' },
+            { id: 'pmcp', pts: [[0, 1.0], [st.R, 1.0]], color: C.macro, dashed: true, width: 2.2, label: 'P_MCP=1' },
+          ],
+          guides: [{ x1: st.rStar, y1: 0, x2: st.rStar, y2: Math.min(4.5, st.p2Fn(st.rStar)), color: C.amber }],
+          points: [{ x: st.rStar, y: Math.min(4.5, st.p2Fn(st.rStar)), color: C.amber, label: `p₂=${st.p2Fn(st.rStar).toFixed(2)}`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Razón patrón R', val: `${(st.R * 100).toFixed(1)}%`, delta: `λ* = ${st.lambdaMax.toFixed(3)}` },
+        { k: 'Tasa de beneficio r*', val: `${(st.rStar * 100).toFixed(1)}%`, delta: `ω = ${st.p.omega.toFixed(2)}` },
+        { k: 'Curvatura γ', val: st.gamma.toFixed(3), delta: Math.abs(st.gamma) < 0.005 ? 'Lineal (γ≈0)' : st.gamma > 0 ? 'Convexa (γ>0)' : 'Cóncava (γ<0)' },
+      ];
+    },
+  };
+
+  // =========================================================================
+  // 24. GRAVITACIÓN DE BOGGIO Y DEMANDA EFECTIVA (Economía Clásica)
+  // =========================================================================
+  const GRAVITACION_BOGGIO = {
+    id: 'gravitacion-boggio-torrens',
+    title: 'Gravitación Clásica: Demanda Efectiva yᵢₜ·pᵢₜ = D y Convergencia',
+    caption: 'Simula cómo el precio de mercado gravita hacia el precio natural p* sobre la hipérbola de demanda efectiva ante choques iniciales de oferta y₀.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { y0: 3.0, D: 36.0, alpha: 0.38 },
+    sliders: [
+      { key: 'y0', label: 'Oferta inicial (y₀)', min: 2.0, max: 18.0, step: 0.5, fmt: (v) => v.toFixed(1) },
+      { key: 'D', label: 'Demanda efectiva (D)', min: 20.0, max: 60.0, step: 2.0, fmt: (v) => v.toFixed(0) },
+      { key: 'alpha', label: 'Velocidad de ajuste (α)', min: 0.15, max: 0.85, step: 0.05, fmt: (v) => v.toFixed(2) },
+    ],
+    presets: [
+      { label: 'Escasez (y₀=3, D=36)', params: { y0: 3.0, D: 36.0, alpha: 0.38 } },
+      { label: 'Abundancia (y₀=15, D=36)', params: { y0: 15.0, D: 36.0, alpha: 0.38 } },
+      { label: 'Ajuste rápido (α=0.75)', params: { y0: 3.0, D: 36.0, alpha: 0.75 } },
+    ],
+    solve(p) {
+      const pStar = 4.0;
+      const yStar = p.D / pStar;
+      const trajP = [];
+      const trajY = [];
+      let y = p.y0;
+      for (let t = 0; t <= 12; t++) {
+        const pr = p.D / y;
+        trajP.push([t, pr]);
+        trajY.push([t, y]);
+        // Ajuste clásico: oferta responde a desviación de precio respecto a p*
+        y = Math.max(1.0, y + p.alpha * (pr - pStar) * (y / pStar));
+      }
+      return { p, pStar, yStar, p0: p.D / p.y0, trajP, trajY };
+    },
+    buildPanels(st) {
+      const yg = linspace(2.0, 19.0, 140);
+      return [
+        {
+          id: 'grav-hip',
+          title: '1. Hipérbola de Demanda Efectiva y·p = D',
+          domain: { xmin: 1.5, xmax: 19.5, ymin: 0, ymax: 18, xlabel: 'Cantidad yᵢₜ', ylabel: 'Precio pᵢₜ' },
+          curves: [
+            { id: 'hip', pts: yg.map((y) => [y, Math.min(18, st.p.D / y)]), color: C.primary, width: 2.7, label: `y·p=${st.p.D}` },
+          ],
+          guides: [{ x1: st.yStar, y1: 0, x2: st.yStar, y2: st.pStar, color: C.macro }],
+          points: [
+            { x: st.p.y0, y: Math.min(18, st.p0), color: C.amber, label: 'Inicial', r: 6, priority: 9 },
+            { x: st.yStar, y: st.pStar, color: C.macro, label: `E*(${st.yStar.toFixed(1)}, 4)`, r: 6.5, priority: 10 },
+          ],
+          labels: [],
+        },
+        {
+          id: 'grav-pt',
+          title: '2. Gravitación del Precio pᵢₜ → p*',
+          domain: { xmin: 0, xmax: 12, ymin: 0, ymax: 18, xlabel: 'Período t', ylabel: 'pᵢₜ' },
+          curves: [
+            { id: 'ps', pts: [[0, st.pStar], [12, st.pStar]], color: C.macro, dashed: true, width: 1.8, label: 'p*=4' },
+            { id: 'pt', pts: st.trajP.map(([t, p]) => [t, Math.min(18, p)]), color: C.amber, width: 2.6, label: 'pᵢₜ' },
+          ],
+          guides: [],
+          points: st.trajP.slice(-1).map(([t, p]) => ({ x: t, y: Math.min(18, p), color: C.amber, label: p.toFixed(2), r: 5.5, priority: 10 })),
+          labels: [],
+        },
+        {
+          id: 'grav-yt',
+          title: '3. Ajuste de Cantidades yᵢₜ → y*',
+          domain: { xmin: 0, xmax: 12, ymin: 0, ymax: 20, xlabel: 'Período t', ylabel: 'yᵢₜ' },
+          curves: [
+            { id: 'ys', pts: [[0, st.yStar], [12, st.yStar]], color: C.macro, dashed: true, width: 1.8, label: `y*=${st.yStar.toFixed(1)}` },
+            { id: 'yt', pts: st.trajY, color: C.secondary, width: 2.6, label: 'yᵢₜ' },
+          ],
+          guides: [],
+          points: st.trajY.slice(-1).map(([t, y]) => ({ x: t, y, color: C.secondary, label: y.toFixed(2), r: 5.5, priority: 10 })),
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      const lastP = st.trajP[st.trajP.length - 1][1];
+      const lastY = st.trajY[st.trajY.length - 1][1];
+      return [
+        { k: 'Equilibrio natural', val: `(y*=${st.yStar.toFixed(1)}, p*=4.0)`, delta: `D = ${st.p.D.toFixed(0)}` },
+        { k: 'Precio inicial p₀', val: st.p0.toFixed(2), delta: st.p0 > st.pStar ? 'Escasez inicial' : 'Abundancia inicial' },
+        { k: 'Estado en t=12', val: `(y=${lastY.toFixed(2)}, p=${lastP.toFixed(2)})`, delta: Math.abs(lastP - st.pStar) < 0.15 ? 'Convergió' : 'Oscilando' },
+      ];
+    },
+  };
+
   return {
     'equilibrio-general': EQUILIBRIO_GENERAL,
     'mercado-laboral': MERCADO_LABORAL,
@@ -2329,5 +2516,7 @@
     'slutsky-consumidor': SLUTSKY,
     'equilibrio-impuestos': EQUILIBRIO_IMP,
     'flujo-partes-descuento': FLUJO_PARTES,
+    'sraffa-mcp-frontera': SRAFFA_MCP,
+    'gravitacion-boggio-torrens': GRAVITACION_BOGGIO,
   };
 });

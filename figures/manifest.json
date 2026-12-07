@@ -1203,6 +1203,398 @@
       "title": "Región triangular de probabilidad conjunta y evento Y <= 0.5",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/apartamentos-equilibrio",
+      "script": "figures/micro1_apartamentos_equilibrio.py",
+      "title": "Modelo del mercado de apartamentos y control de alquileres",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/paradoja-agua-diamante",
+      "script": "figures/micro1_paradoja_agua_diamante.py",
+      "title": "Paradoja del agua y el diamante: utilidad total vs marginal",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/monopolio-ordinario-vs-discriminador",
+      "script": "figures/micro1_monopolio_ordinario_vs_discriminador.py",
+      "title": "Monopolista ordinario vs discriminador perfecto en apartamentos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/optimizacion-restriccion",
+      "script": "figures/micro1_optimizacion_restriccion.py",
+      "title": "Optimización restringida con curvas de nivel y Lagrange",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/optimizacion-envolvente",
+      "script": "figures/micro1_optimizacion_envolvente.py",
+      "title": "Optimización parametrizada y Teorema de la Envolvente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/restriccion-presupuestaria-base",
+      "script": "figures/micro1_restriccion_presupuestaria_base.py",
+      "title": "Geometría de la recta y conjunto presupuestario",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/restriccion-estatica-comparativa",
+      "script": "figures/micro1_restriccion_estatica_comparativa.py",
+      "title": "Estática comparativa de la restricción presupuestaria",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/restricciones-no-lineales",
+      "script": "figures/micro1_restricciones_no_lineales.py",
+      "title": "Restricciones presupuestarias no lineales: racionamiento, cupones y bloques",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/impuestos-especifico-advalorem-sumafija",
+      "script": "figures/micro1_impuestos_especifico_advalorem_sumafija.py",
+      "title": "Impuesto específico vs ad valorem vs suma fija",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/curvas-indiferencia-tms",
+      "script": "figures/micro1_curvas_indiferencia_tms.py",
+      "title": "Curvas de indiferencia convexas y tasa marginal de sustitución",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/preferencias-especiales-transitividad",
+      "script": "figures/micro1_preferencias_especiales_transitividad.py",
+      "title": "Bienes neutrales, males, saciedad y quiebre de transitividad",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/familias-utilidad",
+      "script": "figures/micro1_familias_utilidad.py",
+      "title": "Familias clásicas de funciones de utilidad",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/transformacion-monotona-invariancia",
+      "script": "figures/micro1_transformacion_monotona_invariancia.py",
+      "title": "Invariancia ordinal ante transformaciones monótonas crecientes",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/eleccion-optima-casos",
+      "script": "figures/micro1_eleccion_optima_casos.py",
+      "title": "Elección óptima: interior, esquina y vértice Leontief",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/cuasilineal-interior-vs-esquina",
+      "script": "figures/micro1_cuasilineal_interior_vs_esquina.py",
+      "title": "Utilidad cuasilineal: solución interior vs esquina según ingreso",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/dualidad-pmu-pmg",
+      "script": "figures/micro1_dualidad_pmu_pmg.py",
+      "title": "Dualidad del consumidor: PMU y PMG en el óptimo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/concavidad-funcion-gasto",
+      "script": "figures/micro1_concavidad_funcion_gasto.py",
+      "title": "Concavidad de la función de gasto y Lema de Shephard",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/engel-y-oferta-renta",
+      "script": "figures/micro1_engel_y_oferta_renta.py",
+      "title": "Curva oferta-renta y curvas de Engel",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/agregacion-demanda-y-elasticidad",
+      "script": "figures/micro1_agregacion_demanda_y_elasticidad.py",
+      "title": "Agregación de demanda e ingreso total vs elasticidad",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/slutsky-normal-y-giffen",
+      "script": "figures/micro1_slutsky_normal_y_giffen.py",
+      "title": "Descomposición de Slutsky: bien normal vs bien Giffen",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/slutsky-vs-hicks",
+      "script": "figures/micro1_slutsky_vs_hicks.py",
+      "title": "Descomposición comparada: Slutsky vs Hicks",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/preferencia-revelada-warp",
+      "script": "figures/micro1_preferencia_revelada_warp.py",
+      "title": "Violación del Axioma Débil de Preferencias Reveladas (WARP)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/indices-laspeyres-paasche",
+      "script": "figures/micro1_indices_laspeyres_paasche.py",
+      "title": "Índices de precios y cantidades de Laspeyres y Paasche",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/dotaciones-y-oferta-trabajo",
+      "script": "figures/micro1_dotaciones_y_oferta_trabajo.py",
+      "title": "Dotaciones iniciales y curva de oferta de trabajo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/eleccion-intertemporal",
+      "script": "figures/micro1_eleccion_intertemporal.py",
+      "title": "Elección intertemporal: prestamista vs prestatario",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/excedente-vc-ve",
+      "script": "figures/micro1_excedente_vc_ve.py",
+      "title": "Medidas de bienestar: VC, ΔEC y VE ante caída de precio",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/produccion-corto-plazo",
+      "script": "figures/micro1_produccion_corto_plazo.py",
+      "title": "Producción a corto plazo: producto total, medio y marginal",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/dualidad-producto-costo-cp",
+      "script": "figures/micro1_dualidad_producto_costo_cp.py",
+      "title": "Dualidad inversa entre productividad y costos de corto plazo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/isocuantas-y-elasticidad-sustitucion",
+      "script": "figures/micro1_isocuantas_y_elasticidad_sustitucion.py",
+      "title": "Mapa de isocuantas, TMST y elasticidad de sustitución",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/rendimientos-a-escala",
+      "script": "figures/micro1_rendimientos_a_escala.py",
+      "title": "Rendimientos crecientes, constantes y decrecientes a escala",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/minimizacion-costos-senda",
+      "script": "figures/micro1_minimizacion_costos_senda.py",
+      "title": "Minimización de costos y senda de expansión de largo plazo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/costos-factor-inferior-y-esquina",
+      "script": "figures/micro1_costos_factor_inferior_y_esquina.py",
+      "title": "Senda de expansión con factor inferior y caso Leontief",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/costos-cp-y-envolvente-lp",
+      "script": "figures/micro1_costos_cp_y_envolvente_lp.py",
+      "title": "Costos medios y marginales de corto plazo y envolvente LP",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/asignacion-dos-plantas",
+      "script": "figures/micro1_asignacion_dos_plantas.py",
+      "title": "Asignación óptima de producción entre dos plantas",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/maximizacion-beneficio-cp",
+      "script": "figures/micro1_maximizacion_beneficio_cp.py",
+      "title": "Maximización del beneficio a corto plazo con rectas isobeneficio",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/descomposicion-demanda-factor",
+      "script": "figures/micro1_descomposicion_demanda_factor.py",
+      "title": "Descomposición de demanda de factores ante caída del salario",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/oferta-empresa-cierre",
+      "script": "figures/micro1_oferta_empresa_cierre.py",
+      "title": "Curva de oferta a corto plazo y punto de cierre",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/industria-lp-costos",
+      "script": "figures/micro1_industria_lp_costos.py",
+      "title": "Oferta de la industria a largo plazo según estructura de costos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/equilibrio-parcial-y-telarana",
+      "script": "figures/micro1_equilibrio_parcial_y_telarana.py",
+      "title": "Equilibrio competitivo, bienestar y telaraña convergente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/telarana-convergente-vs-divergente",
+      "script": "figures/micro1_telarana_convergente_vs_divergente.py",
+      "title": "Estabilidad dinámica de la telaraña: convergente vs divergente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/controles-precios-y-cuotas",
+      "script": "figures/micro1_controles_precios_y_cuotas.py",
+      "title": "Controles de precios máximos, mínimos y pérdida de eficiencia",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/incidencia-impuestos-pie",
+      "script": "figures/micro1_incidencia_impuestos_pie.py",
+      "title": "Incidencia fiscal y triángulo de Harberger (PIE)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/practica-tarifas-tramos",
+      "script": "figures/micro1_practica_tarifas_tramos.py",
+      "title": "Práctica 01: restricción presupuestaria con tarifas por tramos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/practica-slutsky-gasolina",
+      "script": "figures/micro1_practica_slutsky_gasolina.py",
+      "title": "Práctica 01: subsidio a la gasolina vs transferencia equivalente",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/practica-envolvente-dos-plantas",
+      "script": "figures/micro1_practica_envolvente_dos_plantas.py",
+      "title": "Práctica 02: minimización multi-planta y envolvente de costos",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-i/practica-frijolandia-arancel",
+      "script": "figures/micro1_practica_frijolandia_arancel.py",
+      "title": "Práctica 03: comercio internacional y arancel en Frijolandia",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-metodo-cientifico",
+      "script": "figures/clasica_v2_metodo.py",
+      "title": "Diagrama de flujo del método científico (Bolaños, Anexo 2)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-flujo-matrices",
+      "script": "figures/clasica_v2_matrices.py",
+      "title": "Descomposición física del producto y viabilidad de Perron-Frobenius",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-frontera-composiciones",
+      "script": "figures/clasica_v2_frontera_comp.py",
+      "title": "Frontera salario-beneficio según signo de gamma y Ejemplo 11",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-linealizacion-mcp",
+      "script": "figures/clasica_v2_mcp_lin.py",
+      "title": "Linealización r = R(1 - omega) e invarianza de la MCP",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-gravitacion-boggio",
+      "script": "figures/clasica_v2_gravitacion.py",
+      "title": "Gravitación de Boggio e hipérbola de demanda efectiva",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-torrens-bbk",
+      "script": "figures/clasica_v2_torrens.py",
+      "title": "Regímenes Torrens-BBK y trayectoria oscilante y_t B^{-1}",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-p1-descomposicion",
+      "script": "figures/clasica_v2_p1_descomp.py",
+      "title": "Descomposición física de maíz y acero (Práctica 1)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-p1-wr-gamma",
+      "script": "figures/clasica_v2_p1_wr.py",
+      "title": "Frontera w_l1 - r para gamma > 0 vs gamma = 0 (Práctica 1)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-p2-recta-sraffa",
+      "script": "figures/clasica_v2_p2_mcp.py",
+      "title": "Recta sraffiana r = R(1 - omega) con R = 1.1920 (Práctica 2)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "clasica/m2-p2-hiperbola",
+      "script": "figures/clasica_v2_p2_hip.py",
+      "title": "Hipérbola y*p = 50 y convergencia desde (20, 2.50) (Práctica 2)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
     }
   ]
 }
