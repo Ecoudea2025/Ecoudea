@@ -1,7 +1,7 @@
 ---
 title: "Clase 06: Sucesiones y Series Geométrica y Telescópica"
 course: "matematicas-iii"
-order: 6
+order: 9
 classType: "clase"
 description: "Sucesiones convergentes, teorema de compresión, sucesiones monótonas acotadas, sumas parciales, serie geométrica, serie telescópica y multiplicador keynesiano."
 bloom: "entender, aplicar, analizar"
@@ -13,7 +13,7 @@ unit: "Unidad 3: Series Infinitas"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 05](/cursos/matematicas-iii/matematicas-iii-05-clase-05-ecuaciones-diferenciales-y-metodo-de-euler) cerramos la Unidad 2 con modelos dinámicos en tiempo continuo. Ahora iniciamos la **Unidad 3 —Series Infinitas—** pasando al análisis en tiempo discreto mediante **sucesiones** y **series infinitas** (Zill & Wright, Cap. 9, Sec. 9.1–9.3).
+> **Conexión previa:** En la [Clase 05](/cursos/matematicas-iii/matematicas-iii-05a-clase-05a-edos-separables-logistica-y-lineales) cerramos la Unidad 2 con modelos dinámicos en tiempo continuo. Ahora iniciamos la **Unidad 3 —Series Infinitas—** pasando al análisis en tiempo discreto mediante **sucesiones** y **series infinitas** (Zill & Wright, Cap. 9, Sec. 9.1–9.3).
 
 En macroeconomía y finanzas, una sucesión modela la trayectoria de una variable trimestre a trimestre, mientras que una serie infinita suma el impacto acumulado de infinitos períodos —como el multiplicador del gasto público o el valor presente de dividendos perpetuos—.
 
@@ -67,7 +67,7 @@ $$
 
 Si `$\sum_{k=1}^\infty a_k$` converge, necesariamente `$\lim_{n\to\infty} a_n = 0$`. Por contraposición, si `$\lim_{n\to\infty} a_n \neq 0$`, la serie **diverge** —**prueba del término `$n$`-ésimo**—.
 
-> **Common misconception:** Creer que `$\lim_{n\to\infty} a_n = 0$` garantiza la convergencia de la serie. La **serie armónica** `$\sum_{k=1}^\infty \frac{1}{k} = 1 + \frac{1}{2} + \frac{1}{3} + \cdots$` cumple `$\lim_{n\to\infty} \frac{1}{n} = 0$`, pero satisface `$S_{2n} \ge S_n + \frac{1}{2}$`, por lo que sus sumas parciales crecen sin cota y la serie **diverge** (Zill & Wright, Sec. 9.3).
+> **Error común:** Creer que `$\lim_{n\to\infty} a_n = 0$` garantiza la convergencia de la serie. La **serie armónica** `$\sum_{k=1}^\infty \frac{1}{k} = 1 + \frac{1}{2} + \frac{1}{3} + \cdots$` cumple `$\lim_{n\to\infty} \frac{1}{n} = 0$`, pero satisface `$S_{2n} \ge S_n + \frac{1}{2}$`, por lo que sus sumas parciales crecen sin cota y la serie **diverge** (Zill & Wright, Sec. 9.3).
 
 
 ### Simulador Interactivo: Serie Geométrica y Multiplicador Keynesiano
@@ -82,4 +82,4 @@ Explora cómo el impulso autónomo $\Delta G$ y la propensión marginal a consum
 - **Serie geométrica**: serie de razón constante `$r$`, convergente a `$\frac{a}{1-r}$` si y solo si `$\lvert r \rvert < 1$`.
 - **Prueba del término `$n$`-ésimo**: criterio de divergencia que descarta convergencia cuando `$\lim_{n\to\infty} a_n \neq 0$`.
 
-> **What's next:** En la [Clase 07](/cursos/matematicas-iii/matematicas-iii-07-clase-07-criterios-de-convergencia-para-series-positivas) estudiaremos criterios sistemáticos para series de términos positivos: el **criterio de la integral**, las **series `$p$`** y las pruebas de **comparación directa y del límite**.
+> **Siguiente paso:** En la [Clase 07](/cursos/matematicas-iii/matematicas-iii-07-clase-07-criterios-de-convergencia-para-series-positivas) estudiaremos criterios sistemáticos para series de términos positivos: el **criterio de la integral**, las **series `$p$`** y las pruebas de **comparación directa y del límite**.

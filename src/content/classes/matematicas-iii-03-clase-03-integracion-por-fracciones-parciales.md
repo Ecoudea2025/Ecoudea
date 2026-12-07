@@ -1,7 +1,7 @@
 ---
 title: "Clase 03: Integración por Fracciones Parciales"
 course: "matematicas-iii"
-order: 3
+order: 4
 classType: "clase"
 description: "Descomposición en fracciones parciales para factores lineales y cuadráticos irreducibles, división larga en fracciones impropias y método de encubrimiento."
 bloom: "entender, aplicar, analizar"
@@ -12,7 +12,7 @@ unit: "Unidad 1: Técnicas de Integración"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas) resolvimos integrales con radicales mediante sustituciones trigonométricas. Ahora cubrimos el subtema `1.5` de la Unidad 1: **integración por fracciones parciales**, que descompone cocientes de polinomios en términos logarítmicos y arcotangentes elementales (Zill & Wright, Sec. 7.6).
+> **Conexión previa:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02a-clase-02a-potencias-e-integrales-trigonometricas) resolvimos integrales con radicales mediante sustituciones trigonométricas. Ahora cubrimos el subtema `1.5` de la Unidad 1: **integración por fracciones parciales**, que descompone cocientes de polinomios en términos logarítmicos y arcotangentes elementales (Zill & Wright, Sec. 7.6).
 
 ## Definición de Variables y Supuestos
 
@@ -35,7 +35,7 @@ Si `$\operatorname{grado}(p) \ge \operatorname{grado}(q)$`, **siempre** se ejecu
 | Cuadrático irreducible `$(ax^2 + bx + c)$` | `$\frac{Ax + B}{ax^2 + bx + c}$` |
 | Cuadrático repetido `$(ax^2 + bx + c)^n$` | `$\frac{A_1 x + B_1}{ax^2+bx+c} + \cdots + \frac{A_n x + B_n}{(ax^2+bx+c)^n}$` |
 
-> **Common misconception:** Aplicar fracciones parciales directamente a una fracción impropia como `$\frac{x^3 - 2x}{x^2 + 3x + 2}$` sin hacer primero la división larga. Si omites la división, el sistema algebraico queda inconsistente o pierde el término polinomial `$x - 3$`.
+> **Error común:** Aplicar fracciones parciales directamente a una fracción impropia como `$\frac{x^3 - 2x}{x^2 + 3x + 2}$` sin hacer primero la división larga. Si omites la división, el sistema algebraico queda inconsistente o pierde el término polinomial `$x - 3$`.
 
 ### Paso 2: Método de Encubrimiento y Factores Lineales Repetidos
 
@@ -86,4 +86,4 @@ $$
 - **Factor cuadrático irreducible**: polinomio cuadrático `$ax^2 + bx + c$` con `$b^2 - 4ac < 0$` que no admite raíces reales.
 - **Método de encubrimiento**: técnica de evaluación en raíces reales simples para hallar coeficientes parciales sin resolver sistemas de ecuaciones.
 
-> **What's next:** En la [Clase 04](/cursos/matematicas-iii/matematicas-iii-04-clase-04-formas-indeterminadas-lhopital-e-integrales-impropias) cerramos la Unidad 1 estudiando **formas indeterminadas, regla de L'Hôpital** e **integrales impropias** sobre intervalos no acotados y discontinuidades infinitas.
+> **Siguiente paso:** En la [Clase 04](/cursos/matematicas-iii/matematicas-iii-04a-clase-04a-formas-indeterminadas-lhopital) cerramos la Unidad 1 estudiando **formas indeterminadas, regla de L'Hôpital** e **integrales impropias** sobre intervalos no acotados y discontinuidades infinitas.

@@ -31,7 +31,7 @@ Consolidamos las fórmulas inmediatas, deducimos la regla de integración por pa
 
 Antes de aplicar técnicas avanzadas, toda integral debe contrastarse contra las formas canónicas de la tabla básica (Zill & Wright, Tabla 7.1.1). Cuando el integrando contiene una raíz lineal como `$\sqrt{2x + 1}$` multiplicada por `$x^2$`, una sustitución algebraica `$u = 2x + 1$` —o `$w = \sqrt{2x+1}$`— convierte el radical en potencias fraccionarias integrables término a término.
 
-> **Common misconception:** Intentar integrar por partes un producto cuando una sustitución `$u$` simple lo resuelve en un paso, como `$\int x e^{x^2}\,dx$`. Verifica siempre primero si la derivada de un factor aparece salvo constante multiplicando al otro.
+> **Error común:** Intentar integrar por partes un producto cuando una sustitución `$u$` simple lo resuelve en un paso, como `$\int x e^{x^2}\,dx$`. Verifica siempre primero si la derivada de un factor aparece salvo constante multiplicando al otro.
 
 ### Paso 2: Integración por Partes y Criterio de Selección
 
@@ -95,4 +95,4 @@ Ajusta la pendiente del flujo $R_0$, la tasa de descuento $r$ y el horizonte $T$
 - **Integración tabular**: algoritmo matricial rápido para aplicar integración por partes repetida cuando un factor es polinomial.
 - **Integral cíclica**: integral donde la aplicación doble por partes reproduce la integral original, resolviéndose por despeje algebraico.
 
-> **What's next:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02-clase-02-integracion-y-sustituciones-trigonometricas) abordaremos potencias trigonométricas y sustituciones trigonométricas para radicales cuadráticos.
+> **Siguiente paso:** En la [Clase 02](/cursos/matematicas-iii/matematicas-iii-02a-clase-02a-potencias-e-integrales-trigonometricas) abordaremos potencias trigonométricas y sustituciones trigonométricas para radicales cuadráticos.

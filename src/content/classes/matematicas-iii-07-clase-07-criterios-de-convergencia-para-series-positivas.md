@@ -1,7 +1,7 @@
 ---
 title: "Clase 07: Criterios de Convergencia para Series Positivas"
 course: "matematicas-iii"
-order: 7
+order: 10
 classType: "clase"
 description: "Criterio de la integral, series p, cota de error residual, prueba de comparación directa y prueba de comparación del límite para series de términos positivos."
 bloom: "entender, aplicar, analizar"
@@ -41,7 +41,7 @@ $$
 
 Además, cuando la serie converge, el residuo de truncamiento `$R_n = S - S_n$` satisface la cota `$\int_{n+1}^\infty f(x)\,dx \le R_n \le \int_n^\infty f(x)\,dx$`, que permite calcular exactamente cuántos términos se necesitan para alcanzar una tolerancia prefijada.
 
-> **Common misconception:** Creer que el valor de la integral impropia `$\int_1^\infty f(x)\,dx$` es igual a la suma exacta de la serie `$\sum_{k=1}^\infty a_k$`. Por ejemplo, `$\int_1^\infty \frac{dx}{1+x^2} = \frac{\pi}{4}$`, pero la serie `$\sum_{k=1}^\infty \frac{1}{1+k^2}$` converge a un valor distinto mayor que `$\frac{\pi}{4}$`.
+> **Error común:** Creer que el valor de la integral impropia `$\int_1^\infty f(x)\,dx$` es igual a la suma exacta de la serie `$\sum_{k=1}^\infty a_k$`. Por ejemplo, `$\int_1^\infty \frac{dx}{1+x^2} = \frac{\pi}{4}$`, pero la serie `$\sum_{k=1}^\infty \frac{1}{1+k^2}$` converge a un valor distinto mayor que `$\frac{\pi}{4}$`.
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-iii/c07-criterio-integral-light.svg" alt="Criterio de la integral comparando rectángulos de 1/x^2 y de la serie armónica 1/x." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -92,4 +92,4 @@ Como `$\sum b_k$` diverge, la serie original también **diverge**.
 - **Comparación directa**: criterio que acota término a término una serie positiva frente a una serie de prueba convergente por arriba o divergente por abajo.
 - **Comparación del límite**: criterio basado en `$\lim_{n\to\infty} \frac{a_n}{b_n} = L \in (0, \infty)$` que equipara el comportamiento asintótico de dos series positivas.
 
-> **What's next:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias) estudiaremos **series alternadas**, **convergencia absoluta y condicional**, los criterios del **cociente y de la raíz**, y las **series de potencias**.
+> **Siguiente paso:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08a-clase-08a-series-alternadas-cociente-raiz) estudiaremos **series alternadas**, **convergencia absoluta y condicional**, los criterios del **cociente y de la raíz**, y las **series de potencias**.

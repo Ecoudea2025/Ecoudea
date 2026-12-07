@@ -1126,6 +1126,83 @@
       "title": "Triángulo R e inversión del orden de integración",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/venn-demorgan-simetrica",
+      "script": "figures/mat1_venn_demorgan_simetrica.py",
+      "title": "Leyes de De Morgan y diferencia simétrica",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/valor-absoluto-recta",
+      "script": "figures/mat1_valor_absoluto_recta.py",
+      "title": "Desigualdad con valor absoluto |2x - 3| < 5",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/capitalizacion-continua",
+      "script": "figures/mat1_capitalizacion_continua.py",
+      "title": "Capitalización discreta convergiendo a continua e^(rt)",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/limite-senx-x",
+      "script": "figures/mat1_limite_senx_x.py",
+      "title": "Límite trigonométrico fundamental sen(x)/x -> 1",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/signo-derivadas-alineado",
+      "script": "figures/mat1_signo_derivadas_alineado.py",
+      "title": "Signos de f'(x) y f''(x) alineados bajo la curva",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-i/beneficio-marginal",
+      "script": "figures/mat1_beneficio_marginal.py",
+      "title": "Optimización económica: IMg = CMg y beneficio máximo",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c02a-angulo-mitad",
+      "script": "figures/mat3_c02a_angulo_mitad.py",
+      "title": "Identidad de ángulo mitad sin^2(x) vs cos^2(x) en [0, pi]",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c04a-tasas-lhopital",
+      "script": "figures/mat3_c04a_tasas_lhopital.py",
+      "title": "Jerarquía asintótica ln x << x << e^{0.5x} en regla de L Hopital",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c04b-trompeta-gabriel",
+      "script": "figures/mat3_c04b_trompeta_gabriel.py",
+      "title": "Trompeta de Gabriel: volumen finito pi frente a área infinita",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c05a-logistica-verhulst",
+      "script": "figures/mat3_c05a_logistica_verhulst.py",
+      "title": "Curva logística de Verhulst P(t) con inflexión en K/2",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
+    },
+    {
+      "id": "matematicas-iii/c10b-probabilidad-conjunta",
+      "script": "figures/mat3_c10b_probabilidad_conjunta.py",
+      "title": "Región triangular de probabilidad conjunta y evento Y <= 0.5",
+      "seed": "determinista (sin aleatoriedad)",
+      "updated": "2026-12-06"
     }
   ]
 }

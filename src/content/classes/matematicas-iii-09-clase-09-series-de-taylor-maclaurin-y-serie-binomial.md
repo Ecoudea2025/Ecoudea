@@ -1,7 +1,7 @@
 ---
 title: "Clase 09: Series de Taylor, Maclaurin y Serie Binomial"
 course: "matematicas-iii"
-order: 9
+order: 13
 classType: "clase"
 description: "Polinomios y series de Taylor y Maclaurin, forma de Lagrange del residuo, integrales no elementales, serie binomial y aplicaciones económicas como la regla del 70."
 bloom: "entender, aplicar, analizar"
@@ -13,7 +13,7 @@ unit: "Unidad 3: Series Infinitas"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08-clase-08-series-alternadas-cociente-raiz-y-potencias) vimos cómo derivar e integrar series de potencias. Ahora cerramos la **Unidad 3** —subtemas `3.9` y `3.10`— respondiendo cómo representar cualquier función suave mediante **series de Taylor y Maclaurin** y extendiendo el teorema del binomio a exponentes reales arbitrarios (Zill & Wright, Sec. 9.10–9.11).
+> **Conexión previa:** En la [Clase 08](/cursos/matematicas-iii/matematicas-iii-08a-clase-08a-series-alternadas-cociente-raiz) vimos cómo derivar e integrar series de potencias. Ahora cerramos la **Unidad 3** —subtemas `3.9` y `3.10`— respondiendo cómo representar cualquier función suave mediante **series de Taylor y Maclaurin** y extendiendo el teorema del binomio a exponentes reales arbitrarios (Zill & Wright, Sec. 9.10–9.11).
 
 La idea central de **Aproximación Local** que articula todo el ciclo de Matemáticas I, II y III alcanza aquí su forma general: pasar de aproximaciones lineales y cuadráticas a polinomios de grado `$n$` con cota exacta de error.
 
@@ -70,7 +70,7 @@ $$
 
 Si la función tiene forma `$(a + x)^r$`, se factoriza `$a^r$` previamente: `$\sqrt{4 + x} = 2\left(1 + \frac{x}{4}\right)^{1/2}$`, convergente para `$\lvert x \rvert < 4$`.
 
-> **Common misconception:** Aplicar la serie binomial directamente sobre `$(4 + x)^{1/2}$` sin factorizar el `4`, o usar la expansión fuera de su radio de convergencia `$\lvert x/a \rvert < 1$`.
+> **Error común:** Aplicar la serie binomial directamente sobre `$(4 + x)^{1/2}$` sin factorizar el `4`, o usar la expansión fuera de su radio de convergencia `$\lvert x/a \rvert < 1$`.
 
 > **Intuición económica:** En microeconomía y teoría del crecimiento, la aproximación de segundo orden de funciones de utilidad CRRA `$U(c) = \frac{c^{1-\gamma}}{1-\gamma}$` o funciones de producción CES `$\big(\alpha K^\rho + (1-\alpha)L^\rho\big)^{1/\rho}$` alrededor del estado estacionario se obtiene directamente vía serie de Taylor o serie binomial, permitiendo linealizar dinámicamente modelos DSGE y medir aversión relativa al riesgo.
 
@@ -93,4 +93,4 @@ Incrementa el grado $n$ del polinomio $P_n(x)$ y mueve el punto $x^*$ para ver c
 - **Residuo de Lagrange**: término de error exacto `$R_n(x) = \frac{f^{(n+1)}(c)}{(n+1)!}(x - a)^{n+1}$`.
 - **Serie del binomio**: expansión de `$(1 + x)^r$` en potencias de `$x$` para cualquier exponente real `$r$` sobre `$\lvert x \rvert < 1$`.
 
-> **What's next:** En la [Clase 10](/cursos/matematicas-iii/matematicas-iii-10-clase-10-integrales-dobles-polares-y-aplicaciones-economicas) entramos a la **Unidad 4: Cálculo Integral de Funciones en Varias Variables**, integrando sobre regiones generales y coordenadas polares con aplicaciones a probabilidad y economía.
+> **Siguiente paso:** En la [Clase 10](/cursos/matematicas-iii/matematicas-iii-10a-clase-10a-integrales-iteradas-fubini-e-inversion-del-orden) entramos a la **Unidad 4: Cálculo Integral de Funciones en Varias Variables**, integrando sobre regiones generales y coordenadas polares con aplicaciones a probabilidad y economía.
