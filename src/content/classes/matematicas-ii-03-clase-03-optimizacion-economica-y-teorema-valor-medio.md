@@ -13,7 +13,7 @@ unit: "Unidad 1: Aplicaciones a la Derivada"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** Con los criterios de primera y segunda derivada de la [Clase 02](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas), completamos la **Unidad 1** abordando los subtemas `1.5` y `1.7`: optimización aplicada a la economía y los teoremas de Rolle y del Valor Medio (Zill & Wright, Sec. 4.4 y 4.8).
+> **Conexión previa:** Con los criterios de primera y segunda derivada de la [Clase 02](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas), abordamos los subtemas `1.5` y `1.7`: optimización aplicada a la economía y los teoremas de Rolle y del Valor Medio (Zill y Wright, Sec. 4.4 y 4.8).
 
 Toda firma racional optimiza una función objetivo —maximizar beneficios, minimizar costo medio o tamaño de inventario— bajo restricciones tecnológicas o de mercado. A la vez, el **Teorema del Valor Medio (TVM)** es el puente teórico que garantiza las pruebas de monotonía y la demostración del Teorema Fundamental del Cálculo.
 
@@ -62,7 +62,7 @@ $$
 \exists\, c \in (a, b) \quad \text{tal que} \quad f'(c) = \frac{f(b) - f(a)}{b - a} \tag{m2-03-3}
 $$
 
-> **Common misconception:** Aplicar Rolle o el TVM sin verificar la diferenciabilidad en todo el abierto `$(a, b)$`. En `$f(x) = 1 - x^{2/3}$` sobre `$[-1, 1]$`, se cumple `$f(-1) = f(1) = 0$`, pero no existe `$c$` con `$f'(c) = 0$` porque `$f$` tiene una cúspide no diferenciable en `$x = 0$` (Zill, Fig. 4.4.4).
+> **Error común:** Aplicar Rolle o el TVM sin verificar la diferenciabilidad en todo el abierto `$(a, b)$`. En `$f(x) = 1 - x^{2/3}$` sobre `$[-1, 1]$`, se cumple `$f(-1) = f(1) = 0$`, pero no existe `$c$` con `$f'(c) = 0$` porque `$f$` tiene una cúspide no diferenciable en `$x = 0$` (Zill y Wright, Fig. 4.4.4).
 
 > **Espacio para gráfica 2:** (Basada en Zill, Fig. 4.4.6 y 4.4.7). Curva suave `$y = f(x)$` sobre `$[a, b]$` con la recta secante azul uniendo `$(a, f(a))$` y `$(b, f(b))$`, y dos rectas tangentes paralelas en rojo en `$c_1$` y `$c_2$` con pendiente `$m_{\text{tan}} = m_{\text{sec}}$`, mostrando la distancia vertical `$d(x)$`.
 
@@ -79,4 +79,4 @@ Varía el intercepto de demanda $a$, el costo marginal $c$ y el impuesto unitari
 - **Teorema de Rolle:** Caso particular del TVM donde `$f(a) = f(b)$` garantiza al menos una tangente horizontal interior.
 - **Teorema del Valor Medio:** Garantiza un punto interior donde la tasa de cambio instantánea iguala a la tasa promedio sobre `$[a, b]$`.
 
-> **What's next:** En la [Clase 04: Antiderivadas, Área y Sumas de Riemann](/cursos/matematicas-ii/matematicas-ii-04-clase-04-antiderivadas-area-y-sumas-de-riemann) invertimos la derivación e iniciamos la Unidad 2 definiendo la integral definida.
+> **Siguiente paso:** En la [Clase 04A: Antiderivadas e Integración Indefinida](/cursos/matematicas-ii/matematicas-ii-04a-clase-04-antiderivadas-integracion-indefinida) invertimos la derivación para reconstruir funciones totales de costo e ingreso a partir de sus tasas marginales.

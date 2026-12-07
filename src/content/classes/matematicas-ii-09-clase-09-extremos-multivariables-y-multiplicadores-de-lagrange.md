@@ -1,11 +1,11 @@
 ---
 title: "Clase 09: Extremos Multivariables y Multiplicadores de Lagrange"
 course: "matematicas-ii"
-order: 9
+order: 13
 classType: "clase"
 description: "Puntos críticos, criterio de las segundas derivadas parciales, puntos silla, extremos absolutos y optimización restringida con multiplicadores de Lagrange."
 bloom: "entender, aplicar, analizar"
-prerequisites: "matematicas-ii-8"
+prerequisites: "matematicas-ii-08b"
 math: true
 interactive: true
 unit: "Unidad 4: Varias Variables"
@@ -13,7 +13,7 @@ unit: "Unidad 4: Varias Variables"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 08](/cursos/matematicas-ii/matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales) definimos derivadas parciales y el vector gradiente `$\nabla f$`. Ahora cerramos la **Unidad 4** y el curso aplicando estas herramientas a la **optimización libre y restringida** en varias variables, el corazón matemático de la microeconomía del consumidor y la firma (Zill & Wright, Sec. 13.8, 13.10).
+> **Conexión previa:** En la [Clase 08B](/cursos/matematicas-ii/matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente) definimos derivadas parciales y el vector gradiente `$\nabla f$`. Ahora cerramos la **Unidad 4** y el curso aplicando estas herramientas a la **optimización libre y restringida** en varias variables, el corazón matemático de la microeconomía del consumidor y la firma (Zill y Wright, Sec. 13.8, 13.10).
 
 ## Definición de Variables y Supuestos
 
@@ -53,9 +53,9 @@ Obtenemos dos puntos críticos: `$(0, 0)$` y `$(1, 1)$`. Sus segundas parciales 
 
 > **Intuición económica:** En una empresa multiproducto con beneficio `$\pi(q_1, q_2)$`, las condiciones `$\pi_{q_1} = 0$` y `$\pi_{q_2} = 0$` igualan el ingreso marginal al costo marginal en cada línea. El criterio `$D > 0$` con `$\pi_{q_1 q_1} < 0$` garantiza que los rendimientos decrecientes conjuntos aseguran un máximo estricto y no una silla donde convendría expandir un bien y contraer el otro.
 
-> **Common misconception:** Asumir que `$f_{xx} < 0$` y `$f_{yy} < 0$` bastan por sí solos para tener un máximo. Si la interacción cruzada `$\lvert f_{xy} \rvert$` es demasiado grande, `$D = f_{xx} f_{yy} - f_{xy}^2$` puede volverse negativo y generar un punto silla.
+> **Error común:** Asumir que `$f_{xx} < 0$` y `$f_{yy} < 0$` bastan por sí solos para tener un máximo. Si la interacción cruzada `$\lvert f_{xy} \rvert$` es demasiado grande, `$D = f_{xx} f_{yy} - f_{xy}^2$` puede volverse negativo y generar un punto silla.
 
-> **Espacio para gráfica 1:** Gráfica dual en `style.py` basada en Zill & Wright, Fig. 13.8.2 y Fig. 13.8.3. Panel izquierdo: superficie 3D de un paraboloide elíptico cóncavo hacia abajo mostrando un máximo relativo con plano tangente horizontal. Panel derecho: superficie hiperbólica `$z = x^2 - y^2$` centrada en `$(0, 0)$` destacando el punto silla en `rojo`, la dirección de ascenso en `azul` y la de descenso en `naranja`.
+> **Espacio para gráfica 1:** Gráfica dual (Zill y Wright, Fig. 13.8.2 y Fig. 13.8.3). Panel izquierdo: superficie 3D de un paraboloide elíptico cóncavo hacia abajo mostrando un máximo relativo con plano tangente horizontal. Panel derecho: superficie hiperbólica `$z = x^2 - y^2$` centrada en `$(0, 0)$` destacando el punto silla en rojo, la dirección de ascenso en azul y la de descenso en naranja.
 
 ### Paso 2: Extremos Absolutos en Conjuntos Cerrados y Acotados
 
@@ -103,7 +103,7 @@ $$
 
 > **Intuición económica:** La condición `$\frac{U_x}{U_y} = \frac{p_x}{p_y}$` iguala la Tasa Marginal de Sustitución a los precios relativos, mientras que `$\lambda^*$` mide la **utilidad marginal del ingreso**: cuántas unidades adicionales de utilidad genera un peso extra en el presupuesto `$I$`.
 
-> **Espacio para gráfica 2:** Gráfica en `style.py` basada en Zill & Wright, Fig. 13.10.3 y Fig. 13.10.4. Plano `$xy$` mostrando la recta presupuestaria `$2x + 4y = 24$` en `rojo` y tres curvas de indiferencia `$U(x, y) = x^{0.5} y^{0.5} = c$` en `azul` para `$c = 3, \sqrt{18}, 5$`. Señalar el punto óptimo tangente `$(x^*, y^*) = (6, 3)$` con los vectores `$\nabla U$` y `$\lambda \nabla g$` colineales y perpendiculares a la recta.
+> **Espacio para gráfica 2:** Gráfica de tangencia de Lagrange (Zill y Wright, Fig. 13.10.3 y Fig. 13.10.4). Plano `$xy$` mostrando la recta presupuestaria `$2x + 4y = 24$` en rojo y tres curvas de indiferencia `$U(x, y) = x^{0.5} y^{0.5} = c$` en azul para `$c = 3, \sqrt{18}, 5$`. Señalar el punto óptimo tangente `$(x^*, y^*) = (6, 3)$` con los vectores `$\nabla U$` y `$\lambda \nabla g$` colineales y perpendiculares a la recta.
 
 
 ### Simulador Interactivo: Multiplicadores de Lagrange
@@ -118,4 +118,4 @@ Observa la tangencia entre la curva de nivel $U(x,y)$ y la restricción $p_x x +
 - **Punto silla**: punto crítico donde `$f$` crece en una dirección y decrece en otra, caracterizado por `$D < 0$`.
 - **Multiplicador de Lagrange**: escalar `$\lambda$` que relaciona `$\nabla f = \lambda \nabla g$` e indica la sensibilidad del óptimo ante relajaciones marginales de la restricción.
 
-> **What's next:** Pon en práctica todo el curso con las cuatro prácticas de parcial, comenzando por la [Práctica 01: Parcial 1 —Newton, Análisis Gráfico y Optimización—](/cursos/matematicas-ii/matematicas-ii-10-practica-01-parcial-1-newton-analisis-grafico-y-optimizacion).
+> **Siguiente paso:** Pon en práctica todo el curso con las cuatro prácticas de parcial, comenzando por la [Práctica 01: Parcial 1 (Newton, Análisis Gráfico y Optimización)](/cursos/matematicas-ii/matematicas-ii-10-practica-01-parcial-1-newton-analisis-grafico-y-optimizacion).

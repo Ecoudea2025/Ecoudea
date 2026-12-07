@@ -59,7 +59,9 @@ $$
 
 Para `$f(x) = x^3 - x + 1$` con `$f'(x) = 3x^2 - 1$` y `$x_0 = -1.5$`, la fórmula `(2)` se simplifica a `$x_{n+1} = \frac{2x_n^3 - 1}{3x_n^2 - 1}$`, generando `$x_1 \approx -1.3478$`, `$x_2 \approx -1.3252$`, `$x_3 \approx -1.3247$` y `$x_4 \approx -1.3247$`, estabilizándose a cuatro decimales en tres pasos.
 
-> **Common misconception:** Elegir `$x_0$` a ciegas sin inspeccionar la gráfica. Si en algún paso `$f'(x_n) = 0$`, la recta tangente es horizontal y jamás corta el eje `$x$` (Zill, Fig. 4.10.5); si `$x_0$` está cerca de un extremo relativo, la sucesión puede divergir u oscilar.
+> **Error común:** Elegir `$x_0$` a ciegas sin inspeccionar la gráfica. Si en algún paso `$f'(x_n) = 0$`, la recta tangente es horizontal y jamás corta el eje `$x$` (Zill y Wright, Fig. 4.10.5); si `$x_0$` está cerca de un extremo relativo, la sucesión puede divergir u oscilar.
+
+> **Espacio para gráfica 2:** (Basada en Zill y Wright, Fig. 4.10.5). Contraejemplo de divergencia en Newton-Raphson: gráfica de `$f(x) = x^3 - x + 1$` mostrando una conjetura inicial `$x_0 \approx 0.58$` cercana al mínimo relativo donde `$f'(x_0) \approx 0$`, generando una recta tangente casi horizontal que dispara `$x_1$` lejos de la raíz real.
 
 > **Intuición económica:** En evaluación de proyectos, calcular la **Tasa Interna de Retorno (TIR)** de un flujo de caja `$\sum_{t=0}^T \frac{CF_t}{(1+r)^t} = 0$` para `$T \ge 3$` equivale a hallar una raíz polinomial de grado superior; el método de Newton converge a la TIR en pocas iteraciones.
 
@@ -78,4 +80,4 @@ Ajusta la conjetura inicial $x_0$ y el parámetro $k$ de $f(x) = x^3 - x + k$ pa
 - **Convergencia cuadrática:** Propiedad por la cual el número de cifras decimales exactas se duplica aproximadamente en cada iteración cercana a la raíz.
 - **Diferenciación implícita:** Técnica que deriva `$F(x, y) = 0$` término a término respecto a `$x$` tratando `$y$` como función diferenciable de `$x$`.
 
-> **What's next:** En la [Clase 02: Extremos, Monotonía, Concavidad y Trazado de Gráficas](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas) usamos el signo de `$f'(x)$` y `$f''(x)$` para clasificar puntos críticos y reconstruir la geometría completa de una función.
+> **Siguiente paso:** En la [Clase 02: Extremos, Monotonía, Concavidad y Trazado de Gráficas](/cursos/matematicas-ii/matematicas-ii-02-clase-02-extremos-monotonia-concavidad-y-graficas) usamos el signo de `$f'(x)$` y `$f''(x)$` para clasificar puntos críticos y reconstruir la geometría completa de una función.

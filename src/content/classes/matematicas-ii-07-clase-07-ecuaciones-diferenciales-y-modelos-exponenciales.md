@@ -1,11 +1,11 @@
 ---
 title: "Clase 07: Ecuaciones Diferenciales y Modelos Exponenciales"
 course: "matematicas-ii"
-order: 7
+order: 10
 classType: "clase"
 description: "Ecuaciones diferenciales separables y lineales de primer orden, campos de dirección, crecimiento malthusiano, decaimiento y modelo logístico."
 bloom: "entender, aplicar, analizar"
-prerequisites: "matematicas-ii-6"
+prerequisites: "matematicas-ii-06b"
 math: true
 interactive: true
 unit: "Unidad 3: Funciones Trascendentes"
@@ -13,7 +13,7 @@ unit: "Unidad 3: Funciones Trascendentes"
 
 ## Motivación y Puente Conceptual
 
-> **Conexión previa:** En la [Clase 06](/cursos/matematicas-ii/matematicas-ii-06-clase-06-integracion-trascendentes-y-trig-inversas) dominamos la integración de logaritmos y exponenciales. Ahora cerramos la **Unidad 3** aplicando esas herramientas para resolver **ecuaciones diferenciales ordinarias (EDO) de primer orden**, que modelan la evolución temporal de capital, deuda, población y precios (Zill & Wright, Cap. 8, Sec. 8.1–8.4).
+> **Conexión previa:** En la [Clase 06B](/cursos/matematicas-ii/matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion) completamos el catálogo de integración de trascendentes. Ahora cerramos la **Unidad 3** aplicando esas herramientas para resolver **ecuaciones diferenciales ordinarias (EDO) de primer orden**, que modelan la evolución temporal de capital, deuda, población y precios (Zill y Wright, Cap. 8, Sec. 8.1–8.4).
 
 Mientras el cálculo estático describe un punto de equilibrio, las ecuaciones diferenciales describen la **trayectoria de ajuste** hacia ese equilibrio o su divergencia cuando el sistema es inestable.
 
@@ -45,7 +45,7 @@ y(x) &= \frac{1}{\mu(x)}\left(\int \mu(x) f(x)\,dx + C\right).
 \end{align*}
 $$
 
-> **Common misconception:** Olvidar las soluciones de equilibrio perdidas al dividir por `$h(y)$` en una ecuación separable —aquellas donde `$h(y) = 0$`—, u olvidar multiplicar también el lado derecho `$f(x)$` por el factor integrante `$\mu(x)$` en una ecuación lineal.
+> **Error común:** Olvidar las soluciones de equilibrio perdidas al dividir por `$h(y)$` en una ecuación separable (aquellas donde `$h(y) = 0$`), u olvidar multiplicar también el lado derecho `$f(x)$` por el factor integrante `$\mu(x)$` en una ecuación lineal.
 
 ### Paso 2: Crecimiento Exponencial, Decaimiento y Enfriamiento
 
@@ -59,11 +59,11 @@ P(t) &= P_0 e^{kt}.
 \end{align*}
 $$
 
-Cuando `$k < 0$`, la ecuación modela **decaimiento exponencial** —depreciación geométrica de activos, desintegración radiactiva o eliminación de un fármaco— con vida media `$t_{1/2} = \frac{\ln 2}{\lvert k \rvert}$`. En la **ley de enfriamiento de Newton**, `$\frac{dT}{dt} = k(T - T_m)$`, el desplazamiento `$u = T - T_m$` sigue el mismo decaimiento hacia la temperatura ambiente `$T_m$`, yielding `$T(t) = T_m + (T_0 - T_m)e^{kt}$` con `$k < 0$`.
+Cuando `$k < 0$`, la ecuación modela **decaimiento exponencial** (depreciación geométrica de activos, desintegración radiactiva o eliminación de un fármaco) con vida media `$t_{1/2} = \frac{\ln 2}{\lvert k \rvert}$`. En la **ley de enfriamiento de Newton**, `$\frac{dT}{dt} = k(T - T_m)$`, el desplazamiento `$u = T - T_m$` sigue el mismo decaimiento hacia la temperatura ambiente `$T_m$`, obteniendo `$T(t) = T_m + (T_0 - T_m)e^{kt}$` con `$k < 0$`.
 
 > **Intuición económica:** Si un fondo recibe interés continuo a tasa `$r$` y además sufre retiros constantes a tasa `$w$`, su dinámica obedece la EDO lineal `$\frac{dA}{dt} - rA = -w$`. La solución `$A(t) = \frac{w}{r} + \left(A_0 - \frac{w}{r}\right)e^{rt}$` muestra de inmediato el umbral crítico: si `$A_0 > \frac{w}{r}$`, el fondo crece sin límite; si `$A_0 < \frac{w}{r}$`, el capital se agota en tiempo finito.
 
-> **Espacio para gráfica 1:** Gráfica dual en `style.py` basada en Zill & Wright, Fig. 8.3.1 y Fig. 8.3.2. Panel izquierdo: familia de curvas `$P(t) = P_0 e^{kt}$` para crecimiento (`$k > 0$`, azul) y decaimiento (`$k < 0$`, rojo), destacando el punto de vida media `$(t_{1/2}, P_0/2)$`. Panel derecho: ley de enfriamiento `$T(t) = T_m + (T_0 - T_m)e^{kt}$` convergiendo asintóticamente a la recta horizontal `$T = T_m$` desde dos condiciones iniciales distintas (`$T_0 > T_m$` y `$T_0 < T_m$`).
+> **Espacio para gráfica 1:** Gráfica dual (Zill y Wright, Fig. 8.3.1 y Fig. 8.3.2). Panel izquierdo: familia de curvas `$P(t) = P_0 e^{kt}$` para crecimiento (`$k > 0$`, azul) y decaimiento (`$k < 0$`, rojo), destacando el punto de vida media `$(t_{1/2}, P_0/2)$`. Panel derecho: ley de enfriamiento `$T(t) = T_m + (T_0 - T_m)e^{kt}$` convergiendo asintóticamente a la recta horizontal `$T = T_m$` desde dos condiciones iniciales distintas (`$T_0 > T_m$` y `$T_0 < T_m$`).
 
 ### Paso 3: Campos de Dirección, Retratos de Fase y Modelo Logístico
 
@@ -90,7 +90,7 @@ $$
 
 > **Intuición económica:** El modelo logístico describe con precisión la difusión de nuevas tecnologías o la penetración de mercado de un producto: al inicio crece casi exponencialmente por efecto red, alcanza su velocidad máxima cuando ha capturado exactamente el `50%` del mercado potencial `$K$`, y luego se desacelera asintóticamente al agotarse los nuevos adoptantes.
 
-> **Espacio para gráfica 2:** Gráfica en `style.py` basada en Zill & Wright, Fig. 8.4.2 y Fig. 8.4.7. Mostrar un campo de direcciones completo en gris claro para `$\frac{dP}{dt} = P(1 - P/100)$` junto con tres trayectorias solución superpuestas: `$P_0 = 10$` (curva S azul con punto de inflexión resaltado en `$P = 50$`), `$P_0 = 60$` (verde) y `$P_0 = 130$` (roja decreciente), todas convergiendo hacia la línea horizontal de equilibrio estable `$P = 100$`.
+> **Espacio para gráfica 2:** Gráfica dual (Zill y Wright, Fig. 8.4.2 y Fig. 8.4.7). Panel izquierdo: campo de direcciones completo en gris claro para `$\frac{dP}{dt} = P(1 - P/100)$` junto con tres trayectorias solución (`$P_0 = 10$` con punto de inflexión en `$P = 50$`, `$P_0 = 60$` y `$P_0 = 130$`) convergiendo al equilibrio estable `$P = 100$`. Panel derecho: retrato de fase unidimensional sobre el eje vertical `$P$` mostrando la parábola `$dP/dt$` y flechas de estabilidad hacia `$P = 100$`.
 
 
 ### Simulador Interactivo: Malthus vs Logístico de Verhulst
@@ -105,4 +105,4 @@ Experimenta con la tasa intrínseca $r$, la capacidad de carga $K$ y la poblaci�
 - **Campo de direcciones**: mapa de segmentos tangentes de pendiente `$F(x, y)$` que visualiza la familia de soluciones de una EDO sin integrarla.
 - **Capacidad de carga**: nivel de equilibrio asintótico estable `$K$` hacia el que converge toda trayectoria positiva en el modelo logístico.
 
-> **What's next:** En la [Clase 08](/cursos/matematicas-ii/matematicas-ii-08-clase-08-funciones-varias-variables-limites-y-parciales) damos el salto al cálculo multivariable (**Unidad 4**), estudiando dominios, curvas de nivel e isocuantas, límites por trayectorias, derivadas parciales, regla de la cadena y el vector gradiente.
+> **Siguiente paso:** En la [Clase 08A: Funciones de Varias Variables, Curvas de Nivel y Límites](/cursos/matematicas-ii/matematicas-ii-08a-clase-11-varias-variables-curvas-nivel-y-limites) damos el salto al cálculo multivariable (**Unidad 4**), estudiando dominios, curvas de nivel e isocuantas y límites por trayectorias.
