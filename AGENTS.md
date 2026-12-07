@@ -83,7 +83,9 @@ Para evitar errores de renderizado en notas y prácticas:
 9. **Vocabulario / notas desplegables al margen (`<Def>`):**
    - Usa `<Def title="Palabra" text="Definición breve.">palabra</Def>` para palabras poco comunes o conceptos auxiliares. En escritorio (`xl`) aparece un rectángulo compacto plegado en el margen izquierdo; en móvil abre un popover discreto.
 10. **Validación obligatoria antes de commit:**
-   - `npm run content:fix && npm run build && npm run check:math` (exige 0 errores de KaTeX y 0 bloques `$$` sin convertir).
+    - `npm run content:fix && npm run build && npm run check:math` (exige 0 errores de KaTeX y 0 bloques `$$` sin convertir).
+11. **Evitar rayas (`—...—`) en citas, subtítulos o enumeraciones largas:**
+    - Para referencias bibliográficas, ejercicios o aclaraciones largas, usa **paréntesis `(...)`** en lugar de rayas (`—Zill & Wright, Ej. 8—` → `(Zill & Wright, Ej. 8)`; `**ILATE** (Inversas, Logarítmicas, ...)`). Las rayas pegadas sin espacio a palabras largas o fórmulas inline crean bloques indivisibles y saltos/espacios irregulares en el texto.
 
 ## Commit Convention
 

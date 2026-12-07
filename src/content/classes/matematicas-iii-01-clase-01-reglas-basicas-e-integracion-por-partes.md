@@ -41,7 +41,7 @@ $$
 \int u\,dv = uv - \int v\,du.
 $$
 
-Para integrales definidas sobre `$[a, b]$`, se evalúa el término integrado en los extremos: `$\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$`. La elección de `$u$` sigue la jerarquía práctica **ILATE** —Inversas trigonométricas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales—, buscando que `$du$` simplifique el integrando y `$dv$` sea integrable de forma inmediata.
+Para integrales definidas sobre `$[a, b]$`, se evalúa el término integrado en los extremos: `$\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$`. La elección de `$u$` sigue la jerarquía práctica **ILATE** (Inversas trigonométricas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales), buscando que `$du$` simplifique el integrando y `$dv$` sea integrable de forma inmediata.
 
 Calculemos el área bajo `$f(x) = \ln x$` en `$[1, e]$` (Zill & Wright, Ej. 7, Fig. 7.3.1) eligiendo `$u = \ln x$` y `$dv = dx$`:
 

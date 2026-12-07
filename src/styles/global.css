@@ -501,10 +501,7 @@
 .prose-class h2 { font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.5rem); border-bottom: 1px solid oklch(from var(--color-accent) l c h / 0.25); padding-bottom: 0.5rem; }
 .prose-class h3 { font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem); color: var(--color-accent-hover); }
 .prose-class h4 { font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem); color: var(--color-text-muted); }
-.prose-class p { margin-bottom: 1.25rem; text-align: justify; }
-@media (max-width: 639px) {
-  .prose-class p { text-align: left; }
-}
+.prose-class p { margin-bottom: 1.25rem; text-align: left; }
 .prose-class h2, .prose-class h3 { scroll-margin-top: 5.5rem; }
 .prose-class h2 {
   position: relative;
