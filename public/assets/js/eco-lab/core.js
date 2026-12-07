@@ -120,6 +120,16 @@
       }, ylabel));
     }
 
+    // ClipPath del área de dibujo para recortar curvas limpiamente sin truncar
+    const clipId = 'ep-clip-' + Math.random().toString(36).slice(2, 8);
+    const defs = el('defs');
+    const cp = el('clipPath', { id: clipId });
+    cp.appendChild(el('rect', { x: PAD.left, y: PAD.top, width: plotW, height: plotH }));
+    defs.appendChild(cp);
+    svg.appendChild(defs);
+    gCurves.setAttribute('clip-path', `url(#${clipId})`);
+    gGuides.setAttribute('clip-path', `url(#${clipId})`);
+
     // Obstáculos para el colisionador
     const polyObstacles = [];
     const pointObstacles = [];
@@ -139,8 +149,12 @@
     for (const c of curves) {
       if (!c.pts || c.pts.length < 2) continue;
       const mapped = c.pts
-        .filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y) && x >= xmin - 1e-6 && x <= xmax + 1e-6 && y >= ymin - 1e-6 && y <= ymax + 1e-6)
-        .map(([x, y]) => ({ px: px(x), py: py(y) }));
+        .filter(([x, y]) => Number.isFinite(x) && Number.isFinite(y))
+        .map(([x, y]) => ({
+          px: px(x),
+          py: py(y),
+          inBox: x >= xmin && x <= xmax && y >= ymin && y <= ymax,
+        }));
       if (mapped.length < 2) continue;
 
       const d = mapped.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.px.toFixed(1)},${p.py.toFixed(1)}`).join(' ') + (c.closed ? ' Z' : '');
@@ -154,11 +168,12 @@
       if (c.linkVar) pathAttrs['data-link-var'] = c.linkVar;
       gCurves.appendChild(el('path', pathAttrs));
 
-      if (!c.ghost) polyObstacles.push(mapped);
+      const visiblePts = mapped.filter((p) => p.inBox);
+      if (!c.ghost && visiblePts.length >= 2) polyObstacles.push(visiblePts);
 
-      if (c.label) {
-        const idx = Math.max(0, Math.min(mapped.length - 1, Math.floor(mapped.length * 0.86)));
-        const tip = mapped[idx];
+      if (c.label && visiblePts.length >= 1) {
+        const idx = Math.max(0, Math.min(visiblePts.length - 1, Math.floor(visiblePts.length * 0.86)));
+        const tip = visiblePts[idx];
         labelQueue.push({
           px: tip.px + 6, py: tip.py - 12,
           anchorX: tip.px, anchorY: tip.py,

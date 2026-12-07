@@ -159,13 +159,15 @@
       };
     },
     buildPanels(st, base, layout) {
-      const Ngrid = linspace(0.6, 8.9, 140);
-      const rgrid = linspace(-0.02, 0.50, 70);
+      const Ngrid = linspace(0.45, 9.2, 150);
+      const rgrid = linspace(-0.02, 0.50, 75);
+      const maxW = Math.max(5.5, Math.ceil(Math.max(st.WStar * 1.55, base.WStar * 1.55, st.Wd(1.3) * 1.05) * 2) / 2);
+      const maxY = Math.max(18, Math.ceil(Math.max(st.prod(9.2), base.prod(9.2), st.YdFn(0), base.YdFn(0)) * 1.1));
 
       const panelLabor = {
         id: 'labor',
         title: '1. Mercado de Trabajo (N, W)',
-        domain: { xmin: 0, xmax: 10.5, ymin: 0, ymax: 5.5, xlabel: 'Trabajo (N)', ylabel: 'Salario real (W)' },
+        domain: { xmin: 0, xmax: 10.5, ymin: 0, ymax: maxW, xlabel: 'Trabajo (N)', ylabel: 'Salario real (W)' },
         curves: [
           { id: 'Nd0', pts: Ngrid.map((n) => [n, base.Wd(n)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
           { id: 'Ns0', pts: Ngrid.map((n) => [n, base.Ws(n, base.rStar)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
@@ -181,7 +183,7 @@
           { x: st.NStar, y: st.WStar, color: C.amber, label: 'E*', r: 6.5, priority: 10 },
         ],
         labels: [
-          { x: st.NStar, y: 0.28, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
+          { x: st.NStar, y: maxW * 0.05, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
           { x: 0.55, y: st.WStar, text: `W*=${st.WStar.toFixed(2)}`, color: C.text, anchor: 'start', priority: 7 },
         ],
       };
@@ -189,7 +191,7 @@
       const panelProd = {
         id: 'prod',
         title: '2. Función de Producción Y = z₁F(K₁, N)',
-        domain: { xmin: 0, xmax: 10.5, ymin: 0, ymax: 18, xlabel: 'Trabajo (N)', ylabel: 'Producto (Y₁)' },
+        domain: { xmin: 0, xmax: 10.5, ymin: 0, ymax: maxY, xlabel: 'Trabajo (N)', ylabel: 'Producto (Y₁)' },
         curves: [
           { id: 'F0', pts: Ngrid.map((n) => [n, base.prod(n)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
           { id: 'F1', pts: Ngrid.map((n) => [n, st.prod(n)]), color: C.violet, width: 2.8, label: 'z₁F(K₁,N)', linkVar: 'Y' },
@@ -203,7 +205,7 @@
           { x: st.NStar, y: st.YStar, color: C.secondary, label: 'P*', r: 6.5, priority: 10 },
         ],
         labels: [
-          { x: st.NStar, y: 0.9, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
+          { x: st.NStar, y: maxY * 0.05, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
           { x: 0.65, y: st.YStar, text: `Y*=${st.YStar.toFixed(1)}`, color: C.secondary, anchor: 'start', priority: 8 },
         ],
       };
@@ -211,7 +213,7 @@
       const panelGoods = {
         id: 'goods',
         title: '3. Mercado de Bienes (r, Y): Ys(r) vs Yd(r)',
-        domain: { xmin: -0.02, xmax: 0.50, ymin: 0, ymax: 18, xlabel: 'Tasa real (r)', ylabel: 'Producto / Demanda (Y)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+        domain: { xmin: -0.02, xmax: 0.50, ymin: 0, ymax: maxY, xlabel: 'Tasa real (r)', ylabel: 'Producto / Demanda (Y)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
         curves: [
           { id: 'Ys0', pts: rgrid.map((r) => [r, base.YsFn(r)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
           { id: 'Yd0', pts: rgrid.map((r) => [r, base.YdFn(r)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
@@ -227,7 +229,7 @@
           { x: st.rStar, y: st.YStar, color: C.macro, label: 'EG*', r: 6.5, priority: 10 },
         ],
         labels: [
-          { x: st.rStar, y: 0.9, text: `r*=${(st.rStar * 100).toFixed(1)}%`, color: C.macro, anchor: 'middle', priority: 9 },
+          { x: st.rStar, y: maxY * 0.05, text: `r*=${(st.rStar * 100).toFixed(1)}%`, color: C.macro, anchor: 'middle', priority: 9 },
         ],
       };
 
@@ -346,18 +348,24 @@
       return { p, pmgk, kStarFn, KStar, userCost, Igap, qStar, Iopt };
     },
     buildPanels(st, base) {
-      const Kgrid = linspace(0.8, 12, 120);
       const rgrid = linspace(0.01, 0.35, 70);
+      const maxK = Math.max(12, Math.ceil(Math.max(st.KStar, base.KStar) * 1.35));
+      const Kgrid = linspace(0.6, maxK, 140);
+      const maxUC = Math.max(0.70, Math.ceil(Math.max(st.userCost * 1.4, st.pmgk(1.2) * 1.05) * 20) / 20);
+      const minI = Math.min(-3, Math.floor(st.kStarFn(0.35) - (1 - st.p.delta) * st.p.K1 - 1));
+      const maxI = Math.max(8, Math.ceil(st.kStarFn(0.01) - (1 - st.p.delta) * st.p.K1 + 1));
+      const minQ = Math.min(0.2, Math.floor((1 - st.p.chi * 3) * 10) / 10);
+      const maxQ = Math.max(2.6, Math.ceil((1 + st.p.chi * 5) * 1.1 * 10) / 10);
       const Igrid = linspace(-3, 5, 90);
       return [
         {
           id: 'kstar',
           title: '1. Capital Óptimo: PMgK = r + δ',
-          domain: { xmin: 0, xmax: 12, ymin: 0, ymax: 0.70, xlabel: 'Capital (K₂)', ylabel: 'PMgK / Costo de uso' },
+          domain: { xmin: 0, xmax: maxK, ymin: 0, ymax: maxUC, xlabel: 'Capital (K₂)', ylabel: 'PMgK / Costo de uso' },
           curves: [
             { id: 'pmg0', pts: Kgrid.map((k) => [k, base.pmgk(k)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
             { id: 'pmg', pts: Kgrid.map((k) => [k, st.pmgk(k)]), color: C.macro, width: 2.8, label: 'PMgK(A₂)' },
-            { id: 'uc', pts: [[0, st.userCost], [12, st.userCost]], color: C.rose, width: 2.4 },
+            { id: 'uc', pts: [[0, st.userCost], [maxK, st.userCost]], color: C.rose, width: 2.4 },
           ],
           guides: [{ x1: st.KStar, y1: 0, x2: st.KStar, y2: st.userCost, color: C.amber }],
           points: [
@@ -365,19 +373,19 @@
             { x: st.KStar, y: st.userCost, color: C.amber, label: 'K*', r: 6.5, priority: 10 },
           ],
           labels: [
-            { x: 0.7, y: st.userCost + 0.035, text: 'r + δ', color: C.rose, anchor: 'start', priority: 6 },
-            { x: st.KStar, y: 0.04, text: `K*=${st.KStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
+            { x: maxK * 0.06, y: st.userCost + maxUC * 0.05, text: 'r + δ', color: C.rose, anchor: 'start', priority: 6 },
+            { x: st.KStar, y: maxUC * 0.06, text: `K*=${st.KStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
           ],
         },
         {
           id: 'invr',
           title: '2. Demanda de Inversión I₁(r)',
-          domain: { xmin: 0, xmax: 0.36, ymin: -3, ymax: 8, xlabel: 'Tasa real (r)', ylabel: 'Inversión (I₁)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: 0, xmax: 0.36, ymin: minI, ymax: maxI, xlabel: 'Tasa real (r)', ylabel: 'Inversión (I₁)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
             { id: 'i0', pts: rgrid.map((r) => [r, base.kStarFn(r) - (1 - base.p.delta) * base.p.K1]), color: C.muted, dashed: true, width: 1.6, ghost: true },
             { id: 'i1', pts: rgrid.map((r) => [r, st.kStarFn(r) - (1 - st.p.delta) * st.p.K1]), color: C.primary, width: 2.8, label: 'I₁(r)' },
           ],
-          guides: [{ x1: st.p.r, y1: -3, x2: st.p.r, y2: st.Igap, color: C.macro }],
+          guides: [{ x1: st.p.r, y1: minI, x2: st.p.r, y2: st.Igap, color: C.macro }],
           points: [
             { x: base.p.r, y: base.Igap, color: C.muted, label: 'I₀', r: 5, ghost: true },
             { x: st.p.r, y: st.Igap, color: C.macro, label: 'I*', r: 6.5, priority: 10 },
@@ -387,13 +395,13 @@
         {
           id: 'qtobin',
           title: '3. q de Tobin: q = 1 + χ·I',
-          domain: { xmin: -3, xmax: 5, ymin: 0.2, ymax: 2.6, xlabel: 'Inversión (I)', ylabel: 'q marginal' },
+          domain: { xmin: -3, xmax: 5, ymin: minQ, ymax: maxQ, xlabel: 'Inversión (I)', ylabel: 'q marginal' },
           curves: [
             { id: 'qone', pts: [[-3, 1], [5, 1]], color: C.muted, dashed: true, width: 1.4, label: 'q = 1' },
             { id: 'q0', pts: Igrid.map((I) => [I, 1 + base.p.chi * I]), color: C.muted, dashed: true, width: 1.6, ghost: true },
             { id: 'q1', pts: Igrid.map((I) => [I, 1 + st.p.chi * I]), color: C.violet, width: 2.8, label: 'q(I)' },
           ],
-          guides: [{ x1: st.Iopt, y1: 0.2, x2: st.Iopt, y2: st.qStar, color: C.violet }],
+          guides: [{ x1: st.Iopt, y1: minQ, x2: st.Iopt, y2: st.qStar, color: C.violet }],
           points: [
             { x: base.Iopt, y: base.qStar, color: C.muted, label: 'q₀', r: 5, ghost: true },
             { x: st.Iopt, y: st.qStar, color: C.violet, label: 'q*', r: 6.5, priority: 10 },
@@ -448,17 +456,23 @@
       return { p, C1, C2, S1, W, U, c1At, c2At };
     },
     buildPanels(st, base) {
-      const cgrid = linspace(0.4, 17, 130);
+      const maxX = Math.max(18, Math.ceil(Math.max(st.W, base.W, st.C1 * 1.35) + 1));
+      const maxY = Math.max(18, Math.ceil(Math.max(st.W * (1 + st.p.r), base.W * (1 + base.p.r), st.C2 * 1.35) + 1));
+      const cgrid = linspace(0.3, maxX, 160);
       const rgrid = linspace(-0.05, 0.80, 75);
+      const minC1 = Math.min(2, Math.floor(st.c1At(0.80) * 0.85));
+      const maxC1 = Math.max(12, Math.ceil(st.c1At(-0.05) * 1.12));
+      const minS1 = Math.min(-4, Math.floor(st.p.y1 - st.c1At(-0.05) - 0.8));
+      const maxS1 = Math.max(5, Math.ceil(st.p.y1 - st.c1At(0.80) + 0.8));
       return [
         {
           id: 'plano',
           title: '1. Plano (C₁, C₂) y Tangencia',
-          domain: { xmin: 0, xmax: 18, ymin: 0, ymax: 18, xlabel: 'Consumo C₁', ylabel: 'Consumo C₂' },
+          domain: { xmin: 0, xmax: maxX, ymin: 0, ymax: maxY, xlabel: 'Consumo C₁', ylabel: 'Consumo C₂' },
           curves: [
-            { id: 'bc0', pts: cgrid.map((c) => [c, (base.W - c) * (1 + base.p.r)]).filter(([, y]) => y >= 0 && y <= 18), color: C.muted, dashed: true, width: 1.6, ghost: true },
-            { id: 'bc1', pts: cgrid.map((c) => [c, (st.W - c) * (1 + st.p.r)]).filter(([, y]) => y >= 0 && y <= 18), color: C.primary, width: 2.8, label: 'RP' },
-            { id: 'u1', pts: cgrid.map((c) => [c, Math.exp((st.U - Math.log(c)) / st.p.beta)]).filter(([, y]) => y > 0 && y <= 18), color: C.macro, width: 2.4, label: 'U*' },
+            { id: 'bc0', pts: cgrid.map((c) => [c, (base.W - c) * (1 + base.p.r)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
+            { id: 'bc1', pts: cgrid.map((c) => [c, (st.W - c) * (1 + st.p.r)]), color: C.primary, width: 2.8, label: 'RP' },
+            { id: 'u1', pts: cgrid.map((c) => [c, Math.exp((st.U - Math.log(c)) / st.p.beta)]), color: C.macro, width: 2.4, label: 'U*' },
           ],
           guides: [{ x1: st.C1, y1: 0, x2: st.C1, y2: st.C2, color: C.muted }],
           points: [
@@ -471,24 +485,24 @@
         {
           id: 'c1r',
           title: '2. Consumo Presente C₁(r)',
-          domain: { xmin: -0.05, xmax: 0.80, ymin: 2, ymax: 12, xlabel: 'Tasa real (r)', ylabel: 'Consumo C₁', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: -0.05, xmax: 0.80, ymin: minC1, ymax: maxC1, xlabel: 'Tasa real (r)', ylabel: 'Consumo C₁', xfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
             { id: 'c0', pts: rgrid.map((r) => [r, base.c1At(r)]), color: C.muted, dashed: true, width: 1.6, ghost: true },
             { id: 'c1', pts: rgrid.map((r) => [r, st.c1At(r)]), color: C.macro, width: 2.8, label: 'C₁(r)' },
           ],
-          guides: [{ x1: st.p.r, y1: 2, x2: st.p.r, y2: st.C1, color: C.macro }],
+          guides: [{ x1: st.p.r, y1: minC1, x2: st.p.r, y2: st.C1, color: C.macro }],
           points: [{ x: st.p.r, y: st.C1, color: C.macro, label: 'C₁*', r: 6, priority: 10 }],
           labels: [],
         },
         {
           id: 's1r',
           title: '3. Ahorro / Préstamo S₁(r)',
-          domain: { xmin: -0.05, xmax: 0.80, ymin: -4, ymax: 5, xlabel: 'Tasa real (r)', ylabel: 'Ahorro S₁', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: -0.05, xmax: 0.80, ymin: minS1, ymax: maxS1, xlabel: 'Tasa real (r)', ylabel: 'Ahorro S₁', xfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
             { id: 'zero', pts: [[-0.05, 0], [0.80, 0]], color: C.muted, dashed: true, width: 1.3 },
             { id: 's1', pts: rgrid.map((r) => [r, st.p.y1 - st.c1At(r)]), color: C.secondary, width: 2.8, label: 'S₁(r)' },
           ],
-          guides: [{ x1: st.p.r, y1: -4, x2: st.p.r, y2: st.S1, color: C.secondary }],
+          guides: [{ x1: st.p.r, y1: minS1, x2: st.p.r, y2: st.S1, color: C.secondary }],
           points: [{ x: st.p.r, y: st.S1, color: C.secondary, label: st.S1 >= 0 ? 'Acreedor' : 'Deudor', r: 6, priority: 10 }],
           labels: [],
         },
@@ -540,11 +554,14 @@
     },
     buildPanels(st, base) {
       const bgrid = linspace(0, 1.8, 50);
+      const maxB = Math.max(2.2, Math.ceil(Math.max(st.b20, base.b20, st.p.b0) * 1.18 * 10) / 10);
+      const maxPhase = Math.max(2.0, Math.ceil(Math.max(st.p.b0, st.factor * st.p.b0 - st.p.s) * 1.25 * 10) / 10);
+      const maxGap = Math.max(0.14, Math.ceil(Math.max(Math.abs(st.sReq), Math.abs(st.p.s), Math.abs(((st.p.r - st.p.g) / (1 + st.p.g)) * 1.6)) * 1.15 * 100) / 100);
       return [
         {
           id: 'traj',
           title: '1. Trayectoria Deuda/PIB (20 años)',
-          domain: { xmin: 0, xmax: 20, ymin: 0, ymax: 2.2, xlabel: 'Años (t)', ylabel: 'Deuda / PIB (b_t)', yfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: 0, xmax: 20, ymin: 0, ymax: maxB, xlabel: 'Años (t)', ylabel: 'Deuda / PIB (b_t)', yfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
             { id: 't0', pts: base.traj, color: C.muted, dashed: true, width: 1.6, ghost: true },
             { id: 't1', pts: st.traj, color: st.b20 > st.p.b0 + 0.05 ? C.rose : C.primary, width: 2.8, label: 'b_t' },
@@ -556,10 +573,10 @@
         {
           id: 'phase',
           title: '2. Diagrama de Fase (b_t, b_{t+1})',
-          domain: { xmin: 0, xmax: 1.8, ymin: 0, ymax: 2.0, xlabel: 'b_t', ylabel: 'b_{t+1}', xfmt: (v) => (v * 100).toFixed(0) + '%', yfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: 0, xmax: maxPhase, ymin: 0, ymax: maxPhase, xlabel: 'b_t', ylabel: 'b_{t+1}', xfmt: (v) => (v * 100).toFixed(0) + '%', yfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
-            { id: 'd45', pts: [[0, 0], [1.8, 1.8]], color: C.muted, dashed: true, width: 1.5, label: '45°' },
-            { id: 'map', pts: bgrid.map((b) => [b, st.factor * b - st.p.s]).filter(([, y]) => y >= 0 && y <= 2.0), color: C.macro, width: 2.8, label: 'b_{t+1}' },
+            { id: 'd45', pts: [[0, 0], [maxPhase, maxPhase]], color: C.muted, dashed: true, width: 1.5, label: '45°' },
+            { id: 'map', pts: linspace(0, maxPhase, 50).map((b) => [b, st.factor * b - st.p.s]), color: C.macro, width: 2.8, label: 'b_{t+1}' },
           ],
           guides: [],
           points: [{ x: st.p.b0, y: st.factor * st.p.b0 - st.p.s, color: C.amber, label: 'b₀', r: 6, priority: 10 }],
@@ -568,7 +585,7 @@
         {
           id: 'gap',
           title: '3. Carga (r−g)b₀ vs Superávit s',
-          domain: { xmin: 0, xmax: 1.6, ymin: -0.06, ymax: 0.14, xlabel: 'Deuda (b)', ylabel: 'Flujo (% PIB)', xfmt: (v) => (v * 100).toFixed(0) + '%', yfmt: (v) => (v * 100).toFixed(1) + '%' },
+          domain: { xmin: 0, xmax: 1.6, ymin: -0.06, ymax: maxGap, xlabel: 'Deuda (b)', ylabel: 'Flujo (% PIB)', xfmt: (v) => (v * 100).toFixed(0) + '%', yfmt: (v) => (v * 100).toFixed(1) + '%' },
           curves: [
             { id: 'snow', pts: bgrid.filter((b) => b <= 1.6).map((b) => [b, ((st.p.r - st.p.g) / (1 + st.p.g)) * b]), color: C.rose, width: 2.6, label: 'Carga (r−g)b' },
             { id: 'sup', pts: [[0, st.p.s], [1.6, st.p.s]], color: C.secondary, width: 2.6, label: 'Superávit s' },
@@ -617,21 +634,25 @@
       return { p, se, xCrit, beta, power };
     },
     buildPanels(st) {
-      const xgrid = linspace(-0.6, 1.35, 160);
-      const ngrid = linspace(10, 180, 60);
-      const dgrid = linspace(0.05, 1.0, 60);
+      const peak = normPdf(0, 0, st.se);
+      const ymaxDist = Math.max(4.5, Math.ceil(peak * 1.18 * 10) / 10);
+      const xminDist = Math.min(-0.6, Number((-3.6 * st.se).toFixed(2)));
+      const xmaxDist = Math.max(1.35, Number((st.p.diff + 3.6 * st.se).toFixed(2)));
+      const xgrid = linspace(xminDist, xmaxDist, 280);
+      const ngrid = linspace(10, 180, 75);
+      const dgrid = linspace(0.05, 1.0, 75);
       return [
         {
           id: 'dist',
           title: '1. Distribuciones H₀ y H₁',
-          domain: { xmin: -0.6, xmax: 1.35, ymin: 0, ymax: 4.5, xlabel: 'Media muestral', ylabel: 'Densidad' },
+          domain: { xmin: xminDist, xmax: xmaxDist, ymin: 0, ymax: ymaxDist, xlabel: 'Media muestral', ylabel: 'Densidad' },
           curves: [
             { id: 'h0', pts: xgrid.map((x) => [x, normPdf(x, 0, st.se)]), color: C.muted, width: 2.4, label: 'H₀' },
             { id: 'h1', pts: xgrid.map((x) => [x, normPdf(x, st.p.diff, st.se)]), color: C.macro, width: 2.8, label: 'H₁' },
           ],
-          guides: [{ x1: st.xCrit, y1: 0, x2: st.xCrit, y2: 4.2, color: C.rose }],
+          guides: [{ x1: st.xCrit, y1: 0, x2: st.xCrit, y2: ymaxDist * 0.94, color: C.rose }],
           points: [],
-          labels: [{ x: st.xCrit + 0.03, y: 3.8, text: `x_c=${st.xCrit.toFixed(2)}`, color: C.rose, anchor: 'start', priority: 10 }],
+          labels: [{ x: st.xCrit + (xmaxDist - xminDist) * 0.02, y: ymaxDist * 0.86, text: `x_c=${st.xCrit.toFixed(2)}`, color: C.rose, anchor: 'start', priority: 10 }],
         },
         {
           id: 'pown',
@@ -704,14 +725,18 @@
       return { p, NStar: eq.N, WStar: eq.W, YStar: eq.Y, Wd, Ws, prod, eqAtR };
     },
     buildPanels(st, base) {
-      const Ngrid = linspace(0.5, Math.min(11.8, st.p.h - 0.45), 140);
-      const Nbase = linspace(0.5, Math.min(11.8, base.p.h - 0.45), 120);
+      const maxN = Math.max(13, Math.ceil(Math.max(st.p.h, base.p.h) + 1.5));
+      const Ngrid = linspace(0.45, Math.min(maxN - 0.6, st.p.h - 0.45), 140);
+      const Nbase = linspace(0.45, Math.min(maxN - 0.6, base.p.h - 0.45), 120);
       const rgrid = linspace(-0.05, 0.60, 60);
+      const maxW = Math.max(6.2, Math.ceil(Math.max(st.WStar * 1.65, base.WStar * 1.65, st.Wd(1.3) * 1.05) * 2) / 2);
+      const maxNr = Math.max(10.5, Math.ceil(Math.max(st.p.h, base.p.h) + 0.5));
+      const maxY = Math.max(20, Math.ceil(Math.max(st.prod(st.p.h - 0.45), base.prod(base.p.h - 0.45)) * 1.1));
       return [
         {
           id: 'labor',
           title: '1. Oferta y Demanda de Trabajo (N, W)',
-          domain: { xmin: 0, xmax: 13, ymin: 0, ymax: 6.2, xlabel: 'Trabajo (N)', ylabel: 'Salario real (W)' },
+          domain: { xmin: 0, xmax: maxN, ymin: 0, ymax: maxW, xlabel: 'Trabajo (N)', ylabel: 'Salario real (W)' },
           curves: [
             { id: 'nd0', pts: Nbase.map((n) => [n, base.Wd(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
             { id: 'ns0', pts: Nbase.map((n) => [n, base.Ws(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
@@ -727,13 +752,13 @@
             { x: st.NStar, y: st.WStar, color: C.amber, label: 'E*', r: 6.5, priority: 10 },
           ],
           labels: [
-            { x: st.NStar, y: 0.3, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
+            { x: st.NStar, y: maxW * 0.05, text: `N*=${st.NStar.toFixed(1)}`, color: C.amber, anchor: 'middle', priority: 8 },
           ],
         },
         {
           id: 'nr',
           title: '2. Sustitución Intertemporal N*(r)',
-          domain: { xmin: -0.05, xmax: 0.60, ymin: 2, ymax: 10.5, xlabel: 'Tasa real (r)', ylabel: 'Empleo (N*)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
+          domain: { xmin: -0.05, xmax: 0.60, ymin: 2, ymax: maxNr, xlabel: 'Tasa real (r)', ylabel: 'Empleo (N*)', xfmt: (v) => (v * 100).toFixed(0) + '%' },
           curves: [
             { id: 'nr0', pts: rgrid.map((r) => [r, base.eqAtR(r).N]), color: C.muted, dashed: true, width: 1.5, ghost: true },
             { id: 'nr1', pts: rgrid.map((r) => [r, st.eqAtR(r).N]), color: C.secondary, width: 2.8, label: 'N*(r)', linkVar: 'N' },
@@ -748,7 +773,7 @@
         {
           id: 'prod',
           title: '3. Producto Agregado Y₁(N)',
-          domain: { xmin: 0, xmax: 13, ymin: 0, ymax: 20, xlabel: 'Trabajo (N)', ylabel: 'Producto (Y₁)' },
+          domain: { xmin: 0, xmax: maxN, ymin: 0, ymax: maxY, xlabel: 'Trabajo (N)', ylabel: 'Producto (Y₁)' },
           curves: [
             { id: 'p0', pts: Nbase.map((n) => [n, base.prod(n)]), color: C.muted, dashed: true, width: 1.5, ghost: true },
             { id: 'p1', pts: Ngrid.map((n) => [n, st.prod(n)]), color: C.violet, width: 2.8, label: 'z₁F(K₁,N)', linkVar: 'Y' },
