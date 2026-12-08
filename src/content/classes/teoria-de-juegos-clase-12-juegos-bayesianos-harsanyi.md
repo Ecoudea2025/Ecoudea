@@ -32,6 +32,7 @@ Retomemos la Batalla de los Sexos de la Clase 01, pero con un giro realista: el 
   <img src="/assets/figures/teoria-de-juegos/bayes-nash-batalla-umbral-light.svg" alt="Umbral de probabilidad p mayor a 3/4 en la Batalla de los Sexos bayesiana" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/bayes-nash-batalla-umbral-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 Probemos cuándo existe un equilibrio donde J1 va a Fútbol ($F$), J2 tipo $A$ va a $F$ (para estar juntos) y J2 tipo $E$ va a Cine ( $C$, para evitarlo):
 * Para J2 tipo $A$ frente a $F$: gana $1$ yendo a $F$ contra $0$ yendo a $C$. Cumple!
 * Para J2 tipo $E$ frente a $F$: gana $0$ yendo a $F$ contra $1$ (o $2$ según la matriz) evitando en $C$. Cumple!

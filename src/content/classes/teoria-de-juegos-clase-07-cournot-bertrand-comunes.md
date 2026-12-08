@@ -49,6 +49,7 @@ $$
   <img src="/assets/figures/teoria-de-juegos/cournot-mejores-respuestas-light.svg" alt="Curvas de mejor respuesta y equilibrio en el duopolio de Cournot" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/cournot-mejores-respuestas-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## 2. Paradoja de Bertrand (1883): Competir con Precios
 
 Cuarenta y cinco años después, Joseph Bertrand criticó a Cournot diciendo: *"en la vida real las tiendas no eligen cantidades, ponen etiquetas de precio"*. Si dos firmas venden un bien **idéntico** con costo $c$ y compiten en precios $p_1, p_2$ simultáneamente, los consumidores le compran **todo** al más barato.

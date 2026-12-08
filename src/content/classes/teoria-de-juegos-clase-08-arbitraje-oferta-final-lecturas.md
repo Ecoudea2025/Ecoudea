@@ -51,6 +51,7 @@ Mira la intuición poderosa de esta fórmula: **mientras más predecible sea el 
   <img src="/assets/figures/teoria-de-juegos/arbitraje-oferta-final-light.svg" alt="Equilibrio en el arbitraje de oferta final de Farber" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/arbitraje-oferta-final-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Dos Lecturas Obligatorias de la Unidad 2
 
 El programa oficial cierra la Unidad 2 con dos artículos fundamentales que muestran por qué la Teoría de Juegos cambió la economía:

@@ -28,6 +28,7 @@ Seamos honestos: nadie en la calle dibuja una negoción diciendo *"considere la 
   <img src="/assets/figures/teoria-de-juegos/anatomia-arbol-extensivo-light.svg" alt="Anatomía de un árbol de decisión en forma extensiva" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/anatomia-arbol-extensivo-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Traductor de Jeroglíficos de la Forma Extensiva
 
 Cada símbolo de esa fórmula gigante corresponde a una pieza visual del árbol que ves arriba. Memoriza la idea visual, no la letra aislada:
@@ -63,6 +64,7 @@ Reinhard Selten (Premio Nobel) inventó un árbol famoso de tres jugadores para 
   <img src="/assets/figures/teoria-de-juegos/caballo-selten-light.svg" alt="Árbol del Caballo de Selten con tres jugadores" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/caballo-selten-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 Mira la elegancia del diagrama: el Jugador 3 tiene dos nodos unidos por la línea punteada ($D$) y ($I, i$), mientras que la rama ($I, d$) termina antes. Ese simple dibujo captura la esencia de las organizaciones grandes: muchas veces el gerente (Jugador 3) recibe un reporte de crisis sin saber si la culpa fue de ventas (Jugador 1) o de producción (Jugador 2).
 
 ## Mini-glosario

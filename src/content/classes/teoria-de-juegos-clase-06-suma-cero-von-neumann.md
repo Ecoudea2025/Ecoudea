@@ -44,6 +44,7 @@ Ese valor $v_2$ se llama **valor Minimax**: es el techo máximo que el Jugador 2
   <img src="/assets/figures/teoria-de-juegos/punto-silla-suma-cero-light.svg" alt="Punto de silla, valor Maximin y valor Minimax en suma cero" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/punto-silla-suma-cero-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## El Punto de Silla y el Teorema de Von Neumann (1928)
 
 ¿Cuándo existe un Equilibrio de Nash en **estrategias puras** en un juego de suma cero? Exactamente cuando el piso del Jugador 1 coincide con el techo del Jugador 2 ($v_1 = v_2 = v$). A esa celda mágica—que es simultáneamente el **mínimo de su fila** y el **máximo de su columna**—se le llama **punto de silla** (como la silla de montar de un caballo, que curva hacia arriba en una dirección y hacia abajo en la otra).

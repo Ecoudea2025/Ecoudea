@@ -26,6 +26,7 @@ Lo bonito empieza cuando el descarte se vuelve un efecto dominó. Supón que tú
   <img src="/assets/figures/teoria-de-juegos/eieeed-ejemplo1-reduccion-light.svg" alt="Reducción paso a paso de una matriz 3x3 por EIEED" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/eieeed-ejemplo1-reduccion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 Veámoslo en acción con un ejemplo clásico $3 \times 3$ de las notas de clase:
 
 | J1 \ J2 | $A$ | $B$ | $C$ |

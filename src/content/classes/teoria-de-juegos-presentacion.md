@@ -20,6 +20,7 @@ En el fondo, **la Teoría de Juegos es el arte de pensar qué va a hacer el otro
   <img src="/assets/figures/teoria-de-juegos/panorama-curso-light.svg" alt="Mapa panorámico de las cuatro unidades de Teoría de Juegos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/panorama-curso-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Mapa Completo del Curso y Cómo Aprobarlo
 
 El curso está organizado en cuatro unidades progresivas, catorce clases teóricas con ejercicios resueltos y cuatro prácticas completas que cubren todos los talleres oficiales de la facultad. La idea es que nunca dependas de memorizar fórmulas al vacío, sino de entender qué pregunta estratégica resuelve cada herramienta antes de escribir un solo símbolo.

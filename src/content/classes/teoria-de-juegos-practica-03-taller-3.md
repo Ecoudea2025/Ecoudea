@@ -35,6 +35,7 @@ Este taller oficial de la Unidad 3 (11 problemas completos) pone a prueba todo l
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig1-light.svg" alt="Árbol en forma extensiva de la Figura 1 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig1-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Solución:** hay un único subjuego propio interno tras ($A, X$), donde 1 elige **$D$** ($2 > 1$). Reemplazando `$(A, X)` por ($2, 10$), el juego restante es simultáneo $2 \times 2$ entre $\{A, B\}$ y $\{X, Y\}$: tras $A$, 2 prefiere $X$ ($10 > 5$); tras $B$, 2 prefiere $Y$ ($8 > 3$); frente a $X$, 1 prefiere $B$ ($8 > 2$); frente a $Y$, 1 prefiere $A$ ($5 > 3$). No hay ENPS en puras! El único ENPS es en mixtas (y los EN en puras sin restricción de subjuego tampoco existen si $D$ domina, o con $C$ revisando `((B, C), Y)` donde frente a $C$ 2 prefiere $Y$ ($5 > 0$) pero entonces 1 prefiere $A$ ($5 > 3$), tampoco cierra!). Así que el juego solo tiene equilibrio en estrategias mixtas.
 
 **Problema 4 (Figura 2):** 1 elige $C$ ($(3, 2)$), $B$ o $A$. Tras $B$ o $A$, 2 (sin distinguir) elige $b$ o $a$.
@@ -43,6 +44,7 @@ Este taller oficial de la Unidad 3 (11 problemas completos) pone a prueba todo l
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig2-light.svg" alt="Árbol en forma extensiva de la Figura 2 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig2-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Solución:** no hay subjuegos propios internos porque la nube de duda une $B$ y $A$. En la matriz $3 \times 2$, el pago máximo de 1 al elegir $C$ es $3$. Si 2 elige $b$, 1 saca $3$ con $C$ o $B$; si 2 elige $a$, 1 saca $3$ con $C$ o $A$. Revisando a 2: frente a $C$, 2 es indiferente entre $a$ y $b$ ($2 = 2$), así que **($C, a$) y ($C, b$)** son EN (y también ENPS al no haber subjuegos propios). Además **($B, b$)** da ($3, 1$), pero frente a $B$, 2 prefiere $a$ ($2 > 1$), así que no es EN. Y frente a $A$, 2 prefiere $a$ ($1 > 0$), donde 1 saca $3$ (empate con $C$ ), por tanto **($A, a$)** también es EN y ENPS! En PBE, bajo $C$, cualquier creencia $\mu$ mantiene óptimo $a$ o $b$.
 
 **Problema 5 (Figura 3):** 1 elige $A$ ($(1, 3)$), $B$ o $C$. Tras $B$ o $C$, 2 (en misma nube) elige $a$ o $b$.
@@ -51,6 +53,7 @@ Este taller oficial de la Unidad 3 (11 problemas completos) pone a prueba todo l
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig3-light.svg" alt="Árbol en forma extensiva de la Figura 3 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig3-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Solución:** no hay subjuegos propios internos. Si 2 elige $b$, 1 prefiere $C$ ($2 > 1 > 0$), y frente a $C$, 2 prefiere $b$ ($1 > 0$), dando el EN y ENPS **($C, b$)**. Si 2 elige $a$, 1 prefiere $A$ ($1 > 0$), y frente a $A$ cualquier acción de 2 empata ($3 = 3$), dando también **($A, a$)** como EN y ENPS. Sin embargo, como PBE, si 1 juega $A$ y 2 cree con alta probabilidad que llegó por $B$, $b$ paga $2 > 1$ y $a$ nunca sería óptimo bajo ninguna creencia sobre $\{B, C\}$! Por eso el único **PBE** es **($C, b$)** (ejemplo clásico de por qué el PBE supera al ENPS cuando la nube empieza arriba).
 
 **Problema 6 (Figuras 4 y 5):**
@@ -59,12 +62,14 @@ Este taller oficial de la Unidad 3 (11 problemas completos) pone a prueba todo l
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig4-light.svg" alt="Árbol de tres jugadores de la Figura 4 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig4-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Figura 4:** el Jugador 3 no distingue entre $B$ y ($C, B'$), así que no hay subjuegos propios internos (`ENPS = EN`). Si 3 juega $I$, 2 tras $C$ elige $B'$ ($4 > 1$), y 1 prefiere $C$ ($4 > 3$): perfil **($C, B', I$)**? Ojo: frente a ($C, B'$), 3 prefiere $D$ ($1 > 0$)! Si 3 juega $D$, 2 elige $C'$ ($1 > 0$) y 1 elige $C$ ($1 > 0$). Pero frente a $C$, la nube de 3 no se alcanza y cualquier jugada de 3 es indiferente, aunque en ($C, C', D$) 3 sostiene $C'$ con $D$. Revisando ($B, C', I$): frente a $B$, 3 prefiere $I$ ($2 > 0$), 2 elige $C'$ o $B'$, pero si 3 juega $I$ y 2 elige $B'$, 1 se desvía a $C$. Así el ENPS limpio es **($C, C', D$)**.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig5-light.svg" alt="Árbol en forma extensiva de la Figura 5 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig5-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Figura 5:** hay un subjuego propio empezando en el Jugador 2 (tras $A$ ). Dentro de ese subjuego simultáneo entre 2 ($\{a, b\}$) y 1 ($\{C, D\}$): tras $a$, 1 elige $C$ ($3 > 1$); tras $b$, 1 elige $D$ ($0 = 0$). Frente a $C$, 2 elige $a$ ($-1 > -3$). Frente a $D$, 2 elige $b$ ($0 > -2$). Así hay **dos** equilibrios en el subjuego: ($a, C$) (que paga ($3, -1$) a 1, por lo que 1 en la raíz elige $A$ ) y ($b, D$) (que paga ($0, 0$) a 1, por lo que 1 en la raíz elige $B$, ganando ($1, 0$) ). Los dos ENPS son **($(A, C), a$)** y **($(B, D), b$)**.
 
 **Problema 9 (Figura 6):** 1 elige $Z, X$ o $Y$. Tras $Z$ o $X$, 2 no los distingue y elige $R$ o $L$. Tras ($X, L$), 1 elige $B$ o $A$. Tras $Y$, 2 sí sabe que fue $Y$ y elige $R$ o $L$.
@@ -73,6 +78,7 @@ Este taller oficial de la Unidad 3 (11 problemas completos) pone a prueba todo l
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig6-light.svg" alt="Árbol en forma extensiva de la Figura 6 del Taller 3" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-taller3-fig6-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 * **Solución:** hay dos subjuegos propios internos:
   1. Tras $Y$: 2 elige **$L$** ($3 > 2$), dejando pago ($2, 3$) para 1 si juega $Y$.
   2. Tras ($X, L$): 1 elige **$B$** ($3 > 1$), dejando ($3, 2$).

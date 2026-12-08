@@ -33,6 +33,7 @@ La magia ocurre cuando el juego se repite **infinitas veces** (o con una probabi
   <img src="/assets/figures/teoria-de-juegos/juegos-repetidos-colusion-light.svg" alt="Umbral de paciencia para sostener la colusión en Cournot repetido" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/juegos-repetidos-colusion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 Hagamos la cuenta exacta para el duopolio de Cournot ( $P = a - Q$, costo $c$ ). Normalizando $(a-c)^2 = 1$:
 * **Cooperar en cártel (monopolio partido en dos):** cada firma produce ( $a-c)/4$ y gana $\pi_M/2 = 1/8$ en cada periodo. El valor presente de cooperar siempre es:
   $$

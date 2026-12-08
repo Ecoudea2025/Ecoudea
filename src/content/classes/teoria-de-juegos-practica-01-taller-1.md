@@ -28,6 +28,7 @@ Este taller reúne los 19 puntos del Primer Taller oficial de la facultad, reesc
   <img src="/assets/figures/teoria-de-juegos/practica1-arbol-fig1-light.svg" alt="Árbol en forma extensiva de la Figura 1 del Taller 1" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica1-arbol-fig1-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 3 (Batalla de los Sexos: Baloncesto y Compras):** con pagos ($2, 1$) en Baloncesto y ($1, 2$) en Compras (y ($0, 0$) en desacuerdo):
 * **Solución:** los dos equilibrios en puras son ($B, B$) y ($C, C$). En estrategias mixtas, Él juega $B$ con $p^* = 2/3$ para volver indiferente a Ella, y Ella juega $B$ con $q^* = 1/3$ para volver indiferente a Él, obteniendo un pago esperado de $2/3$ cada uno.
 
@@ -35,6 +36,7 @@ Este taller reúne los 19 puntos del Primer Taller oficial de la facultad, reesc
   <img src="/assets/figures/teoria-de-juegos/practica1-batalla-mixtas-light.svg" alt="Equilibrios en estrategias puras y mixtas en la Batalla de los Sexos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica1-batalla-mixtas-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 4 (Tablas 2 y 3 por EIEED y Nash):**
 * **Solución:** aplicamos eliminación iterativa de estrategias estrictamente dominadas (EIEED). En la Tabla 2, primero descartamos la columna dominada del Jugador 2, lo que permite descartar la fila inferior del Jugador 1 y deja una única celda sobreviviente que es automáticamente el único Equilibrio de Nash. En la Tabla 3 procedemos igual comparando fila por fila y columna por columna hasta aislar las estrategias racionalizables y verificar los cruces de mejor respuesta.
 
@@ -53,6 +55,7 @@ Este taller reúne los 19 puntos del Primer Taller oficial de la facultad, reesc
   <img src="/assets/figures/teoria-de-juegos/practica1-pastel-frontera-light.svg" alt="Frontera de eficiencia y equilibrios al dividir el pastel" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica1-pastel-frontera-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 10 (Figuras 2 a 4):** convertimos cada árbol en su tabla estratégica contando los conjuntos de información de cada jugador y revisando los pagos en cada perfil de guiones completos.
 
 **Problema 11 (Cabras en el potrero común):** $n$ campesinos eligen cuántas cabras $g_i$ pastar con valor por cabra $v(G)$ decreciente y costo $c$ por cabra.
@@ -62,6 +65,7 @@ Este taller reúne los 19 puntos del Primer Taller oficial de la facultad, reesc
   <img src="/assets/figures/teoria-de-juegos/practica1-cabras-comunes-light.svg" alt="Sobreexplotación en equilibrio de Nash frente al óptimo social en comunes" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica1-cabras-comunes-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 12 (Tabla 4 racionalizables):** verificamos qué estrategias son mejores respuestas a alguna creencia racionalizable sobre el rival, confirmando la equivalencia con la EIEED en dos jugadores.
 
 ## Problemas 13 a 19: Reparto de 10 Dólares, Suma Cero, Penaltis y Lecturas

@@ -48,6 +48,7 @@ Aquí no hay un único ganador obvio ni una jugada que sirva para todo. Si ambos
   <img src="/assets/figures/teoria-de-juegos/batalla-sexos-secuencial-light.svg" alt="Árbol secuencial de la Batalla de los Sexos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/batalla-sexos-secuencial-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## 3. Entrada al Mercado, Matching Pennies y Carta Más Alta
 
 Estos tres mini-juegos completan el menú básico de la Unidad 1:

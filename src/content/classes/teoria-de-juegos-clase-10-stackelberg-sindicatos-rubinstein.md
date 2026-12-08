@@ -44,6 +44,7 @@ Al comprometerse primero con una cantidad más agresiva ( ( $a-c)/2$ en lugar de
   <img src="/assets/figures/teoria-de-juegos/stackelberg-vs-cournot-light.svg" alt="Comparación entre el equilibrio de Cournot y el liderazgo de Stackelberg" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/stackelberg-vs-cournot-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 <eco-lab model="tj-cournot-stackelberg" layout="3"></eco-lab>
 
 ## Salarios y Empleo: El Modelo de Leontief (1946)
@@ -84,6 +85,7 @@ La moraleja es pura sabiduría negociadora: **el que tiene más paciencia (mayor
   <img src="/assets/figures/teoria-de-juegos/negociacion-rubinstein-pastel-light.svg" alt="Reparto del pastel en función de la paciencia en el modelo de Rubinstein" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/negociacion-rubinstein-pastel-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Mini-glosario
 
 * **Ventaja del primer movedor:** beneficio estratégico adicional que obtiene un jugador al comprometer su acción antes que su rival en un juego secuencial.

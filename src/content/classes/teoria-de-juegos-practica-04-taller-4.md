@@ -28,6 +28,7 @@ Este último taller reúne los 9 problemas de la Unidad 4 sobre juegos estático
   <img src="/assets/figures/teoria-de-juegos/practica3-dilema-umbral-light.svg" alt="Umbral de probabilidad p en el Dilema del Prisionero con información incompleta" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-dilema-umbral-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 3 (Juego `R/NR` vs `NE/E`):** planteamos la matriz de pagos esperada por cada tipo, calculamos la mejor respuesta de cada tipo privado y verificamos qué umbral de probabilidad sobre los tipos sostiene un Equilibrio de Bayes-Nash separador o agrupador.
 
 **Problema 4 (Cournot con costos inciertos `c in {1, 2}`):** la Firma 1 tiene costo conocido $c_1$ y demanda $P = a - Q$. La Firma 2 tiene costo bajo $c_B = 1$ con probabilidad $\theta$ o costo alto $c_A = 2$ con probabilidad $1 - \theta$.
@@ -53,21 +54,39 @@ Este último taller reúne los 9 problemas de la Unidad 4 sobre juegos estático
 
 **Problema 7 (Regla de Bayes en Juegos Bayesianos):** dada una distribución a priori $P(t_1, t_2)$, las creencias interinas de cada jugador se calculan mediante $P(t_{-i} \mid t_i) = P(t_i, t_{-i}) / \sum_{t'_{-i}} P(t_i, t'_{-i})$, garantizando que las conjeturas sobre el rival sean probabilísticamente consistentes.
 
-**Problema 8 (Figura 1 de señalización - PBE):**
+**Problema 8 (Figura 1 de señalización — PBE):**
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/practica3-senalizacion-fig1-light.svg" alt="Árbol de señalización de la Figura 1 del Taller 4" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-senalizacion-fig1-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
-* **Solución:** verificamos primero candidatos **agrupadores** donde ambos tipos ( $t_1$ y $t_2$) eligen el mismo mensaje ( $m_1$ o $m_2$). En el mensaje elegido, la creencia del receptor iguala a la probabilidad a priori de la Naturaleza ($\mu = p$); en el mensaje fuera de equilibrio asignamos una creencia $\mu'$ que sostenga la respuesta del receptor sin darle incentivos a ningún tipo para desviarse. Luego revisamos candidatos **separadores** ( $t_1 \to m_1, t_2 \to m_2$ y viceversa), donde el receptor descubre el tipo con certeza ( $\mu = 1$ o $\mu = 0$) y confirmamos si ninguno de los dos tipos quiere imitar al otro.
 
-**Problema 9 (Figura 2 de señalización - PBE):**
+* **Solución paso a paso:**
+  1. **Mejores respuestas del Receptor (Jugador 2):**
+     * *Tras observar $I$:* $\E[u_2(a \mid I)] = 3\mu + 4(1-\mu) = 4 - \mu$ frente a $\E[u_2(b \mid I)] = 0\mu + 1(1-\mu) = 1 - \mu$. Como $4 - \mu > 1 - \mu$ para todo $\mu \in [0,1]$, tras $I$ el Jugador 2 **siempre elige $a$**.
+     * *Tras observar $D$:* $\E[u_2(a \mid D)] = 1\mu' + 0(1-\mu') = \mu'$ frente a $\E[u_2(b \mid D)] = 0\mu' + 2(1-\mu') = 2 - 2\mu'$. Luego 2 elige **$a$** si $\mu' > 2/3$ y **$b$** si $\mu' < 2/3$.
+  2. **Chequeo de los 4 perfiles puros del Emisor:**
+     * *Agrupador $(I, I)$:* por Bayes $\mu = 0.5 \implies 2$ juega $a$ tras $I$ ($t_1$ gana $1$, $t_2$ gana $2$). Fuera de trayectoria ($D$), si $\mu' \le 2/3$, 2 elige $b$: $t_1$ desviado gana $0 < 1$ y $t_2$ desviado gana $1 < 2$. **Es PBE:** $((I, I), (a, b), \mu = 0.5, \mu' \le 2/3)$.
+     * *Agrupador $(D, D)$:* $\mu' = 0.5 < 2/3 \implies 2$ juega $b$ tras $D$ ($t_1$ gana $0$, $t_2$ gana $1$). Como tras $I$ el Jugador 2 siempre juega $a$, ambos tipos se desvían a $I$ ($1 > 0$ y $2 > 1$). **No es PBE.**
+     * *Separador $(D, I)$ ($t_1 \to D, t_2 \to I$):* $\mu' = 1 > 2/3 \implies a$ tras $D$ ($t_1$ gana $2$), y $\mu = 0 \implies a$ tras $I$ ($t_2$ gana $2$). Ninguno mejora imitando al otro ($1 < 2$ y $0 < 2$). **Es PBE:** $((D, I), (a, a), \mu = 0, \mu' = 1)$.
+     * *Separador $(I, D)$ ($t_1 \to I, t_2 \to D$):* $\mu = 1 \implies a$ tras $I$ ($t_1$ gana $1$), $\mu' = 0 \implies b$ tras $D$ ($t_2$ gana $1$). Pero $t_2$ desviándose a $I$ gana $2 > 1$. **No es PBE.**
+
+**Problema 9 (Figura 2 de señalización — PBE):**
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/practica3-senalizacion-fig2-light.svg" alt="Árbol de señalización de la Figura 2 del Taller 4" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica3-senalizacion-fig2-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
-* **Solución:** aplicamos exactamente el mismo protocolo de los 4 Requisitos del PBE: probamos los dos perfiles agrupadores y los dos perfiles separadores, calculamos las creencias bayesianas en la trayectoria, despejamos el rango de creencias fuera de trayectoria que impide desvíos rentables y aplicamos el Criterio Intuitivo para descartar agrupamientos sostenidos por creencias inverosímiles.
+
+* **Solución paso a paso:**
+  1. **Mejores respuestas del Receptor (Jugador 2):**
+     * *Tras observar $I$:* $\E[u_2(a \mid I)] = 4$ frente a $\E[u_2(b \mid I)] = 1 - \mu$. Como $4 > 1 - \mu$ siempre, tras $I$ el Jugador 2 **siempre elige $a$** (dando $u_1 = 2$ a ambos tipos).
+     * *Tras observar $D$:* $\E[u_2(a \mid D)] = \mu'$ frente a $\E[u_2(b \mid D)] = 2 - 2\mu'$. Elige **$a$** si $\mu' > 2/3$ y **$b$** si $\mu' < 2/3$.
+  2. **Chequeo de los 4 perfiles puros del Emisor:**
+     * *Agrupador $(I, I)$:* $\mu = 0.5 \implies 2$ juega $a$ tras $I$ ($t_1$ gana $2$, $t_2$ gana $2$). Si $\mu' \le 2/3$ (2 juega $b$ tras $D$), desviarse paga $0 < 2$ a $t_1$ y $1 < 2$ a $t_2$; incluso con $\mu' \ge 2/3$ (2 juega $a$ tras $D$), $t_1$ empata ($2 = 2$) y $t_2$ pierde ($0 < 2$). **Es PBE** con $\mu = 0.5$ y cualquier $\mu' \in [0, 1]$ (respuesta $(a, b)$ si $\mu' \le 2/3$ o $(a, a)$ si $\mu' \ge 2/3$).
+     * *Agrupador $(D, D)$:* $\mu' = 0.5 < 2/3 \implies 2$ juega $b$ tras $D$ ($t_1$ gana $0$, $t_2$ gana $1$). Ambos se desvían a $I$ donde reciben $2$. **No es PBE.**
+     * *Separador $(D, I)$ ($t_1 \to D, t_2 \to I$):* $\mu' = 1 \implies a$ tras $D$ ($t_1$ gana $2$), $\mu = 0 \implies a$ tras $I$ ($t_2$ gana $2$). Ni $t_1$ mejora en $I$ ($2 = 2$) ni $t_2$ mejora en $D$ ($0 < 2$). **Es PBE:** $((D, I), (a, a), \mu = 0, \mu' = 1)$.
+     * *Separador $(I, D)$ ($t_1 \to I, t_2 \to D$):* $\mu = 1 \implies a$ tras $I$ ($t_1$ gana $2$), $\mu' = 0 \implies b$ tras $D$ ($t_2$ gana $1$). Pero $t_2$ desviándose a $I$ gana $2 > 1$. **No es PBE.**
 
 ## Mini-glosario
 

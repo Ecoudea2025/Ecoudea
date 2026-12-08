@@ -65,6 +65,7 @@ El tercer equilibrio de Nash (en mixtas) es $\sigma^* = ((2/3, 1/3), (1/3, 2/3))
   <img src="/assets/figures/teoria-de-juegos/mejor-respuesta-monedas-light.svg" alt="Correspondencia de mejor respuesta en Matching Pennies" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/mejor-respuesta-monedas-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## El Teorema de Nash (1950) y la Dominancia por Mixtas
 
 El **Teorema de Nash** (generalizado por Debreu, Fan y Glicksberg en 1952) garantiza que **todo juego finito siempre tiene al menos un Equilibrio de Nash**, aunque sea en estrategias mixtas. Nunca te quedarás sin respuesta en una matriz finita.
@@ -75,6 +76,7 @@ Un truco fino de examen: a veces una jugada pura no pierde contra ninguna jugada
   <img src="/assets/figures/teoria-de-juegos/dominancia-mixta-ejemplo3-light.svg" alt="Dominancia estricta mediante estrategias mixtas" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/dominancia-mixta-ejemplo3-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Mini-glosario
 
 * **Equilibrio de Nash:** perfil estratégico en el que ningún jugador puede aumentar su pago esperado cambiando unilateralmente su estrategia.

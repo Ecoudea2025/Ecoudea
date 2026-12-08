@@ -28,6 +28,7 @@ Cuando todo el mundo ve todas las jugadas previas (**información perfecta**), e
   <img src="/assets/figures/teoria-de-juegos/subjuegos-ejemplo2-enps-light.svg" alt="Descomposición de un árbol de tres etapas en subjuegos propios para hallar el ENPS" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/subjuegos-ejemplo2-enps-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 Mira el ejemplo de la figura de arriba (un clásico de los parciales de UdeA):
 1. En el último nodo (derecha arriba), el Jugador 1 compara $C$ ($0$) contra $F$ ($3$). Obvio elige **$F$** ($3 > 0$).
 2. Retrocedemos al nodo del Jugador 2: sabe que si baja hacia $B$, el Jugador 1 va a elegir $F$ y le dejará **$0$**. En cambio, si elige $E$ se lleva **$1$** seguro. Así que elige **$E$** ($1 > 0$).

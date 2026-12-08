@@ -22,6 +22,7 @@ Para resolver juegos dinámicos donde los jugadores observan acciones y **actual
   <img src="/assets/figures/teoria-de-juegos/pbe-ejemplo1-creencias-light.svg" alt="Árbol con conjunto de información y actualización de creencias en PBE" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/pbe-ejemplo1-creencias-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 ## Los 4 Requisitos del PBE Traducidos a Lógica Humana
 
 En los libros aparecen los famosos **Requisitos 1, 2, 3 y 4** del PBE (a veces llamados PBE débil si se relaja algo fuera de ruta). Olvida la jerga pesada y léelos así:

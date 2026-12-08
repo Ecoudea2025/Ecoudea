@@ -36,6 +36,7 @@ Este segundo taller lleva el Equilibrio de Nash al mundo real de las empresas, l
   <img src="/assets/figures/teoria-de-juegos/practica2-cournot-n-light.svg" alt="Equilibrio de Cournot con N firmas y convergencia competitiva" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica2-cournot-n-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 4 (Bertrand homogéneo y diferenciado):** primero con demanda idéntica y costo $c$, el único equilibrio es $p_1^* = p_2^* = c$. Segundo, con demanda diferenciada $q_i = a - p_i + b p_j$ ($0 < b < 1$):
 * **Solución:** maximizando ($p_i - c)(a - p_i + b p_j$), obtenemos la mejor respuesta $p_i^*(p_j) = (a + c + b p_j)/2$. Al igualar $p_1 = p_2 = p^*$, resulta $p^* = (a + c)/(2 - b) > c$.
 
@@ -43,6 +44,7 @@ Este segundo taller lleva el Equilibrio de Nash al mundo real de las empresas, l
   <img src="/assets/figures/teoria-de-juegos/practica2-bertrand-diferenciado-light.svg" alt="Curvas de mejor respuesta en precios en Bertrand diferenciado" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica2-bertrand-diferenciado-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problema 5 (Cournot restringido a $\{q_m/2, q_c\}$ ):** cuando dos firmas eligen entre producir la mitad del monopolio ($q_m/2$) o la cuota de Cournot ($q_c$), ambas preferirían el cártel conjuntamente, pero desviarse a $q_c$ domina estrictamente a cooperar, reproduciendo un Dilema del Prisionero exacto.
 
 ## Problemas 6 a 13: Bienes Públicos, Farber, Pareja y Guerras Comerciales
@@ -60,6 +62,7 @@ Este segundo taller lleva el Equilibrio de Nash al mundo real de las empresas, l
   <img src="/assets/figures/teoria-de-juegos/practica2-relacion-sentimental-light.svg" alt="Complementariedad estratégica en el modelo de relación sentimental" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/practica2-relacion-sentimental-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
+
 **Problemas 12 y 13 (Trade Wars de Harrison y Rutström, 1991):**
 * **Solución:** cada país grande fija un arancel óptimo positivo esperando mejorar sus términos de intercambio a costa del socio comercial. Como la represalia es también mejor respuesta del vecino, el Equilibrio de Nash termina en una guerra arancelaria con menor bienestar global que bajo libre comercio, justificando acuerdos vinculantes multilaterales.
 
