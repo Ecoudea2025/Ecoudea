@@ -1,104 +1,79 @@
 ---
-title: "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+title: "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
 course: "teoria-de-juegos"
-order: 2
+order: 1
 classType: "clase"
-description: "Introducción intuitiva a los juegos no cooperativos a través del Dilema del Prisionero, la Batalla de los Sexos (simultánea vs. secuencial) y el Juego Simple de Entrada."
+description: "Introducción intuitiva a la Teoría de Juegos: Dilema del Prisionero, Batalla de los Sexos, Entrada al Mercado, Matching Pennies y Carta Más Alta."
 math: true
 unit: "Unidad 1: Estructura Teórica"
-conceptos: ["Dilema del Prisionero", "Batalla de los Sexos", "Juego de entrada", "Interdependencia estratégica"]
+bloom: [recordar, entender, aplicar]
+conceptos: ["Interacción estratégica", "Dilema del Prisionero", "Batalla de los Sexos", "Matching Pennies"]
 ---
 
-## ¿Qué Hace que un Problema sea un "Juego"?
+> **Ruta del curso:** Esta clase abre la Unidad 1. A continuación pasamos a dibujar estos dilemas como árboles en [Forma Extensiva](/cursos/teoria-de-juegos/teoria-de-juegos-clase-02-forma-extensiva-sin-dolor "Cómo dibujar nodos, ramas y conjuntos de información") y luego a resumirlos en [Forma Estratégica](/cursos/teoria-de-juegos/teoria-de-juegos-clase-03-forma-estrategica-estrategia "Diferencia entre acción y estrategia pura"). Practica estos conceptos en el [Taller 1](/cursos/teoria-de-juegos/teoria-de-juegos-practica-01-taller-1 "Ejercicios resueltos de la Unidad 1 y 2").
 
-En el lenguaje cotidiano, la palabra *juego* evoca entretenimiento. En economía, un **juego no cooperativo** está lejos de ser un pasatiempo: describe cualquier proceso de **interacción estratégica** entre individuos racionales (personas, firmas, gobiernos o sindicatos) sujeto a **reglas específicas** y a la **información disponible**, donde cada desenlace posible tiene asociado un **pago** para cada participante.
+## El Problema de No Estar Solo en el Mundo
 
-Para diagnosticar cualquier situación estratégica antes de escribir una sola ecuación, siempre nos haremos cinco preguntas fundamentales:
+Imagina que vas caminando por la avenida Oriental en hora pico y otro peatón viene de frente. Si tú te mueves a la derecha y él se mueve a tu derecha (su izquierda), ambos chocan en el baile incómodo de toda la vida. El resultado de tu paso no depende solo de tus piernas: depende de lo que el otro crea que tú vas a hacer. Bienvenido a la Teoría de Juegos. Aquí no existen decisiones en el vacío. Cada jugador tiene **pagos** (utilidad, plata, años de cárcel, goles) que dependen del cruce entre su decisión y la de los demás.
 
-1. **¿Quiénes deciden?** El conjunto de jugadores `$N$`.
-2. **¿Cuándo deciden?** De forma **simultánea** (sin observar lo que hace el otro) o **secuencial** (observando movimientos previos).
-3. **¿Qué pueden hacer?** Las acciones disponibles en cada momento.
-4. **¿Qué saben al decidir?** Si la información es **perfecta**, **imperfecta** o **incompleta**.
-5. **¿Qué obtienen al final?** Los pagos o utilidades que reflejan cómo evalúan cada resultado.
+Para arrancar sin una sola letra griega intimidante, vamos a mirar cinco historias clásicas que aparecen en absolutamente todos los parciales, en la vida empresarial y hasta en el fútbol. Si entiendes estas cinco historias, ya tienes medio curso en el bolsillo.
 
----
+## 1. El Dilema del Prisionero: Cuando Ser Listo Te Arruina
 
-## Caso 1: El Dilema del Prisionero (Cuando la Racionalidad Individual Choca con el Bienestar Colectivo)
+Dos socios caen capturados por un delito grave, pero la fiscalía solo tiene pruebas suficientes para meterlos un año a la cárcel por un delito menor. Los separan en cuartos distintos y a cada uno le ofrecen el mismo trato: si delatas a tu socio ( $C$, confesar) y él se queda callado ( $NC$, no confesar), tú sales libre ( $0$ años) y a él le caen $12$ años. Si ambos se delatan, a cada uno le caen $10$ años. Si ambos aguantan callados, solo les dan $1$ año a cada uno.
 
-Imagina que dos individuos son detenidos y aislados en celdas independientes, sin posibilidad de comunicarse ni de firmar acuerdos vinculantes. La fiscalía les plantea por separado la posibilidad de **delatar `$(D)$`** o **no delatar `$(N)$`** al compañero:
-
-* Si ambos delatan `$((D, D))$`, cada uno recibe `10` años de cárcel.
-* Si solo uno delata y el otro guarda silencio, quien delata queda libre (`0` años) y el otro recibe `12` años de condena.
-* Si ninguno colabora con la fiscalía `$((N, N))$`, ambos reciben una condena mínima de `1` año por cargos menores.
-
-Si identificamos los pagos como el negativo de los años de cárcel (a mayor número, mejor resultado), la matriz de pagos queda así:
-
-| Jugador 1 \ Jugador 2 | Delatar `$(D)$` | No delatar `$(N)$` |
+| Jugador 1 \ Jugador 2 | Confesar ($C$) | No confesar ($NC$) |
 | :--- | :--- | :--- |
-| **Delatar `$(D)$`** | `$-10, -10$` | `$0, -12$` |
-| **No delatar `$(N)$`** | `$-12, 0$` | `$-1, -1$` |
+| Confesar ($C$) | ($-10, -10$) | ($0, -12$) |
+| No confesar ($NC$) | ($-12, 0$) | ($-1, -1$) |
 
-Ponte en los zapatos del Jugador 1:
-* *Si crees que el Jugador 2 va a delatar `$(D)$`:* prefieres delatar `$(-10 > -12)$`.
-* *Si crees que el Jugador 2 va a callar `$(N)$`:* también prefieres delatar `$(0 > -1)$`.
+Piénsalo fríamente desde el cuarto del Jugador 1, sin romanticismos de película de mafia:
+* Si tu socio confiesa, a ti te conviene confesar ( $-10$ es mejor que $-12$).
+* Si tu socio NO confiesa, a ti también te conviene confesar ( $0$ es mejor que $-1$).
 
-> **Intuición estratégica:** Sin importar lo que haga el otro, **delatar siempre paga estrictamente más**. Como el juego es simétrico, ambos jugadores razonan igual y terminan en `$(D, D)$` con pagos `$(-10, -10)$`, aunque ambos estarían muchísimo mejor en `$(N, N)$` con `$(-1, -1)$`. La racionalidad individual no garantiza eficiencia colectiva (Pareto).
+Conclusión brutal: hagas lo que haga tu socio, **confesar siempre te paga más**. Como el juego es simétrico, tu socio piensa exactamente igual. Terminan ambos con $10$ años de cárcel cuando callados habrían pagado apenas $1$ año. Este es el corazón de las guerras de precios, la contaminación ambiental y el dopaje deportivo: la racionalidad individual puede producir un desastre colectivo.
 
----
+## 2. La Batalla de los Sexos: Querer Estar Juntos Pero en Planes Distintos
 
-## Caso 2: La Batalla de los Sexos (Coordinación y el Poder del Tiempo)
+Una pareja quiere salir el viernes por la noche, pero se les descargó el celular y deben ir directo al lugar sin poder llamarse. Él prefiere Fútbol ($F$) y ella prefiere Cine ($C$). Pero por encima de todo, ambos detestan quedarse solos. Si van juntos a Fútbol, él recibe $2$ y ella $1$. Si van juntos a Cine, él recibe $1$ y ella $2$. Si cada uno termina por su lado, ambos sacan $0$.
 
-No todos los conflictos son de pura oposición como el Dilema del Prisionero. Consideremos a una pareja —**Ella (Jugador 1)** y **Él (Jugador 2)**— que acuerda salir juntos un día determinado, pero no tiene teléfono para comunicarse y debe decidir **simultáneamente** a dónde ir: al **Estadio a ver fútbol `$(F)$`** o al **Centro Comercial de compras `$(C)$`**.
-
-Sus preferencias combinan un conflicto de gustos con un fuerte deseo de estar juntos:
-* Ambos prefieren estar juntos en cualquier lugar que separados (`$(3,2)$` o `$(2,3)$` frente a `$(1,1)$` o `$(0,0)$`).
-* Pero **Ella** prefiere ir al fútbol `$(3 > 2)$`, mientras que **Él** prefiere ir de compras `$(3 > 2)$`.
-
-| Ella (1) \ Él (2) | Fútbol `$(F)$` | Compras `$(C)$` |
+| Él \ Ella | Fútbol ($F$) | Cine ($C$) |
 | :--- | :--- | :--- |
-| **Fútbol `$(F)$`** | `$3, 2$` | `$1, 1$` |
-| **Compras `$(C)$`** | `$0, 0$` | `$2, 3$` |
+| Fútbol ($F$) | ($2, 1$) | ($0, 0$) |
+| Cine ($C$) | ($0, 0$) | ($1, 2$) |
 
-En la versión simultánea hay **dos equilibrios estables posibles**: `$(F, F)$` y `$(C, C)$`. Si ambos esperan encontrarse en el estadio, ninguno quiere desviarse solo; si ambos esperan verse en el centro comercial, tampoco. La teoría estática por sí sola no puede predecir cuál de los dos ocurrirá.
-
-### ¿Qué pasa si alteramos la estructura temporal? (Versión Secuencial)
-
-Supongamos ahora que, el día del encuentro, Él sí tiene el teléfono encendido y disponible para recibir un mensaje. Inicialmente Él intentó "forzar" el acuerdo de ir de compras. Ella, molesta, toma un taxi hasta el estadio y le envía un mensaje definitivo: *"Aquí estoy en el estadio, venga; ya no tengo tiempo de ir hasta el centro comercial"*.
-
-Tomando como un hecho consumado que Ella ya está en el estadio `$(F)$`, ¿qué es lo único racional que Él puede hacer? Ir al estadio y encontrarse con ella `$(2 > 1)$`, logrando el resultado `$(F, F)$` con pagos `$(3, 2)$`.
+Aquí no hay un único ganador obvio ni una jugada que sirva para todo. Si ambos logran coordinarse en ($F, F$) o en ($C, C$), ninguno quiere cambiar. Pero ¿qué pasa si uno decide antes que el otro? Supón que él llega primero al estadio, compra boleta y le manda una foto por Instagram antes de que ella salga de casa. Al transformar el juego simultáneo en **secuencial**, quien mueve primero fija el terreno y fuerza al segundo a ceder ( $1$ en el estadio es mejor que $0$ solo en cine).
 
 <figure class="eco-figure">
-  <img src="/assets/figures/teoria-de-juegos/batalla-sexos-secuencial-light.svg" alt="Árbol de decisión secuencial de la Batalla de los Sexos donde Ella elige primero Fútbol o Compras y Él responde después, destacando la senda de equilibrio (F, F) con pagos (3, 2)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/teoria-de-juegos/batalla-sexos-secuencial-light.svg" alt="Árbol secuencial de la Batalla de los Sexos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/batalla-sexos-secuencial-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: al mover primero y comprometerse de forma observable, Ella elimina el equilibrio (C, C) y fuerza la coordinación en (F, F).</figcaption>
 </figure>
+## 3. Entrada al Mercado, Matching Pennies y Carta Más Alta
 
-> **Lección clave:** Los pagos no cambiaron ni un milímetro respecto a la tabla original. Lo único que cambió fue la **estructura temporal del juego** (de simultáneo a secuencial). En Teoría de Juegos, **quién mueve primero y qué logra observar el segundo** altera radicalmente el resultado.
+Estos tres mini-juegos completan el menú básico de la Unidad 1:
 
----
+* **Juego simple de entrada:** Una aerolínea pequeña evalúa entrar a una ruta dominada por un monopolista que gana $2$ millones. Si entra y el monopolista acepta compartir ($C$), ganan ($1, 1$). Si entra y el monopolista desata una guerra predatoria ($P$), ambos pierden ($-1, -1$). Si no entra, quedan ($0, 2$). ¿Le crees al monopolista cuando grita por prensa que va a pelear si entras?
+* **Matching Pennies (Cara o Sello):** Dos jugadores muestran una moneda al tiempo. Si coinciden ( ($Cara, Cara$) o ($Sello, Sello$) ), gana el Jugador 1 ( $+1$ contra $-1$). Si salen distintas, gana el Jugador 2. Aquí no existe ninguna jugada fija estable: si el otro adivina tu patrón, estás frito. Es exactamente igual que patear un penalti o servir en tenis de mesa.
+* **Carta Más Alta:** La Naturaleza reparte una carta alta ($A$) o baja ($B$) con probabilidad $1/2$ cada una al Jugador 1. El Jugador 1 ve su carta y decide si apostar ($Ap$) o retirarse ($R$). Si apuesta, el Jugador 2 (que **no vio la carta**) decide si igualar ($Ig$) o retirarse ($R$). Aquí aparece por primera vez el **farol** (*bluff*): apostar con carta baja para asustar al rival.
 
-## Caso 3: El Juego Simple de Entrada (Amenazas y Anticipación)
+## Traductor de Jeroglíficos de la Clase 01
 
-Llevemos esta lógica secuencial a la organización industrial. Considera dos empresas, la **Firma 1** (entrante potencial) y la **Firma 2** (monopolista establecido):
+Antes de cerrar, mira cómo los manuales llaman a cosas obvias que acabas de entender:
 
-1. Primero, la **Firma 1** decide si **Entra `$(E)$`** al mercado o **No entra `$(N)$`**.
-2. Solo si la Firma 1 entra, la **Firma 2** observa la entrada y decide si **Pelea `$(P)$`** mediante una guerra de precios predatoria o **Concede `$(C)$`** compartiendo el mercado.
+| Lo que dice la lógica normal | Lo que escribe el libro | Qué significa en realidad |
+| :--- | :--- | :--- |
+| Personas en el conflicto | Conjunto $N$ | Lista de jugadores, incluyendo el azar |
+| Lo que te toca al final | Pago $\pi_i$ o $u_i$ | El puntaje o plata de cada jugador |
+| Juego con conflicto puro | Suma cero ($\pi_1 + \pi_2 = 0$) | Todo lo que uno gana, el otro lo pierde |
+| No poder ver al otro | Decisión simultánea | Jugar sin saber qué eligió el rival |
 
-Los beneficios del monopolio son `2` millones de dólares:
-* Si la Firma 1 **No entra `$(N)$`**, gana `0` y la Firma 2 conserva todo el monopolio (`2` millones): pago `$(0, 2)$`.
-* Si la Firma 1 **Entra `$(E)$`** y la Firma 2 **Concede `$(C)$`**, se reparten el mercado equitativamente: pago `$(1, 1)$`.
-* Si la Firma 1 **Entra `$(E)$`** y la Firma 2 **Pelea `$(P)$`**, ambas incurren en pérdidas de `1` millón: pago `$(-1, -1)$`.
+## Mini-glosario
 
-Anticipando el futuro: si la Firma 1 entra, la Firma 2 estará frente a una disyuntiva real entre ganar `1` (concediendo) o perder `-1` (peleando). Aunque la Firma 2 grite antes del juego *"si entras, te destruyo con una guerra de precios"*, cuando la entrada ya ocurrió esa amenaza **no es creíble**: a la Firma 2 le conviene conceder `$(1 > -1)$`. Sabiendo eso desde el inicio, la Firma 1 entra y el desenlace razonable es `$(E, C)$`.
+* **Utilidad:** medida numérica que resume qué tan deseable es un resultado final para un jugador, incorporando dinero, tiempo o riesgo.
+* **Equilibrio:** situación estable en la que ningún jugador mejora cambiando su propia decisión de manera aislada.
+* **Información asimétrica:** escenario en el que un jugador conoce un dato privado (como su carta o su costo) que el rival ignora.
 
----
+## Referencias
 
-## Síntesis: Tres Ideas que Guían Todo el Curso
-
-| Juego | Estructura Temporal | Dilema Central | Enseñanza para el Economista |
-| :--- | :--- | :--- | :--- |
-| **Dilema del Prisionero** | Simultáneo | Conflicto entre incentivo individual y óptimo social | La racionalidad individual puede atrapar a los agentes en equilibrios ineficientes. |
-| **Batalla de los Sexos** | Simultáneo vs. Secuencial | Múltiples equilibrios vs. ventaja del primer jugador | Cambiar el orden de movimientos rompe empates estratégicos. |
-| **Juego de Entrada** | Secuencial | Credibilidad de las amenazas futuras | No basta analizar pagos aislados; hay que anticipar qué será óptimo *después* de cada acción. |
-
-En la siguiente clase traduciremos estos árboles intuitivos a la **notación formal de la Forma Extensiva** basada en teoría de grafos, descifrando paso a paso cada símbolo `$(K, Z, R, P, H_i)$`.
+* Gibbons, R. (1992). *Game Theory for Applied Economists*. Princeton University Press.
+* Dixit, A., y Nalebuff, B. (2008). *The Art of Strategy*. W. W. Norton & Company.

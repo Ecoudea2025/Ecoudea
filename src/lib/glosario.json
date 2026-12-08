@@ -14,8 +14,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
-        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+        "class": "teoria-de-juegos-clase-09-amenazas-no-creibles-enps",
+        "classTitle": "Clase 09: Amenazas Vacías y Subjuegos (Sin Sufrir con el Sombrerito)"
       }
     ]
   },
@@ -64,8 +64,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
-        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final-lecturas",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final y Lecturas Clave"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-02-taller-2",
+        "classTitle": "Práctica 02: Taller 2 Resuelto (Oligopolio, Comunes y Farber)"
       }
     ]
   },
@@ -145,7 +150,7 @@
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
-        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+        "classTitle": "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
       }
     ]
   },
@@ -165,7 +170,7 @@
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-02-taller-2",
-        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+        "classTitle": "Práctica 02: Taller 2 Resuelto (Oligopolio, Comunes y Farber)"
       }
     ]
   },
@@ -219,13 +224,13 @@
       }
     ]
   },
-  "bienes-publicos-samuelson": {
-    "label": "Bienes públicos (Samuelson)",
+  "bienes-publicos": {
+    "label": "Bienes públicos",
     "refs": [
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-02-taller-2",
-        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+        "classTitle": "Práctica 02: Taller 2 Resuelto (Oligopolio, Comunes y Farber)"
       }
     ]
   },
@@ -249,8 +254,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-02-forma-extensiva",
-        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+        "class": "teoria-de-juegos-clase-02-forma-extensiva-sin-dolor",
+        "classTitle": "Clase 02: Árboles de Decisión (Sin Morir con los Grafos)"
       }
     ]
   },
@@ -316,6 +321,16 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-23",
         "classTitle": "Clase 23: Dinero, Modelo Cash-in-Advance (CIA), Política Monetaria e Inflación"
+      }
+    ]
+  },
+  "cheap-talk": {
+    "label": "Cheap Talk",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-14-senalizacion-beer-quiche-spence",
+        "classTitle": "Clase 14: Señalización, Beer & Quiche, Spence y Reputación"
       }
     ]
   },
@@ -429,6 +444,16 @@
       }
     ]
   },
+  "conjetura": {
+    "label": "Conjetura",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto",
+        "classTitle": "Clase 13: Modo Detective (Equilibrio Bayesiano Perfecto)"
+      }
+    ]
+  },
   "conjunto": {
     "label": "Conjunto",
     "refs": [
@@ -444,18 +469,18 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-02-forma-extensiva",
-        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+        "class": "teoria-de-juegos-clase-02-forma-extensiva-sin-dolor",
+        "classTitle": "Clase 02: Árboles de Decisión (Sin Morir con los Grafos)"
       }
     ]
   },
-  "conocimiento-comun": {
-    "label": "Conocimiento común",
+  "conocimiento-comun-de-racionalidad": {
+    "label": "Conocimiento común de racionalidad",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
-        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed-racionalizabilidad",
+        "classTitle": "Clase 04: Eliminar Jugadas Bobas (Dominancia, EIEED y Racionalidad)"
       }
     ]
   },
@@ -506,6 +531,16 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-05",
         "classTitle": "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
+      }
+    ]
+  },
+  "corrida-bancaria": {
+    "label": "Corrida bancaria",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-juegos-dos-etapas-y-repetidos",
+        "classTitle": "Clase 11: Corridas Bancarias, Torneos y Juegos Repetidos"
       }
     ]
   },
@@ -569,23 +604,13 @@
       }
     ]
   },
-  "cournot-con-n-firmas": {
-    "label": "Cournot con N firmas",
+  "cournot": {
+    "label": "Cournot",
     "refs": [
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-02-taller-2",
-        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
-      }
-    ]
-  },
-  "cournot-discreto": {
-    "label": "Cournot discreto",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-02-taller-2",
-        "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+        "classTitle": "Práctica 02: Taller 2 Resuelto (Oligopolio, Comunes y Farber)"
       }
     ]
   },
@@ -606,6 +631,16 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-11-clase-10-funciones-bienestar-social",
         "classTitle": "Clase 10: Funciones de Bienestar Social y Justicia"
+      }
+    ]
+  },
+  "criterio-intuitivo": {
+    "label": "Criterio Intuitivo",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto",
+        "classTitle": "Clase 13: Modo Detective (Equilibrio Bayesiano Perfecto)"
       }
     ]
   },
@@ -646,16 +681,6 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-09",
         "classTitle": "Clase 09: Curvas de Engel, Agregación y Elasticidades"
-      }
-    ]
-  },
-  "debreu-fan-glicksberg": {
-    "label": "Debreu-Fan-Glicksberg",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
-        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
       }
     ]
   },
@@ -769,16 +794,6 @@
       }
     ]
   },
-  "desayuno-en-el-lejano-oeste": {
-    "label": "Desayuno en el Lejano Oeste",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
-        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
-      }
-    ]
-  },
   "desempleo-involuntario": {
     "label": "Desempleo involuntario",
     "refs": [
@@ -834,13 +849,33 @@
       }
     ]
   },
+  "diferenciacion-de-productos": {
+    "label": "Diferenciación de productos",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand-comunes",
+        "classTitle": "Clase 07: Cournot, Bertrand y la Tragedia de los Comunes"
+      }
+    ]
+  },
   "dilema-del-prisionero": {
     "label": "Dilema del Prisionero",
     "refs": [
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
-        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+        "classTitle": "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
+      }
+    ]
+  },
+  "diseno-institucional": {
+    "label": "Diseño institucional",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final-lecturas",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final y Lecturas Clave"
       }
     ]
   },
@@ -869,8 +904,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
-        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed-racionalizabilidad",
+        "classTitle": "Clase 04: Eliminar Jugadas Bobas (Dominancia, EIEED y Racionalidad)"
       }
     ]
   },
@@ -891,16 +926,6 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-05b-funciones-y-transformaciones",
         "classTitle": "Clase 05B: Funciones Reales y Transformaciones"
-      }
-    ]
-  },
-  "e-i-e-e-d": {
-    "label": "E.I.E.E.D.",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
-        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
       }
     ]
   },
@@ -974,6 +999,21 @@
       }
     ]
   },
+  "eieed": {
+    "label": "EIEED",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed-racionalizabilidad",
+        "classTitle": "Clase 04: Eliminar Jugadas Bobas (Dominancia, EIEED y Racionalidad)"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto (Forma Estratégica y Nash)"
+      }
+    ]
+  },
   "elasticidad": {
     "label": "Elasticidad",
     "refs": [
@@ -1024,23 +1064,13 @@
       }
     ]
   },
-  "eliminacion-iterativa-e-i-e-e-d": {
-    "label": "Eliminación iterativa (E.I.E.E.D.)",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-01-taller-1",
-        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
-      }
-    ]
-  },
   "enps": {
     "label": "ENPS",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-10-stackelberg",
-        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+        "class": "teoria-de-juegos-practica-03-taller-3",
+        "classTitle": "Práctica 03: Taller 3 Resuelto (Subjuegos, Stackelberg y Rubinstein)"
       }
     ]
   },
@@ -1079,8 +1109,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
-        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+        "class": "teoria-de-juegos-clase-14-senalizacion-beer-quiche-spence",
+        "classTitle": "Clase 14: Señalización, Beer & Quiche, Spence y Reputación"
       }
     ]
   },
@@ -1089,8 +1119,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-11-pbe",
-        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+        "class": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto",
+        "classTitle": "Clase 13: Modo Detective (Equilibrio Bayesiano Perfecto)"
       }
     ]
   },
@@ -1109,8 +1139,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
-        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos-harsanyi",
+        "classTitle": "Clase 12: ¿Y Si No Sé Quién Eres? Juegos Bayesianos y Harsanyi"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-04-taller-4",
+        "classTitle": "Práctica 04: Taller 4 Resuelto (Bayes-Nash, PBE y Señalización)"
       }
     ]
   },
@@ -1134,18 +1169,23 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-05-nash-mixtas",
-        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+        "class": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash (Puras, Mixtas y Penaltis)"
       },
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
-        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final-lecturas",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final y Lecturas Clave"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto (Forma Estratégica y Nash)"
       },
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-presentacion",
-        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+        "classTitle": "Presentación: Teoría de Juegos sin Morir en el Intento"
       }
     ]
   },
@@ -1189,8 +1229,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
-        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+        "class": "teoria-de-juegos-clase-09-amenazas-no-creibles-enps",
+        "classTitle": "Clase 09: Amenazas Vacías y Subjuegos (Sin Sufrir con el Sombrerito)"
       }
     ]
   },
@@ -1199,18 +1239,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
-        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
-      }
-    ]
-  },
-  "equilibrio-separador-y-agrupador": {
-    "label": "Equilibrio separador y agrupador",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-03-taller-4",
-        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
+        "class": "teoria-de-juegos-clase-14-senalizacion-beer-quiche-spence",
+        "classTitle": "Clase 14: Señalización, Beer & Quiche, Spence y Reputación"
       }
     ]
   },
@@ -1284,13 +1314,13 @@
       }
     ]
   },
-  "estrategia-completa": {
-    "label": "Estrategia completa",
+  "estrategia-gatillo": {
+    "label": "Estrategia gatillo",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-03-forma-estrategica",
-        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+        "class": "teoria-de-juegos-clase-11-juegos-dos-etapas-y-repetidos",
+        "classTitle": "Clase 11: Corridas Bancarias, Torneos y Juegos Repetidos"
       }
     ]
   },
@@ -1299,18 +1329,18 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-05-nash-mixtas",
-        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+        "class": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash (Puras, Mixtas y Penaltis)"
       }
     ]
   },
-  "estrategia-racionalizable": {
-    "label": "Estrategia racionalizable",
+  "estrategia-pura": {
+    "label": "Estrategia pura",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-05-nash-mixtas",
-        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+        "class": "teoria-de-juegos-clase-03-forma-estrategica-estrategia",
+        "classTitle": "Clase 03: De Árbol a Tabla: Qué Es Realmente una Estrategia"
       }
     ]
   },
@@ -1389,6 +1419,16 @@
       }
     ]
   },
+  "factor-de-descuento": {
+    "label": "Factor de descuento",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein",
+        "classTitle": "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
+      }
+    ]
+  },
   "factorizacion": {
     "label": "Factorización",
     "refs": [
@@ -1414,13 +1454,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-03-forma-estrategica",
-        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
-      },
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-presentacion",
-        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+        "class": "teoria-de-juegos-clase-03-forma-estrategica-estrategia",
+        "classTitle": "Clase 03: De Árbol a Tabla: Qué Es Realmente una Estrategia"
       }
     ]
   },
@@ -1429,13 +1464,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-02-forma-extensiva",
-        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+        "class": "teoria-de-juegos-clase-02-forma-extensiva-sin-dolor",
+        "classTitle": "Clase 02: Árboles de Decisión (Sin Morir con los Grafos)"
       },
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-presentacion",
-        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+        "classTitle": "Presentación: Teoría de Juegos sin Morir en el Intento"
       }
     ]
   },
@@ -1446,16 +1481,6 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-07a-limites-laterales-y-formas-indeterminadas",
         "classTitle": "Clase 07A: Límites, Laterales y Formas Indeterminadas"
-      }
-    ]
-  },
-  "forma-normal": {
-    "label": "Forma normal",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-03-forma-estrategica",
-        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
       }
     ]
   },
@@ -1509,16 +1534,6 @@
       }
     ]
   },
-  "funcion-de-reaccion": {
-    "label": "Función de reacción",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-10-stackelberg",
-        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
-      }
-    ]
-  },
   "funcion-exponencial": {
     "label": "Función exponencial",
     "refs": [
@@ -1566,6 +1581,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-06b-trigonometricas-e-inversas",
         "classTitle": "Clase 06B: Funciones Trigonométricas e Inversas"
+      }
+    ]
+  },
+  "guerras-comerciales": {
+    "label": "Guerras comerciales",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final-lecturas",
+        "classTitle": "Clase 08: Arbitraje de Oferta Final y Lecturas Clave"
       }
     ]
   },
@@ -1649,16 +1674,6 @@
       }
     ]
   },
-  "incertidumbre-del-arbitro": {
-    "label": "Incertidumbre del árbitro",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
-        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
-      }
-    ]
-  },
   "incidencia-fiscal": {
     "label": "Incidencia fiscal",
     "refs": [
@@ -1689,8 +1704,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
-        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+        "class": "teoria-de-juegos-clase-09-amenazas-no-creibles-enps",
+        "classTitle": "Clase 09: Amenazas Vacías y Subjuegos (Sin Sufrir con el Sombrerito)"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-3",
+        "classTitle": "Práctica 03: Taller 3 Resuelto (Subjuegos, Stackelberg y Rubinstein)"
       }
     ]
   },
@@ -1704,13 +1724,28 @@
       }
     ]
   },
+  "informacion-incompleta": {
+    "label": "Información incompleta",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos-harsanyi",
+        "classTitle": "Clase 12: ¿Y Si No Sé Quién Eres? Juegos Bayesianos y Harsanyi"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Teoría de Juegos sin Morir en el Intento"
+      }
+    ]
+  },
   "informacion-perfecta": {
     "label": "Información perfecta",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-02-forma-extensiva",
-        "classTitle": "Clase 02: Representación de un Juego en Forma Extensiva y Teoría de Grafos"
+        "class": "teoria-de-juegos-clase-02-forma-extensiva-sin-dolor",
+        "classTitle": "Clase 02: Árboles de Decisión (Sin Morir con los Grafos)"
       }
     ]
   },
@@ -1719,18 +1754,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-presentacion",
-        "classTitle": "Presentación: Panorama Completo del Curso y la Revolución de Nash"
-      }
-    ]
-  },
-  "interdependencia-estrategica": {
-    "label": "Interdependencia estratégica",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
-        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
+        "classTitle": "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
       }
     ]
   },
@@ -1774,48 +1799,23 @@
       }
     ]
   },
-  "juego-bayesiano": {
-    "label": "Juego Bayesiano",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
-        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
-      }
-    ]
-  },
-  "juego-bayesiano-estatico": {
-    "label": "Juego bayesiano estático",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-03-taller-4",
-        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
-      }
-    ]
-  },
-  "juego-de-entrada": {
-    "label": "Juego de entrada",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
-        "classTitle": "Clase 01: Interacción Estratégica, Dilemas Clásicos y el Factor Tiempo"
-      },
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-01-taller-1",
-        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
-      }
-    ]
-  },
   "juego-de-senalizacion": {
     "label": "Juego de señalización",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-13-juegos-senalizacion",
-        "classTitle": "Clase 13: Juegos de Señalización: Equilibrios Separadores y Agrupadores"
+        "class": "teoria-de-juegos-clase-14-senalizacion-beer-quiche-spence",
+        "classTitle": "Clase 14: Señalización, Beer & Quiche, Spence y Reputación"
+      }
+    ]
+  },
+  "juegos-repetidos": {
+    "label": "Juegos repetidos",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-juegos-dos-etapas-y-repetidos",
+        "classTitle": "Clase 11: Corridas Bancarias, Torneos y Juegos Repetidos"
       }
     ]
   },
@@ -1984,13 +1984,23 @@
       }
     ]
   },
+  "matching-pennies": {
+    "label": "Matching Pennies",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+        "classTitle": "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
+      }
+    ]
+  },
   "maximin": {
     "label": "Maximin",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-06-suma-cero",
-        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+        "class": "teoria-de-juegos-clase-06-suma-cero-von-neumann",
+        "classTitle": "Clase 06: Suma Cero, Paranoia Racional y Von Neumann"
       }
     ]
   },
@@ -2009,8 +2019,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-05-nash-mixtas",
-        "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+        "class": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash (Puras, Mixtas y Penaltis)"
       }
     ]
   },
@@ -2084,8 +2094,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-06-suma-cero",
-        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+        "class": "teoria-de-juegos-clase-06-suma-cero-von-neumann",
+        "classTitle": "Clase 06: Suma Cero, Paranoia Racional y Von Neumann"
       }
     ]
   },
@@ -2114,13 +2124,23 @@
       }
     ]
   },
+  "modelo-de-cournot": {
+    "label": "Modelo de Cournot",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand-comunes",
+        "classTitle": "Clase 07: Cournot, Bertrand y la Tragedia de los Comunes"
+      }
+    ]
+  },
   "modelo-de-stackelberg": {
     "label": "Modelo de Stackelberg",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-10-stackelberg",
-        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+        "class": "teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein",
+        "classTitle": "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
       }
     ]
   },
@@ -2181,6 +2201,21 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-03",
         "classTitle": "Clase 03: Optimización Intertemporal, Ecuación de Euler y Función CRRA"
+      }
+    ]
+  },
+  "negociacion-de-rubinstein": {
+    "label": "Negociación de Rubinstein",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein",
+        "classTitle": "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-3",
+        "classTitle": "Práctica 03: Taller 3 Resuelto (Subjuegos, Stackelberg y Rubinstein)"
       }
     ]
   },
@@ -2249,26 +2284,6 @@
       }
     ]
   },
-  "oligopolio-de-bertrand": {
-    "label": "Oligopolio de Bertrand",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
-        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
-      }
-    ]
-  },
-  "oligopolio-de-cournot": {
-    "label": "Oligopolio de Cournot",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
-        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
-      }
-    ]
-  },
   "paradoja-de-allais": {
     "label": "Paradoja de Allais",
     "refs": [
@@ -2284,8 +2299,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-07-cournot-bertrand",
-        "classTitle": "Clase 07: Aplicaciones del Equilibrio de Nash: Oligopolios de Cournot y Bertrand"
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand-comunes",
+        "classTitle": "Clase 07: Cournot, Bertrand y la Tragedia de los Comunes"
       }
     ]
   },
@@ -2354,6 +2369,16 @@
       }
     ]
   },
+  "pbe": {
+    "label": "PBE",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-04-taller-4",
+        "classTitle": "Práctica 04: Taller 4 Resuelto (Bayes-Nash, PBE y Señalización)"
+      }
+    ]
+  },
   "pendiente-de-la-recta": {
     "label": "Pendiente de la recta",
     "refs": [
@@ -2374,13 +2399,13 @@
       }
     ]
   },
-  "perfil-estrategico": {
-    "label": "Perfil estratégico",
+  "plan-completo-de-accion": {
+    "label": "Plan completo de acción",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-03-forma-estrategica",
-        "classTitle": "Clase 03: De la Forma Extensiva a la Forma Estratégica (Normal)"
+        "class": "teoria-de-juegos-clase-03-forma-estrategica-estrategia",
+        "classTitle": "Clase 03: De Árbol a Tabla: Qué Es Realmente una Estrategia"
       }
     ]
   },
@@ -2554,18 +2579,18 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-06-suma-cero",
-        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+        "class": "teoria-de-juegos-clase-06-suma-cero-von-neumann",
+        "classTitle": "Clase 06: Suma Cero, Paranoia Racional y Von Neumann"
       }
     ]
   },
-  "racionalidad-secuencial": {
-    "label": "Racionalidad secuencial",
+  "racionalizabilidad": {
+    "label": "Racionalizabilidad",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-11-pbe",
-        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+        "class": "teoria-de-juegos-clase-04-dominancia-eieeed-racionalizabilidad",
+        "classTitle": "Clase 04: Eliminar Jugadas Bobas (Dominancia, EIEED y Racionalidad)"
       }
     ]
   },
@@ -2594,13 +2619,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-11-pbe",
-        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
+        "class": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto",
+        "classTitle": "Clase 13: Modo Detective (Equilibrio Bayesiano Perfecto)"
       },
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-03-taller-4",
-        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
+        "class": "teoria-de-juegos-practica-04-taller-4",
+        "classTitle": "Práctica 04: Taller 4 Resuelto (Bayes-Nash, PBE y Señalización)"
       }
     ]
   },
@@ -2691,6 +2716,16 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-18",
         "classTitle": "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
+      }
+    ]
+  },
+  "representacion-normal": {
+    "label": "Representación normal",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-03-forma-estrategica-estrategia",
+        "classTitle": "Clase 03: De Árbol a Tabla: Qué Es Realmente una Estrategia"
       }
     ]
   },
@@ -2839,8 +2874,8 @@
       },
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-03-taller-4",
-        "classTitle": "Práctica 03: Taller 4 Resuelto — Juegos Bayesianos y Señalización"
+        "class": "teoria-de-juegos-practica-04-taller-4",
+        "classTitle": "Práctica 04: Taller 4 Resuelto (Bayes-Nash, PBE y Señalización)"
       }
     ]
   },
@@ -2894,16 +2929,6 @@
       }
     ]
   },
-  "soluble-por-dominancia": {
-    "label": "Soluble por dominancia",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-04-dominancia-eieeed",
-        "classTitle": "Clase 04: Dominancia Estricta, E.I.E.E.D. y Conocimiento Común de la Racionalidad"
-      }
-    ]
-  },
   "solucion-de-esquina": {
     "label": "Solución de esquina",
     "refs": [
@@ -2914,13 +2939,43 @@
       }
     ]
   },
+  "stackelberg": {
+    "label": "Stackelberg",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-03-taller-3",
+        "classTitle": "Práctica 03: Taller 3 Resuelto (Subjuegos, Stackelberg y Rubinstein)"
+      }
+    ]
+  },
+  "subasta-de-primer-precio": {
+    "label": "Subasta de primer precio",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos-harsanyi",
+        "classTitle": "Clase 12: ¿Y Si No Sé Quién Eres? Juegos Bayesianos y Harsanyi"
+      }
+    ]
+  },
   "subjuego-propio": {
     "label": "Subjuego propio",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-09-enps-subjuegos",
-        "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+        "class": "teoria-de-juegos-clase-09-amenazas-no-creibles-enps",
+        "classTitle": "Clase 09: Amenazas Vacías y Subjuegos (Sin Sufrir con el Sombrerito)"
+      }
+    ]
+  },
+  "subjuegos": {
+    "label": "Subjuegos",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-presentacion",
+        "classTitle": "Presentación: Teoría de Juegos sin Morir en el Intento"
       }
     ]
   },
@@ -2949,8 +3004,13 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-06-suma-cero",
-        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+        "class": "teoria-de-juegos-clase-06-suma-cero-von-neumann",
+        "classTitle": "Clase 06: Suma Cero, Paranoia Racional y Von Neumann"
+      },
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-practica-01-taller-1",
+        "classTitle": "Práctica 01: Taller 1 Resuelto (Forma Estratégica y Nash)"
       }
     ]
   },
@@ -3094,13 +3154,13 @@
       }
     ]
   },
-  "teorema-de-von-neumann": {
-    "label": "Teorema de von Neumann",
+  "teorema-de-nash": {
+    "label": "Teorema de Nash",
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-06-suma-cero",
-        "classTitle": "Clase 06: Juegos Bilaterales de Suma Cero: Maximin, Minimax y Punto de Silla"
+        "class": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas",
+        "classTitle": "Clase 05: Equilibrio de Nash (Puras, Mixtas y Penaltis)"
       }
     ]
   },
@@ -3131,6 +3191,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
         "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
+      }
+    ]
+  },
+  "teorema-folk": {
+    "label": "Teorema Folk",
+    "refs": [
+      {
+        "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-11-juegos-dos-etapas-y-repetidos",
+        "classTitle": "Clase 11: Corridas Bancarias, Torneos y Juegos Repetidos"
       }
     ]
   },
@@ -3174,26 +3244,6 @@
       }
     ]
   },
-  "tipos-privados": {
-    "label": "Tipos privados",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
-        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
-      }
-    ]
-  },
-  "tiro-penal-suma-cero": {
-    "label": "Tiro penal (suma cero)",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-practica-01-taller-1",
-        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
-      }
-    ]
-  },
   "tmst": {
     "label": "TMST",
     "refs": [
@@ -3204,23 +3254,18 @@
       }
     ]
   },
-  "trade-off-estrategico": {
-    "label": "Trade-off estratégico",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final",
-        "classTitle": "Clase 08: Arbitraje de Oferta Final (Modelo de Farber, 1980)"
-      }
-    ]
-  },
   "tragedia-de-los-comunes": {
     "label": "Tragedia de los comunes",
     "refs": [
       {
         "course": "teoria-de-juegos",
+        "class": "teoria-de-juegos-clase-07-cournot-bertrand-comunes",
+        "classTitle": "Clase 07: Cournot, Bertrand y la Tragedia de los Comunes"
+      },
+      {
+        "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-01-taller-1",
-        "classTitle": "Práctica 01: Taller 1 Resuelto — Árboles, Matrices, Dominancia, Nash y Suma Cero"
+        "classTitle": "Práctica 01: Taller 1 Resuelto (Forma Estratégica y Nash)"
       }
     ]
   },
@@ -3229,8 +3274,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-12-juegos-bayesianos",
-        "classTitle": "Clase 12: Juegos Bayesianos y Equilibrio de Bayes-Nash (BNE)"
+        "class": "teoria-de-juegos-clase-12-juegos-bayesianos-harsanyi",
+        "classTitle": "Clase 12: ¿Y Si No Sé Quién Eres? Juegos Bayesianos y Harsanyi"
       }
     ]
   },
@@ -3364,8 +3409,8 @@
     "refs": [
       {
         "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-10-stackelberg",
-        "classTitle": "Clase 10: Aplicación del ENPS: El Modelo de Oligopolio de Stackelberg (1934)"
+        "class": "teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein",
+        "classTitle": "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
       }
     ]
   },
@@ -3411,16 +3456,6 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-11",
         "classTitle": "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
-      }
-    ]
-  },
-  "wpbe": {
-    "label": "WPBE",
-    "refs": [
-      {
-        "course": "teoria-de-juegos",
-        "class": "teoria-de-juegos-clase-11-pbe",
-        "classTitle": "Clase 11: Equilibrio Bayesiano Perfecto (PBE): Creencias y Racionalidad Secuencial"
       }
     ]
   }

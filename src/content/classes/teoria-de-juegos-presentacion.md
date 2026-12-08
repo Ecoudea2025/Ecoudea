@@ -1,59 +1,51 @@
 ---
-title: "Presentación: Panorama Completo del Curso y la Revolución de Nash"
+title: "Presentación: Teoría de Juegos sin Morir en el Intento"
 course: "teoria-de-juegos"
-order: 1
+order: 0
 classType: "presentacion"
-description: "Mapa completo de las cuatro unidades del curso de Teoría de Juegos (1503704, UdeA), su conexión histórica desde Cournot y von Neumann hasta Nash, y la guía para leer la notación formal sin perder la intuición."
+description: "Guía de supervivencia para Teoría de Juegos 1503704: por qué la lógica estratégica manda, cómo traducir la notación y mapa del curso."
 math: true
-unit: "Unidad 1: Estructura Teórica"
-conceptos: ["Interacción estratégica", "Equilibrio de Nash", "Forma extensiva", "Forma estratégica"]
+unit: "Presentación del Curso"
+bloom: [recordar, entender]
+conceptos: ["Forma extensiva", "Equilibrio de Nash", "Subjuegos", "Información incompleta"]
 ---
 
-## ¿Por qué estudiar Teoría de Juegos en Economía?
+## De Qué Trata Esta Materia (Sin Carreta Matemática)
 
-En la microeconomía clásica —cuyo punto culminante es el **Equilibrio General de Arrow-Debreu**— cada agente toma decisiones mirando únicamente un vector de precios que nadie controla individualmente. Si eres consumidor o firma precio-aceptante, optimizas tu propia función objetivo suponiendo que tus acciones no alteran el entorno ni provocan reacciones de los demás.
+Si abriste las diapositivas oficiales de Teoría de Juegos y sentiste que te estaban hablando en klingon con tanto $\Gamma$, $\widehat{K}$, $\hat{h}$, $\rho_i$ y $G(\Gamma)$, respira profundo: no estás solo. El problema de casi todos los cursos de Teoría de Juegos no es que la materia sea difícil, sino que la disfrazan con una notación de grafo y topología que hace parecer complicado algo que tú ya haces todos los días cuando negocias un precio, cobras un penalti, decides si estudiar o confiar en tu compañero de trabajo en grupo, o juegas póker.
 
-El problema es que gran parte de la economía real no funciona así. Cuando dos aerolíneas fijan tarifas, cuando un sindicato negocia salarios con una empresa, cuando una firma decide si entra a un mercado dominado por un monopolista o cuando varios campesinos comparten un campo comunal de pastoreo, **tu mejor decisión depende directamente de lo que decida el otro, y lo que decida el otro depende de lo que crea que harás tú**.
-
-Como documenta **Roger Myerson (1999)** en su ensayo sobre el cincuentenario del equilibrio de Nash, esta transición redefinió la economía misma: pasamos de estudiarla solo como la asignación de bienes materiales en mercados competitivos a entenderla como el **análisis de los incentivos en cualquier institución social**. Para lograrlo, necesitábamos una gramática matemática nueva —y ahí es donde suele aparecer la famosa *"notación rara"* del curso. Antes de escribir la primera letra griega, veamos el mapa completo de adónde vamos.
-
----
-
-## El Panorama Completo del Curso (4 Unidades)
-
-Todo el curso oficial (**Código 1503704**, Departamento de Economía, Universidad de Antioquia) se organiza alrededor de dos ejes fundamentales: **el tiempo** (¿deciden a la vez o uno después del otro?) y **la información** (¿conocen las reglas y pagos de todos, o hay atributos privados ocultos?).
+En el fondo, **la Teoría de Juegos es el arte de pensar qué va a hacer el otro sabiendo que el otro está pensando qué vas a hacer tú**. Mientras en Microeconomía I optimizabas solito frente a precios fijos (como si el mundo fuera una piedra inmóvil), aquí tus decisiones chocan con las de otros humanos igual de avispados que tú. Este curso traduce toda la matemática del programa oficial de la Universidad de Antioquia (código `1503704`, profesor Jorge Barrientos Marín) a lógica callejera, intuición económica clara y ejemplos que sí dan ganas de leer. Y cuando aparezca algún jeroglífico griego que toca saber para el parcial, nos burlamos un poquito de lo innecesariamente dramático que suena y te damos un **Traductor de Jeroglíficos** directo al grano.
 
 <figure class="eco-figure">
-  <img src="/assets/figures/teoria-de-juegos/panorama-curso-light.svg" alt="Mapa de cuatro cuadrantes que cruza la dimensión temporal (estático frente a dinámico) con la estructura de información (completa frente a incompleta) para ubicar las cuatro unidades del curso." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/teoria-de-juegos/panorama-curso-light.svg" alt="Mapa panorámico de las cuatro unidades de Teoría de Juegos" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/panorama-curso-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: arquitectura global del curso de Teoría de Juegos según la dimensión temporal y el régimen de información.</figcaption>
 </figure>
+## Mapa Completo del Curso y Cómo Aprobarlo
 
-| Unidad | Semanas | Pregunta Central | Herramientas y Conceptos Clave |
-| :--- | :--- | :--- | :--- |
-| **1. Estructura Teórica** | 2 | ¿Cómo traducimos una historia estratégica en un objeto matemático preciso? | Dilemas clásicos, árbol en forma extensiva `$(K, Z, R, P, H_i)$`, estrategia completa `$s_i: H_i \to A_i$`, forma estratégica `$G(\Gamma)$`, memoria perfecta y Teorema de Kuhn. |
-| **2. Análisis de la Forma Estratégica** | 4 | ¿Qué harán agentes racionales que eligen simultáneamente? | Dominancia estricta, E.I.E.E.D., Equilibrio de Nash (puras y mixtas), existencia (Nash 1951; Debreu-Fan-Glicksberg), Suma Cero (Maximin/Minimax), racionalizabilidad, Cournot, Bertrand y bienes públicos. |
-| **3. Refinamientos del Equilibrio** | 5 | ¿Cómo descartar equilibrios absurdos basados en amenazas vacías en juegos dinámicos? | Amenazas no creíbles, Inducción hacia atrás, Equilibrio Perfecto en Subjuegos (ENPS), Stackelberg, negociación de Rubinstein, equilibrio perfecto y `$\varepsilon$`-perfecto. |
-| **4. Información Incompleta** | 5 | ¿Cómo decido cuando desconozco el tipo, los costos o la habilidad del rival? | Naturaleza `$(N=0)$`, Juegos Bayesianos, Equilibrio de Bayes-Nash (BNE), señalización en el mercado laboral, subastas y selección adversa. |
+El curso está organizado en cuatro unidades progresivas, catorce clases teóricas con ejercicios resueltos y cuatro prácticas completas que cubren todos los talleres oficiales de la facultad. La idea es que nunca dependas de memorizar fórmulas al vacío, sino de entender qué pregunta estratégica resuelve cada herramienta antes de escribir un solo símbolo.
 
----
+| Unidad | Pregunta estratégica central | Clases y prácticas |
+| :--- | :--- | :--- |
+| Unidad 1: Estructura | Cómo dibujar y resumir cualquier conflicto | [Clase 01](/cursos/teoria-de-juegos/teoria-de-juegos-clase-01-introduccion-dilemas "Dilemas reales e introducción"), [Clase 02](/cursos/teoria-de-juegos/teoria-de-juegos-clase-02-forma-extensiva-sin-dolor "Forma extensiva y árboles"), [Clase 03](/cursos/teoria-de-juegos/teoria-de-juegos-clase-03-forma-estrategica-estrategia "Forma estratégica y definición de estrategia") |
+| Unidad 2: Simultáneos | Qué pasa cuando todos deciden a ciegas | [Clase 04](/cursos/teoria-de-juegos/teoria-de-juegos-clase-04-dominancia-eieeed-racionalizabilidad "Dominancia, EIEED y racionalizabilidad"), [Clase 05](/cursos/teoria-de-juegos/teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas "Equilibrio de Nash en puras y mixtas"), [Clase 06](/cursos/teoria-de-juegos/teoria-de-juegos-clase-06-suma-cero-von-neumann "Juegos de suma cero y Minimax"), [Clase 07](/cursos/teoria-de-juegos/teoria-de-juegos-clase-07-cournot-bertrand-comunes "Cournot, Bertrand y bienes comunes"), [Clase 08](/cursos/teoria-de-juegos/teoria-de-juegos-clase-08-arbitraje-oferta-final-lecturas "Arbitraje de oferta final"), [Taller 1](/cursos/teoria-de-juegos/teoria-de-juegos-practica-01-taller-1 "Práctica 1: Forma extensiva, estratégica y suma cero") y [Taller 2](/cursos/teoria-de-juegos/teoria-de-juegos-practica-02-taller-2 "Práctica 2: Oligopolio, comunes y arbitraje") |
+| Unidad 3: Dinámicos | Cómo detectar amenazas vacías y negociar | [Clase 09](/cursos/teoria-de-juegos/teoria-de-juegos-clase-09-amenazas-no-creibles-enps "Amenazas no creíbles y ENPS"), [Clase 10](/cursos/teoria-de-juegos/teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein "Stackelberg, sindicatos y Rubinstein"), [Clase 11](/cursos/teoria-de-juegos/teoria-de-juegos-clase-11-juegos-dos-etapas-y-repetidos "Juegos en dos etapas y repetidos") y [Taller 3](/cursos/teoria-de-juegos/teoria-de-juegos-practica-03-taller-3 "Práctica 3: ENPS, Stackelberg y juegos repetidos") |
+| Unidad 4: Incertidumbre | Cómo jugar cuando no sabes quién es el rival | [Clase 12](/cursos/teoria-de-juegos/teoria-de-juegos-clase-12-juegos-bayesianos-harsanyi "Juegos bayesianos y Harsanyi"), [Clase 13](/cursos/teoria-de-juegos/teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto "Equilibrio Bayesiano Perfecto"), [Clase 14](/cursos/teoria-de-juegos/teoria-de-juegos-clase-14-senalizacion-beer-quiche-spence "Señalización: Beer-Quiche y Spence") y [Taller 4](/cursos/teoria-de-juegos/teoria-de-juegos-practica-04-taller-4 "Práctica 4: Bayes-Nash, PBE y señalización") |
 
-## De Cournot y von Neumann a John Nash: La Historia Detrás de las Fórmulas
+En la evaluación oficial del curso (`30%` primer parcial, `35%` segundo parcial y `35%` examen final), la gran mayoría de errores no vienen de no saber derivar, sino de confundir el concepto de **estrategia** (un plan completo para toda contingencia) con una **acción** aislada, o de olvidar verificar si una amenaza en un árbol es realmente creíble. Por eso en cada clase separamos la intuición del formalismo, incluimos laboratorios interactivos donde puedes mover parámetros en vivo, y resolvemos paso a paso los cuatro talleres completos de principio a fin.
 
-Para no memorizar definiciones en el vacío, conviene entender qué problema histórico resolvió cada concepto que verás en clase (Myerson, 1999):
+## Regla de Oro para Leer Estas Clases
 
-1. **Augustin Cournot (1838)** resolvió el primer equilibrio no cooperativo en su modelo de duopolio, pero lo trató como un truco específico para cantidades de empresas, no como una metodología general.
-2. **Émile Borel (1921) y John von Neumann (1928)** descubrieron la idea brillante de **estrategia**: un plan completo que especifica qué hacer en cada contingencia posible antes de que empiece el juego. Con ello demostraron que todo juego dinámico puede comprimirse en una matriz (**forma normal**) y probaron el **Teorema Minimax** para juegos de dos personas y suma cero. Sin embargo, von Neumann impuso dos restricciones muy fuertes: pagos transferibles y suma cero (lo que uno gana, el otro lo pierde).
-3. **John F. Nash Jr. (1950, 1951)** rompió ambas ataduras en apenas unas páginas de su tesis doctoral en Princeton. Definió el **Equilibrio de Nash** para juegos generales (de suma no cero, con `$n$` jugadores y sin utilidad transferible) como un perfil donde **ningún jugador tiene incentivos unilaterales para desviarse**, y demostró su existencia en estrategias mixtas usando el teorema del punto fijo de Kakutani.
-4. **Reinhard Selten (1965, 1975) y John Harsanyi (1967–1968)** completaron la arquitectura moderna: Selten mostró que la forma normal puede generar equilibrios dinámicamente irracionales (amenazas no creíbles) e introdujo la **perfección en subjuegos**, mientras que Harsanyi transformó la falta de información en un movimiento inicial de la **Naturaleza** para fundar los **juegos bayesianos**.
+No intentes memorizar las definiciones formales en la primera pasada. Lee primero la historia, entiende por qué un jugador se desviaría o se quedaría quieto, juega con los gráficos y solo al final revisa el cuadro de traducción simbólica. Si entiendes la jugada en español corriente, traducirla a $\Sigma_i$ o $\widehat{\Gamma}$ para el examen te tomará dos minutos.
 
-> **Cómo usar este curso:** En cada clase primero construiremos la **intuición del dilema humano o económico**, luego traduciremos cada símbolo de la **notación formal** a castellano claro, resolveremos el álgebra paso a paso con apoyo visual y finalmente conectaremos el resultado con aplicaciones reales.
+## Mini-glosario
 
----
+* **Estrategia:** plan de acción completo que especifica qué hará un jugador en cada situación posible en la que le toque decidir, incluso en ramas a las que espera no llegar.
+* **Equilibrio:** perfil de decisiones donde ningún jugador tiene incentivos para cambiar su plan por su cuenta dado lo que hacen los demás.
+* **Subjuego:** porción autocontenida de un árbol de decisión que arranca en un nodo conocido sin cortar conjuntos de información.
+* **Credibilidad:** propiedad de una promesa o amenaza que al jugador realmente le conviene cumplir si llega el momento de ejecutarla.
 
-## Bibliografía Base del Curso
+## Referencias
 
-* **Fudenberg, D. y Tirole, J. (1991).** *Game Theory*. The MIT Press.
-* **Gibbons, R. (1992).** *Game Theory for Applied Economists*. Princeton University Press.
-* **Myerson, R. B. (1999).** "Nash Equilibrium and the History of Economic Theory". *Journal of Economic Literature*, 37(3), 1067–1082.
-* **Vega-Redondo, F. (2003).** *Economics and the Theory of Games*. Cambridge University Press.
+* Binmore, K. (2007). *Playing for Real: A Text on Game Theory*. Oxford University Press.
+* Gibbons, R. (1992). *Game Theory for Applied Economists*. Princeton University Press.
+* Fudenberg, D., y Tirole, J. (1991). *Game Theory*. MIT Press.

@@ -814,37 +814,5 @@
   "MIC1-20.1": {
     "course": "microeconomia-i",
     "class": "microeconomia-i-clase-20"
-  },
-  "TJ-7.1": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-07-cournot-bertrand"
-  },
-  "TJ-7.2": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-07-cournot-bertrand"
-  },
-  "TJ-8.1": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final"
-  },
-  "TJ-8.2": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final"
-  },
-  "TJ-8.3": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-08-arbitraje-oferta-final"
-  },
-  "TJ-12.1": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-12-juegos-bayesianos"
-  },
-  "TJ-12.2": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-12-juegos-bayesianos"
-  },
-  "TJ-12.3": {
-    "course": "teoria-de-juegos",
-    "class": "teoria-de-juegos-clase-12-juegos-bayesianos"
   }
 }

@@ -2911,7 +2911,178 @@
     },
   };
 
+  // =========================================================================
+  // TEORÍA DE JUEGOS
+  // =========================================================================
+  const TJ_MIXTAS_2X2 = {
+    id: 'tj-mixtas-2x2',
+    title: 'Estrategias Mixtas: Correspondencias de Mejor Respuesta',
+    defaults: { a11: 3, a22: 2, b11: 2, b22: 3 },
+    sliders: [
+      { key: 'a11', label: 'Pago J1 en (F, F)', min: 1, max: 6, step: 0.5 },
+      { key: 'a22', label: 'Pago J1 en (C, C)', min: 1, max: 6, step: 0.5 },
+      { key: 'b11', label: 'Pago J2 en (F, F)', min: 1, max: 6, step: 0.5 },
+      { key: 'b22', label: 'Pago J2 en (C, C)', min: 1, max: 6, step: 0.5 },
+    ],
+    presets: [
+      { name: 'Batalla de los Sexos', params: { a11: 3, a22: 2, b11: 2, b22: 3 } },
+      { name: 'Coordinación Pura', params: { a11: 4, a22: 4, b11: 4, b22: 4 } },
+      { name: 'Asimetría Fuerte', params: { a11: 5, a22: 1, b11: 1, b22: 5 } },
+    ],
+    solve(p) {
+      const qStar = p.a22 / (p.a11 + p.a22);
+      const pStar = p.b22 / (p.b11 + p.b22);
+      const u1Mix = p.a11 * qStar;
+      const u2Mix = p.b11 * pStar;
+      return { p, qStar, pStar, u1Mix, u2Mix };
+    },
+    buildPanels(st) {
+      const { qStar, pStar } = st;
+      const r1Pts = [[0, 0], [0, qStar], [1, qStar], [1, 1]];
+      const r2Pts = [[0, 0], [pStar, 0], [pStar, 1], [1, 1]];
+      return [
+        {
+          id: 'br-2x2',
+          title: 'Mejores Respuestas en [0,1]×[0,1]',
+          domain: { xmin: 0, xmax: 1, ymin: 0, ymax: 1, xlabel: 'p = Prob(J1 elige F)', ylabel: 'q = Prob(J2 elige F)' },
+          curves: [
+            { id: 'r1', pts: r1Pts, color: C.macro, width: 2.6, label: 'R₁(q)' },
+            { id: 'r2', pts: r2Pts, color: C.amber, width: 2.6, dash: '5,4', label: 'R₂(p)' },
+          ],
+          points: [
+            { id: 'en-cc', x: 0, y: 0, color: C.secondary, r: 5.5, label: '(0,0) EN', priority: 9 },
+            { id: 'en-ff', x: 1, y: 1, color: C.secondary, r: 5.5, label: '(1,1) EN', priority: 9 },
+            { id: 'en-mix', x: pStar, y: qStar, color: C.primary, r: 6.5, label: `Mixto (${pStar.toFixed(2)}, ${qStar.toFixed(2)})`, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Equilibrio Mixto (p*, q*)', val: `(${st.pStar.toFixed(2)}, ${st.qStar.toFixed(2)})`, delta: 'Cruce en el interior' },
+        { k: 'Pago esperado J1', val: st.u1Mix.toFixed(2), delta: 'Menor que coordinar' },
+        { k: 'Pago esperado J2', val: st.u2Mix.toFixed(2), delta: 'Indiferente entre F y C' },
+      ];
+    },
+  };
+
+  const TJ_COURNOT_STACKELBERG = {
+    id: 'tj-cournot-stackelberg',
+    title: 'Duopolio: Cournot (Simultáneo) vs. Stackelberg (Líder)',
+    defaults: { a: 120, c: 20 },
+    sliders: [
+      { key: 'a', label: 'Intercepto demanda (a)', min: 60, max: 180, step: 10 },
+      { key: 'c', label: 'Costo marginal (c)', min: 0, max: 50, step: 5 },
+    ],
+    presets: [
+      { name: 'Estándar (a=120, c=20)', params: { a: 120, c: 20 } },
+      { name: 'Costo alto (a=100, c=40)', params: { a: 100, c: 40 } },
+      { name: 'Demanda alta (a=160, c=10)', params: { a: 160, c: 10 } },
+    ],
+    solve(p) {
+      const m = Math.max(p.a - p.c, 1);
+      const qC = m / 3;
+      const piC = (m * m) / 9;
+      const q1S = m / 2;
+      const q2S = m / 4;
+      const pi1S = (m * m) / 8;
+      const pi2S = (m * m) / 16;
+      return { p, m, qC, piC, q1S, q2S, pi1S, pi2S };
+    },
+    buildPanels(st) {
+      const { m, qC, q1S, q2S } = st;
+      const maxQ = m * 1.1;
+      const r1Pts = [[0, m], [m / 2, 0]];
+      const r2Pts = [[0, m / 2], [m, 0]];
+      return [
+        {
+          id: 'cournot-stackelberg',
+          title: 'Curvas de Mejor Respuesta: q₁ vs q₂',
+          domain: { xmin: 0, xmax: maxQ, ymin: 0, ymax: maxQ, xlabel: 'Cantidad Firma 1 (q₁)', ylabel: 'Cantidad Firma 2 (q₂)' },
+          curves: [
+            { id: 'r1', pts: r1Pts, color: C.macro, width: 2.5, label: 'R₁(q₂)' },
+            { id: 'r2', pts: r2Pts, color: C.amber, width: 2.5, dash: '5,4', label: 'R₂(q₁)' },
+          ],
+          points: [
+            { id: 'cournot', x: qC, y: qC, color: C.secondary, r: 6, label: `Cournot (${qC.toFixed(1)}, ${qC.toFixed(1)})`, priority: 10 },
+            { id: 'stack', x: q1S, y: q2S, color: C.primary, r: 6.5, label: `Stackelberg (${q1S.toFixed(1)}, ${q2S.toFixed(1)})`, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Cournot (q₁*, q₂*)', val: `(${st.qC.toFixed(1)}, ${st.qC.toFixed(1)})`, delta: `π = ${st.piC.toFixed(0)} c/u` },
+        { k: 'Stackelberg Líder q₁*', val: st.q1S.toFixed(1), delta: `π₁ = ${st.pi1S.toFixed(0)} (+12.5%)` },
+        { k: 'Stackelberg Seguidor q₂*', val: st.q2S.toFixed(1), delta: `π₂ = ${st.pi2S.toFixed(0)} (-43.7%)` },
+      ];
+    },
+  };
+
+  const TJ_BERTRAND_DIF = {
+    id: 'tj-bertrand-diferenciado',
+    title: 'Bertrand con Productos Diferenciados',
+    defaults: { a: 100, b: 0.5, c: 20 },
+    sliders: [
+      { key: 'a', label: 'Demanda base (a)', min: 60, max: 140, step: 10 },
+      { key: 'b', label: 'Sustituibilidad (b)', min: 0.1, max: 0.9, step: 0.05 },
+      { key: 'c', label: 'Costo marginal (c)', min: 5, max: 40, step: 5 },
+    ],
+    presets: [
+      { name: 'Diferenciación moderada (b=0.5)', params: { a: 100, b: 0.5, c: 20 } },
+      { name: 'Casi monopolios (b=0.15)', params: { a: 100, b: 0.15, c: 20 } },
+      { name: 'Guerra de precios (b=0.85)', params: { a: 100, b: 0.85, c: 20 } },
+    ],
+    solve(p) {
+      const pStar = (p.a + p.c) / (2 - p.b);
+      const qStar = p.a - pStar + p.b * pStar;
+      const piStar = (pStar - p.c) * qStar;
+      return { p, pStar, qStar, piStar };
+    },
+    buildPanels(st) {
+      const { p, pStar } = st;
+      const maxP = Math.max(pStar * 1.6, p.a * 1.1);
+      const br1 = [];
+      const br2 = [];
+      for (let i = 0; i <= 20; i++) {
+        const v = (i / 20) * maxP;
+        const resp = (p.a + p.c + p.b * v) / 2;
+        if (resp <= maxP) {
+          br1.push([resp, v]);
+          br2.push([v, resp]);
+        }
+      }
+      return [
+        {
+          id: 'bertrand-br',
+          title: 'Precios de Mejor Respuesta (Complementos Estratégicos)',
+          domain: { xmin: 0, xmax: maxP, ymin: 0, ymax: maxP, xlabel: 'Precio Firma 1 (p₁)', ylabel: 'Precio Firma 2 (p₂)' },
+          curves: [
+            { id: 'br1', pts: br1, color: C.macro, width: 2.5, label: 'p₁*(p₂)' },
+            { id: 'br2', pts: br2, color: C.amber, width: 2.5, dash: '5,4', label: 'p₂*(p₁)' },
+          ],
+          points: [
+            { id: 'eq', x: pStar, y: pStar, color: C.primary, r: 6.5, label: `EN (${pStar.toFixed(1)}, ${pStar.toFixed(1)})`, priority: 10 },
+          ],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      return [
+        { k: 'Precio de equilibrio p*', val: st.pStar.toFixed(2), delta: `Margen (p*-c) = ${(st.pStar - st.p.c).toFixed(2)}` },
+        { k: 'Cantidad por firma q*', val: st.qStar.toFixed(1), delta: `b = ${st.p.b.toFixed(2)}` },
+        { k: 'Beneficio por firma π*', val: st.piStar.toFixed(0), delta: 'Escapa de la paradoja Bertrand' },
+      ];
+    },
+  };
+
   return {
+    'tj-mixtas-2x2': TJ_MIXTAS_2X2,
+    'tj-cournot-stackelberg': TJ_COURNOT_STACKELBERG,
+    'tj-bertrand-diferenciado': TJ_BERTRAND_DIF,
     'equilibrio-general': EQUILIBRIO_GENERAL,
     'mercado-laboral': MERCADO_LABORAL,
     'inversion-tobin': INVERSION_TOBIN,
