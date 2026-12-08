@@ -2503,15 +2503,15 @@
     title: 'Caja de Edgeworth y Equilibrio Walrasiano',
     defaults: { alpha: 0.5, beta: 0.5, wxA: 8, wyA: 2 },
     sliders: [
-      { key: 'alpha', label: 'α (peso X en Agente A)', min: 0.2, max: 0.8, step: 0.05 },
-      { key: 'beta', label: 'β (peso X en Agente B)', min: 0.2, max: 0.8, step: 0.05 },
-      { key: 'wxA', label: 'Dotación inicial ωxᴬ', min: 1, max: 9, step: 0.5 },
-      { key: 'wyA', label: 'Dotación inicial ωyᴬ', min: 1, max: 9, step: 0.5 },
+      { key: 'alpha', label: 'α (peso X en Agente A)', min: 0.2, max: 0.8, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'beta', label: 'β (peso X en Agente B)', min: 0.2, max: 0.8, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'wxA', label: 'Dotación inicial ωxᴬ', min: 1, max: 9, step: 0.5, fmt: (v) => v.toFixed(1) },
+      { key: 'wyA', label: 'Dotación inicial ωyᴬ', min: 1, max: 9, step: 0.5, fmt: (v) => v.toFixed(1) },
     ],
     presets: [
-      { name: 'Simétrico (α=β=0.5)', params: { alpha: 0.5, beta: 0.5, wxA: 8, wyA: 2 } },
-      { name: 'Sesgo en gustos (α=0.7, β=0.3)', params: { alpha: 0.7, beta: 0.3, wxA: 8, wyA: 2 } },
-      { name: 'Dotación en el núcleo', params: { alpha: 0.5, beta: 0.5, wxA: 5, wyA: 5 } },
+      { label: 'Simétrico (α=β=0.5)', params: { alpha: 0.5, beta: 0.5, wxA: 8, wyA: 2 } },
+      { label: 'Sesgo en gustos (α=0.7, β=0.3)', params: { alpha: 0.7, beta: 0.3, wxA: 8, wyA: 2 } },
+      { label: 'Dotación en el núcleo', params: { alpha: 0.5, beta: 0.5, wxA: 5, wyA: 5 } },
     ],
     solve(p) {
       const Xtot = 10, Ytot = 10;
@@ -2559,7 +2559,7 @@
           domain: { xmin: 0, xmax: Xtot, ymin: 0, ymax: Ytot, xlabel: 'Bien X (Agente A)', ylabel: 'Bien Y (Agente A)' },
           curves: [
             { id: 'cc', pts: ccPts, color: C.secondary, width: 2.4 },
-            { id: 'bud', pts: budPts, color: C.amber, width: 1.8, dash: '5,4' },
+            { id: 'bud', pts: budPts, color: C.amber, width: 1.8, dashed: true },
             { id: 'ica', pts: icAPts, color: C.macro, width: 2.1 },
           ],
           points: [
@@ -2567,8 +2567,8 @@
             { id: 'eq', x: xA, y: yA, color: C.primary, r: 6 },
           ],
           labels: [
-            { text: 'ω', x: p.wxA, y: p.wyA, color: C.rose, anchor: 'W' },
-            { text: 'E*', x: xA, y: yA, color: C.primary, anchor: 'NE' },
+            { text: 'ω', x: p.wxA, y: p.wyA, color: C.rose, anchor: 'end' },
+            { text: 'E*', x: xA, y: yA, color: C.primary, anchor: 'start' },
           ],
         },
         {
@@ -2587,10 +2587,10 @@
               }),
               color: C.macro, width: 2.3,
             },
-            { id: 'zero', pts: [[0.2, 0], [3.5, 0]], color: C.muted, width: 1.2, dash: '4,4' },
+            { id: 'zero', pts: [[0.2, 0], [3.5, 0]], color: C.muted, width: 1.2, dashed: true },
           ],
           points: [{ id: 'eqp', x: Math.min(3.4, Math.max(0.25, px_py)), y: 0, color: C.primary, r: 5.5 }],
-          labels: [{ text: 'Px/Py*', x: Math.min(3.3, Math.max(0.3, px_py)), y: 0.7, color: C.primary, anchor: 'N' }],
+          labels: [{ text: 'Px/Py*', x: Math.min(3.3, Math.max(0.3, px_py)), y: 0.7, color: C.primary, anchor: 'middle' }],
         },
       ];
     },
@@ -2608,14 +2608,14 @@
     title: 'Equilibrio General con Producción: FPP y Apertura Comercial',
     defaults: { Ltot: 100, alpha: 0.5, px_int: 3.0 },
     sliders: [
-      { key: 'Ltot', label: 'Dotación de trabajo L̄', min: 64, max: 144, step: 8 },
-      { key: 'alpha', label: 'α (preferencia por X)', min: 0.25, max: 0.75, step: 0.05 },
-      { key: 'px_int', label: 'Precio internacional Px/Py', min: 1.0, max: 6.0, step: 0.25 },
+      { key: 'Ltot', label: 'Dotación de trabajo L̄', min: 64, max: 144, step: 8, fmt: (v) => v.toFixed(0) },
+      { key: 'alpha', label: 'α (preferencia por X)', min: 0.25, max: 0.75, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'px_int', label: 'Precio internacional Px/Py', min: 1.0, max: 6.0, step: 0.25, fmt: (v) => v.toFixed(2) },
     ],
     presets: [
-      { name: 'Equilibrio estándar (L=100)', params: { Ltot: 100, alpha: 0.5, px_int: 3.0 } },
-      { name: 'Precio alto de X (Px/Py=4.5)', params: { Ltot: 100, alpha: 0.5, px_int: 4.5 } },
-      { name: 'Precio bajo de X (Px/Py=1.5)', params: { Ltot: 100, alpha: 0.5, px_int: 1.5 } },
+      { label: 'Equilibrio estándar (L=100)', params: { Ltot: 100, alpha: 0.5, px_int: 3.0 } },
+      { label: 'Precio alto de X (Px/Py=4.5)', params: { Ltot: 100, alpha: 0.5, px_int: 4.5 } },
+      { label: 'Precio bajo de X (Px/Py=1.5)', params: { Ltot: 100, alpha: 0.5, px_int: 1.5 } },
     ],
     solve(p) {
       // X = 0.5*sqrt(Lx), Y = sqrt(Ly), Lx+Ly=Ltot => 4X^2 + Y^2 = Ltot
@@ -2657,7 +2657,7 @@
           domain: { xmin: 0, xmax: xmax * 1.35, ymin: 0, ymax: ymax * 1.35, xlabel: 'Bien X', ylabel: 'Bien Y' },
           curves: [
             { id: 'fpp', pts: fppPts, color: C.primary, width: 2.5 },
-            { id: 'bud', pts: budPts, color: C.amber, width: 1.8, dash: '5,4' },
+            { id: 'bud', pts: budPts, color: C.amber, width: 1.8, dashed: true },
           ],
           points: [
             { id: 'aut', x: xAut, y: yAut, color: C.macro, r: 5 },
@@ -2665,9 +2665,9 @@
             { id: 'cons', x: xCons, y: yCons, color: C.rose, r: 5.5 },
           ],
           labels: [
-            { text: 'E (Aut)', x: xAut, y: yAut, color: C.macro, anchor: 'SW' },
-            { text: "E' (Prod)", x: xProd, y: yProd, color: C.amber, anchor: 'NE' },
-            { text: "E'' (Cons)", x: xCons, y: yCons, color: C.rose, anchor: 'NW' },
+            { text: 'E (Aut)', x: xAut, y: yAut, color: C.macro, anchor: 'end' },
+            { text: "E' (Prod)", x: xProd, y: yProd, color: C.amber, anchor: 'start' },
+            { text: "E'' (Cons)", x: xCons, y: yCons, color: C.rose, anchor: 'end' },
           ],
         },
       ];
@@ -2688,13 +2688,13 @@
     title: 'Externalidades: Equilibrio Privado vs. Óptimo Social',
     defaults: { aDem: 100, cBase: 20, dExt: 20 },
     sliders: [
-      { key: 'aDem', label: 'BMg máximo (intercepto)', min: 70, max: 140, step: 5 },
-      { key: 'cBase', label: 'CMg privado', min: 10, max: 40, step: 5 },
-      { key: 'dExt', label: 'Daño marginal externo d', min: 5, max: 40, step: 5 },
+      { key: 'aDem', label: 'BMg máximo (intercepto)', min: 70, max: 140, step: 5, fmt: (v) => v.toFixed(0) },
+      { key: 'cBase', label: 'CMg privado', min: 10, max: 40, step: 5, fmt: (v) => v.toFixed(0) },
+      { key: 'dExt', label: 'Daño marginal externo d', min: 5, max: 40, step: 5, fmt: (v) => v.toFixed(0) },
     ],
     presets: [
-      { name: 'Caso base (d=20)', params: { aDem: 100, cBase: 20, dExt: 20 } },
-      { name: 'Daño severo (d=35)', params: { aDem: 100, cBase: 20, dExt: 35 } },
+      { label: 'Caso base (d=20)', params: { aDem: 100, cBase: 20, dExt: 20 } },
+      { label: 'Daño severo (d=35)', params: { aDem: 100, cBase: 20, dExt: 35 } },
     ],
     solve(p) {
       const qMerc = Math.max(0, p.aDem - p.cBase);
@@ -2719,8 +2719,8 @@
             { id: 'qs', x: qSoc, y: p.cBase + p.dExt, color: C.primary, r: 6 },
           ],
           labels: [
-            { text: 'Qm (Mercado)', x: qMerc, y: p.cBase, color: C.amber, anchor: 'SE' },
-            { text: 'Q* (Social)', x: qSoc, y: p.cBase + p.dExt, color: C.primary, anchor: 'NW' },
+            { text: 'Qm (Mercado)', x: qMerc, y: p.cBase, color: C.amber, anchor: 'start' },
+            { text: 'Q* (Social)', x: qSoc, y: p.cBase + p.dExt, color: C.primary, anchor: 'end' },
           ],
         },
       ];
@@ -2739,12 +2739,12 @@
     title: 'Economía de Redes: Demanda en U Invertida y Masa Crítica',
     defaults: { nMax: 1000, scale: 0.001, cMg: 160 },
     sliders: [
-      { key: 'nMax', label: 'Tamaño potencial de red (N)', min: 600, max: 1200, step: 50 },
-      { key: 'cMg', label: 'Costo marginal / Precio p', min: 40, max: 240, step: 10 },
+      { key: 'nMax', label: 'Tamaño potencial de red (N)', min: 600, max: 1200, step: 50, fmt: (v) => v.toFixed(0) },
+      { key: 'cMg', label: 'Costo marginal / Precio p', min: 40, max: 240, step: 10, fmt: (v) => v.toFixed(0) },
     ],
     presets: [
-      { name: 'Estándar p = n(1000-n)/1000', params: { nMax: 1000, scale: 0.001, cMg: 160 } },
-      { name: 'Costo bajo (adopción masiva)', params: { nMax: 1000, scale: 0.001, cMg: 90 } },
+      { label: 'Estándar p = n(1000-n)/1000', params: { nMax: 1000, scale: 0.001, cMg: 160 } },
+      { label: 'Costo bajo (adopción masiva)', params: { nMax: 1000, scale: 0.001, cMg: 90 } },
     ],
     solve(p) {
       // p(n) = scale * n * (nMax - n) = cMg => n^2 - nMax*n + cMg/scale = 0
@@ -2764,11 +2764,11 @@
       const labels = [];
       if (n1 !== null) {
         points.push({ id: 'n1', x: n1, y: p.cMg, color: C.rose, r: 5.5 });
-        labels.push({ text: 'n₁ (Masa crítica)', x: n1, y: p.cMg, color: C.rose, anchor: 'NW' });
+        labels.push({ text: 'n₁ (Masa crítica)', x: n1, y: p.cMg, color: C.rose, anchor: 'end' });
       }
       if (n2 !== null) {
         points.push({ id: 'n2', x: n2, y: p.cMg, color: C.primary, r: 6 });
-        labels.push({ text: 'n₂ (Estable)', x: n2, y: p.cMg, color: C.primary, anchor: 'NE' });
+        labels.push({ text: 'n₂ (Estable)', x: n2, y: p.cMg, color: C.primary, anchor: 'start' });
       }
       return [
         {
@@ -2777,7 +2777,7 @@
           domain: { xmin: 0, xmax: p.nMax, ymin: 0, ymax: 380, xlabel: 'Usuarios conectados (n)', ylabel: 'Disposición a pagar p(n)' },
           curves: [
             { id: 'dem', pts, color: C.macro, width: 2.5 },
-            { id: 'cmg', pts: [[0, p.cMg], [p.nMax, p.cMg]], color: C.amber, width: 2, dash: '5,4' },
+            { id: 'cmg', pts: [[0, p.cMg], [p.nMax, p.cMg]], color: C.amber, width: 2, dashed: true },
           ],
           points,
           labels,
@@ -2798,14 +2798,14 @@
     title: 'Utilidad Esperada VNM, Desigualdad de Jensen y Prima de Riesgo',
     defaults: { w1: 16, w2: 100, prob: 0.5, rho: 0.5 },
     sliders: [
-      { key: 'w1', label: 'Riqueza estado malo W₁', min: 4, max: 60, step: 4 },
-      { key: 'w2', label: 'Riqueza estado bueno W₂', min: 64, max: 144, step: 4 },
-      { key: 'prob', label: 'Probabilidad p (estado bueno)', min: 0.1, max: 0.9, step: 0.05 },
-      { key: 'rho', label: 'Aversión relativa γR (CRRA)', min: 0.2, max: 0.85, step: 0.05 },
+      { key: 'w1', label: 'Riqueza estado malo W₁', min: 4, max: 60, step: 4, fmt: (v) => v.toFixed(0) },
+      { key: 'w2', label: 'Riqueza estado bueno W₂', min: 64, max: 144, step: 4, fmt: (v) => v.toFixed(0) },
+      { key: 'prob', label: 'Probabilidad p (estado bueno)', min: 0.1, max: 0.9, step: 0.05, fmt: (v) => v.toFixed(2) },
+      { key: 'rho', label: 'Aversión relativa γR (CRRA)', min: 0.2, max: 0.85, step: 0.05, fmt: (v) => v.toFixed(2) },
     ],
     presets: [
-      { name: 'Raíz cuadrada (γR = 0.5)', params: { w1: 16, w2: 100, prob: 0.5, rho: 0.5 } },
-      { name: 'Alta aversión (γR = 0.8)', params: { w1: 16, w2: 100, prob: 0.5, rho: 0.8 } },
+      { label: 'Raíz cuadrada (γR = 0.5)', params: { w1: 16, w2: 100, prob: 0.5, rho: 0.5 } },
+      { label: 'Alta aversión (γR = 0.8)', params: { w1: 16, w2: 100, prob: 0.5, rho: 0.8 } },
     ],
     solve(p) {
       const U = (w) => Math.pow(w, 1 - p.rho) / (1 - p.rho);
@@ -2831,8 +2831,8 @@
           domain: { xmin: 0, xmax: 150, ymin: 0, ymax, xlabel: 'Riqueza W', ylabel: 'Utilidad U(W)' },
           curves: [
             { id: 'u', pts: uPts, color: C.primary, width: 2.5 },
-            { id: 'cuerda', pts: [[p.w1, U(p.w1)], [p.w2, U(p.w2)]], color: C.amber, width: 2, dash: '5,4' },
-            { id: 'eu_line', pts: [[0, eu], [ew, eu]], color: C.rose, width: 1.4, dash: '3,3' },
+            { id: 'cuerda', pts: [[p.w1, U(p.w1)], [p.w2, U(p.w2)]], color: C.amber, width: 2, dashed: true },
+            { id: 'eu_line', pts: [[0, eu], [ew, eu]], color: C.rose, width: 1.4, dashed: true },
           ],
           points: [
             { id: 'ewp', x: ew, y: uew, color: C.macro, r: 5.5 },
@@ -2840,9 +2840,9 @@
             { id: 'ecp', x: ec, y: eu, color: C.rose, r: 5.5 },
           ],
           labels: [
-            { text: 'U(E[W])', x: ew, y: uew, color: C.macro, anchor: 'NW' },
-            { text: 'E[U(W)]', x: ew, y: eu, color: C.amber, anchor: 'SE' },
-            { text: 'C(f,U)', x: ec, y: eu, color: C.rose, anchor: 'NW' },
+            { text: 'U(E[W])', x: ew, y: uew, color: C.macro, anchor: 'end' },
+            { text: 'E[U(W)]', x: ew, y: eu, color: C.amber, anchor: 'start' },
+            { text: 'C(f,U)', x: ec, y: eu, color: C.rose, anchor: 'end' },
           ],
         },
       ];
@@ -2861,14 +2861,14 @@
     title: 'Señalización de Spence: Equilibrio Separador (e*)',
     defaults: { yL: 10, yH: 25, cL: 3.0, cH: 1.5 },
     sliders: [
-      { key: 'yL', label: 'Productividad tipo bajo yL', min: 5, max: 18, step: 1 },
-      { key: 'yH', label: 'Productividad tipo alto yH', min: 18, max: 40, step: 1 },
-      { key: 'cL', label: 'Costo marginal señal cL (bajo)', min: 1.5, max: 5.0, step: 0.25 },
-      { key: 'cH', label: 'Costo marginal señal cH (alto)', min: 0.5, max: 2.5, step: 0.25 },
+      { key: 'yL', label: 'Productividad tipo bajo yL', min: 5, max: 18, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'yH', label: 'Productividad tipo alto yH', min: 18, max: 40, step: 1, fmt: (v) => v.toFixed(0) },
+      { key: 'cL', label: 'Costo marginal señal cL (bajo)', min: 1.5, max: 5.0, step: 0.25, fmt: (v) => v.toFixed(2) },
+      { key: 'cH', label: 'Costo marginal señal cH (alto)', min: 0.5, max: 2.5, step: 0.25, fmt: (v) => v.toFixed(2) },
     ],
     presets: [
-      { name: 'Spence estándar', params: { yL: 10, yH: 25, cL: 3.0, cH: 1.5 } },
-      { name: 'Señal más barata para H', params: { yL: 10, yH: 25, cL: 3.5, cH: 1.0 } },
+      { label: 'Spence estándar', params: { yL: 10, yH: 25, cL: 3.0, cH: 1.5 } },
+      { label: 'Señal más barata para H', params: { yL: 10, yH: 25, cL: 3.5, cH: 1.0 } },
     ],
     solve(p) {
       const diff = Math.max(0, p.yH - p.yL);
@@ -2888,15 +2888,15 @@
           curves: [
             { id: 'c_l', pts: [[0, p.yL], [xmax, p.yL + p.cL * xmax]], color: C.rose, width: 2.2 },
             { id: 'c_h', pts: [[0, p.yL], [xmax, p.yL + p.cH * xmax]], color: C.primary, width: 2.4 },
-            { id: 'yh', pts: [[0, p.yH], [xmax, p.yH]], color: C.macro, width: 2, dash: '5,4' },
+            { id: 'yh', pts: [[0, p.yH], [xmax, p.yH]], color: C.macro, width: 2, dashed: true },
           ],
           points: [
             { id: 'emin', x: eMin, y: p.yH, color: C.rose, r: 5.5 },
             { id: 'emax', x: Math.min(xmax - 0.5, eMax), y: p.yH, color: C.primary, r: 5.5 },
           ],
           labels: [
-            { text: 'e_min', x: eMin, y: p.yH, color: C.rose, anchor: 'NW' },
-            { text: 'e_max', x: Math.min(xmax - 0.5, eMax), y: p.yH, color: C.primary, anchor: 'NE' },
+            { text: 'e_min', x: eMin, y: p.yH, color: C.rose, anchor: 'end' },
+            { text: 'e_max', x: Math.min(xmax - 0.5, eMax), y: p.yH, color: C.primary, anchor: 'start' },
           ],
         },
       ];
