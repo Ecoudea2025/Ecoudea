@@ -1433,14 +1433,6 @@
       ]
     },
     {
-      "id": "microeconomia-ii/condorcet-ciclo-arrow",
-      "script": "figures/micro2_condorcet_ciclo_arrow.py",
-      "outputs": [
-        "public/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-light.svg",
-        "public/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-dark.svg"
-      ]
-    },
-    {
       "id": "microeconomia-ii/diferenciacion-rms-tts-tmt",
       "script": "figures/micro2_diferenciacion_rms_tts_tmt.py",
       "outputs": [
@@ -1454,14 +1446,6 @@
       "outputs": [
         "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-light.svg",
         "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-dark.svg"
-      ]
-    },
-    {
-      "id": "microeconomia-ii/flujo-circular-biosfera",
-      "script": "figures/micro2_flujo_circular_biosfera.py",
-      "outputs": [
-        "public/assets/figures/microeconomia-ii/flujo-circular-biosfera-light.svg",
-        "public/assets/figures/microeconomia-ii/flujo-circular-biosfera-dark.svg"
       ]
     },
     {

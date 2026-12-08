@@ -31,11 +31,7 @@ El resultado colectivo es el ciclo `$A \succ_{\text{soc}} B \succ_{\text{soc}} C
 
 > **Intuición económica:** La transitividad individual no garantiza transitividad colectiva. Cuando hay tres o más opciones y las preferencias están polarizadas en distintas direcciones, la mayoría simple pierde la brújula y depende del procedimiento de votación.
 
-<figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-light.svg" alt="Ciclo mayoritario de Condorcet entre tres alternativas (A vence a B, B a C y C a A)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: Ciclo mayoritario de Condorcet entre tres alternativas (A vence a B, B a C y C a A).</figcaption>
-</figure>
+<eco-diagram diagram="condorcet-ciclo"></eco-diagram>
 
 ## Los cinco axiomas y el Teorema de Imposibilidad de Arrow
 

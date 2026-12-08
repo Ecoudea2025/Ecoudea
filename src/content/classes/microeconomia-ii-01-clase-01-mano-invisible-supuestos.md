@@ -29,11 +29,7 @@ Para entender el salto metodológico de esta unidad, conviene contrastar dos for
 
 Formalmente, en una economía con `$L$` bienes, el equilibrio general exige encontrar un vector de precios `$\mathbf{P}^* = (P_1^*, P_2^*, \dots, P_L^*)$` tal que la demanda agregada iguale a la oferta agregada en los `$L$` mercados al mismo tiempo.
 
-<figure class="eco-figure">
-  <img src="/assets/figures/microeconomia-ii/flujo-circular-biosfera-light.svg" alt="Flujo circular de hogares, empresas, bienes y factores dentro de la biosfera con insumos naturales y residuos." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <img src="/assets/figures/microeconomia-ii/flujo-circular-biosfera-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
-  <figcaption>Figura: Flujo circular de hogares, empresas, bienes y factores dentro de la biosfera con insumos naturales y residuos.</figcaption>
-</figure>
+<eco-diagram diagram="biosfera"></eco-diagram>
 
 ## Los cinco supuestos críticos del equilibrio competitivo
 

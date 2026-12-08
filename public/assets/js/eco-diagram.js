@@ -67,6 +67,25 @@
         { from: [680, 241], to: [680, 392], label: 'Contaminación', color: '#e11d48', lpos: [680, 355] },
       ],
     },
+    'condorcet-ciclo': {
+      title: 'Paradoja de Condorcet: Ciclo Mayoritario Intransitivo',
+      caption: 'Aunque cada votante tiene preferencias individuales transitivas, la regla de mayoría simple produce el ciclo A ≻ B ≻ C ≻ A.',
+      width: 780,
+      height: 410,
+      zones: [
+        { x: 24, y: 24, w: 732, h: 362, title: 'Regla de Mayoría por Pares (3 votantes)', sub: 'V1: A ≻ B ≻ C · V2: B ≻ C ≻ A · V3: C ≻ A ≻ B', color: 'var(--color-accent)' },
+      ],
+      nodes: [
+        { id: 'opA', x: 300, y: 78, w: 180, h: 74, label: 'Opción A', sub: 'Parque metropolitano', icon: 'leaf', color: '#0284c7' },
+        { id: 'opB', x: 85, y: 274, w: 180, h: 74, label: 'Opción B', sub: 'Biblioteca pública', icon: 'bank', color: '#d97706' },
+        { id: 'opC', x: 515, y: 274, w: 180, h: 74, label: 'Opción C', sub: 'Línea de metro', icon: 'globe', color: '#7c3aed' },
+      ],
+      edges: [
+        { from: [300, 128], to: [175, 274], c1: [215, 160], c2: [185, 215], label: 'A vence a B (2 a 1)', color: '#e11d48', lpos: [148, 192] },
+        { from: [265, 311], to: [515, 311], label: 'B vence a C (2 a 1) →', color: '#e11d48', lpos: [390, 294] },
+        { from: [605, 274], to: [480, 128], c1: [595, 215], c2: [565, 160], label: 'C vence a A (2 a 1)', color: '#e11d48', lpos: [632, 192] },
+      ],
+    },
   };
 
   function el(tag, attrs, text) {
