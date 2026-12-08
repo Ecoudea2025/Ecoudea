@@ -12,7 +12,7 @@ conceptos: ["Utilidad marginal", "RMS", "Tasa marginal de transformación"]
 
 ## Por qué se confunden estas cuatro tasas y cómo separarlas
 
-> **Conexión previa:** En la Clase 02 estudiamos los conjuntos de contorno del consumidor y los conjuntos de producción. Antes de resolver problemas de equilibrio general con derivadas, necesitamos despejar la confusión conceptual más frecuente de toda la microeconomía intermedia.
+> **Conexión previa:** En la [Clase 02](/cursos/microeconomia-ii/microeconomia-ii-02-clase-02-topologia-preferencias "Recorderis: Clase 02: Topología de Preferencias, Deseabilidad y Convexidad") estudiamos los conjuntos de contorno del consumidor y los conjuntos de producción. Antes de resolver problemas de equilibrio general con derivadas, necesitamos despejar la confusión conceptual más frecuente de toda la microeconomía intermedia.
 
 En los parciales y talleres aparecen cuatro razones de cambio que parecen similares porque todas se calculan con derivadas parciales o cocientes de derivadas: la **utilidad marginal `$(Umg)$`**, la **relación marginal de sustitución `$(RMS)$`**, la **tasa técnica de sustitución `$(TTS)$`** y la **tasa marginal de transformación `$(TMT)$`**. Confundirlas conduce a igualar conceptos de consumo con conceptos de producción o a invertir los signos de las pendientes.
 
@@ -108,7 +108,7 @@ Supongamos un consumidor con utilidad `$U(x, y) = x^{0.5} y^{0.5}$` evaluado en 
 
 > **Error común:** Escribir `$TMT = PMg_{Lx} / PMg_{Ly}$` por analogía mecánica con `$RMS = Umg_x / Umg_y$`. Recuerda siempre que al derivar la FPP, los insumos están en el denominador del costo marginal `$(CMg_x = w / PMg_{Lx})$`, por eso el cociente de productividades aparece invertido en la `$TMT$`.
 
-> **Siguiente paso:** Con estas cuatro tasas perfectamente diferenciadas, en la Clase 04 entraremos a la Caja de Edgeworth para igualar las `$RMS$` de dos consumidores y deducir la curva de contrato.
+> **Siguiente paso:** Con estas cuatro tasas perfectamente diferenciadas, en la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") entraremos a la Caja de Edgeworth para igualar las `$RMS$` de dos consumidores y deducir la curva de contrato.
 
 ## Mini-glosario
 

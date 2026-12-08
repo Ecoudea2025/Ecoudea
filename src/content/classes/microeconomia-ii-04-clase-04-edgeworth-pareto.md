@@ -13,7 +13,7 @@ conceptos: ["Eficiencia de Pareto", "Caja de Edgeworth", "Curva de contrato"]
 
 ## El criterio de eficiencia de Pareto y la economía de intercambio
 
-> **Conexión previa:** En la Clase 03 distinguimos la `$RMS$` del consumidor de las tasas tecnológicas del productor. Ahora usamos la `$RMS$` en una economía sin producción (economía de dotaciones puras) para encontrar todas las asignaciones donde resulta imposible mejorar a alguien sin perjudicar a otro.
+> **Conexión previa:** En la [Clase 03](/cursos/microeconomia-ii/microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt "Recorderis: Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)") distinguimos la `$RMS$` del consumidor de las tasas tecnológicas del productor. Ahora usamos la `$RMS$` en una economía sin producción (economía de dotaciones puras) para encontrar todas las asignaciones donde resulta imposible mejorar a alguien sin perjudicar a otro.
 
 Consideremos dos consumidores (como `$A$` y `$B$`, respectivamente) y dos bienes (como `$X$` y `$Y$`, respectivamente) cuyas cantidades totales fijas en la economía son `$\bar{X} = \omega_x^A + \omega_x^B$` y `$\bar{Y} = \omega_y^A + \omega_y^B$`. Una asignación `$(x_A, y_A, x_B, y_B)$` es **factible** si `$x_A + x_B = \bar{X}$` y `$y_A + y_B = \bar{Y}$`.
 
@@ -96,7 +96,7 @@ $$
 
 Si `$x_A = 5$`, entonces `$y_A = 25 / 10 = 2.5$`, y `$B$` recibe `$(x_B, y_B) = (5, 7.5)$`. Verificamos las `$RMS$` en ese punto: `$RMS_A = 2.5 / 5 = 0.5$`, y `$RMS_B = \frac{1}{3} \cdot \frac{7.5}{5} = 0.5$`. La tangencia es exacta.
 
-> **Siguiente paso:** En la Clase 05 introduciremos un vector de precios `$(P_x, P_y)$` para que `$A$` y `$B$` alcancen la curva de contrato de manera descentralizada mediante el equilibrio general walrasiano.
+> **Siguiente paso:** En la [Clase 05](/cursos/microeconomia-ii/microeconomia-ii-05-clase-05-walras-existencia-bienestar "Recorderis: Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas") introduciremos un vector de precios `$(P_x, P_y)$` para que `$A$` y `$B$` alcancen la curva de contrato de manera descentralizada mediante el equilibrio general walrasiano.
 
 ## Mini-glosario
 

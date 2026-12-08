@@ -13,7 +13,7 @@ conceptos: ["Frontera de posibilidades de producción", "Autarquía", "Apertura 
 
 ## Planteamiento del modelo con producción y rendimientos decrecientes
 
-> **Conexión previa:** En la Clase 05 resolvimos el equilibrio de intercambio puro donde las cantidades totales `$\bar{X}$` y `$\bar{Y}$` eran fijas. Ahora la sociedad decide cuánto producir de cada bien asignando un factor escaso, el trabajo `$\bar{L}$`, entre dos sectores productivos.
+> **Conexión previa:** En la [Clase 05](/cursos/microeconomia-ii/microeconomia-ii-05-clase-05-walras-existencia-bienestar "Recorderis: Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas") resolvimos el equilibrio de intercambio puro donde las cantidades totales `$\bar{X}$` y `$\bar{Y}$` eran fijas. Ahora la sociedad decide cuánto producir de cada bien asignando un factor escaso, el trabajo `$\bar{L}$`, entre dos sectores productivos.
 
 Consideremos una economía con un consumidor representativo cuyas preferencias son Cobb-Douglas: `$U(X, Y) = X^\alpha Y^{1-\alpha}$` con `$\alpha \in (0, 1)$`. La dotación total de trabajo es `$\bar{L} = 100$` horas, de modo que la restricción de recursos es `$L_x + L_y = 100$`. Las tecnologías de producción presentan rendimientos marginales decrecientes:
 
@@ -118,7 +118,7 @@ El país produce en `$E' = (4.16, 5.55)$`, exporta `$4.16 - 3.00 = 1.16$` unidad
 
 > **Error común:** Pensar que las ganancias del comercio exigen que el precio internacional de `$X$` sea mayor que el de autarquía. Si `$(P_x / P_y)_M = 1.50 < 2.00$`, el país simplemente invierte su patrón: produce más `$Y$`, exporta `$Y$`, importa `$X$` y también logra un bienestar mayor que en autarquía. Solo cuando el precio mundial coincide exactamente con el precio de autarquía `$(2.00)$` no hay ganancias ni comercio.
 
-> **Siguiente paso:** En la Clase 07 pasaremos de la FPP cóncava a las FPP lineales con ventaja comparativa de Robinson y Viernes mediante nuestro simulador web interactivo que reemplaza la hoja de Excel del curso.
+> **Siguiente paso:** En la [Clase 07](/cursos/microeconomia-ii/microeconomia-ii-07-clase-07-simulador-robinson-viernes "Recorderis: Clase 07: Simulador Robinson y Viernes (FPP y Especialización)") pasaremos de la FPP cóncava a las FPP lineales con ventaja comparativa de Robinson y Viernes mediante nuestro simulador web interactivo que reemplaza la hoja de Excel del curso.
 
 ## Mini-glosario
 

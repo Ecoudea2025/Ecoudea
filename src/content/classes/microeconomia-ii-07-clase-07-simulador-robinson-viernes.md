@@ -13,7 +13,7 @@ conceptos: ["Ventaja comparativa", "Especialización", "Costo de oportunidad"]
 
 ## Del modelo teórico en Excel al simulador interactivo
 
-> **Conexión previa:** En la Clase 06 analizamos una FPP curva con rendimientos marginales decrecientes. Ahora estudiamos el modelo clásico de dos agentes con tecnologías lineales —Robinson y Viernes— que traduce directamente la hoja de cálculo oficial del curso a un simulador interactivo conectado con la teoría.
+> **Conexión previa:** En la [Clase 06](/cursos/microeconomia-ii/microeconomia-ii-06-clase-06-produccion-comercio "Recorderis: Clase 06: Equilibrio General con Producción y Comercio") analizamos una FPP curva con rendimientos marginales decrecientes. Ahora estudiamos el modelo clásico de dos agentes con tecnologías lineales —Robinson y Viernes— que traduce directamente la hoja de cálculo oficial del curso a un simulador interactivo conectado con la teoría.
 
 Supongamos que Robinson y Viernes disponen cada uno de una jornada fija de trabajo `$\text{cte} = 80$` horas para recolectar cocos `$(C)$` y pescar `$(P)$`. Sus productividades por hora difieren:
 
@@ -44,6 +44,12 @@ P(C) = \begin{cases} 240 - 0.5 C, & 0 \le C \le 160 \quad (\text{tramo de Robins
 \end{aligned}
 $$
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/fpp-conjunta-robinson-light.svg" alt="FPP conjunta quebrada de Robinson y Viernes con vértice de especialización según ventaja comparativa." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/fpp-conjunta-robinson-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: FPP conjunta quebrada de Robinson y Viernes con vértice de especialización según ventaja comparativa.</figcaption>
+</figure>
+
 ## Simulador interactivo: manipula `$\alpha$`, `$\beta$` y el precio `$P_p / P_c$`
 
 > **Espacio para gráfica 1:** Mueve los controles de `$\alpha$`, `$\beta$`, las horas disponibles y la razón de precios `$P_p / P_c$` para replicar los escenarios de la hoja de Excel del curso y verificar cuándo la economía cae en un punto interior ineficiente.
@@ -60,7 +66,7 @@ En el simulador puedes probar tres precios relativos clave que corresponden a la
 
 > **Error común:** Pensar que cualquier combinación `$(\alpha, \beta)$` pertenece a la FPP conjunta. Si fijas `$\alpha = 0.2$` y `$\beta = 0.8$` en el simulador, verás inmediatamente que el punto naranja cae muy por debajo de la línea verde: la economía está produciendo de forma técnicamente ineficiente porque puso a pescar al más hábil en cocos y a recoger cocos al más hábil en pesca.
 
-> **Siguiente paso:** Con toda la teoría y los simuladores de Unidad 1 listos, pasa a la Práctica 01 (Taller 1), donde reescribimos y resolvemos paso a paso los ejercicios de la Guía de Equilibrio General y el Primer Parcial.
+> **Siguiente paso:** Con toda la teoría y los simuladores de Unidad 1 listos, pasa a la [Práctica 01](/cursos/microeconomia-ii/microeconomia-ii-08-practica-01-equilibrio-general "Recorderis: Práctica 01: Taller de Equilibrio General y Parcial 1") (Taller 1), donde reescribimos y resolvemos paso a paso los ejercicios de la Guía de Equilibrio General y el Primer Parcial.
 
 ## Mini-glosario
 

@@ -13,7 +13,7 @@ conceptos: ["Aversión absoluta", "Aversión relativa", "Equivalente cierto"]
 
 ## Por qué `$U''(W)$` sola no sirve para medir la aversión al riesgo
 
-> **Conexión previa:** En la Clase 17 establecimos que un agente es averso al riesgo cuando `$U''(W) < 0$`. Sin embargo, si multiplicamos la función de utilidad por `$100$`, la segunda derivada se multiplica por `$100$` sin que el comportamiento del agente cambie en lo más mínimo. Necesitamos medidas invariantes ante transformaciones lineales positivas.
+> **Conexión previa:** En la [Clase 17](/cursos/microeconomia-ii/microeconomia-ii-21-clase-17-riesgo-vnm-jensen "Recorderis: Clase 17: Loterías, Utilidad Esperada VNM y Jensen") establecimos que un agente es averso al riesgo cuando `$U''(W) < 0$`. Sin embargo, si multiplicamos la función de utilidad por `$100$`, la segunda derivada se multiplica por `$100$` sin que el comportamiento del agente cambie en lo más mínimo. Necesitamos medidas invariantes ante transformaciones lineales positivas.
 
 Kenneth Arrow y John Pratt resolvieron este problema definiendo dos coeficientes de aversión al riesgo que dividen por `$U'(W)$` para cancelar cualquier factor de escala arbitrario (Mas-Colell, Whinston y Green, 1995):
 
@@ -56,6 +56,12 @@ $$
 `
    Bajo CRRA, la **proporción** de la riqueza invertida en activos riesgosos permanece constante a medida que crece el patrimonio.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/aversion-riesgo-comparada-light.svg" alt="Comparación de concavidad y aversión absoluta Arrow-Pratt: mayor concavidad implica menor equivalente cierto." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/aversion-riesgo-comparada-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Comparación de concavidad y aversión absoluta Arrow-Pratt: mayor concavidad implica menor equivalente cierto.</figcaption>
+</figure>
+
 ## Equivalente cierto `$C(f, U)$` y prima de riesgo `$\Pi$`
 
 Para traducir la aversión al riesgo en pesos concretos definimos dos cantidades que el estudiante no debe confundir:
@@ -74,7 +80,7 @@ Para traducir la aversión al riesgo en pesos concretos definimos dos cantidades
 `
   Representa la cantidad máxima de dinero que el agente está dispuesto a sacrificar (o pagar por encima de la pérdida esperada) para eliminar por completo la incertidumbre.
 
-Retomando el ejemplo de la Clase 17 (como `$W_1 = 16, W_2 = 100, p = 0.5$` y `$U(W) = \sqrt{W}$`, donde `$\rho = 0.5$`, respectivamente): como `$E[U(W)] = 7.00$`, invertimos `$U(C) = \sqrt{C} = 7.00 \implies C = 49$`. Como `$E[W] = 58$`, la prima de riesgo es `$\Pi = 58 - 49 = 9$`. El agente está dispuesto a aceptar `$49$` seguros (renunciando a `$9$` de esperanza matemática) antes que enfrentar la lotería.
+Retomando el ejemplo de la [Clase 17](/cursos/microeconomia-ii/microeconomia-ii-21-clase-17-riesgo-vnm-jensen "Recorderis: Clase 17: Loterías, Utilidad Esperada VNM y Jensen") (como `$W_1 = 16, W_2 = 100, p = 0.5$` y `$U(W) = \sqrt{W}$`, donde `$\rho = 0.5$`, respectivamente): como `$E[U(W)] = 7.00$`, invertimos `$U(C) = \sqrt{C} = 7.00 \implies C = 49$`. Como `$E[W] = 58$`, la prima de riesgo es `$\Pi = 58 - 49 = 9$`. El agente está dispuesto a aceptar `$49$` seguros (renunciando a `$9$` de esperanza matemática) antes que enfrentar la lotería.
 
 > **Espacio para gráfica 1:** Varía `$\gamma_R$` en el laboratorio interactivo y observa cómo al aumentar la aversión relativa al riesgo, el equivalente cierto `$C$` cae hacia `$W_1$` y la prima de riesgo `$\Pi$` se expande.
 
@@ -82,7 +88,7 @@ Retomando el ejemplo de la Clase 17 (como `$W_1 = 16, W_2 = 100, p = 0.5$` y `$U
 
 > **Error común:** Calcular el equivalente cierto como `$U(E[W])$` o confundir la prima de riesgo `$\Pi$` con la diferencia de utilidades `$U(E[W]) - E[U(W)]$`. Recuerda que `$C$` y `$\Pi$` se miden en **unidades monetarias (pesos)** sobre el eje horizontal, no en útiles sobre el eje vertical.
 
-> **Siguiente paso:** En la Clase 19 aplicaremos estas medidas al mercado de seguros, la administración del riesgo, el modelo media-varianza (CAPM) y las paradojas empíricas de Allais y Ellsberg.
+> **Siguiente paso:** En la [Clase 19](/cursos/microeconomia-ii/microeconomia-ii-23-clase-19-seguros-capm-paradojas "Recorderis: Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas") aplicaremos estas medidas al mercado de seguros, la administración del riesgo, el modelo media-varianza (CAPM) y las paradojas empíricas de Allais y Ellsberg.
 
 ## Mini-glosario
 

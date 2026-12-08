@@ -12,7 +12,7 @@ conceptos: ["Votante mediano", "Preferencias unimodales", "Approval voting"]
 
 ## Preferencias unimodales y el Teorema de Black
 
-> **Conexión previa:** En la Clase 08 vimos que sin restricciones en las preferencias aparece la paradoja de Condorcet. ¿Qué pasa si relajamos el axioma de Dominio Universal de Arrow y ordenamos las alternativas en una única dimensión ideológica o presupuestaria?
+> **Conexión previa:** En la [Clase 08](/cursos/microeconomia-ii/microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow "Recorderis: Clase 08: Elección Social, Condorcet y Teorema de Arrow") vimos que sin restricciones en las preferencias aparece la paradoja de Condorcet. ¿Qué pasa si relajamos el axioma de Dominio Universal de Arrow y ordenamos las alternativas en una única dimensión ideológica o presupuestaria?
 
 Cuando las alternativas se ubican en un espectro unidimensional (por ejemplo, nivel de gasto público `$g$` de izquierda a derecha), decimos que un votante tiene **preferencias unimodales** (*single-peaked*) si posee un único punto ideal `$g_i^*$` y su utilidad disminuye de manera continua a medida que la política se aleja de `$g_i^*$` en cualquiera de las dos direcciones.
 
@@ -68,7 +68,7 @@ En elecciones con tres o más candidatos, distintos sistemas electorales arrojan
 
 > **Error común:** Suponer que las preferencias siempre son unimodales en la práctica. Si un electorado extremo prefiere "o educación totalmente gratuita o educación totalmente privada, pero odia el sistema mixto intermedio", su curva de utilidad tiene forma de U (bimodal), rompiendo el Teorema de Black y reabriendo la puerta a los ciclos de Condorcet.
 
-> **Siguiente paso:** En la Clase 10 analizaremos cómo comparar el bienestar agregado entre distintas asignaciones utilizando las funciones sociales de bienestar (Benthamita, Rawlsiana, Bergson-Samuelson, Nozick y Varian).
+> **Siguiente paso:** En la [Clase 10](/cursos/microeconomia-ii/microeconomia-ii-11-clase-10-funciones-bienestar-social "Recorderis: Clase 10: Funciones de Bienestar Social y Justicia") analizaremos cómo comparar el bienestar agregado entre distintas asignaciones utilizando las funciones sociales de bienestar (Benthamita, Rawlsiana, Bergson-Samuelson, Nozick y Varian).
 
 ## Mini-glosario
 

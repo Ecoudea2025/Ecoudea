@@ -13,7 +13,7 @@ conceptos: ["Mitigación", "Costo marginal", "Impuesto pigouviano"]
 
 ## Tecnología de mitigación discreta y salto en el costo marginal
 
-> **Conexión previa:** En la Clase 12 comparamos normas e impuestos asumiendo una sola función de costo marginal continuo. Ahora damos un paso adelante con el modelo de Tobón y Vasco, donde la empresa puede elegir entre tecnologías de mitigación con distintos costos, generando un salto discontinuo en su costo marginal.
+> **Conexión previa:** En la [Clase 12](/cursos/microeconomia-ii/microeconomia-ii-14-clase-12-normas-impuestos-colombia "Recorderis: Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia") comparamos normas e impuestos asumiendo una sola función de costo marginal continuo. Ahora damos un paso adelante con el modelo de Tobón y Vasco, donde la empresa puede elegir entre tecnologías de mitigación con distintos costos, generando un salto discontinuo en su costo marginal.
 
 Supongamos que una empresa contaminante debe decidir cómo reducir sus emisiones o controlar su descarga. Dispone de dos opciones tecnológicas con costos cuadráticos en la cantidad controlada o producida `$q$`:
 
@@ -29,6 +29,12 @@ CMg(q) = \begin{cases} 2\alpha q, & 0 \le q \le \bar{q} \\ 2\beta q, & q > \bar{
 $$
 
 La magnitud del salto en el umbral `$\bar{q}$` es `$\Delta CMg = 2(\beta - \alpha)\bar{q}$`. Este salto tiene una implicación clave para el regulador: si el impuesto pigouviano `$t$` cae dentro del intervalo abierto `$(2\alpha \bar{q}, 2\beta \bar{q})$`, pequeñas variaciones en la tarifa del impuesto no modifican el nivel de actividad en el umbral `$\bar{q}$`, a diferencia de lo que ocurre en curvas suaves.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-light.svg" alt="Modelo Tobón-Vasco de mitigación ambiental mostrando umbral de tasa y salto discreto hacia tecnología limpia." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Modelo Tobón-Vasco de mitigación ambiental mostrando umbral de tasa y salto discreto hacia tecnología limpia.</figcaption>
+</figure>
 
 ## Simulador interactivo: normas, impuestos y mitigación
 
@@ -47,7 +53,7 @@ Tomemos los valores iniciales del simulador: `$BMg(Q) = 100 - Q$`, `$CMgP = 20$`
 
 > **Error común:** Asumir que la curva de costo marginal de mitigación siempre es continua. En la práctica industrial, pasar de un filtro mecánico básico a una planta de tratamiento químico introduce saltos discretos que explican por qué ciertas empresas responden rápido a impuestos bajos y luego se vuelven insensibles hasta que la tasa supera el umbral `$\beta$`.
 
-> **Siguiente paso:** En la Práctica 03 (Taller 3) resolveremos los problemas completos de la Guía de Estudio de Externalidades Ambientales aplicando tanto el análisis gráfico como el algebraico.
+> **Siguiente paso:** En la [Práctica 03](/cursos/microeconomia-ii/microeconomia-ii-16-practica-03-externalidades "Recorderis: Práctica 03: Taller de Externalidades Ambientales") (Taller 3) resolveremos los problemas completos de la Guía de Estudio de Externalidades Ambientales aplicando tanto el análisis gráfico como el algebraico.
 
 ## Mini-glosario
 

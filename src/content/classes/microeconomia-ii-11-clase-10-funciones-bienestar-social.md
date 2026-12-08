@@ -12,7 +12,7 @@ conceptos: ["Bienestar social", "Utilitarismo", "Criterio de Rawls"]
 
 ## De la eficiencia paretiana a los juicios distributivos
 
-> **Conexión previa:** En la Clase 09 vimos cómo la votación elige una política pública cuando las preferencias son unimodales. Sin embargo, el criterio de Pareto y la regla de mayoría no nos dicen cómo comparar dos puntos sobre la curva de contrato donde un agente gana y el otro pierde. Para eso necesitamos una Función de Bienestar Social `$(W)$`.
+> **Conexión previa:** En la [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Clase 09: Mecanismos de Votación y Votante Mediano") vimos cómo la votación elige una política pública cuando las preferencias son unimodales. Sin embargo, el criterio de Pareto y la regla de mayoría no nos dicen cómo comparar dos puntos sobre la curva de contrato donde un agente gana y el otro pierde. Para eso necesitamos una Función de Bienestar Social `$(W)$`.
 
 Una **Función de Bienestar Social (FBS)** de Bergson-Samuelson asigna un número real `$W(U_1, U_2, \dots, U_N)$` a cada vector de utilidades individuales. A diferencia de la Caja de Edgeworth donde solo importa el orden ordinal, agregar utilidades entre personas exige aceptar algún grado de **comparabilidad interpersonal cardinal** (Varian, 2015).
 
@@ -58,6 +58,12 @@ Supongamos que la Frontera de Posibilidades de Utilidad viene dada por la curva 
 
 > **Intuición económica:** El parámetro `$\gamma$` en una función CES mide la aversión social a la desigualdad. A medida que `$\gamma$` crece, la sociedad está dispuesta a sacrificar más suma total de utilidad con tal de elevar el piso del agente más vulnerable.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/frontera-bienestar-social-light.svg" alt="Frontera de Posibilidades de Utilidad (FPU) comparando el óptimo utilitarista de Bentham y el rawlsiano." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/frontera-bienestar-social-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Frontera de Posibilidades de Utilidad (FPU) comparando el óptimo utilitarista de Bentham y el rawlsiano.</figcaption>
+</figure>
+
 ## Alternativas no welfaristas: Nozick y Varian
 
 No toda teoría de justicia acepta que el bienestar dependa solo de las utilidades finales:
@@ -67,7 +73,7 @@ No toda teoría de justicia acepta que el bienestar dependa solo de las utilidad
 
 > **Error común:** Creer que toda asignación eficiente en Pareto es libre de envidia, o viceversa. Darle todos los bienes de la economía al agente `$A$` y nada al agente `$B$` es eficiente en Pareto (no se puede mejorar a `$B$` sin quitarle a `$A$`, respectivamente), pero `$B$` envidia por completo a `$A$`. Por otro lado, repartir todo en partes exactamente iguales es libre de envidia, pero rara vez es eficiente en Pareto si las preferencias difieren.
 
-> **Siguiente paso:** En la Práctica 02 (Taller 2) resolveremos ejercicios completos sobre votación, unimodalidad, corrupción y funciones de bienestar social para consolidar la Unidad 2.
+> **Siguiente paso:** En la [Práctica 02](/cursos/microeconomia-ii/microeconomia-ii-12-practica-02-eleccion-social-bienestar "Recorderis: Práctica 02: Taller de Elección Social y Bienestar") (Taller 2) resolveremos ejercicios completos sobre votación, unimodalidad, corrupción y funciones de bienestar social para consolidar la Unidad 2.
 
 ## Mini-glosario
 

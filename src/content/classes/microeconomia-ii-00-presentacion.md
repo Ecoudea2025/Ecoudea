@@ -18,12 +18,12 @@ El diseño del curso busca que puedas avanzar de manera autónoma, sin depender 
 
 | Unidad | Contenido central | Clases y Simuladores | Taller asociado |
 | :--- | :--- | :--- | :--- |
-| Unidad 1 | Equilibrio general, Edgeworth, Walras, FPP y comercio | Clases 01 a 07 (Simulador Robinson-Viernes) | Práctica 01 (Parcial 1) |
-| Unidad 2 | Elección social, Arrow, votante mediano y bienestar | Clases 08 a 10 | Práctica 02 (Parcial 2) |
-| Unidad 3 | Externalidades, Coase, normas, tasas y Tobón-Vasco | Clases 11 a 13 (Simulador Mitigación) | Práctica 03 (Guía 3) |
-| Unidad 4 | Bienes públicos (Cramer) y economía de redes | Clases 14 a 16 (Simulador 2 y 5 clases) | Práctica 04 (Guía 4) |
-| Unidad 5 | Elección bajo riesgo, VNM, Arrow-Pratt y CAPM | Clases 17 a 19 | Práctica 05 (Parcial 3) |
-| Unidad 6 | Información asimétrica, Spence y riesgo moral | Clases 20 a 21 | Práctica 05 (Parcial 3) |
+| Unidad 1 | Equilibrio general, Edgeworth, Walras, FPP y comercio | Clases 01 a 07 (Simulador Robinson-Viernes) | [Práctica 01](/cursos/microeconomia-ii/microeconomia-ii-08-practica-01-equilibrio-general "Recorderis: Práctica 01: Taller de Equilibrio General y Parcial 1") (Parcial 1) |
+| Unidad 2 | Elección social, Arrow, votante mediano y bienestar | Clases 08 a 10 | [Práctica 02](/cursos/microeconomia-ii/microeconomia-ii-12-practica-02-eleccion-social-bienestar "Recorderis: Práctica 02: Taller de Elección Social y Bienestar") (Parcial 2) |
+| Unidad 3 | Externalidades, Coase, normas, tasas y Tobón-Vasco | Clases 11 a 13 (Simulador Mitigación) | [Práctica 03](/cursos/microeconomia-ii/microeconomia-ii-16-practica-03-externalidades "Recorderis: Práctica 03: Taller de Externalidades Ambientales") (Guía 3) |
+| Unidad 4 | Bienes públicos (Cramer) y economía de redes | Clases 14 a 16 (Simulador 2 y 5 clases) | [Práctica 04](/cursos/microeconomia-ii/microeconomia-ii-20-practica-04-bienes-publicos-redes "Recorderis: Práctica 04: Taller de Bienes Públicos y Redes") (Guía 4) |
+| Unidad 5 | Elección bajo riesgo, VNM, Arrow-Pratt y CAPM | Clases 17 a 19 | [Práctica 05](/cursos/microeconomia-ii/microeconomia-ii-26-practica-05-riesgo-informacion "Recorderis: Práctica 05: Taller de Riesgo e Información Asimétrica") (Parcial 3) |
+| Unidad 6 | Información asimétrica, Spence y riesgo moral | Clases 20 a 21 | [Práctica 05](/cursos/microeconomia-ii/microeconomia-ii-26-practica-05-riesgo-informacion "Recorderis: Práctica 05: Taller de Riesgo e Información Asimétrica") (Parcial 3) |
 
 ## Evaluación oficial y estrategia de estudio
 
@@ -31,7 +31,7 @@ La evaluación del curso en la Universidad de Antioquia se distribuye en cuatro 
 
 > **Advertencia metodológica:** Nunca empieces a calcular un Lagrangiano o una matriz sin diagnosticar primero la estructura del problema. Pregúntate siempre si las preferencias son Cobb-Douglas, cuasilineales, Leontief o sustitutos perfectos, si la economía es de intercambio o de producción, y si existe algún fallo de mercado que rompa la igualdad entre costo privado y costo social.
 
-> **Siguiente paso:** Inicia el recorrido en la Clase 01, donde examinamos la metáfora de la mano invisible de Adam Smith y los supuestos institucionales que sostienen el equilibrio general competitivo.
+> **Siguiente paso:** Inicia el recorrido en la [Clase 01](/cursos/microeconomia-ii/microeconomia-ii-01-clase-01-mano-invisible-supuestos "Recorderis: Clase 01: La Mano Invisible, Supuestos e Instituciones"), donde examinamos la metáfora de la mano invisible de Adam Smith y los supuestos institucionales que sostienen el equilibrio general competitivo.
 
 ## Mini-glosario
 

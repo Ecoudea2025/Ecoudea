@@ -12,7 +12,7 @@ conceptos: ["Riesgo moral", "Restricción de participación", "Restricción de i
 
 ## Acción oculta y esquemas contractuales alternativos
 
-> **Conexión previa:** En la Clase 20 diferenciamos la selección adversa (ex ante) del riesgo moral (ex post). Ahora modelamos matemáticamente cómo debe diseñar el contrato un Principal (dueño, aseguradora o empleador) cuando no puede observar el esfuerzo del Agente, sino únicamente el resultado final aleatorio.
+> **Conexión previa:** En la [Clase 20](/cursos/microeconomia-ii/microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence "Recorderis: Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)") diferenciamos la selección adversa (ex ante) del riesgo moral (ex post). Ahora modelamos matemáticamente cómo debe diseñar el contrato un Principal (dueño, aseguradora o empleador) cuando no puede observar el esfuerzo del Agente, sino únicamente el resultado final aleatorio.
 
 Consideremos un propietario de tierras (Principal neutral al riesgo) que contrata a un agricultor (Agente averso al riesgo) cuyo esfuerzo `$e \in \{e_L, e_H\}$` (bajo o alto) no es observable. Si ocurre un mal clima o una buena cosecha, el resultado `$x \in \{x_1, x_2\}$` (cosecha mala o buena) solo depende estocásticamente del esfuerzo: la probabilidad de cosecha buena es mayor bajo esfuerzo alto `$(p_H > p_L)$`.
 
@@ -48,6 +48,12 @@ sujeto a dos restricciones fundamentales:
 
 Si el esfuerzo fuera observable (**First Best**), no necesitaríamos `$RI$`. El Principal simplemente igualaría las utilidades marginales asegurando por completo al Agente (como `$w_1 = w_2 = w^*$` tal que `$u(w^*) = \bar{u} + c(e_H)$`, respectivamente). Con acción oculta (**Second Best**), si pagara `$w_1 = w_2$`, la `$RI$` se reduciría a `$-c(e_H) \ge -c(e_L)$`, lo cual es imposible. Por tanto, en el *second best* el Principal debe romper el seguro completo pagando **`$w_2 > w_1$`**, imponiendo riesgo al Agente como costo inevitable de agencia (Grossman y Hart, 1983).
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/riesgo-moral-contrato-light.svg" alt="Intercambio entre seguro e incentivos en riesgo moral: contrato First-Best frente a Second-Best bajo IR e IC." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/riesgo-moral-contrato-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Intercambio entre seguro e incentivos en riesgo moral: contrato First-Best frente a Second-Best bajo IR e IC.</figcaption>
+</figure>
+
 ## Teorema de Fudenberg-Tirole (1991): reducción de restricciones
 
 Cuando existen más de dos niveles de esfuerzo (por ejemplo, tres esfuerzos posibles `$e_1 < e_2 < e_3$` y `$n$` resultados), el Principal enfrentaría en principio un sistema enorme con una `$RP$` y múltiples restricciones de incentivos.
@@ -65,7 +71,7 @@ El **Teorema de Fudenberg y Tirole (1991)** demuestra que si la distribución de
 
 > **Intuición económica:** El Principal no paga más cuando hay buena cosecha porque quiera premiar la suerte, sino porque la buena cosecha es una **señal estadística** (MLRP) de que es más probable que el agente haya trabajado duro.
 
-> **Siguiente paso:** En la Práctica 05 (Taller Final) integraremos las Unidades 5 y 6 resolviendo problemas completos de loterías, seguros (caso Samara), CAPM, Spence y contratos Principal-Agente.
+> **Siguiente paso:** En la [Práctica 05](/cursos/microeconomia-ii/microeconomia-ii-26-practica-05-riesgo-informacion "Recorderis: Práctica 05: Taller de Riesgo e Información Asimétrica") (Taller Final) integraremos las Unidades 5 y 6 resolviendo problemas completos de loterías, seguros (caso Samara), CAPM, Spence y contratos Principal-Agente.
 
 ## Mini-glosario
 

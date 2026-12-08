@@ -13,7 +13,7 @@ conceptos: ["Regla de Samuelson", "Equilibrio de Lindahl", "Criterio de Cramer"]
 
 ## Dos agentes en un apartamento: cinco regímenes de provisión
 
-> **Conexión previa:** En la Clase 14 dedujimos teóricamente la Regla de Samuelson `$(\sum RMS_i = P_y / P_x)$` y el Equilibrio de Lindahl. Ahora convertimos las dos hojas de cálculo oficiales del curso en simuladores web interactivos para explorar cada régimen con datos reales y matrices resueltas al instante.
+> **Conexión previa:** En la [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") dedujimos teóricamente la Regla de Samuelson `$(\sum RMS_i = P_y / P_x)$` y el Equilibrio de Lindahl. Ahora convertimos las dos hojas de cálculo oficiales del curso en simuladores web interactivos para explorar cada régimen con datos reales y matrices resueltas al instante.
 
 Consideremos dos personas que comparten un apartamento, con preferencias Cobb-Douglas sobre un bien privado `$(X_i)$` y un bien público compartido (como `$Y$`, como limpieza o internet):
 
@@ -32,6 +32,12 @@ Sus ingresos son `$M_1, M_2$` y los precios de mercado son `$P_x, P_y$`. El prim
 5. **Eficiencia y Equidad (Tobón y Jaramillo, 2011):** Mantiene la cantidad óptima eficiente `$Y^*$` de Samuelson, pero sustituye los precios de Lindahl por cargas tributarias `$\gamma_i P_y$` proporcionales a la capacidad de pago `$(\gamma_i = M_i / (M_1 + M_2))$`, reduciendo la regresividad cuando los ingresos son desiguales (Tobón y Jaramillo, 2011).
 
 <micro2-sim model="bienes-publicos-2agentes"></micro2-sim>
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/bienes-publicos-freerider-light.svg" alt="Mejores respuestas privadas en bienes públicos y subprovisión del equilibrio de Nash frente al óptimo de Samuelson." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/bienes-publicos-freerider-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Mejores respuestas privadas en bienes públicos y subprovisión del equilibrio de Nash frente al óptimo de Samuelson.</figcaption>
+</figure>
 
 ## Extensión a cinco clases sociales: sistema de Cramer `$6 \times 6$`
 
@@ -58,7 +64,7 @@ Para verificar manualmente cualquier fila del simulador de dos agentes, toma `$P
 3. **Precios de Lindahl:** `$\phi_1 = 4(60 / 108) = 2.22$` y `$\phi_2 = 4(48 / 108) = 1.78$`, cumpliendo `$\phi_1 + \phi_2 = 4.00 = P_y$`.
 4. **Cargas de Eficiencia y Equidad:** Como `$M_1 / (M_1 + M_2) = 100 / 220 \approx 0.45$` y `$M_2 / 220 \approx 0.55$`, el Agente 2 (de mayor ingreso) asume el `$55\%$` del financiamiento de `$Y^* = 27$`.
 
-> **Siguiente paso:** En la Clase 16 cerramos la Unidad 4 pasando de los bienes públicos tradicionales a la **economía digital**, las **externalidades de red** y los **mercados bilaterales** (*two-sided markets*).
+> **Siguiente paso:** En la [Clase 16](/cursos/microeconomia-ii/microeconomia-ii-19-clase-16-economia-digital-redes "Recorderis: Clase 16: Economía Digital, Redes y Mercados Bilaterales") cerramos la Unidad 4 pasando de los bienes públicos tradicionales a la **economía digital**, las **externalidades de red** y los **mercados bilaterales** (*two-sided markets*).
 
 ## Mini-glosario
 

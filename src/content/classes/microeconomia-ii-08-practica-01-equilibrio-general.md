@@ -18,33 +18,41 @@ Este taller reescribe y aclara los problemas de la Guía de Estudio de Equilibri
 
 > **Errores frecuentes:** Los fallos más repetidos en el Primer Parcial son olvidar que la riqueza del consumidor depende de los precios `$(M_i = P_x \omega_x^i + P_y \omega_y^i)$`, invertir la `$TMT$` en términos de productividades marginales y asumir curvas de contrato interiores cuando un consumidor tiene preferencias Leontief o lineales.
 
+> **Laboratorio interactivo:** Antes o después de resolver los ejercicios a mano, verifica la dinámica de la Caja de Edgeworth y la FPP abierta en el [Laboratorio de Gráficas](/laboratorio "Abrir Laboratorio interactivo") o en el [Simulador Robinson-Viernes](/cursos/microeconomia-ii/microeconomia-ii-07-clase-07-simulador-robinson-viernes "Abrir simulador de ventaja comparativa").
+
 ## Ejercicios propuestos (Guía reescrita)
 
-### Ejercicio 1 (Conexión: Clase 01 y Clase 02)
+### Ejercicio 1 (Conexión: [Clase 01](/cursos/microeconomia-ii/microeconomia-ii-01-clase-01-mano-invisible-supuestos "Recorderis: Clase 01: La Mano Invisible, Supuestos e Instituciones") y [Clase 02](/cursos/microeconomia-ii/microeconomia-ii-02-clase-02-topologia-preferencias "Recorderis: Clase 02: Topología de Preferencias, Deseabilidad y Convexidad"))
 Explica con rigor de tres capas (condición formal, mecanismo económico e implicación práctica) por qué la no saciabilidad local (LNS) es indispensable para el Primer Teorema del Bienestar y qué sucede si un consumidor tiene preferencias lexicográficas.
 
-### Ejercicio 2 (Conexión: Clase 03)
+### Ejercicio 2 (Conexión: [Clase 03](/cursos/microeconomia-ii/microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt "Recorderis: Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)"))
 Una economía produce café `$(X)$` y cacao `$(Y)$` con `$X = 2\sqrt{L_x}$` e `$Y = \sqrt{L_y}$` bajo `$\bar{L} = 500$`. Evalúa en `$L_x = 100, L_y = 400$` los valores de `$PMg_{Lx}$`, `$PMg_{Ly}$` y `$TMT_{x,y}$`. Si un consumidor en ese punto tiene `$U(X, Y) = X Y^2$`, compara su `$RMS_{x,y}$` con la `$TMT_{x,y}$` e indica qué bien debe producirse más.
 
-### Ejercicio 3 (Conexión: Clase 04)
+### Ejercicio 3 (Conexión: [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato"))
 En una Caja de Edgeworth con `$\bar{X} = 12$` y `$\bar{Y} = 12$`, Alicia tiene `$U_A = x_A^{0.5} y_A^{0.5}$` y Bruno tiene `$U_B = x_B^{0.2} y_B^{0.8}$`. Deduce la ecuación explícita de la curva de contrato `$y_A(x_A)$` y verifica la tangencia cuando `$x_A = 6$`.
 
-### Ejercicio 4 (Conexión: Clase 04 — Caso de esquina)
+### Ejercicio 4 (Conexión: [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") — Caso de esquina)
 Repite el análisis de eficiencia de Pareto cuando Carlos tiene preferencias por whiskey `$(W)$` y ron `$(R)$` dadas por `$U_C = 2W + R$` y Diana tiene `$U_D = W + R$`, con dotación agregada `$\bar{W} = 10, \bar{R} = 10$`. ¿Por qué no hay curva de contrato interior?
 
-### Ejercicio 5 (Conexión: Clase 05 — Ley de Walras en cuatro mercados)
+### Ejercicio 5 (Conexión: [Clase 05](/cursos/microeconomia-ii/microeconomia-ii-05-clase-05-walras-existencia-bienestar "Recorderis: Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas") — Ley de Walras en cuatro mercados)
 En una economía con cuatro bienes (whiskey, ron, brandy y ginebra), los excesos de demanda agregados para los tres primeros bienes son:
 `$Z_1(\mathbf{P}) = 2 P_2 / P_1 - 4$`, `$Z_2(\mathbf{P}) = P_3 / P_2 - 2$` y `$Z_3(\mathbf{P}) = 3 P_4 / P_3 - 6$`.
 Fija `$P_4 = 1$`, encuentra el vector de precios relativos de equilibrio y deduce el exceso de demanda `$Z_4(\mathbf{P})$` utilizando la Ley de Walras.
 
-### Ejercicio 6 (Conexión: Clase 05 — Carnívora frente a vegetariana)
+### Ejercicio 6 (Conexión: [Clase 05](/cursos/microeconomia-ii/microeconomia-ii-05-clase-05-walras-existencia-bienestar "Recorderis: Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas") — Carnívora frente a vegetariana)
 En la cafetería universitaria hay `$10$` unidades de carne `$(X)$` y `$10$` unidades de ensalada `$(Y)$`. Sofía es carnívora estricta (como `$U_S = X_S$`, le es neutral la ensalada) y Mateo tiene preferencias Cobb-Douglas `$U_M = X_M^{0.5} Y_M^{0.5}$`. Sus dotaciones son `$\boldsymbol{\omega}^S = (2, 8)$` y `$\boldsymbol{\omega}^M = (8, 2)$`. Halla el equilibrio general walrasiano.
 
-### Ejercicio 7 (Conexión: Clase 06 — Producción y comercio)
-La economía de la Clase 06 (como `$4X^2 + Y^2 = 100$`, `$U = X^{0.5} Y^{0.5}$`, respectivamente) se abre al comercio internacional enfrentando ahora un precio relativo mundial bajo: `$(P_x / P_y)_M = 1.00$`. Calcula la nueva producción `$E'$`, el nuevo consumo `$E''$`, el volumen exportado e importado y verifica que el bienestar supera al de autarquía `$(U_A^* = 5.00)$`.
+### Ejercicio 7 (Conexión: [Clase 06](/cursos/microeconomia-ii/microeconomia-ii-06-clase-06-produccion-comercio "Recorderis: Clase 06: Equilibrio General con Producción y Comercio") — Producción y comercio)
+La economía de la [Clase 06](/cursos/microeconomia-ii/microeconomia-ii-06-clase-06-produccion-comercio "Recorderis: Clase 06: Equilibrio General con Producción y Comercio") (como `$4X^2 + Y^2 = 100$`, `$U = X^{0.5} Y^{0.5}$`, respectivamente) se abre al comercio internacional enfrentando ahora un precio relativo mundial bajo: `$(P_x / P_y)_M = 1.00$`. Calcula la nueva producción `$E'$`, el nuevo consumo `$E''$`, el volumen exportado e importado y verifica que el bienestar supera al de autarquía `$(U_A^* = 5.00)$`.
 
-### Ejercicio 8 (Conexión: Clase 07 — Robinson y Viernes)
+### Ejercicio 8 (Conexión: [Clase 07](/cursos/microeconomia-ii/microeconomia-ii-07-clase-07-simulador-robinson-viernes "Recorderis: Clase 07: Simulador Robinson y Viernes (FPP y Especialización)") — Robinson y Viernes)
 Supón que Robinson y Viernes duplican sus horas disponibles a `$\text{cte} = 100$`. Construye las ecuaciones de la FPP conjunta, ubica el vértice de especialización eficiente y determina qué ocurre si el precio relativo `$P_p / P_c$` cae de `$1.20$` a `$0.40$`.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-light.svg" alt="Caso de esquina en Caja de Edgeworth con preferencias lineales y curva de contrato sobre los bordes." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Caso de esquina en Caja de Edgeworth con preferencias lineales y curva de contrato sobre los bordes.</figcaption>
+</figure>
 
 ## Soluciones paso a paso
 
@@ -143,9 +151,9 @@ $$
 El país produce ahora mucho más `$Y$` (como `$8.94$` frente a `$5.59$` consumido), exporta `$3.35$` unidades de `$Y$` e importa `$3.35$` unidades de `$X$`, elevando el bienestar en casi un `$12\%$`.
 
 ### Solución 8
-Con `$\text{cte} = 100$`, el máximo de cocos es `$300$` y el de pescado es `$300$`, con vértice eficiente en `$(C, P) = (200, 200)$`. La FPP tiene pendiente `$-0.50$` para `$C \in [0, 200]$` y `$-2.00$` para `$C \in [200, 300]$`. Cuando `$P_p / P_c = 1.20 \in (0.50, 2.00)$`, ambos se especializan en su ventaja comparativa en `$(200, 200)$`. Cuando `$P_p / P_c$` cae a `$0.40 < 0.50$`, el coco se vuelve tan valioso que tanto Robinson como Viernes producen solo cocos, saltando a la esquina `$(300, 0)$`. Puedes verificar este salto exacto en el simulador de la Clase 07 fijando `$\text{cte} = 100$`.
+Con `$\text{cte} = 100$`, el máximo de cocos es `$300$` y el de pescado es `$300$`, con vértice eficiente en `$(C, P) = (200, 200)$`. La FPP tiene pendiente `$-0.50$` para `$C \in [0, 200]$` y `$-2.00$` para `$C \in [200, 300]$`. Cuando `$P_p / P_c = 1.20 \in (0.50, 2.00)$`, ambos se especializan en su ventaja comparativa en `$(200, 200)$`. Cuando `$P_p / P_c$` cae a `$0.40 < 0.50$`, el coco se vuelve tan valioso que tanto Robinson como Viernes producen solo cocos, saltando a la esquina `$(300, 0)$`. Puedes verificar este salto exacto en el simulador de la [Clase 07](/cursos/microeconomia-ii/microeconomia-ii-07-clase-07-simulador-robinson-viernes "Recorderis: Clase 07: Simulador Robinson y Viernes (FPP y Especialización)") fijando `$\text{cte} = 100$`.
 
-> **Siguiente paso:** En la Clase 08 iniciamos la Unidad 2 (Elección Social y Bienestar), estudiando qué ocurre cuando las decisiones ya no las toma el mercado sino la votación colectiva.
+> **Siguiente paso:** En la [Clase 08](/cursos/microeconomia-ii/microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow "Recorderis: Clase 08: Elección Social, Condorcet y Teorema de Arrow") iniciamos la Unidad 2 (Elección Social y Bienestar), estudiando qué ocurre cuando las decisiones ya no las toma el mercado sino la votación colectiva.
 
 ## Mini-glosario
 

@@ -29,6 +29,12 @@ Para entender el salto metodológico de esta unidad, conviene contrastar dos for
 
 Formalmente, en una economía con `$L$` bienes, el equilibrio general exige encontrar un vector de precios `$\mathbf{P}^* = (P_1^*, P_2^*, \dots, P_L^*)$` tal que la demanda agregada iguale a la oferta agregada en los `$L$` mercados al mismo tiempo.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/flujo-circular-biosfera-light.svg" alt="Flujo circular de hogares, empresas, bienes y factores dentro de la biosfera con insumos naturales y residuos." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/flujo-circular-biosfera-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Flujo circular de hogares, empresas, bienes y factores dentro de la biosfera con insumos naturales y residuos.</figcaption>
+</figure>
+
 ## Los cinco supuestos críticos del equilibrio competitivo
 
 Toda demostración de eficiencia de los mercados descansa sobre un conjunto estricto de supuestos. Recordarlos es indispensable porque cada unidad posterior del curso nace precisamente al relajar uno de ellos.
@@ -59,7 +65,7 @@ Considera dos ciudades idénticas en población e ingresos que buscan coordinar 
 
 En la Ciudad B los desalojos por incumplimiento tardan tres años en los tribunales y no existe historial de crédito verificable. Aunque el modelo walrasiano predice un precio único donde oferta y demanda se cruzan, en la Ciudad B los propietarios exigen depósitos enormes, fiadores con finca raíz o prefieren dejar apartamentos vacíos. El mercado no falla porque la gente sea irracional, sino porque los **costos de transacción** y la debilidad institucional impiden celebrar contratos completos.
 
-> **Siguiente paso:** En la Clase 02 formalizaremos la topología de las preferencias y los conjuntos de producción, construyendo las herramientas matemáticas necesarias para pasar de la intuición institucional a la Caja de Edgeworth.
+> **Siguiente paso:** En la [Clase 02](/cursos/microeconomia-ii/microeconomia-ii-02-clase-02-topologia-preferencias "Recorderis: Clase 02: Topología de Preferencias, Deseabilidad y Convexidad") formalizaremos la topología de las preferencias y los conjuntos de producción, construyendo las herramientas matemáticas necesarias para pasar de la intuición institucional a la Caja de Edgeworth.
 
 ## Mini-glosario
 

@@ -18,24 +18,26 @@ Este taller reescribe y aclara los problemas de la Guía de Estudio de Bienes P�
 
 > **Errores frecuentes:** Igualar `$RMS_1 = RMS_2$` en lugar de sumarlas para un bien público, olvidar la restricción agregada `$X_1 + X_2 + (P_y/P_x) Y = M_1 + M_2$`, y confundir el equilibrio inestable `$n_1$` con el equilibrio estable `$n_2$`.
 
+> **Laboratorio interactivo:** Resuelve sistemas $2 \times 2$ y $6 \times 6$ en vivo en el [Simulador de Bienes Públicos](/cursos/microeconomia-ii/microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer "Abrir simulador de Cramer") y explora los equilibrios múltiples de red en el [Laboratorio de Gráficas](/laboratorio "Abrir modelo de economía de redes").
+
 ## Ejercicios propuestos (Guía reescrita)
 
-### Ejercicio 1 (Conexión: Clase 14 — Tipología de bienes)
+### Ejercicio 1 (Conexión: [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") — Tipología de bienes)
 Clasifica según rivalidad y exclusión los siguientes cuatro bienes: (a) una señal de radio abierta en FM, (b) un puente con peaje electrónico sin congestión, (c) un acuífero subterráneo sin medidores y (d) una entrada a concierto numerada. Explica qué fallo de mercado domina en cada caso no privado.
 
-### Ejercicio 2 (Conexión: Clase 14 y Clase 15 — Apartamento de dos agentes)
+### Ejercicio 2 (Conexión: [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") y [Clase 15](/cursos/microeconomia-ii/microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer "Recorderis: Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)") — Apartamento de dos agentes)
 Dos estudiantes comparten apartamento con `$U_1 = \frac{1}{4}\ln X_1 + \frac{3}{4}\ln Y$` y `$U_2 = \frac{1}{5}\ln X_2 + \frac{4}{5}\ln Y$`, ingresos `$M_1 = 100$`, `$M_2 = 160$`, y precios `$P_x = 1, P_y = 2$`. Calcula: (a) la provisión si viven solos, (b) el equilibrio de Nash bajo contribuciones voluntarias y (c) el óptimo social de Samuelson `$Y^*$` junto con los precios de Lindahl `$\phi_1, \phi_2$`.
 
-### Ejercicio 3 (Conexión: Clase 15 — Eficiencia frente a Equidad)
+### Ejercicio 3 (Conexión: [Clase 15](/cursos/microeconomia-ii/microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer "Recorderis: Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)") — Eficiencia frente a Equidad)
 Con los datos del Ejercicio 2, calcula las cargas tributarias `$\tau_i = \gamma_i P_y$` bajo el criterio de Eficiencia y Equidad de Tobón y Jaramillo (donde `$\gamma_i = M_i / (M_1 + M_2)$`, respectivamente) y compara los consumos privados `$X_1, X_2$` resultantes frente a Lindahl puro.
 
-### Ejercicio 4 (Conexión: Clase 16 — Red de mensajería con `$N=27$` y `$N=33$`, respectivamente)
+### Ejercicio 4 (Conexión: [Clase 16](/cursos/microeconomia-ii/microeconomia-ii-19-clase-16-economia-digital-redes "Recorderis: Clase 16: Economía Digital, Redes y Mercados Bilaterales") — Red de mensajería con `$N=27$` y `$N=33$`, respectivamente)
 Una red social local tiene demanda inversa dada por `$p(n) = n(40 - n)$` pesos, y un costo marginal de operación constante por usuario de `$c$`. Analiza la masa crítica y el equilibrio estable si: (a) `$c = 231$` pesos (que arroja equilibrios en `$n = 7$` y `$n = 33$`, respectivamente) y (b) `$c = 351$` pesos (que arroja equilibrios en `$n = 13$` y `$n = 27$`, respectivamente). ¿Qué ocurre si el costo sube a `$c = 420$`?
 
-### Ejercicio 5 (Conexión: Clase 16 — Bar *Las Ruinas Circulares*)
+### Ejercicio 5 (Conexión: [Clase 16](/cursos/microeconomia-ii/microeconomia-ii-19-clase-16-economia-digital-redes "Recorderis: Clase 16: Economía Digital, Redes y Mercados Bilaterales") — Bar *Las Ruinas Circulares*)
 El bar cultural *Las Ruinas Circulares* tiene un costo fijo de montaje nocturno y un costo marginal por asistente casi nulo hasta llenar su aforo. Su atractivo depende de la cantidad de asistentes `$n$` según `$p(n) = 0.5 n (100 - n)$`. Si fija un cover único de `$p = 800$`, halla la masa crítica mínima necesaria para que el bar no se quede vacío y la concurrencia estable esperada.
 
-### Ejercicio 6 (Conexión: Clase 14 — Mecanismo de Clarke-Groves)
+### Ejercicio 6 (Conexión: [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") — Mecanismo de Clarke-Groves)
 Tres vecinos evalúan construir un parque que cuesta `\$900$` (repartido en `\$300$` por vecino). Sus beneficios brutos reales son `\$500$` (Ana), `\$400$` (Beto) y `\$200$` (Camilo), de modo que sus beneficios netos si se construye son `+200`, `+100` y `-100`. Explica por qué el proyecto es socialmente deseable y calcula el impuesto pivote de Clarke que paga cada uno al votar honestamente.
 
 ## Soluciones paso a paso
@@ -65,7 +67,7 @@ $$
   Los precios personalizados de Lindahl son `$\phi_1 = 2 \cdot \frac{75}{203} \approx 0.739$` y `$\phi_2 = 2 \cdot \frac{128}{203} \approx 1.261$` (suman `$2.00 = P_y$`, respectivamente).
 
 ### Solución 3
-Bajo Eficiencia y Equidad, `$Y^* = 101.5$` se mantiene fijo, y las proporciones por ingreso son `$\gamma_1 = 100 / 260 \approx 0.3846$` y `$\gamma_2 = 160 / 260 \approx 0.6154$`. Las cargas por unidad son `$\tau_1 = 2(0.3846) = 0.7692$` y `$\tau_2 = 2(0.6154) = 1.2308$`. Así, el Agente 1 paga `$0.7692(101.5) = 78.08$` y consume `$X_1 = 100 - 78.08 = 21.92$`, mientras que el Agente 2 paga `$124.92$` y consume `$X_2 = 35.08$`. Compara ambos regímenes directamente en el simulador de la Clase 15.
+Bajo Eficiencia y Equidad, `$Y^* = 101.5$` se mantiene fijo, y las proporciones por ingreso son `$\gamma_1 = 100 / 260 \approx 0.3846$` y `$\gamma_2 = 160 / 260 \approx 0.6154$`. Las cargas por unidad son `$\tau_1 = 2(0.3846) = 0.7692$` y `$\tau_2 = 2(0.6154) = 1.2308$`. Así, el Agente 1 paga `$0.7692(101.5) = 78.08$` y consume `$X_1 = 100 - 78.08 = 21.92$`, mientras que el Agente 2 paga `$124.92$` y consume `$X_2 = 35.08$`. Compara ambos regímenes directamente en el simulador de la [Clase 15](/cursos/microeconomia-ii/microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer "Recorderis: Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)").
 
 ### Solución 4
 Resolvemos `$n(40 - n) = c \implies n^2 - 40n + c = 0$`:
@@ -90,7 +92,7 @@ La suma de beneficios netos es `$200 + 100 - 100 = +200 > 0$`, por lo que constr
 - **Sin Beto:** Ana + Camilo suman `$200 - 100 = +100 > 0$` (igual se aprueba). Beto no es pivote y paga `$0$`.
 - **Sin Camilo:** Ana + Beto suman `$+300 > 0$` (se aprueba igual). Camilo tampoco es pivote y paga `$0$`. Ninguno tiene incentivos a mentir.
 
-> **Siguiente paso:** En la Clase 17 iniciamos la Unidad 5 (Elección bajo Riesgo), estudiando las loterías monetarias, la paradoja de San Petersburgo y la Desigualdad de Jensen.
+> **Siguiente paso:** En la [Clase 17](/cursos/microeconomia-ii/microeconomia-ii-21-clase-17-riesgo-vnm-jensen "Recorderis: Clase 17: Loterías, Utilidad Esperada VNM y Jensen") iniciamos la Unidad 5 (Elección bajo Riesgo), estudiando las loterías monetarias, la paradoja de San Petersburgo y la Desigualdad de Jensen.
 
 ## Mini-glosario
 

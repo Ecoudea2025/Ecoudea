@@ -31,6 +31,12 @@ El resultado colectivo es el ciclo `$A \succ_{\text{soc}} B \succ_{\text{soc}} C
 
 > **Intuición económica:** La transitividad individual no garantiza transitividad colectiva. Cuando hay tres o más opciones y las preferencias están polarizadas en distintas direcciones, la mayoría simple pierde la brújula y depende del procedimiento de votación.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-light.svg" alt="Ciclo mayoritario de Condorcet entre tres alternativas (A vence a B, B a C y C a A)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Ciclo mayoritario de Condorcet entre tres alternativas (A vence a B, B a C y C a A).</figcaption>
+</figure>
+
 ## Los cinco axiomas y el Teorema de Imposibilidad de Arrow
 
 En 1950, Kenneth Arrow generalizó este hallazgo preguntándose si existe *alguna* regla de elección social (no solo la mayoría simple) capaz de transformar cualquier perfil de preferencias individuales racionales en un ordenamiento social completo y transitivo cumpliendo cinco condiciones éticas y lógicas mínimas (Arrow, 1950):
@@ -51,7 +57,7 @@ Supongamos que un jurado de cinco economistas vota con la regla de Borda (3 punt
 
 Ahora imagina que los dos últimos votantes cambian únicamente su opinión sobre `$C$` (pasando a `$B \succ A \succ C$`, respectivamente), sin cambiar nada en su comparación entre `$B$` y `$A$` (como `$B$` sigue encima de `$A$`, respectivamente). Los nuevos puntos son: `$A = 3(3) + 2(2) = 13$` y `$B = 3(2) + 2(3) = 12$`. Ahora gana `$A$` sobre `$B$`. El cambio de una alternativa irrelevante invirtió el ganador entre `$A$` y `$B$`, violando `$IIA$`.
 
-> **Siguiente paso:** En la Clase 09 estudiaremos cómo escapar del Teorema de Arrow restringiendo el dominio a **preferencias unimodales** (Teorema de Black) y compararemos los sistemas electorales reales: pluralidad, Condorcet, Borda, votación por aprobación y segunda vuelta.
+> **Siguiente paso:** En la [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Clase 09: Mecanismos de Votación y Votante Mediano") estudiaremos cómo escapar del Teorema de Arrow restringiendo el dominio a **preferencias unimodales** (Teorema de Black) y compararemos los sistemas electorales reales: pluralidad, Condorcet, Borda, votación por aprobación y segunda vuelta.
 
 ## Mini-glosario
 

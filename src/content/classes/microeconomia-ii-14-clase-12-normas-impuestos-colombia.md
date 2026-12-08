@@ -12,7 +12,7 @@ conceptos: ["Impuesto pigouviano", "Comando y control", "Cap and trade"]
 
 ## Instrumentos de política ambiental: visión comparada
 
-> **Conexión previa:** En la Clase 11 vimos que cuando los costos de transacción son altos, la negociación coasiana fracasa y se requiere intervención regulatoria para llevar la economía desde `$Q_m$` hasta `$Q^*$`. Ahora comparamos los instrumentos disponibles para lograrlo.
+> **Conexión previa:** En la [Clase 11](/cursos/microeconomia-ii/microeconomia-ii-13-clase-11-externalidades-coase "Recorderis: Clase 11: Externalidades, Óptimo Social y Teorema de Coase") vimos que cuando los costos de transacción son altos, la negociación coasiana fracasa y se requiere intervención regulatoria para llevar la economía desde `$Q_m$` hasta `$Q^*$`. Ahora comparamos los instrumentos disponibles para lograrlo.
 
 Cuando el regulador busca corregir una externalidad negativa, dispone de dos grandes familias de herramientas:
 
@@ -36,6 +36,12 @@ Aunque tanto una cuota exacta `$Q = Q^*$` como un impuesto pigouviano `$t^* = CM
 
 Además, cuando coexisten varias empresas con distintos costos de descontaminación, la norma uniforme (obligar a todas a reducir el mismo porcentaje) resulta costosa e ineficiente, mientras que el impuesto o el sistema *Cap and Trade* logra la misma meta ambiental al mínimo costo agregado porque cada firma reduce emisiones hasta que su costo marginal de abatimiento iguala el impuesto o el precio del permiso.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/normas-vs-impuestos-light.svg" alt="Dos paneles comparando norma uniforme frente a impuesto pigouviano con costos marginales de abatimiento heterogéneos." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/normas-vs-impuestos-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Dos paneles comparando norma uniforme frente a impuesto pigouviano con costos marginales de abatimiento heterogéneos.</figcaption>
+</figure>
+
 ## Casos aplicados en Colombia y Responsabilidad Social Empresarial
 
 La regulación ambiental colombiana combina ambas familias de instrumentos con resultados concretos:
@@ -48,7 +54,7 @@ En paralelo al debate regulatorio surge la pregunta sobre la **Responsabilidad S
 
 > **Error común:** Creer que un impuesto pigouviano elimina por completo la contaminación `$(Q = 0)$`. El objetivo económico no es contaminación cero (lo que implicaría cerrar toda actividad industrial), sino llevar la contaminación al punto donde el beneficio marginal social de producir una unidad más iguala exactamente su costo marginal social `$(BMg = CMgP + CMgE)$`.
 
-> **Siguiente paso:** En la Clase 13 formalizaremos el modelo de Tobón y Vasco sobre tecnologías de mitigación barata frente a costosa y usaremos nuestro simulador interactivo para visualizar el salto en el costo marginal.
+> **Siguiente paso:** En la [Clase 13](/cursos/microeconomia-ii/microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion "Recorderis: Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades") formalizaremos el modelo de Tobón y Vasco sobre tecnologías de mitigación barata frente a costosa y usaremos nuestro simulador interactivo para visualizar el salto en el costo marginal.
 
 ## Mini-glosario
 

@@ -65,7 +65,7 @@ Por último, cuando cambiar de plataforma o estándar tecnológico exige aprende
 
 > **Error común:** Pensar que en una red siempre existe equilibrio positivo para cualquier precio. En la función `$p(n) = n(1000 - n)/1000$`, el valor máximo posible es `$250$`. Si el precio supera `$250$`, el discriminante es negativo y el único equilibrio posible es el colapso total en `$n = 0$`.
 
-> **Siguiente paso:** En la Práctica 04 (Taller 4) resolveremos la Guía completa de Bienes Públicos y Economía de Redes, incluyendo los casos aplicados de `$N=27$` y `$N=33$` y el modelo del Bar *Las Ruinas Circulares*.
+> **Siguiente paso:** En la [Práctica 04](/cursos/microeconomia-ii/microeconomia-ii-20-practica-04-bienes-publicos-redes "Recorderis: Práctica 04: Taller de Bienes Públicos y Redes") (Taller 4) resolveremos la Guía completa de Bienes Públicos y Economía de Redes, incluyendo los casos aplicados de `$N=27$` y `$N=33$` y el modelo del Bar *Las Ruinas Circulares*.
 
 ## Mini-glosario
 

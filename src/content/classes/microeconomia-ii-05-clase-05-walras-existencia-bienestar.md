@@ -13,7 +13,7 @@ conceptos: ["Ley de Walras", "Demanda neta", "Teoremas del bienestar"]
 
 ## De la planificación sin precios al equilibrio competitivo
 
-> **Conexión previa:** En la Clase 04 un planificador encontraba la curva de contrato igualando `$RMS_A = RMS_B$`. En una economía de mercado no existe tal planificador: cada agente parte de una dotación inicial `$\boldsymbol{\omega}^i = (\omega_x^i, \omega_y^i)$`, observa precios `$(P_x, P_y)$` y maximiza su propia utilidad.
+> **Conexión previa:** En la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") un planificador encontraba la curva de contrato igualando `$RMS_A = RMS_B$`. En una economía de mercado no existe tal planificador: cada agente parte de una dotación inicial `$\boldsymbol{\omega}^i = (\omega_x^i, \omega_y^i)$`, observa precios `$(P_x, P_y)$` y maximiza su propia utilidad.
 
 Cuando existen precios positivos `$P_x > 0$` y `$P_y > 0$`, la riqueza monetaria de cada consumidor `$i$` no es un número exógeno fijo, sino el valor de mercado de su dotación inicial:
 
@@ -84,9 +84,15 @@ $$
 
 Para verificar la Ley de Walras con un ejemplo numérico, toma `$\alpha = 0.5$`, `$\beta = 0.5$`, `$\boldsymbol{\omega}^A = (8, 2)$` y `$\boldsymbol{\omega}^B = (2, 8)$`. Entonces `$p^* = (0.5\cdot 2 + 0.5\cdot 8)/(0.5\cdot 8 + 0.5\cdot 2) = 5/5 = 1$`. Evalúa fuera de equilibrio en `$p = 2$`: `$M_A = 18, M_B = 12$`, por lo que `$X_x^A = 4.5$`, `$X_x^B = 3$`, dando `$Z_x(2) = 7.5 - 10 = -2.5$`. En el bien `$Y$`, `$X_y^A = 9$`, `$X_y^B = 6$`, dando `$Z_y(2) = 15 - 10 = +5$`. Comprobamos: `$p Z_x(2) + 1\cdot Z_y(2) = 2(-2.5) + 1(5) = 0$`.
 
-> **Espacio para gráfica 1:** Explora el exceso de demanda neto `$Z_x(P_x/P_y)$` y su cruce por cero en el simulador de la Clase 04 o desde el Laboratorio de Ecoudea.
+> **Espacio para gráfica 1:** Explora el exceso de demanda neto `$Z_x(P_x/P_y)$` y su cruce por cero en el simulador de la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") o desde el Laboratorio de Ecoudea.
 
 <eco-lab model="micro2-edgeworth-walras" layout="3"></eco-lab>
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/walras-exceso-demanda-light.svg" alt="Curva de exceso de demanda agregada Zx(Px/Py) con ajuste hacia el equilibrio walrasiano Zx = 0." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/walras-exceso-demanda-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Curva de exceso de demanda agregada Zx(Px/Py) con ajuste hacia el equilibrio walrasiano Zx = 0.</figcaption>
+</figure>
 
 ## Existencia (Brouwer) y los Teoremas del Bienestar
 
@@ -99,7 +105,7 @@ Esta conexión entre precios y eficiencia culmina en dos pilares de la teoría e
 
 > **Advertencia metodológica:** El STB separa en la teoría la eficiencia de la equidad, pero en la práctica exige transferencias de suma fija no distorsionantes que requieren observar características privadas de los agentes, lo cual choca con la información asimétrica de la Unidad 6.
 
-> **Siguiente paso:** En la Clase 06 incorporaremos empresas y funciones de producción al equilibrio general, deduciendo la FPP cóncava y analizando las ganancias de apertura al comercio internacional.
+> **Siguiente paso:** En la [Clase 06](/cursos/microeconomia-ii/microeconomia-ii-06-clase-06-produccion-comercio "Recorderis: Clase 06: Equilibrio General con Producción y Comercio") incorporaremos empresas y funciones de producción al equilibrio general, deduciendo la FPP cóncava y analizando las ganancias de apertura al comercio internacional.
 
 ## Mini-glosario
 

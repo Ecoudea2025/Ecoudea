@@ -12,7 +12,7 @@ conceptos: ["Seguro actuarialmente justo", "CAPM", "Paradoja de Allais"]
 
 ## El mercado de seguros: cobertura total frente a cobertura parcial
 
-> **Conexión previa:** En la Clase 18 definimos la prima de riesgo `$\Pi$` como lo máximo que un agente averso pagaría para evitar incertidumbre. Ahora analizamos el mercado donde se comercia esa transferencia: el seguro.
+> **Conexión previa:** En la [Clase 18](/cursos/microeconomia-ii/microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo "Recorderis: Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)") definimos la prima de riesgo `$\Pi$` como lo máximo que un agente averso pagaría para evitar incertidumbre. Ahora analizamos el mercado donde se comercia esa transferencia: el seguro.
 
 Consideremos un agente averso al riesgo `$(U'' < 0)$` con riqueza inicial `$W_0$` que enfrenta una pérdida potencial `$L$` con probabilidad `$p \in (0, 1)$`. Una aseguradora ofrece una póliza con cobertura `$q$` (monto indemnizado si ocurre el siniestro) cobrando una prima unitaria `$\pi$` por peso asegurado, de modo que el costo de la póliza es `$\pi q$`. Las riquezas contingentes en ambos estados son:
 
@@ -48,6 +48,12 @@ E[r_i] = r_f + \beta_i \left( E[r_m] - r_f \right), \qquad \beta_i = \frac{\text
 \end{aligned}
 $$
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/seguros-capm-sml-light.svg" alt="Dos paneles: (a) cobertura total bajo prima actuarialmente justa y (b) Línea del Mercado de Valores (SML) del CAPM." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/seguros-capm-sml-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Dos paneles: (a) cobertura total bajo prima actuarialmente justa y (b) Línea del Mercado de Valores (SML) del CAPM.</figcaption>
+</figure>
+
 ## Paradojas empíricas: Allais, Ellsberg y racionalidad limitada
 
 Los experimentos de laboratorio han documentado violaciones sistemáticas del axioma de independencia de VNM:
@@ -58,7 +64,7 @@ Los experimentos de laboratorio han documentado violaciones sistemáticas del ax
 
 > **Error común:** Creer que en el CAPM un activo con alta varianza propia (como `$\sigma_i$` grande) siempre exige mayor retorno esperado. Si ese riesgo es idiosincrático y puede eliminarse diversificando `$(\beta_i = 0)$`, su retorno de equilibrio en el CAPM es simplemente la tasa libre de riesgo `$r_f$`.
 
-> **Siguiente paso:** En la Clase 20 entramos a la Unidad 6 (Información Asimétrica), dedicando una clase de diferenciación conceptual a separar selección adversa de riesgo moral y analizar la señalización de Spence.
+> **Siguiente paso:** En la [Clase 20](/cursos/microeconomia-ii/microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence "Recorderis: Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)") entramos a la Unidad 6 (Información Asimétrica), dedicando una clase de diferenciación conceptual a separar selección adversa de riesgo moral y analizar la señalización de Spence.
 
 ## Mini-glosario
 

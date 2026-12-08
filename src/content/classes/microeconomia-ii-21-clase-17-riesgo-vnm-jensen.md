@@ -81,7 +81,7 @@ Como `$7.62 > 7.00$`, la cuerda que une `$(16, 4)$` con `$(100, 10)$` queda estr
 | **Neutral al riesgo** | `$U(E[W]) = E[U(W)]$` | Lineal `$(U'' = 0)$` | `$U(W) = a + bW$` |
 | **Amante al riesgo** | `$U(E[W]) < E[U(W)]$` | Estrictamente convexa `$(U'' > 0)$` | `$U(W) = W^2$` |
 
-> **Siguiente paso:** En la Clase 18 dedicaremos una sesión completa de diferenciación conceptual a las medidas de aversión al riesgo de Arrow-Pratt (como `$\gamma_A$` frente a `$\gamma_R$`, respectivamente), las familias CARA y CRRA, el equivalente cierto y la prima de riesgo.
+> **Siguiente paso:** En la [Clase 18](/cursos/microeconomia-ii/microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo "Recorderis: Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)") dedicaremos una sesión completa de diferenciación conceptual a las medidas de aversión al riesgo de Arrow-Pratt (como `$\gamma_A$` frente a `$\gamma_R$`, respectivamente), las familias CARA y CRRA, el equivalente cierto y la prima de riesgo.
 
 ## Mini-glosario
 

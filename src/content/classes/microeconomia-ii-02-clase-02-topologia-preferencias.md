@@ -12,7 +12,7 @@ conceptos: ["Monotonicidad", "Preferencias convexas", "Continuidad"]
 
 ## El espacio de consumo y los axiomas de racionalidad
 
-> **Conexión previa:** En la Clase 01 identificamos los supuestos institucionales que requiere un mercado competitivo. Ahora entramos en la estructura matemática de los agentes: qué condiciones debe cumplir una relación de preferencias para que exista equilibrio general y sea eficiente en el sentido de Pareto.
+> **Conexión previa:** En la [Clase 01](/cursos/microeconomia-ii/microeconomia-ii-01-clase-01-mano-invisible-supuestos "Recorderis: Clase 01: La Mano Invisible, Supuestos e Instituciones") identificamos los supuestos institucionales que requiere un mercado competitivo. Ahora entramos en la estructura matemática de los agentes: qué condiciones debe cumplir una relación de preferencias para que exista equilibrio general y sea eficiente en el sentido de Pareto.
 
 Consideremos una economía con `$L$` bienes. Una cesta de consumo es un vector `$\mathbf{x} = (x_1, x_2, \dots, x_L) \in \mathbb{R}_+^L$`, donde cada componente `$x_j \ge 0$` indica la cantidad consumida del bien `$j$`. Las preferencias del consumidor `$i$` se describen mediante la relación binaria `$\succsim_i$` (al menos tan buena como), de la cual se derivan la preferencia estricta `$\succ_i$` y la indiferencia `$\sim_i$` (Mas-Colell, Whinston y Green, 1995).
 
@@ -48,6 +48,12 @@ Este conjunto es el corazón geométrico de la optimización del consumidor. Dec
 
 > **Error común:** Confundir la convexidad del conjunto `$UCS(\bar{\mathbf{x}})$` con la convexidad de la función de utilidad `$U(\mathbf{x})$`. Una función Cobb-Douglas `$U(x_1, x_2) = x_1^{1/2} x_2^{1/2}$` es cóncava (no convexa como función), pero su conjunto contorno superior `$UCS(\bar{\mathbf{x}})$` es estrictamente convexo porque `$U$` es **cuasicóncava**. En microeconomía lo que importa para la unicidad del óptimo es la cuasiconcavidad de `$U$`, es decir, la convexidad del conjunto superior.
 
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/axiomas-preferencias-light.svg" alt="Dos paneles: (a) bola épsilon de no saciabilidad local y (b) combinación convexa estricta entre dos cestas indiferentes." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/axiomas-preferencias-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Dos paneles: (a) bola épsilon de no saciabilidad local y (b) combinación convexa estricta entre dos cestas indiferentes.</figcaption>
+</figure>
+
 ## Continuidad y existencia de función de utilidad
 
 El axioma de **continuidad** exige que los conjuntos `$UCS(\bar{\mathbf{x}})$` y `$LCS(\bar{\mathbf{x}})$` sean conjuntos cerrados en `$\mathbb{R}_+^L$`. Intuitivamente, si una sucesión de cestas `$\mathbf{x}^n$` es al menos tan buena como `$\bar{\mathbf{x}}$` y converge a `$\mathbf{x}^*$`, entonces el límite `$\mathbf{x}^*$` no puede sufrir un salto brusco hacia abajo en la preferencia.
@@ -76,7 +82,7 @@ $$
 
 Como `$U(\mathbf{z}) > 4$`, el promedio es estrictamente preferido a los extremos, confirmando la convexidad estricta. Además, para cualquier `$(x_1, x_2) \in \mathbb{R}_+^2$` y cualquier `$\epsilon > 0$`, la cesta `$(x_1 + \epsilon/2, x_2 + \epsilon/2)$` tiene distancia menor a `$\epsilon$` y utilidad estrictamente mayor, verificando la no saciabilidad local.
 
-> **Siguiente paso:** En la Clase 03 dedicaremos una sesión completa a diferenciar cuatro conceptos que causan la mayoría de los errores en los parciales: `$Umg$`, `$RMS$`, `$TTS$` y `$TMT$`.
+> **Siguiente paso:** En la [Clase 03](/cursos/microeconomia-ii/microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt "Recorderis: Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)") dedicaremos una sesión completa a diferenciar cuatro conceptos que causan la mayoría de los errores en los parciales: `$Umg$`, `$RMS$`, `$TTS$` y `$TMT$`.
 
 ## Mini-glosario
 

@@ -18,25 +18,33 @@ Este taller reescribe y ordena con claridad los problemas de la Guía de Estudio
 
 > **Errores frecuentes:** Evaluar el impuesto pigouviano en la cantidad de mercado `$Q_m$` cuando el daño externo es no lineal `$(D(Q) = c Q^2)$`, olvidar restar el impuesto en los beneficios de la empresa o confundir la distribución de rentas entre norma e impuesto.
 
+> **Laboratorio interactivo:** Experimenta en vivo con impuestos pigouvianos, normas y tecnología de mitigación en el [Simulador Tobón-Vasco](/cursos/microeconomia-ii/microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion "Abrir simulador de mitigación") y en el [Laboratorio de Gráficas](/laboratorio "Abrir modelo de externalidades y PIE").
+
 ## Ejercicios propuestos (Guía reescrita)
 
-### Ejercicio 1 (Conexión: Clase 11 — Daño marginal externo creciente)
+### Ejercicio 1 (Conexión: [Clase 11](/cursos/microeconomia-ii/microeconomia-ii-13-clase-11-externalidades-coase "Recorderis: Clase 11: Externalidades, Óptimo Social y Teorema de Coase") — Daño marginal externo creciente)
 Una industria química enfrenta una demanda inversa `$P(Q) = 120 - Q$`, costo total privado `$CT_P(Q) = 20Q$` y genera un daño hídrico cuadrático `$D(Q) = 0.5 Q^2$`. Calcula: (a) el equilibrio de mercado libre `$Q_m$`, (b) el óptimo social `$Q^*$`, (c) el impuesto pigouviano exacto `$t^*$` y (d) la pérdida irrecuperable `$PIE$` sin regulación.
 
-### Ejercicio 2 (Conexión: Clase 11 — Teorema de Coase: acería y piscifactoría)
+### Ejercicio 2 (Conexión: [Clase 11](/cursos/microeconomia-ii/microeconomia-ii-13-clase-11-externalidades-coase "Recorderis: Clase 11: Externalidades, Óptimo Social y Teorema de Coase") — Teorema de Coase: acería y piscifactoría)
 Una acería tiene beneficios totales `$\Pi_A(x) = 40x - x^2$` al producir `$x$` toneladas, mientras que una piscifactoría río abajo sufre un daño total `$D(x) = x^2$`. Suponiendo costos de transacción nulos, encuentra el nivel eficiente `$x^*$` y calcula cuánto dinero máximo está dispuesta a pagar o exigir cada parte cuando: (a) la acería tiene derecho a contaminar y (b) la piscifactoría tiene derecho al agua limpia.
 
-### Ejercicio 3 (Conexión: Clase 12 — Normas frente a impuestos con dos empresas)
+### Ejercicio 3 (Conexión: [Clase 12](/cursos/microeconomia-ii/microeconomia-ii-14-clase-12-normas-impuestos-colombia "Recorderis: Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia") — Normas frente a impuestos con dos empresas)
 Dos fábricas contaminan un valle con costos marginales de reducción distintos: `$CMgR_1(r_1) = 2 r_1$` y `$CMgR_2(r_2) = 6 r_2$`, donde `$r_i$` son toneladas reducidas. El regulador necesita reducir en total `$R = 40$` toneladas. Compara el costo total agregado bajo: (a) una norma uniforme que exige `$r_1 = r_2 = 20$`, y (b) un impuesto o permiso negociable por tonelada emitida.
 
-### Ejercicio 4 (Conexión: Clase 12 — Regulación ambiental en Colombia)
+### Ejercicio 4 (Conexión: [Clase 12](/cursos/microeconomia-ii/microeconomia-ii-14-clase-12-normas-impuestos-colombia "Recorderis: Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia") — Regulación ambiental en Colombia)
 Explica por qué el Pico y Placa en Medellín (norma de comando y control) puede perder efectividad en el mediano plazo frente a un cargo por congestión o un impuesto al carbono, y analiza qué ocurre con la equidad distributiva en ambos casos.
 
-### Ejercicio 5 (Conexión: Clase 13 — Modelo Tobón y Vasco)
+### Ejercicio 5 (Conexión: [Clase 13](/cursos/microeconomia-ii/microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion "Recorderis: Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades") — Modelo Tobón y Vasco)
 Una firma cuenta con tecnología limpia barata `$C_D(q) = 0.5 q^2$` hasta `$\bar{q} = 10$` y tecnología costosa `$C_C(q) = 1.5 q^2$` para `$q > 10$`. Determina el salto vertical en el costo marginal en `$q = 10$` y explica qué sucede si el regulador fija una tasa ambiental `$t = 18$`.
 
-### Ejercicio 6 (Conexión: Clase 11 — Externalidad positiva)
+### Ejercicio 6 (Conexión: [Clase 11](/cursos/microeconomia-ii/microeconomia-ii-13-clase-11-externalidades-coase "Recorderis: Clase 11: Externalidades, Óptimo Social y Teorema de Coase") — Externalidad positiva)
 La vacunación contra un virus tiene demanda privada `$BMgP(Q) = 80 - Q$`, costo marginal constante `$CMg = 30$` y genera un beneficio externo marginal `$BMgE = 20$` por cada dosis adicional (menor contagio a terceros). Halla la cantidad de mercado `$Q_m$`, el óptimo social `$Q^*$` y el subsidio pigouviano óptimo `$s^*$`.
+
+<figure class="eco-figure">
+  <img src="/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-light.svg" alt="Sistema de depósito reembolsable que eleva la tasa de reciclaje desde r0 hasta el óptimo social r*." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <img src="/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
+  <figcaption>Figura: Sistema de depósito reembolsable que eleva la tasa de reciclaje desde r0 hasta el óptimo social r*.</figcaption>
+</figure>
 
 ## Soluciones paso a paso
 
@@ -85,7 +93,7 @@ Derivando ambas tecnologías: `$CMg_D(q) = q$` para `$q \le 10$` y `$CMg_C(q) = 
 `
 3. **Subsidio pigouviano óptimo:** `$s^* = BMgE(Q^*) = 20$` por dosis, que reduce el precio pagado por el usuario a `$30 - 20 = 10$`, elevando la demanda hasta `$80 - 10 = 70$`.
 
-> **Siguiente paso:** En la Clase 14 iniciamos la Unidad 4 (Bienes Públicos y Economía de Redes) con nuestra segunda clase de diferenciación conceptual: tipología de bienes y contraste entre bienes privados y regla de Samuelson.
+> **Siguiente paso:** En la [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") iniciamos la Unidad 4 (Bienes Públicos y Economía de Redes) con nuestra segunda clase de diferenciación conceptual: tipología de bienes y contraste entre bienes privados y regla de Samuelson.
 
 ## Mini-glosario
 

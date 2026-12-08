@@ -13,7 +13,7 @@ conceptos: ["Externalidad", "Costo marginal social", "Teorema de Coase"]
 
 ## Qué es una externalidad y por qué rompe la mano invisible
 
-> **Conexión previa:** En la Clase 01 vimos que el Primer Teorema del Bienestar requiere ausencia de externalidades. En esta Unidad 3 levantamos ese supuesto y examinamos qué sucede cuando las decisiones privadas imponen costos o beneficios directos a terceros sin compensación monetaria.
+> **Conexión previa:** En la [Clase 01](/cursos/microeconomia-ii/microeconomia-ii-01-clase-01-mano-invisible-supuestos "Recorderis: Clase 01: La Mano Invisible, Supuestos e Instituciones") vimos que el Primer Teorema del Bienestar requiere ausencia de externalidades. En esta Unidad 3 levantamos ese supuesto y examinamos qué sucede cuando las decisiones privadas imponen costos o beneficios directos a terceros sin compensación monetaria.
 
 Una **externalidad** ocurre cuando la actividad de producción o consumo de un agente afecta directamente la función de utilidad o de producción de otro agente, sin que ese efecto se refleje en el sistema de precios (Nicholson y Snyder, 2015). Si una acería vierte residuos químicos en un río, aumenta los costos de una piscifactoría río abajo: como el uso del río limpio no tiene precio de mercado, la acería trata el daño ambiental como si costara cero.
 
@@ -80,7 +80,7 @@ Para entenderlo con claridad, considera dos escenarios en el problema del fumado
 
 > **Advertencia metodológica:** El Teorema de Coase falla en la realidad cuando hay **costos de transacción altos**, información asimétrica sobre los daños reales o miles de afectados dispersos (como ocurre con las emisiones urbanas de vehículos o gases de efecto invernadero), donde negociar contrato por contrato es inviable.
 
-> **Siguiente paso:** En la Clase 12 estudiaremos las soluciones públicas cuando Coase no es viable: normas de comando y control, impuestos pigouvianos, permisos negociables y la regulación ambiental aplicada en Colombia.
+> **Siguiente paso:** En la [Clase 12](/cursos/microeconomia-ii/microeconomia-ii-14-clase-12-normas-impuestos-colombia "Recorderis: Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia") estudiaremos las soluciones públicas cuando Coase no es viable: normas de comando y control, impuestos pigouvianos, permisos negociables y la regulación ambiental aplicada en Colombia.
 
 ## Mini-glosario
 

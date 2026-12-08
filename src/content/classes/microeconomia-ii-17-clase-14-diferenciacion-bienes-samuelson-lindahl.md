@@ -72,7 +72,7 @@ Para resolver este problema de revelación existen tres mecanismos clásicos:
 - **Mecanismo de Clarke-Groves (VCG):** Impone un impuesto pivote que cobra a cada individuo únicamente el daño marginal neto que su voto impone sobre el bienestar de los demás, haciendo que decir la verdad sea estrategia dominante.
 - **Subasta de Vickrey:** Para bienes asignables, el ganador paga el segundo precio más alto, garantizando también revelación honesta de valoraciones.
 
-> **Siguiente paso:** En la Clase 15 llevaremos la Regla de Samuelson, el Equilibrio de Lindahl y el modelo de Eficiencia y Equidad de Tobón y Jaramillo directamente a nuestro simulador interactivo de 2 agentes y 5 clases sociales con matrices de Cramer en vivo.
+> **Siguiente paso:** En la [Clase 15](/cursos/microeconomia-ii/microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer "Recorderis: Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)") llevaremos la Regla de Samuelson, el Equilibrio de Lindahl y el modelo de Eficiencia y Equidad de Tobón y Jaramillo directamente a nuestro simulador interactivo de 2 agentes y 5 clases sociales con matrices de Cramer en vivo.
 
 ## Mini-glosario
 

@@ -18,15 +18,17 @@ Este taller consolida la Unidad 2 integrando los ejercicios de la Guía de Elecc
 
 > **Errores frecuentes:** Confundir el ganador por pluralidad (solo cuenta primeros lugares) con el ganador de Condorcet (vence a todos en duelos uno a uno), y olvidar que la función Rawlsiana iguala las utilidades `$(U_1 = U_2)$` sobre la FPU sin usar pendientes.
 
+> **Conexión con la teoría:** Repasa las demostraciones paso a paso de [Clase 08](/cursos/microeconomia-ii/microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow "Recorderis: Teorema de Arrow"), [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Votante Mediano") y [Clase 10](/cursos/microeconomia-ii/microeconomia-ii-11-clase-10-funciones-bienestar-social "Recorderis: Funciones de Bienestar Social") antes de revisar el solucionario.
+
 ## Ejercicios propuestos (Guía reescrita)
 
-### Ejercicio 1 (Conexión: Clase 08 — Paradoja de Condorcet)
+### Ejercicio 1 (Conexión: [Clase 08](/cursos/microeconomia-ii/microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow "Recorderis: Clase 08: Elección Social, Condorcet y Teorema de Arrow") — Paradoja de Condorcet)
 Un comité de `$15$` profesores decide entre tres reformas curriculares: `$X$` (énfasis matemático), `$Y$` (énfasis aplicado) y `$Z$` (énfasis institucional). Seis votan `$X \succ Y \succ Z$`, cinco votan `$Y \succ Z \succ X$` y cuatro votan `$Z \succ X \succ Y$`. Determina el ganador bajo pluralidad, segunda vuelta, regla de Borda (3, 2, 1 puntos) y verifica si existe ganador de Condorcet.
 
-### Ejercicio 2 (Conexión: Clase 08 — Axioma `$IIA$` de Arrow)
+### Ejercicio 2 (Conexión: [Clase 08](/cursos/microeconomia-ii/microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow "Recorderis: Clase 08: Elección Social, Condorcet y Teorema de Arrow") — Axioma `$IIA$` de Arrow)
 Explica con precisión por qué el conteo de Borda viola el axioma de Independencia de las Alternativas Irrelevantes `$(IIA)$` y cómo la segunda vuelta viola la monotonicidad o `$IIA$` cuando un candidato moderado es eliminado en primera ronda.
 
-### Ejercicio 3 (Conexión: Clase 09 — Preferencias unimodales y elecciones)
+### Ejercicio 3 (Conexión: [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Clase 09: Mecanismos de Votación y Votante Mediano") — Preferencias unimodales y elecciones)
 Cinco votantes evalúan cuatro candidatos ordenados de izquierda a derecha `$(A, B, C, D)$`:
 - Votante 1: `$A \succ B \succ C \succ D$`
 - Votante 2: `$B \succ A \succ C \succ D$`
@@ -35,16 +37,16 @@ Cinco votantes evalúan cuatro candidatos ordenados de izquierda a derecha `$(A,
 - Votante 5: `$A \succ D \succ B \succ C$`
 Verifica cuáles votantes tienen preferencias unimodales bajo el orden `$(A, B, C, D)$` y determina qué ocurre si el Votante 5 cambia a `$C \succ D \succ B \succ A$`.
 
-### Ejercicio 4 (Conexión: Clase 09 — Votación por Aprobación)
+### Ejercicio 4 (Conexión: [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Clase 09: Mecanismos de Votación y Votante Mediano") — Votación por Aprobación)
 En el comité de `$15$` profesores del Ejercicio 1, supón que cada votante aprueba sus dos primeras opciones bajo Votación por Aprobación (*Approval Voting*). Calcula los puntajes y compara el resultado con la pluralidad.
 
-### Ejercicio 5 (Conexión: Clase 09 — Modelo de gasto público `$g$` y corrupción `$K$`, respectivamente)
+### Ejercicio 5 (Conexión: [Clase 09](/cursos/microeconomia-ii/microeconomia-ii-10-clase-09-votacion-votante-mediano "Recorderis: Clase 09: Mecanismos de Votación y Votante Mediano") — Modelo de gasto público `$g$` y corrupción `$K$`, respectivamente)
 Una ciudad tiene `$N = 100$` habitantes, ingreso promedio `$\bar{y} = 40$` e ingreso mediano `$y_m = 25$`. Las preferencias sobre el bien público `$g$` son `$U_i(g) = (1-\tau)y_i + 2\ln(g)$`, donde `$g = (1-K)\tau N \bar{y}$`. Calcula el gasto público elegido por el votante mediano cuando la corrupción es `$K = 0$` y cuando sube a `$K = 0.25$`. ¿Qué tasa impositiva `$\tau$` paga la ciudad en ambos casos?
 
-### Ejercicio 6 (Conexión: Clase 10 — Bentham, Rawls y Bergson-Samuelson)
+### Ejercicio 6 (Conexión: [Clase 10](/cursos/microeconomia-ii/microeconomia-ii-11-clase-10-funciones-bienestar-social "Recorderis: Clase 10: Funciones de Bienestar Social y Justicia") — Bentham, Rawls y Bergson-Samuelson)
 La Frontera de Posibilidades de Utilidad de una sociedad de dos personas es `$U_1 + 2 U_2 = 120$`. Calcula las asignaciones óptimas bajo: (a) función Benthamita `$W = U_1 + U_2$`, (b) función ponderada `$W = U_1 + 3 U_2$`, y (c) función Rawlsiana `$W = \min\{U_1, U_2\}$`.
 
-### Ejercicio 7 (Conexión: Clase 10 — Nozick frente a Varian)
+### Ejercicio 7 (Conexión: [Clase 10](/cursos/microeconomia-ii/microeconomia-ii-11-clase-10-funciones-bienestar-social "Recorderis: Clase 10: Funciones de Bienestar Social y Justicia") — Nozick frente a Varian)
 Dos hermanas heredan `$10$` manzanas y `$2$` naranjas en partes iguales (como `$(5, 1)$` cada una). Sofía tiene `$U_S = X_S + Y_S$` y Laura tiene `$U_L = 2 X_L + Y_L$`. Si intercambian voluntariamente hasta llegar a una asignación eficiente en Pareto, evalúa si la asignación final es libre de envidia (Varian) y si cumple la justicia procedimental (Nozick).
 
 ## Soluciones paso a paso
@@ -103,7 +105,7 @@ La FPU lineal es `$U_1 + 2 U_2 = 120$`, cuya pendiente en valor absoluto es `$|d
 ### Solución 7
 Parten de dotaciones iguales `$(5, 1)$`, luego al inicio no hay envidia. En intercambio, Laura valora más las manzanas `$(RMS_L = 2 > 1 = RMS_S)$`. Si intercambian `$1$` manzana de Sofía por `$1.5$` naranjas de Laura (no alcanza), Sofía entrega sus `$5$` manzanas a cambio de la `$1$` naranja de Laura a un precio relativo `$P_x / P_y = 1.5$`, o bien llegan a un punto en el borde donde Laura tiene todas las manzanas (como `$10$` manzanas y `$0$` naranjas si es esquina, o `$U_L \ge 11$`, respectivamente) y Sofía todas las naranjas `$(2)$` más algunas manzanas. Bajo el criterio de **Nozick**, cualquier resultado de intercambio voluntario desde dotaciones legítimas es justo. Bajo **Varian**, si partieron de dotaciones idénticas y comerciaron a un precio competitivo común `$p^* \in [1, 2]$`, ambas eligen su cesta óptima dentro del mismo conjunto presupuestario, garantizando que la asignación final sea **libre de envidia y eficiente en Pareto** (equitativa).
 
-> **Siguiente paso:** En la Clase 11 iniciamos la Unidad 3 (Externalidades), analizando qué ocurre cuando la producción o el consumo afectan directamente a terceros sin pasar por un precio de mercado.
+> **Siguiente paso:** En la [Clase 11](/cursos/microeconomia-ii/microeconomia-ii-13-clase-11-externalidades-coase "Recorderis: Clase 11: Externalidades, Óptimo Social y Teorema de Coase") iniciamos la Unidad 3 (Externalidades), analizando qué ocurre cuando la producción o el consumo afectan directamente a terceros sin pasar por un precio de mercado.
 
 ## Mini-glosario
 

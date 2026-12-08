@@ -1399,6 +1399,198 @@
       "title": "Hipérbola y*p = 50 y convergencia desde (20, 2.50) (Práctica 2)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
+    },
+    {
+      "id": "microeconomia-ii/aversion-riesgo-comparada",
+      "script": "figures/micro2_aversion_riesgo_comparada.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/aversion-riesgo-comparada-light.svg",
+        "public/assets/figures/microeconomia-ii/aversion-riesgo-comparada-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/axiomas-preferencias",
+      "script": "figures/micro2_axiomas_preferencias.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/axiomas-preferencias-light.svg",
+        "public/assets/figures/microeconomia-ii/axiomas-preferencias-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/bienes-publicos-freerider",
+      "script": "figures/micro2_bienes_publicos_freerider.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/bienes-publicos-freerider-light.svg",
+        "public/assets/figures/microeconomia-ii/bienes-publicos-freerider-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/caja-edgeworth-contrato",
+      "script": "figures/micro2_caja_edgeworth_contrato.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/caja-edgeworth-contrato-light.svg",
+        "public/assets/figures/microeconomia-ii/caja-edgeworth-contrato-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/condorcet-ciclo-arrow",
+      "script": "figures/micro2_condorcet_ciclo_arrow.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-light.svg",
+        "public/assets/figures/microeconomia-ii/condorcet-ciclo-arrow-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/diferenciacion-rms-tts-tmt",
+      "script": "figures/micro2_diferenciacion_rms_tts_tmt.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/diferenciacion-rms-tts-tmt-light.svg",
+        "public/assets/figures/microeconomia-ii/diferenciacion-rms-tts-tmt-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/externalidad-cmgp-cmgs-pie",
+      "script": "figures/micro2_externalidad_cmgp_cmgs_pie.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-light.svg",
+        "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/flujo-circular-biosfera",
+      "script": "figures/micro2_flujo_circular_biosfera.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/flujo-circular-biosfera-light.svg",
+        "public/assets/figures/microeconomia-ii/flujo-circular-biosfera-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/fpp-conjunta-robinson",
+      "script": "figures/micro2_fpp_conjunta_robinson.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/fpp-conjunta-robinson-light.svg",
+        "public/assets/figures/microeconomia-ii/fpp-conjunta-robinson-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/fpp-tmt-autarquia",
+      "script": "figures/micro2_fpp_tmt_autarquia.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/fpp-tmt-autarquia-light.svg",
+        "public/assets/figures/microeconomia-ii/fpp-tmt-autarquia-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/frontera-bienestar-social",
+      "script": "figures/micro2_frontera_bienestar_social.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/frontera-bienestar-social-light.svg",
+        "public/assets/figures/microeconomia-ii/frontera-bienestar-social-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/jensen-equivalente-cierto",
+      "script": "figures/micro2_jensen_equivalente_cierto.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/jensen-equivalente-cierto-light.svg",
+        "public/assets/figures/microeconomia-ii/jensen-equivalente-cierto-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/normas-vs-impuestos",
+      "script": "figures/micro2_normas_vs_impuestos.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/normas-vs-impuestos-light.svg",
+        "public/assets/figures/microeconomia-ii/normas-vs-impuestos-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/practica1-edgeworth-esquina",
+      "script": "figures/micro2_practica1_edgeworth_esquina.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-light.svg",
+        "public/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/practica3-deposito-reembolsable",
+      "script": "figures/micro2_practica3_deposito_reembolsable.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-light.svg",
+        "public/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/practica5-seleccion-adversa-seguros",
+      "script": "figures/micro2_practica5_seleccion_adversa_seguros.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/practica5-seleccion-adversa-seguros-light.svg",
+        "public/assets/figures/microeconomia-ii/practica5-seleccion-adversa-seguros-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/preferencias-unimodales-black",
+      "script": "figures/micro2_preferencias_unimodales_black.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/preferencias-unimodales-black-light.svg",
+        "public/assets/figures/microeconomia-ii/preferencias-unimodales-black-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/redes-masa-critica",
+      "script": "figures/micro2_redes_masa_critica.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/redes-masa-critica-light.svg",
+        "public/assets/figures/microeconomia-ii/redes-masa-critica-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/riesgo-moral-contrato",
+      "script": "figures/micro2_riesgo_moral_contrato.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/riesgo-moral-contrato-light.svg",
+        "public/assets/figures/microeconomia-ii/riesgo-moral-contrato-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/samuelson-suma-vertical",
+      "script": "figures/micro2_samuelson_suma_vertical.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/samuelson-suma-vertical-light.svg",
+        "public/assets/figures/microeconomia-ii/samuelson-suma-vertical-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/seguros-capm-sml",
+      "script": "figures/micro2_seguros_capm_sml.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/seguros-capm-sml-light.svg",
+        "public/assets/figures/microeconomia-ii/seguros-capm-sml-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/spence-equilibrio-separador",
+      "script": "figures/micro2_spence_equilibrio_separador.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/spence-equilibrio-separador-light.svg",
+        "public/assets/figures/microeconomia-ii/spence-equilibrio-separador-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/tobon-vasco-mitigacion",
+      "script": "figures/micro2_tobon_vasco_mitigacion.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-light.svg",
+        "public/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-dark.svg"
+      ]
+    },
+    {
+      "id": "microeconomia-ii/walras-exceso-demanda",
+      "script": "figures/micro2_walras_exceso_demanda.py",
+      "outputs": [
+        "public/assets/figures/microeconomia-ii/walras-exceso-demanda-light.svg",
+        "public/assets/figures/microeconomia-ii/walras-exceso-demanda-dark.svg"
+      ]
     }
   ]
 }

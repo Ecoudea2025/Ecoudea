@@ -64,7 +64,7 @@ Por tanto, cualquier nivel de señal `$e^* \in [5, 10]$` sostiene un equilibrio 
 
 > **Error común:** Pensar que el equilibrio separador de Spence es eficiente en el sentido de Pareto porque permite identificar a los mejores trabajadores. En realidad, si la educación `$e^*$` no eleva la productividad, es una señal costosa que destruye recursos; el tipo alto pierde `$1.5(5) = 7.5$` respecto a información simétrica solo para diferenciarse del tipo bajo.
 
-> **Siguiente paso:** En la Clase 21 resolveremos el problema formal de **riesgo moral** (acción oculta) en la relación Principal-Agente con el teorema de Grossman-Hart y la reducción de restricciones de Fudenberg-Tirole.
+> **Siguiente paso:** En la [Clase 21](/cursos/microeconomia-ii/microeconomia-ii-25-clase-21-riesgo-moral-principal-agente "Recorderis: Clase 21: Riesgo Moral, Principal-Agente y Fudenberg-Tirole") resolveremos el problema formal de **riesgo moral** (acción oculta) en la relación Principal-Agente con el teorema de Grossman-Hart y la reducción de restricciones de Fudenberg-Tirole.
 
 ## Mini-glosario
 
