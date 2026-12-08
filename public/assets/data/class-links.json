@@ -1019,113 +1019,167 @@
     "unit": "Presentación del Curso",
     "summary": "Presentación oficial del curso Principios de Microeconomía (1503701) de la Universidad de Antioquia: unidades, metodología, bibliografía y mapa de clases."
   },
-  "microeconomia-ii-clase-01-mano-invisible": {
+  "microeconomia-ii-00-presentacion": {
     "course": "microeconomia-ii",
-    "title": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones",
-    "unit": "",
-    "summary": "Motivación clásica de Adam Smith, desmitificación del interés propio, supuestos de competencia perfecta y ausencia de fallos de mercado, contratos incompletos y economía institucional de Coase y No…"
+    "title": "Presentación: Microeconomía II (UdeA 1503703)",
+    "unit": "Presentación",
+    "summary": "Ruta completa, metodología autónoma, evaluación y simuladores interactivos del curso de Microeconomía II."
   },
-  "microeconomia-ii-clase-02-fundamentos-intercambio": {
+  "microeconomia-ii-01-clase-01-mano-invisible-supuestos": {
     "course": "microeconomia-ii",
-    "title": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción",
-    "unit": "",
-    "summary": "Formalización matemática y geométrica de la monotonicidad, no saciabilidad local (LNS), conjuntos de contorno, convexidad estricta, continuidad de preferencias y conjuntos de producción convexos."
+    "title": "Clase 01: La Mano Invisible, Supuestos e Instituciones",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Motivación clásica de Adam Smith, supuestos formales del equilibrio general walrasiano y economía institucional de Coase y North."
   },
-  "microeconomia-ii-clase-03-pareto-edgeworth": {
+  "microeconomia-ii-02-clase-02-topologia-preferencias": {
     "course": "microeconomia-ii",
-    "title": "Clase 03: Eficiencia de Pareto, Solución Planificada y Curva de Contrato en la Caja de Edgeworth",
-    "unit": "",
-    "summary": "Definición del criterio de Pareto, planteamiento del problema del planificador social sin precios, deducción algebraica paso a paso de la curva de contrato para consumidores Cobb-Douglas y análisis…"
+    "title": "Clase 02: Topología de Preferencias, Deseabilidad y Convexidad",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Axiomas de racionalidad, monotonicidad, no saciabilidad local (LNS), convexidad estricta, continuidad y conjuntos de producción."
   },
-  "microeconomia-ii-clase-04-ley-walras": {
+  "microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt": {
     "course": "microeconomia-ii",
-    "title": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer",
-    "unit": "",
-    "summary": "Deducción paso a paso del equilibrio de mercado para consumidores Cobb-Douglas, demostración algebraica de la Ley de Walras, normalización de precios y condiciones del Teorema de Punto Fijo de Brou…"
+    "title": "Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Clase dedicada a distinguir con rigor utilidad marginal, relación marginal de sustitución, tasa técnica de sustitución y tasa marginal de transformación."
   },
-  "microeconomia-ii-clase-05-fpp-robinson-venus": {
+  "microeconomia-ii-04-clase-04-edgeworth-pareto": {
     "course": "microeconomia-ii",
-    "title": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus",
-    "unit": "",
-    "summary": "Deducción paso a paso de las fronteras de posibilidades de producción individuales y conjunta de Robinson y Venus, parametrización por proporciones de tiempo y ganancias de la especialización."
+    "title": "Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Criterio de eficiencia de Pareto, problema del planificador social sin precios y deducción paso a paso de la curva de contrato en Edgeworth."
   },
-  "microeconomia-ii-clase-06-produccion-comercio": {
+  "microeconomia-ii-05-clase-05-walras-existencia-bienestar": {
     "course": "microeconomia-ii",
-    "title": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional",
-    "unit": "",
-    "summary": "Deducción paso a paso de la FPP estrictamente cóncava con rendimientos decrecientes, condición de eficiencia global RMS = Px/Py = TMT, equilibrio autárquico y ganancias del comercio internacional."
+    "title": "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Demandas brutas y netas, demostración algebraica de la Ley de Walras, teorema de punto fijo de Brouwer y los dos Teoremas del Bienestar."
   },
-  "microeconomia-ii-clase-08-eleccion-social-arrow": {
+  "microeconomia-ii-06-clase-06-produccion-comercio": {
     "course": "microeconomia-ii",
-    "title": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow",
-    "unit": "",
-    "summary": "Agregación de preferencias colectivas, estabilidad en sistemas de emparejamiento (afinidades electivas), ciclos de votación de Condorcet, axiomas y demostración paso a paso del Teorema de la Imposi…"
+    "title": "Clase 06: Equilibrio General con Producción y Comercio",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Deducción paso a paso de la FPP cóncava, condición RMS = Px/Py = TMT, equilibrio en autarquía y ganancias del comercio internacional."
   },
-  "microeconomia-ii-clase-09-votante-mediano": {
+  "microeconomia-ii-07-clase-07-simulador-robinson-viernes": {
     "course": "microeconomia-ii",
-    "title": "Clase 08: Votante Mediano, Gasto Público y Corrupción",
-    "unit": "",
-    "summary": "Preferencias unimodales vs. irreconciliables, Teorema del Votante Mediano de Black, análisis comparativo de Pluralidad, Condorcet, Borda, Approval Voting y Segunda Vuelta, modelo de gasto público y…"
+    "title": "Clase 07: Simulador Robinson y Viernes (FPP y Especialización)",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Clase-simulador que reemplaza la hoja de Excel de Robinson y Viernes: FPP conjunta, ventaja comparativa y efecto de Pp/Pc."
   },
-  "microeconomia-ii-clase-11-externalidades": {
+  "microeconomia-ii-08-practica-01-equilibrio-general": {
     "course": "microeconomia-ii",
-    "title": "Clase 09: Externalidades, Pigou y Coase",
-    "unit": "",
-    "summary": "Tipología de externalidades en producción y consumo, divergencia entre costos y beneficios privados y sociales, deducción paso a paso del impuesto de Pigou, Teorema de Coase y mercados de permisos…"
+    "title": "Práctica 01: Taller de Equilibrio General y Parcial 1",
+    "unit": "Unidad 1: Equilibrio General",
+    "summary": "Taller reescrito a partir de la Guía 1 y parciales reales: Edgeworth, Ley de Walras en cuatro mercados, FPP cóncava y comercio."
   },
-  "microeconomia-ii-clase-12-bienes-publicos": {
+  "microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow": {
     "course": "microeconomia-ii",
-    "title": "Clase 10: Bienes Públicos y Condición de Samuelson",
-    "unit": "",
-    "summary": "Clasificación de los bienes según rivalidad y exclusión, deducción paso a paso de la Condición de Samuelson vs. bienes privados, subprovisión voluntaria por el problema del polizón (free-rider) y e…"
+    "title": "Clase 08: Elección Social, Condorcet y Teorema de Arrow",
+    "unit": "Unidad 2: Elección Social y Bienestar",
+    "summary": "Agregación de preferencias colectivas, paradoja del voto de Condorcet y los cinco axiomas del Teorema de Imposibilidad de Arrow."
   },
-  "microeconomia-ii-clase-13-riesgo-informacion": {
+  "microeconomia-ii-10-clase-09-votacion-votante-mediano": {
     "course": "microeconomia-ii",
-    "title": "Clase 11: Riesgo, Seguros e Información Asimétrica",
-    "unit": "",
-    "summary": "Utilidad esperada de Von Neumann-Morgenstern, equivalente cierto, prima por riesgo, medidas de aversión al riesgo de Arrow-Pratt, mercado de seguros, selección adversa (limones de Akerlof y señaliz…"
+    "title": "Clase 09: Mecanismos de Votación y Votante Mediano",
+    "unit": "Unidad 2: Elección Social y Bienestar",
+    "summary": "Preferencias unimodales, Teorema de Black, modelo de gasto público con corrupción y comparación entre Pluralidad, Borda, Approval y Runoff."
   },
-  "microeconomia-ii-clase-14-riesgo-capm": {
+  "microeconomia-ii-11-clase-10-funciones-bienestar-social": {
     "course": "microeconomia-ii",
-    "title": "Clase 14: Elección bajo riesgo, utilidad esperada y modelo CAPM",
-    "unit": "",
-    "summary": "Teoría de la elección bajo riesgo: loterías, paradoja de San Petersburgo, utilidad esperada de von Neumann-Morgenstern, medidas de Arrow-Pratt, seguros, modelo media-varianza, CAPM y paradojas cond…"
+    "title": "Clase 10: Funciones de Bienestar Social y Justicia",
+    "unit": "Unidad 2: Elección Social y Bienestar",
+    "summary": "Comparación formal y matemática entre funciones de bienestar social Benthamita, Rawlsiana, Bergson-Samuelson, Nozick, Varian y Nietzscheana."
   },
-  "microeconomia-ii-clase-15-externalidades-ambientales": {
+  "microeconomia-ii-12-practica-02-eleccion-social-bienestar": {
     "course": "microeconomia-ii",
-    "title": "Clase 15: Externalidades ambientales, equilibrio general y mecanismos de regulación",
-    "unit": "",
-    "summary": "Teoría de las externalidades ambientales: modelo de equilibrio general con un consumidor y una empresa, impuesto pigouviano, teorema de Coase, comparación impuestos vs. normas, y decisiones simultá…"
+    "title": "Práctica 02: Taller de Elección Social y Bienestar",
+    "unit": "Unidad 2: Elección Social y Bienestar",
+    "summary": "Taller reescrito a partir de la Guía de Elección Social y parciales: Condorcet, Borda, Approval, Runoff, votante mediano y bienestar."
   },
-  "microeconomia-ii-clase-16-redes-bilaterales": {
+  "microeconomia-ii-13-clase-11-externalidades-coase": {
     "course": "microeconomia-ii",
-    "title": "Clase 16: Externalidades de red, economía digital y mercados bilaterales",
-    "unit": "",
-    "summary": "Economía de la información y bienes digitales, externalidades de red directas e indirectas, equilibrios múltiples y masa crítica, mercados bilaterales (two-sided markets), poder de mercado en plata…"
+    "title": "Clase 11: Externalidades, Óptimo Social y Teorema de Coase",
+    "unit": "Unidad 3: Externalidades",
+    "summary": "Brecha entre costo marginal privado y social, derivación del óptimo social frente al equilibrio de mercado y Teorema de Coase."
   },
-  "microeconomia-ii-practica-07-equilibrio-general": {
+  "microeconomia-ii-14-clase-12-normas-impuestos-colombia": {
     "course": "microeconomia-ii",
-    "title": "Práctica 01A: Equilibrio General e Intercambio",
-    "unit": "",
-    "summary": "Bloques I y II más preguntas del Examen 1: Edgeworth, Walras, FPP y preferencias no estándar."
+    "title": "Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia",
+    "unit": "Unidad 3: Externalidades",
+    "summary": "Comparación de bienestar entre comando y control, impuestos pigouvianos, cap and trade, responsabilidad social y regulación ambiental en Colombia."
   },
-  "microeconomia-ii-practica-10-eleccion-social": {
+  "microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion": {
     "course": "microeconomia-ii",
-    "title": "Práctica 01B: Elección Social y Votación",
-    "unit": "",
-    "summary": "Bloque III más taller de votación: mecanismos, Condorcet, IIA y voto estratégico."
+    "title": "Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades",
+    "unit": "Unidad 3: Externalidades",
+    "summary": "Formalización del modelo de tecnología de mitigación de Tobón y Vasco con salto en CMg y simulador interactivo de normas frente a impuestos."
   },
-  "microeconomia-ii-practica-17-externalidades-ambientales": {
+  "microeconomia-ii-16-practica-03-externalidades": {
     "course": "microeconomia-ii",
-    "title": "Práctica 03: Guía de Estudio sobre Externalidades Ambientales",
-    "unit": "",
-    "summary": "Ejercicios sobre: - Identificación de externalidades ambientales - Impuestos pigouvianos, normas y teorema de Coase - Depósitos reembolsables - Equilibrio general con externalidades - Decisiones si…"
+    "title": "Práctica 03: Taller de Externalidades Ambientales",
+    "unit": "Unidad 3: Externalidades",
+    "summary": "Taller reescrito a partir de la Guía de Estudio de Externalidades: equilibrio privado, Coase, impuesto pigouviano, normas y Tobón-Vasco."
   },
-  "microeconomia-ii-practica-18-bienes-publicos-redes": {
+  "microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl": {
     "course": "microeconomia-ii",
-    "title": "Práctica 04: Guía de Estudio sobre Bienes Públicos y Externalidades de Red",
-    "unit": "",
-    "summary": "Ejercicios sobre: - Clasificación de bienes públicos, clubes y comunes - Criterio de Samuelson y equilibrio de Lindahl - Contribuciones voluntarias e ineficiencia - Externalidades de red y mercados…"
+    "title": "Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)",
+    "unit": "Unidad 4: Bienes Públicos y Redes",
+    "summary": "Clasificación de bienes (públicos, comunes, club), diferencia entre suma horizontal y vertical de Samuelson, Lindahl, Tiebout y VCG."
+  },
+  "microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer": {
+    "course": "microeconomia-ii",
+    "title": "Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)",
+    "unit": "Unidad 4: Bienes Públicos y Redes",
+    "summary": "Clase-simulador que reemplaza los Excel de Bienes Públicos con Cramer 3x3 y 6x6, Lindahl-Samuelson y Eficiencia-Equidad de Tobón y Jaramillo."
+  },
+  "microeconomia-ii-19-clase-16-economia-digital-redes": {
+    "course": "microeconomia-ii",
+    "title": "Clase 16: Economía Digital, Redes y Mercados Bilaterales",
+    "unit": "Unidad 4: Bienes Públicos y Redes",
+    "summary": "Externalidades de red, demanda en U invertida, masa crítica y equilibrios múltiples, mercados bilaterales (two-sided) y costos de cambio."
+  },
+  "microeconomia-ii-20-practica-04-bienes-publicos-redes": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 04: Taller de Bienes Públicos y Redes",
+    "unit": "Unidad 4: Bienes Públicos y Redes",
+    "summary": "Taller reescrito de Bienes Públicos y Redes: Samuelson-Lindahl, polizón en apartamento, Tobón-Jaramillo, redes con N=27 y N=33."
+  },
+  "microeconomia-ii-21-clase-17-riesgo-vnm-jensen": {
+    "course": "microeconomia-ii",
+    "title": "Clase 17: Loterías, Utilidad Esperada VNM y Jensen",
+    "unit": "Unidad 5: Elección bajo Riesgo",
+    "summary": "Loterías monetarias, Paradoja de San Petersburgo, axiomas de Von Neumann-Morgenstern y demostración de la Desigualdad de Jensen."
+  },
+  "microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo": {
+    "course": "microeconomia-ii",
+    "title": "Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)",
+    "unit": "Unidad 5: Elección bajo Riesgo",
+    "summary": "Diferenciación rigurosa entre aversión absoluta y relativa al riesgo, familias CARA y CRRA, equivalente cierto y prima de riesgo."
+  },
+  "microeconomia-ii-23-clase-19-seguros-capm-paradojas": {
+    "course": "microeconomia-ii",
+    "title": "Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas",
+    "unit": "Unidad 5: Elección bajo Riesgo",
+    "summary": "Mercado de seguros justo y con carga, estrategias de administración del riesgo, frontera media-varianza, CAPM y paradojas de Allais y Ellsberg."
+  },
+  "microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence": {
+    "course": "microeconomia-ii",
+    "title": "Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)",
+    "unit": "Unidad 6: Información Asimétrica",
+    "summary": "Diferencia entre selección adversa (ex ante) y riesgo moral (ex post), Akerlof, señalización de Spence y screening de Rothschild-Stiglitz."
+  },
+  "microeconomia-ii-25-clase-21-riesgo-moral-principal-agente": {
+    "course": "microeconomia-ii",
+    "title": "Clase 21: Riesgo Moral, Principal-Agente y Fudenberg-Tirole",
+    "unit": "Unidad 6: Información Asimétrica",
+    "summary": "Contratos con acción oculta, esquemas de pago (aparcería, franquicia, salario fijo), problema de Grossman-Hart y Teorema de Fudenberg-Tirole."
+  },
+  "microeconomia-ii-26-practica-05-riesgo-informacion": {
+    "course": "microeconomia-ii",
+    "title": "Práctica 05: Taller de Riesgo e Información Asimétrica",
+    "unit": "Unidad 6: Información Asimétrica",
+    "summary": "Taller reescrito de las Unidades 5 y 6 y Parcial Final: VNM, Arrow-Pratt, seguros (Samara), CAPM, Spence y Principal-Agente."
   },
   "teoria-de-juegos-clase-01-introduccion-dilemas": {
     "course": "teoria-de-juegos",

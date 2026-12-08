@@ -34,8 +34,18 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-06-produccion-comercio",
-        "classTitle": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional"
+        "class": "microeconomia-ii-06-clase-06-produccion-comercio",
+        "classTitle": "Clase 06: Equilibrio General con Producción y Comercio"
+      }
+    ]
+  },
+  "approval-voting": {
+    "label": "Approval voting",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-10-clase-09-votacion-votante-mediano",
+        "classTitle": "Clase 09: Mecanismos de Votación y Votante Mediano"
       }
     ]
   },
@@ -84,8 +94,18 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-06-produccion-comercio",
-        "classTitle": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional"
+        "class": "microeconomia-ii-06-clase-06-produccion-comercio",
+        "classTitle": "Clase 06: Equilibrio General con Producción y Comercio"
+      }
+    ]
+  },
+  "aversion-absoluta": {
+    "label": "Aversión absoluta",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo",
+        "classTitle": "Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)"
       }
     ]
   },
@@ -96,6 +116,26 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-05",
         "classTitle": "Clase 05: Función de Utilidad CRRA, Desigualdad de Jensen y Consumo Óptimo"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-21-clase-17-riesgo-vnm-jensen",
+        "classTitle": "Clase 17: Loterías, Utilidad Esperada VNM y Jensen"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-26-practica-05-riesgo-informacion",
+        "classTitle": "Práctica 05: Taller de Riesgo e Información Asimétrica"
+      }
+    ]
+  },
+  "aversion-relativa": {
+    "label": "Aversión relativa",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo",
+        "classTitle": "Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)"
       }
     ]
   },
@@ -164,8 +204,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-12-bienes-publicos",
-        "classTitle": "Clase 10: Bienes Públicos y Condición de Samuelson"
+        "class": "microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl",
+        "classTitle": "Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)"
       }
     ]
   },
@@ -189,6 +229,21 @@
       }
     ]
   },
+  "bienestar-social": {
+    "label": "Bienestar social",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-11-clase-10-funciones-bienestar-social",
+        "classTitle": "Clase 10: Funciones de Bienestar Social y Justicia"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-12-practica-02-eleccion-social-bienestar",
+        "classTitle": "Práctica 02: Taller de Elección Social y Bienestar"
+      }
+    ]
+  },
   "caballo-de-selten": {
     "label": "Caballo de Selten",
     "refs": [
@@ -204,13 +259,23 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-03-pareto-edgeworth",
-        "classTitle": "Clase 03: Eficiencia de Pareto, Solución Planificada y Curva de Contrato en la Caja de Edgeworth"
+        "class": "microeconomia-ii-04-clase-04-edgeworth-pareto",
+        "classTitle": "Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato"
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-07-equilibrio-general",
-        "classTitle": "Práctica 01A: Equilibrio General e Intercambio"
+        "class": "microeconomia-ii-08-practica-01-equilibrio-general",
+        "classTitle": "Práctica 01: Taller de Equilibrio General y Parcial 1"
+      }
+    ]
+  },
+  "cap-and-trade": {
+    "label": "Cap and trade",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-14-clase-12-normas-impuestos-colombia",
+        "classTitle": "Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia"
       }
     ]
   },
@@ -221,6 +286,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-06a-exponenciales-y-logaritmos",
         "classTitle": "Clase 06A: Funciones Exponenciales y Logarítmicas"
+      }
+    ]
+  },
+  "capm": {
+    "label": "CAPM",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-23-clase-19-seguros-capm-paradojas",
+        "classTitle": "Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas"
       }
     ]
   },
@@ -294,6 +369,16 @@
       }
     ]
   },
+  "comando-y-control": {
+    "label": "Comando y control",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-14-clase-12-normas-impuestos-colombia",
+        "classTitle": "Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia"
+      }
+    ]
+  },
   "competencia-perfecta": {
     "label": "Competencia perfecta",
     "refs": [
@@ -331,16 +416,6 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
         "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
-      }
-    ]
-  },
-  "condicion-de-samuelson": {
-    "label": "Condición de Samuelson",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-12-bienes-publicos",
-        "classTitle": "Clase 10: Bienes Públicos y Condición de Samuelson"
       }
     ]
   },
@@ -394,8 +469,8 @@
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-02-fundamentos-intercambio",
-        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción"
+        "class": "microeconomia-ii-02-clase-02-topologia-preferencias",
+        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad y Convexidad"
       }
     ]
   },
@@ -444,8 +519,8 @@
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-05-fpp-robinson-venus",
-        "classTitle": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus"
+        "class": "microeconomia-ii-07-clase-07-simulador-robinson-viernes",
+        "classTitle": "Clase 07: Simulador Robinson y Viernes (FPP y Especialización)"
       }
     ]
   },
@@ -456,6 +531,21 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-16",
         "classTitle": "Clase 16: Curvas de Costos a Corto y Largo Plazo y Envolvente"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion",
+        "classTitle": "Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades"
+      }
+    ]
+  },
+  "costo-marginal-social": {
+    "label": "Costo marginal social",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-13-clase-11-externalidades-coase",
+        "classTitle": "Clase 11: Externalidades, Óptimo Social y Teorema de Coase"
       }
     ]
   },
@@ -474,8 +564,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-01-mano-invisible",
-        "classTitle": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones"
+        "class": "microeconomia-ii-01-clase-01-mano-invisible-supuestos",
+        "classTitle": "Clase 01: La Mano Invisible, Supuestos e Instituciones"
       }
     ]
   },
@@ -496,6 +586,26 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-02-taller-2",
         "classTitle": "Práctica 02: Taller 2 Resuelto — Cournot, Bertrand, Bienes Públicos, Arbitraje y Comercio"
+      }
+    ]
+  },
+  "criterio-de-cramer": {
+    "label": "Criterio de Cramer",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer",
+        "classTitle": "Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)"
+      }
+    ]
+  },
+  "criterio-de-rawls": {
+    "label": "Criterio de Rawls",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-11-clase-10-funciones-bienestar-social",
+        "classTitle": "Clase 10: Funciones de Bienestar Social y Justicia"
       }
     ]
   },
@@ -524,8 +634,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-03-pareto-edgeworth",
-        "classTitle": "Clase 03: Eficiencia de Pareto, Solución Planificada y Curva de Contrato en la Caja de Edgeworth"
+        "class": "microeconomia-ii-04-clase-04-edgeworth-pareto",
+        "classTitle": "Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato"
       }
     ]
   },
@@ -624,8 +734,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-04-ley-walras",
-        "classTitle": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer"
+        "class": "microeconomia-ii-05-clase-05-walras-existencia-bienestar",
+        "classTitle": "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas"
       }
     ]
   },
@@ -686,6 +796,11 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-05",
         "classTitle": "Clase 05: Función de Utilidad CRRA, Desigualdad de Jensen y Consumo Óptimo"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-21-clase-17-riesgo-vnm-jensen",
+        "classTitle": "Clase 17: Loterías, Utilidad Esperada VNM y Jensen"
       }
     ]
   },
@@ -849,8 +964,13 @@
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-03-pareto-edgeworth",
-        "classTitle": "Clase 03: Eficiencia de Pareto, Solución Planificada y Curva de Contrato en la Caja de Edgeworth"
+        "class": "microeconomia-ii-04-clase-04-edgeworth-pareto",
+        "classTitle": "Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-08-practica-01-equilibrio-general",
+        "classTitle": "Práctica 01: Taller de Equilibrio General y Parcial 1"
       }
     ]
   },
@@ -901,16 +1021,6 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-practica-01",
         "classTitle": "Práctica 01: Taller Integral de Teoría del Consumidor"
-      }
-    ]
-  },
-  "eleccion-social": {
-    "label": "Elección social",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
-        "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
       }
     ]
   },
@@ -1009,8 +1119,13 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-12-bienes-publicos",
-        "classTitle": "Clase 10: Bienes Públicos y Condición de Samuelson"
+        "class": "microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer",
+        "classTitle": "Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-20-practica-04-bienes-publicos-redes",
+        "classTitle": "Práctica 04: Taller de Bienes Públicos y Redes"
       }
     ]
   },
@@ -1039,13 +1154,13 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-01-mano-invisible",
-        "classTitle": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones"
+        "class": "microeconomia-ii-00-presentacion",
+        "classTitle": "Presentación: Microeconomía II (UdeA 1503703)"
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-07-equilibrio-general",
-        "classTitle": "Práctica 01A: Equilibrio General e Intercambio"
+        "class": "microeconomia-ii-01-clase-01-mano-invisible-supuestos",
+        "classTitle": "Clase 01: La Mano Invisible, Supuestos e Instituciones"
       }
     ]
   },
@@ -1104,8 +1219,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-13-riesgo-informacion",
-        "classTitle": "Clase 11: Riesgo, Seguros e Información Asimétrica"
+        "class": "microeconomia-ii-22-clase-18-diferenciacion-aversion-riesgo",
+        "classTitle": "Clase 18: Diferenciación Conceptual III (Arrow-Pratt y Prima)"
       }
     ]
   },
@@ -1134,8 +1249,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-05-fpp-robinson-venus",
-        "classTitle": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus"
+        "class": "microeconomia-ii-07-clase-07-simulador-robinson-viernes",
+        "classTitle": "Clase 07: Simulador Robinson y Viernes (FPP y Especialización)"
       }
     ]
   },
@@ -1249,23 +1364,28 @@
       }
     ]
   },
-  "exceso-de-demanda": {
-    "label": "Exceso de demanda",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-04-ley-walras",
-        "classTitle": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer"
-      }
-    ]
-  },
   "externalidad": {
     "label": "Externalidad",
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-11-externalidades",
-        "classTitle": "Clase 09: Externalidades, Pigou y Coase"
+        "class": "microeconomia-ii-13-clase-11-externalidades-coase",
+        "classTitle": "Clase 11: Externalidades, Óptimo Social y Teorema de Coase"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-16-practica-03-externalidades",
+        "classTitle": "Práctica 03: Taller de Externalidades Ambientales"
+      }
+    ]
+  },
+  "externalidad-de-red": {
+    "label": "Externalidad de red",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-19-clase-16-economia-digital-redes",
+        "classTitle": "Clase 16: Economía Digital, Redes y Mercados Bilaterales"
       }
     ]
   },
@@ -1276,6 +1396,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-03-factorizacion-racionales-y-fracciones-parciales",
         "classTitle": "Clase 03: Factorización, Racionales y Fracciones Parciales"
+      }
+    ]
+  },
+  "fallas-de-mercado": {
+    "label": "Fallas de mercado",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-00-presentacion",
+        "classTitle": "Presentación: Microeconomía II (UdeA 1503703)"
       }
     ]
   },
@@ -1344,18 +1474,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-05-fpp-robinson-venus",
-        "classTitle": "Clase 05: Frontera de Posibilidades de Producción (FPP) y Ventaja Comparativa: Robinson y Venus"
-      }
-    ]
-  },
-  "frontera-de-posibilidades-de-utilidad": {
-    "label": "Frontera de posibilidades de utilidad",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-09-votante-mediano",
-        "classTitle": "Clase 08: Votante Mediano, Gasto Público y Corrupción"
+        "class": "microeconomia-ii-06-clase-06-produccion-comercio",
+        "classTitle": "Clase 06: Equilibrio General con Producción y Comercio"
       }
     ]
   },
@@ -1449,16 +1569,6 @@
       }
     ]
   },
-  "ganancia-de-bienestar": {
-    "label": "Ganancia de bienestar",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-06-produccion-comercio",
-        "classTitle": "Clase 06: Equilibrio General con Producción y Apertura al Comercio Internacional"
-      }
-    ]
-  },
   "homoteticidad": {
     "label": "Homoteticidad",
     "refs": [
@@ -1524,8 +1634,18 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-11-externalidades",
-        "classTitle": "Clase 09: Externalidades, Pigou y Coase"
+        "class": "microeconomia-ii-14-clase-12-normas-impuestos-colombia",
+        "classTitle": "Clase 12: Normas, Impuestos Pigouvianos y Casos Colombia"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion",
+        "classTitle": "Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-16-practica-03-externalidades",
+        "classTitle": "Práctica 03: Taller de Externalidades Ambientales"
       }
     ]
   },
@@ -1554,16 +1674,6 @@
       }
     ]
   },
-  "independencia-de-alternativas-irrelevantes": {
-    "label": "Independencia de alternativas irrelevantes",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-10-eleccion-social",
-        "classTitle": "Práctica 01B: Elección Social y Votación"
-      }
-    ]
-  },
   "indices-laspeyres-y-paasche": {
     "label": "Índices Laspeyres y Paasche",
     "refs": [
@@ -1581,6 +1691,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-09-enps-subjuegos",
         "classTitle": "Clase 09: Amenazas No Creíbles y Equilibrio Perfecto en Subjuegos (ENPS)"
+      }
+    ]
+  },
+  "informacion-asimetrica": {
+    "label": "Información asimétrica",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-00-presentacion",
+        "classTitle": "Presentación: Microeconomía II (UdeA 1503703)"
       }
     ]
   },
@@ -1749,13 +1869,13 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-04-ley-walras",
-        "classTitle": "Clase 04: Equilibrio General Walrasiano, Ley de Walras y Teorema de Brouwer"
+        "class": "microeconomia-ii-05-clase-05-walras-existencia-bienestar",
+        "classTitle": "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas"
       },
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-07-equilibrio-general",
-        "classTitle": "Práctica 01A: Equilibrio General e Intercambio"
+        "class": "microeconomia-ii-08-practica-01-equilibrio-general",
+        "classTitle": "Práctica 01: Taller de Equilibrio General y Parcial 1"
       }
     ]
   },
@@ -1839,23 +1959,28 @@
       }
     ]
   },
-  "manipulacion-estrategica": {
-    "label": "Manipulación estratégica",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-10-eleccion-social",
-        "classTitle": "Práctica 01B: Elección Social y Votación"
-      }
-    ]
-  },
   "mano-invisible": {
     "label": "Mano invisible",
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-01-mano-invisible",
-        "classTitle": "Clase 01: La Mano Invisible, Supuestos del Equilibrio General e Instituciones"
+        "class": "microeconomia-ii-01-clase-01-mano-invisible-supuestos",
+        "classTitle": "Clase 01: La Mano Invisible, Supuestos e Instituciones"
+      }
+    ]
+  },
+  "masa-critica": {
+    "label": "Masa crítica",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-19-clase-16-economia-digital-redes",
+        "classTitle": "Clase 16: Economía Digital, Redes y Mercados Bilaterales"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-20-practica-04-bienes-publicos-redes",
+        "classTitle": "Práctica 04: Taller de Bienes Públicos y Redes"
       }
     ]
   },
@@ -1886,6 +2011,16 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-05-nash-mixtas",
         "classTitle": "Clase 05: Equilibrio de Nash, Mejores Respuestas y Estrategias Mixtas"
+      }
+    ]
+  },
+  "mercado-bilateral": {
+    "label": "Mercado bilateral",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-19-clase-16-economia-digital-redes",
+        "classTitle": "Clase 16: Economía Digital, Redes y Mercados Bilaterales"
       }
     ]
   },
@@ -1969,6 +2104,16 @@
       }
     ]
   },
+  "mitigacion": {
+    "label": "Mitigación",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-15-clase-13-simulador-tobon-vasco-mitigacion",
+        "classTitle": "Clase 13: Modelo Tobón-Vasco y Simulador de Externalidades"
+      }
+    ]
+  },
   "modelo-de-stackelberg": {
     "label": "Modelo de Stackelberg",
     "refs": [
@@ -2014,8 +2159,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-02-fundamentos-intercambio",
-        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción"
+        "class": "microeconomia-ii-02-clase-02-topologia-preferencias",
+        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad y Convexidad"
       }
     ]
   },
@@ -2124,6 +2269,16 @@
       }
     ]
   },
+  "paradoja-de-allais": {
+    "label": "Paradoja de Allais",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-23-clase-19-seguros-capm-paradojas",
+        "classTitle": "Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas"
+      }
+    ]
+  },
   "paradoja-de-bertrand": {
     "label": "Paradoja de Bertrand",
     "refs": [
@@ -2139,8 +2294,13 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
-        "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
+        "class": "microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow",
+        "classTitle": "Clase 08: Elección Social, Condorcet y Teorema de Arrow"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-12-practica-02-eleccion-social-bienestar",
+        "classTitle": "Práctica 02: Taller de Elección Social y Bienestar"
       }
     ]
   },
@@ -2224,6 +2384,16 @@
       }
     ]
   },
+  "polizon": {
+    "label": "Polizón",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl",
+        "classTitle": "Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)"
+      }
+    ]
+  },
   "potencia-estadistica": {
     "label": "Potencia estadística",
     "refs": [
@@ -2279,8 +2449,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-02-fundamentos-intercambio",
-        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad, Convexidad y Producción"
+        "class": "microeconomia-ii-02-clase-02-topologia-preferencias",
+        "classTitle": "Clase 02: Topología de Preferencias, Deseabilidad y Convexidad"
       }
     ]
   },
@@ -2309,18 +2479,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-09-votante-mediano",
-        "classTitle": "Clase 08: Votante Mediano, Gasto Público y Corrupción"
-      }
-    ]
-  },
-  "prima-por-riesgo": {
-    "label": "Prima por riesgo",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-13-riesgo-informacion",
-        "classTitle": "Clase 11: Riesgo, Seguros e Información Asimétrica"
+        "class": "microeconomia-ii-10-clase-09-votacion-votante-mediano",
+        "classTitle": "Clase 09: Mecanismos de Votación y Votante Mediano"
       }
     ]
   },
@@ -2464,6 +2624,36 @@
       }
     ]
   },
+  "regla-de-mayoria": {
+    "label": "Regla de mayoría",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow",
+        "classTitle": "Clase 08: Elección Social, Condorcet y Teorema de Arrow"
+      }
+    ]
+  },
+  "regla-de-samuelson": {
+    "label": "Regla de Samuelson",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl",
+        "classTitle": "Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-18-clase-15-simulador-bienes-publicos-cramer",
+        "classTitle": "Clase 15: Simulador Bienes Públicos (2 Agentes y 5 Clases)"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-20-practica-04-bienes-publicos-redes",
+        "classTitle": "Práctica 04: Taller de Bienes Públicos y Redes"
+      }
+    ]
+  },
   "regresion-lineal-simple": {
     "label": "Regresión lineal simple",
     "refs": [
@@ -2504,6 +2694,26 @@
       }
     ]
   },
+  "restriccion-de-incentivos": {
+    "label": "Restricción de incentivos",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-25-clase-21-riesgo-moral-principal-agente",
+        "classTitle": "Clase 21: Riesgo Moral, Principal-Agente y Fudenberg-Tirole"
+      }
+    ]
+  },
+  "restriccion-de-participacion": {
+    "label": "Restricción de participación",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-25-clase-21-riesgo-moral-principal-agente",
+        "classTitle": "Clase 21: Riesgo Moral, Principal-Agente y Fudenberg-Tirole"
+      }
+    ]
+  },
   "restriccion-presupuestaria": {
     "label": "Restricción presupuestaria",
     "refs": [
@@ -2521,6 +2731,26 @@
         "course": "macroeconomia-i",
         "class": "macroeconomia-i-clase-01",
         "classTitle": "Clase 01: La Restricción Presupuestaria Intertemporal"
+      }
+    ]
+  },
+  "riesgo-moral": {
+    "label": "Riesgo moral",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence",
+        "classTitle": "Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-25-clase-21-riesgo-moral-principal-agente",
+        "classTitle": "Clase 21: Riesgo Moral, Principal-Agente y Fudenberg-Tirole"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-26-practica-05-riesgo-informacion",
+        "classTitle": "Práctica 05: Taller de Riesgo e Información Asimétrica"
       }
     ]
   },
@@ -2544,6 +2774,16 @@
       }
     ]
   },
+  "rms": {
+    "label": "RMS",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt",
+        "classTitle": "Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)"
+      }
+    ]
+  },
   "salario-y-beneficio": {
     "label": "Salario y beneficio",
     "refs": [
@@ -2554,13 +2794,23 @@
       }
     ]
   },
+  "seguro-actuarialmente-justo": {
+    "label": "Seguro actuarialmente justo",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-23-clase-19-seguros-capm-paradojas",
+        "classTitle": "Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas"
+      }
+    ]
+  },
   "seleccion-adversa": {
     "label": "Selección adversa",
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-13-riesgo-informacion",
-        "classTitle": "Clase 11: Riesgo, Seguros e Información Asimétrica"
+        "class": "microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence",
+        "classTitle": "Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)"
       }
     ]
   },
@@ -2577,6 +2827,16 @@
   "senalizacion": {
     "label": "Señalización",
     "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-24-clase-20-diferenciacion-asimetria-spence",
+        "classTitle": "Clase 20: Diferenciación Conceptual IV (Asimetría y Spence)"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-26-practica-05-riesgo-informacion",
+        "classTitle": "Práctica 05: Taller de Riesgo e Información Asimétrica"
+      },
       {
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-practica-03-taller-4",
@@ -2749,6 +3009,16 @@
       }
     ]
   },
+  "tasa-marginal-de-transformacion": {
+    "label": "Tasa marginal de transformación",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt",
+        "classTitle": "Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)"
+      }
+    ]
+  },
   "tasa-maxima-de-beneficio": {
     "label": "Tasa máxima de beneficio",
     "refs": [
@@ -2784,8 +3054,8 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-08-eleccion-social-arrow",
-        "classTitle": "Clase 07: Elección Social, Parejas Estables y Teorema de Arrow"
+        "class": "microeconomia-ii-09-clase-08-eleccion-social-condorcet-arrow",
+        "classTitle": "Clase 08: Elección Social, Condorcet y Teorema de Arrow"
       }
     ]
   },
@@ -2794,8 +3064,13 @@
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-11-externalidades",
-        "classTitle": "Clase 09: Externalidades, Pigou y Coase"
+        "class": "microeconomia-ii-13-clase-11-externalidades-coase",
+        "classTitle": "Clase 11: Externalidades, Óptimo Social y Teorema de Coase"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-16-practica-03-externalidades",
+        "classTitle": "Práctica 03: Taller de Externalidades Ambientales"
       }
     ]
   },
@@ -2856,6 +3131,16 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-09-aplicaciones-de-la-derivada",
         "classTitle": "Clase 09: Aplicaciones de la Derivada: Análisis y Optimización"
+      }
+    ]
+  },
+  "teoremas-del-bienestar": {
+    "label": "Teoremas del bienestar",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-05-clase-05-walras-existencia-bienestar",
+        "classTitle": "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas"
       }
     ]
   },
@@ -2979,6 +3264,16 @@
       }
     ]
   },
+  "utilidad-esperada": {
+    "label": "Utilidad esperada",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-21-clase-17-riesgo-vnm-jensen",
+        "classTitle": "Clase 17: Loterías, Utilidad Esperada VNM y Jensen"
+      }
+    ]
+  },
   "utilidad-indirecta": {
     "label": "Utilidad indirecta",
     "refs": [
@@ -2996,6 +3291,11 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-01",
         "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt",
+        "classTitle": "Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)"
       }
     ]
   },
@@ -3006,6 +3306,16 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-06",
         "classTitle": "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
+      }
+    ]
+  },
+  "utilitarismo": {
+    "label": "Utilitarismo",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-11-clase-10-funciones-bienestar-social",
+        "classTitle": "Clase 10: Funciones de Bienestar Social y Justicia"
       }
     ]
   },
@@ -3039,6 +3349,16 @@
       }
     ]
   },
+  "ventaja-comparativa": {
+    "label": "Ventaja comparativa",
+    "refs": [
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-07-clase-07-simulador-robinson-viernes",
+        "classTitle": "Clase 07: Simulador Robinson y Viernes (FPP y Especialización)"
+      }
+    ]
+  },
   "ventaja-del-primer-movedor": {
     "label": "Ventaja del primer movedor",
     "refs": [
@@ -3059,23 +3379,18 @@
       }
     ]
   },
-  "votacion-por-mayoria": {
-    "label": "Votación por mayoría",
-    "refs": [
-      {
-        "course": "microeconomia-ii",
-        "class": "microeconomia-ii-practica-10-eleccion-social",
-        "classTitle": "Práctica 01B: Elección Social y Votación"
-      }
-    ]
-  },
   "votante-mediano": {
     "label": "Votante mediano",
     "refs": [
       {
         "course": "microeconomia-ii",
-        "class": "microeconomia-ii-clase-09-votante-mediano",
-        "classTitle": "Clase 08: Votante Mediano, Gasto Público y Corrupción"
+        "class": "microeconomia-ii-10-clase-09-votacion-votante-mediano",
+        "classTitle": "Clase 09: Mecanismos de Votación y Votante Mediano"
+      },
+      {
+        "course": "microeconomia-ii",
+        "class": "microeconomia-ii-12-practica-02-eleccion-social-bienestar",
+        "classTitle": "Práctica 02: Taller de Elección Social y Bienestar"
       }
     ]
   },
