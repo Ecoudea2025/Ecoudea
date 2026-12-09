@@ -59,7 +59,7 @@ P_{il} = L_i + r K_{il} + z_l T_i \\tag{ec31-3}
 \end{align*}
 $$
 
-### Caso 1: La Sociedad Ruda y Primitiva `($r = 0, z_l = 0$)`
+### Caso 1: La Sociedad Ruda y Primitiva ($r = 0, z_l = 0$)
 
 En una sociedad precapitalista sin acumulación de capital ni propiedad privada de la tierra, todo el producto pertenece al trabajador. La ecuación `(3)` se colapsa a:
 
@@ -69,11 +69,11 @@ P_{il} = L_i \\tag{ec31-4}
 \end{align*}
 $$
 
-Aquí se cumple de forma exacta la **teoría del valor-trabajo**: el trabajo que comanda una mercancía `($P_{il}$)` coincide exactamente con el trabajo incorporado en producirla `($L_i$)`. Si cazar un castor cuesta el doble de horas que cazar un ciervo, un castor se intercambia por dos ciervos.
+Aquí se cumple de forma exacta la **teoría del valor-trabajo**: el trabajo que comanda una mercancía ($P_{il}$) coincide exactamente con el trabajo incorporado en producirla ($L_i$). Si cazar un castor cuesta el doble de horas que cazar un ciervo, un castor se intercambia por dos ciervos.
 
-### Caso 2: La Sociedad Civilizada `($r > 0, z_l = 0$)`
+### Caso 2: La Sociedad Civilizada ($r > 0, z_l = 0$)
 
-Cuando aparece la propiedad privada del capital, los obreros deben compartir el producto con los capitalistas. Si el capital consiste únicamente en salarios adelantados `($K_{il} = w_{ll} L_i = L_i$)`, la ecuación (3) se transforma en:
+Cuando aparece la propiedad privada del capital, los obreros deben compartir el producto con los capitalistas. Si el capital consiste únicamente en salarios adelantados ($K_{il} = w_{ll} L_i = L_i$), la ecuación (3) se transforma en:
 
 $$
 \begin{align*}
@@ -81,13 +81,13 @@ P_{il} = L_i + r L_i = L_i(1 + r) \\tag{ec31-5}
 \end{align*}
 $$
 
-En la sociedad civilizada, el trabajo comandado por una mercancía supera al trabajo incorporado `($P_{il} > L_i$)` porque el precio debe incorporar la tasa natural de ganancia `$r$`. Smith precisa que el beneficio no es un salario de inspección o dirección, sino un ingreso estrictamente proporcional al valor del capital avanzado (smith1988).
+En la sociedad civilizada, el trabajo comandado por una mercancía supera al trabajo incorporado ($P_{il} > L_i$) porque el precio debe incorporar la tasa natural de ganancia `$r$`. Smith precisa que el beneficio no es un salario de inspección o dirección, sino un ingreso estrictamente proporcional al valor del capital avanzado (smith1988).
 
 > **Intuición económica:** Para Smith, la teoría del valor-trabajo muere apenas surge el capitalismo. En la sociedad civilizada, una mercancía siempre compra más trabajo vivo del que costó producirla, y esa brecha es precisamente la ganancia del capitalista.
 
 ### Reducción a Cantidades de Trabajo Fechadas
 
-¿Qué ocurre cuando en la sociedad civilizada también existen medios de producción materiales (alambre, acero, herramientas)? Smith sostiene que el precio de cualquier insumo se descompone a su vez en salarios, beneficios y rentas. Si abstraemos la renta `($z_l = 0$)`, el precio real de un bien como los alfileres se despliega como una serie convergente de **cantidades de trabajo fechadas**:
+¿Qué ocurre cuando en la sociedad civilizada también existen medios de producción materiales (alambre, acero, herramientas)? Smith sostiene que el precio de cualquier insumo se descompone a su vez en salarios, beneficios y rentas. Si abstraemos la renta ($z_l = 0$), el precio real de un bien como los alfileres se despliega como una serie convergente de **cantidades de trabajo fechadas**:
 
 $$
 \begin{align*}
@@ -114,7 +114,7 @@ Para calcular el precio natural `$P_{il}$` mediante (7) necesitamos conocer prim
 
 | Visión de Smith | Mecanismo Propuesto | Falla Lógica Identificada |
 | :--- | :--- | :--- |
-| **Unidad de medida** | Trabajo comandado `($p_a / w$)` | El valor del salario varía cuando cambian los precios de las subsistencias |
+| **Unidad de medida** | Trabajo comandado ($p_a / w$) | El valor del salario varía cuando cambian los precios de las subsistencias |
 | **Determinación de `$P_{il}$`** | Adición independiente de `$w, r, z$` | Circularidad entre `$P_{il}$` y `$r$`; no hay determinación independiente de `$r$` |
 | **Efecto de cambios en `$w$` o `$r$`** | Un alza salarial sube uniformemente todos los precios | Ignora las distintas composiciones de capital entre sectores (crítica de Ricardo) |
 
@@ -123,9 +123,9 @@ Para calcular el precio natural `$P_{il}$` mediante (7) necesitamos conocer prim
 ## Mini-glosario
 
 - **Trabajo comandado (`labour commanded`):** Cantidad de trabajo asalariado ajeno que el poseedor de una mercancía puede adquirir en el mercado.
-- **Precio real (Smith):** Precio nominal dividido entre el salario nominal `($p_{al} = p_a / w$)`.
+- **Precio real (Smith):** Precio nominal dividido entre el salario nominal ($p_{al} = p_a / w$).
 - **Teoría de los componentes:** Tesis smithiana según la cual el precio natural resulta de sumar los ingresos naturales (salarios, beneficios y rentas) generados en la producción.
-- **Sociedad ruda y primitiva:** Modelo abstracto sin capital ni propiedad de la tierra donde rige estrictamente la teoría del valor-trabajo `($P_{il} = L_i$)`.
+- **Sociedad ruda y primitiva:** Modelo abstracto sin capital ni propiedad de la tierra donde rige estrictamente la teoría del valor-trabajo ($P_{il} = L_i$).
 - **Trabajo fechado:** Descomposición recursiva del precio de un bien en las cantidades de trabajo directo e indirecto aplicadas en períodos sucesivos hacia atrás, ponderadas por `$(1+r)^t$`.
 
 > **Siguiente paso:** En la **Clase 5** estudiaremos cómo **David Ricardo** rompe el círculo vicioso de Smith trasladando el análisis desde el intercambio hacia la esfera de la producción, primero con el **modelo trigo-trigo** y luego con la **teoría del valor-trabajo** y su versión modificada.

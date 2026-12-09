@@ -9,7 +9,7 @@ math: true
 
 ## Puente: del centro a la órbita
 
-Las unidades 4–5 fijaron el centro (`$p^*$, `$r^*$`). Falta la órbita: ¿por qué los precios efectivos tenderían a él en vez de vagar? La intuición es smithiana (competencia mueve capitales hacia la mayor `$r_i$`); convertirla en teorema riguroso es el programa de la gravitación.
+Las unidades 4–5 fijaron el centro ($p^*$, $r^*$`). Falta la órbita: ¿por qué los precios efectivos tenderían a él en vez de vagar? La intuición es smithiana (competencia mueve capitales hacia la mayor `$r_i$`); convertirla en teorema riguroso es el programa de la gravitación.
 
 ## Variables
 

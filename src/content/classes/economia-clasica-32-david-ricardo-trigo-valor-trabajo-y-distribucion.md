@@ -61,11 +61,11 @@ r' = \frac{1 - \bar{b}_{11}}{\bar{b}_{11}}, \qquad p_{21}' = \frac{b_{21}}{\bar{
 \end{align*}
 $$
 
-> **Intuición económica:** Al deteriorarse las condiciones agrícolas `($\uparrow \bar{b}_{11}$)`, cae la tasa de ganancia `$r'$` y sube la renta `$z_{11}$` de los terratenientes. Sin embargo, este modelo depende de la existencia inverosímil de una mercancía simple homotética como el trigo, por lo que Ricardo lo abandona como teoría general.
+> **Intuición económica:** Al deteriorarse las condiciones agrícolas ($\uparrow \bar{b}_{11}$), cae la tasa de ganancia `$r'$` y sube la renta `$z_{11}$` de los terratenientes. Sin embargo, este modelo depende de la existencia inverosímil de una mercancía simple homotética como el trigo, por lo que Ricardo lo abandona como teoría general.
 
 ## Segunda Vía: Teoría del Valor-Trabajo Pura
 
-En sus *Principios*, Ricardo intenta demostrar que el valor relativo de cambio depende exclusivamente de la **cantidad de trabajo incorporada** directa e indirectamente en cada bien (ricardo1959). Consideremos un sistema de dos sectores con un único insumo material (hierro, bien 2) y trabajo homogéneo `($l_1, l_2$)`:
+En sus *Principios*, Ricardo intenta demostrar que el valor relativo de cambio depende exclusivamente de la **cantidad de trabajo incorporada** directa e indirectamente en cada bien (ricardo1959). Consideremos un sistema de dos sectores con un único insumo material (hierro, bien 2) y trabajo homogéneo ($l_1, l_2$):
 
 $$
 \begin{align*}
@@ -90,7 +90,7 @@ p_{21} = \frac{(q_2 + 1)(1 + r) l_2 w}{(q_1 + 1)(1 + r) l_1 w} \\tag{ec32-7}
 \end{align*}
 $$
 
-Si todas las industrias tienen **composiciones de capital iguales** `($q_1 = q_2$)`, el factor `$(q_i + 1)(1+r)w$` se cancela exactamente y obtenemos:
+Si todas las industrias tienen **composiciones de capital iguales** ($q_1 = q_2$), el factor `$(q_i + 1)(1+r)w$` se cancela exactamente y obtenemos:
 
 $$
 \begin{align*}
@@ -102,7 +102,7 @@ En este caso particular, aun cuando `$r > 0$` y exista capital físico, los camb
 
 ## La Teoría del Valor-Trabajo Modificada y la Relación `$w-r$`
 
-En las secciones IV y V del Capítulo I de *Principios*, Ricardo reconoce el caso realista: las industrias tienen **composiciones de capital diferentes** `($q_1 \neq q_2$)`, distintas durabilidades de capital fijo y distintos tiempos de rotación. Resolviendo el sistema (5) con `$p_1 = 1$` para despejar `$p_{21}$` en función de `$r$`, obtenemos la forma clave de la **teoría del valor-trabajo modificada** (Bolaños, 2012):
+En las secciones IV y V del Capítulo I de *Principios*, Ricardo reconoce el caso realista: las industrias tienen **composiciones de capital diferentes** ($q_1 \neq q_2$), distintas durabilidades de capital fijo y distintos tiempos de rotación. Resolviendo el sistema (5) con `$p_1 = 1$` para despejar `$p_{21}$` en función de `$r$`, obtenemos la forma clave de la **teoría del valor-trabajo modificada** (Bolaños, 2012):
 
 $$
 \begin{align*}
@@ -112,7 +112,7 @@ $$
 
 El parámetro `$\gamma$` mide la diferencia de composiciones de capital entre el sector 1 y el sector 2 —ya que `$\gamma > 0 \iff \frac{a_{12}}{l_1} > \frac{a_{22}}{l_2}$`, . Esta ecuación demuestra dos resultados fundamentales de Ricardo:
 
-### 1. Relación Inversa entre Salario y Tasa de Ganancia `($w - r$)`
+### 1. Relación Inversa entre Salario y Tasa de Ganancia ($w - r$)
 
 A partir de (5) con `$p_1 = 1$`,`$(a_{12}p_{21} + l_1 w_{l1})(1+r) = 1$` y `$(a_{22}p_{21} + l_2 w_{l1})(1+r) = p_{21}$`, si `$r$` aumenta: si `$p_{21}$` sube o queda constante, `$w_{l1}$` debe caer para satisfacer la primera ecuación; si `$p_{21}$` cae, `$w_{l1}$` también debe caer para satisfacer la segunda ecuación —pues `$a_{22}p_{21} < p_{21}$`,  (spaventa1984). Siempre existe un antagonismo distributivo: `$+\Delta w \implies -\Delta r$`.
 
@@ -124,9 +124,9 @@ Contra la tesis de Smith de que un alza salarial sube todos los precios, la ecua
 
 | Régimen de Composición de Capital | Signo de `$\gamma$` | Si `$+\Delta w \implies -\Delta r$` | Si `$-\Delta w \implies +\Delta r$` | Mecanismo Económico |
 | :--- | :--- | :--- | :--- | :--- |
-| **Baja en sector 2** `($a_{12}/l_1 > a_{22}/l_2$)` | `$\gamma > 0$` | `$+\Delta p_{21}$` (sube) | `$-\Delta p_{21}$` (baja) | Efecto salario domina al efecto ganancia |
-| **Composiciones iguales** `($a_{12}/l_1 = a_{22}/l_2$)` | `$\gamma = 0$` | `$p_{21}$` constante `($l_2/l_1$)` | `$p_{21}$` constante `($l_2/l_1$)` | Efecto salario y efecto ganancia se neutralizan |
-| **Alta en sector 2** `($a_{12}/l_1 < a_{22}/l_2$)` | `$\gamma < 0$` | `$-\Delta p_{21}$` (baja) | `$+\Delta p_{21}$` (sube) | Efecto ganancia domina al efecto salario |
+| **Baja en sector 2** ($a_{12}/l_1 > a_{22}/l_2$) | `$\gamma > 0$` | `$+\Delta p_{21}$` (sube) | `$-\Delta p_{21}$` (baja) | Efecto salario domina al efecto ganancia |
+| **Composiciones iguales** ($a_{12}/l_1 = a_{22}/l_2$) | `$\gamma = 0$` | `$p_{21}$` constante ($l_2/l_1$) | `$p_{21}$` constante ($l_2/l_1$) | Efecto salario y efecto ganancia se neutralizan |
+| **Alta en sector 2** ($a_{12}/l_1 < a_{22}/l_2$) | `$\gamma < 0$` | `$-\Delta p_{21}$` (baja) | `$+\Delta p_{21}$` (sube) | Efecto ganancia domina al efecto salario |
 
 > **Error común:** Creer que Ricardo sostuvo una teoría del valor-trabajo "pura" de validez universal. En realidad, Ricardo demostró analíticamente que con `$q_1 \neq q_2$` la teoría del valor-trabajo falla lógicamente (la retuvo solo como aproximación empírica del 93%-94%), abriendo el problema de la determinación simultánea y la búsqueda de una **unidad invariable de medida** producida con una composición de capital equilibrada o promedio.
 
@@ -157,7 +157,7 @@ print("Precios relativos [p_trigo, p_hierro]:", np.round(p_rel, 4))
 
 - **Mercancía homotética:** Bien cuyo capital físico invertido y cuyo producto final tienen exactamente la misma composición física.
 - **Renta diferencial:** Ingreso percibido por los propietarios de tierras más fértiles debido a que el precio agrícola lo fija el costo en las tierras marginales peores.
-- **Composición de capital `($q_i$)`:** Proporción entre el valor de los medios de producción materiales y los salarios pagados en un sector.
+- **Composición de capital ($q_i$):** Proporción entre el valor de los medios de producción materiales y los salarios pagados en un sector.
 - **Teoría del valor-trabajo modificada:** Formulación general ricardiana donde los precios relativos dependen tanto del trabajo incorporado como de la tasa de ganancia cuando las composiciones de capital difieren.
 - **Composición de capital equilibrada:** Estructura promedio de capital bajo la cual el precio de una mercancía permanece invariante frente a cambios distributivos.
 

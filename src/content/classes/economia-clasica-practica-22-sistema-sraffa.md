@@ -21,7 +21,7 @@ math: true
 1. Cuenta con numerario: 2 ecuaciones, 3 incógnitas. La exógena la fijas tú: salario (¿quién lo negocia?) o tasa (¿qué tasa manda en el dinero?).
 2. Núcleo = básicos (determinan `$r$`); cascada = lujo (recibe precios). El lujo no devuelve influencia hacia atrás.
 3. Sustituye `$\omega = 0, 1/2, 1$` en `$r = R(1-\omega)$` con `$R = 25\%$` del ejemplo Sraffa 2×2: obtienes los extremos y el punto medio.
-4. Efecto 1 (reparto): a más `$w$, menos `$r$`. Efecto 2 (composición): cambian los precios relativos por `$q_i$` distintos y la frontera se curva.
+4. Efecto 1 (reparto): a más $w$, menos $r$`. Efecto 2 (composición): cambian los precios relativos por `$q_i$` distintos y la frontera se curva.
 5. Trigo-trigo: salario **dentro** (subsistencia adelantada, `$w$` costo). `$d_h$`: dentro pero como técnica. MCP: **fuera** (reparto del excedente).
 6. Sin vara para medir capital, `$\text{PMg}_K$` no se define: el marginalismo necesita lo que pretende explicar.
 

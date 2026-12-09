@@ -20,7 +20,7 @@ En lugar de postular dos lógicas separadas, la teoría de los precios de reprod
 
 ## El Modelo de Torrens (Acumulación Total del Excedente)
 
-Robert Torrens analiza una economía de bienes reproducibles donde el consumo improductivo de los capitalistas es nulo `($\mathbf{F}_t = \mathbf{0}$)`, de modo que **todo el excedente social se invierte** `($\mathbf{E}_t = \mathbf{G}_t$)` para expandir los medios de producción y subsistencias del período siguiente (torrens1821).
+Robert Torrens analiza una economía de bienes reproducibles donde el consumo improductivo de los capitalistas es nulo ($\mathbf{F}_t = \mathbf{0}$), de modo que **todo el excedente social se invierte** ($\mathbf{E}_t = \mathbf{G}_t$) para expandir los medios de producción y subsistencias del período siguiente (torrens1821).
 
 ### Ecuaciones de Reproducción : Cantidades y Tasas `$g_{it}$`
 
@@ -82,7 +82,7 @@ $$
 Su matriz sociotécnica es `$\mathbf{B} = \begin{bmatrix} 6/23 & 3/46 \\ 4 & 1/5 \end{bmatrix}$` y su proporción inicial es `$y_{1t}/y_{2t} = 460/60 = 7.667$`. Al resolver el sistema (2) y (3) con trigo como numerario:
 
 - **En desequilibrio (sistema concreto):** `$g_{1t} = r_{1t} = 54.16\%$`, `$g_{2t} = r_{2t} = 14.58\%$` y `$p_{21(t)} = 5.946$`. Como las tasas difieren, la economía cambia de proporciones en `$t+1$` de forma oscilante e inestable.
-- **En posición natural (sistema homotético):** Calculando el autovalor dominante de `$\mathbf{B}$` `($\alpha^* = 0.7421$)` y su autovector a izquierda `($k_2 = 0.1203 k_1$)`, se obtiene la buena proporción `$y_1^*/y_2^* = 8.31$`,`$460$` trigo y `$55.343$` carbón—. Aquí ambos sectores crecen y rentan exactamente igual: `$g^* = r^* = 34.7\%$` y `$p_{21}^* = 7.379$`.
+- **En posición natural (sistema homotético):** Calculando el autovalor dominante de `$\mathbf{B}$` ($\alpha^* = 0.7421$) y su autovector a izquierda ($k_2 = 0.1203 k_1$), se obtiene la buena proporción `$y_1^*/y_2^* = 8.31$`,`$460$` trigo y `$55.343$` carbón—. Aquí ambos sectores crecen y rentan exactamente igual: `$g^* = r^* = 34.7\%$` y `$p_{21}^* = 7.379$`.
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-torrens-bbk-light.svg" alt="Comparación de tasas sectoriales en regímenes Torrens-BBK y trayectoria oscilante de y1/y2." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -119,13 +119,13 @@ Dados `$\hat{\mathbf{g}}_t$` y `$\hat{\mathbf{f}}_t$` exógenos, la ecuación (8
 
 Sobre la misma economía trigo-carbón de `(6)`:
 
-- **Caso concreto con tasas distintas `($g_{1t}=25\%, g_{2t}=6\%$)`:** Resultan consumos `$F_{1t}=55.6$` y `$F_{2t}=9.78$` `($f_{1t}=0.1208, f_{2t}=0.163$)`, precio `$p_{21(t)}=6.784$` y rentabilidades desiguales `$r_{1t}=42.2\%$`, `$r_{2t}=26.6\%$`.
-- **Caso concreto con tasas iguales `($g_{1t}=g_{2t}=20\%$)`:** Se logra equilibrio en la reproducción física, pero persiste el desequilibrio en rentabilidad `($r_{1t}=27.7\% \neq r_{2t}=42.8\%$)` porque la estructura inicial no está en buenas proporciones.
-- **Caso homotético con tasas iguales `($g^*=20\%$)`:** Con la buena proporción `$8.31$`, los coeficientes de consumo se igualan `($f_1^*=f_2^*=0.10949$)`, el precio es `$p_{21}^*=7.3788$` y las tasas de ganancia se igualan en `$r^* = 34.7\%$`.
+- **Caso concreto con tasas distintas ($g_{1t}=25\%, g_{2t}=6\%$):** Resultan consumos `$F_{1t}=55.6$` y `$F_{2t}=9.78$` ($f_{1t}=0.1208, f_{2t}=0.163$), precio `$p_{21(t)}=6.784$` y rentabilidades desiguales `$r_{1t}=42.2\%$`, `$r_{2t}=26.6\%$`.
+- **Caso concreto con tasas iguales ($g_{1t}=g_{2t}=20\%$):** Se logra equilibrio en la reproducción física, pero persiste el desequilibrio en rentabilidad ($r_{1t}=27.7\% \neq r_{2t}=42.8\%$) porque la estructura inicial no está en buenas proporciones.
+- **Caso homotético con tasas iguales ($g^*=20\%$):** Con la buena proporción `$8.31$`, los coeficientes de consumo se igualan ($f_1^*=f_2^*=0.10949$), el precio es `$p_{21}^*=7.3788$` y las tasas de ganancia se igualan en `$r^* = 34.7\%$`.
 
-> **Intuición económica:** El modelo BBK demuestra que las tasas de acumulación `($g^*$)` y las tasas de ganancia `($r^*$)` no necesitan coincidir cuando hay consumo capitalista: `$g^* = 20\%$` es compatible con `$r^* = 34.7\%$`, rompiendo la identidad rígida de Torrens e integrando producción, distribución y crecimiento en un solo marco clásico.
+> **Intuición económica:** El modelo BBK demuestra que las tasas de acumulación ($g^*$) y las tasas de ganancia ($r^*$) no necesitan coincidir cuando hay consumo capitalista: `$g^* = 20\%$` es compatible con `$r^* = 34.7\%$`, rompiendo la identidad rígida de Torrens e integrando producción, distribución y crecimiento en un solo marco clásico.
 
-> **Error común:** Suponer que igualar las tasas de crecimiento sectoriales `($g_1 = g_2$)` basta para alcanzar el equilibrio clásico de precios. El modelo BBK prueba que si el sistema físico concreto no está en las "buenas proporciones" homotéticas, incluso con `$g_1 = g_2$` las tasas de ganancia sectoriales seguirán siendo distintas `($r_1 \neq r_2$)`.
+> **Error común:** Suponer que igualar las tasas de crecimiento sectoriales ($g_1 = g_2$) basta para alcanzar el equilibrio clásico de precios. El modelo BBK prueba que si el sistema físico concreto no está en las "buenas proporciones" homotéticas, incluso con `$g_1 = g_2$` las tasas de ganancia sectoriales seguirán siendo distintas ($r_1 \neq r_2$).
 
 ### Simulación Matricial Torrens–BBK en Python (`numpy`)
 

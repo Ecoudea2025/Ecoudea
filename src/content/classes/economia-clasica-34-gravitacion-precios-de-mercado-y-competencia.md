@@ -17,14 +17,14 @@ unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
 
 > **Conexión previa:** En la **Clase 6** cerramos la teoría de los precios de producción de equilibrio en Sraffa. Sin embargo, en una sociedad descentralizada sería un azar extraordinario que los mercados operen exactamente al nivel de equilibrio. En esta clase abordamos el problema dinámico central: ¿cómo se forman los **precios de mercado** en desequilibrio y por qué gravitan en torno a los precios naturales (Smith, 1958; Bolaños, 2012)?
 
-La teoría de los precios naturales describe un estado de reposo donde la rentabilidad es uniforme `($r_1 = r_2 = \dots = r_n$)` y los capitalistas no compiten entre ramas. Lo cotidiano en el capitalismo es el desequilibrio: decisiones privadas incompatibles generan precios corrientes distintos a los naturales y tasas de ganancia desiguales. Para demostrar que el mercado descentralizado no es caótico sino un sistema autorregulado *a posteriori*, los economistas clásicos formulan la **teoría de la gravitación** alrededor de los precios naturales, evaluando tanto las condiciones de competencia teórica perfecta como los obstáculos de la competencia real y su formalización dinámica moderna.
+La teoría de los precios naturales describe un estado de reposo donde la rentabilidad es uniforme ($r_1 = r_2 = \dots = r_n$) y los capitalistas no compiten entre ramas. Lo cotidiano en el capitalismo es el desequilibrio: decisiones privadas incompatibles generan precios corrientes distintos a los naturales y tasas de ganancia desiguales. Para demostrar que el mercado descentralizado no es caótico sino un sistema autorregulado *a posteriori*, los economistas clásicos formulan la **teoría de la gravitación** alrededor de los precios naturales, evaluando tanto las condiciones de competencia teórica perfecta como los obstáculos de la competencia real y su formalización dinámica moderna.
 
 ## Regla Cantillon-Smith y Mecanismo de Dualidad Cruzada
 
 Inspirado en Richard Cantillon (cantillon1950), Adam Smith distingue en el Capítulo VII de *La Riqueza* entre el **precio natural**,`$p_i$`, centro de gravedad estructural— y el **precio de mercado**,`$p_{it}$`, precio efectivo del período `$t$`, . En el período `$t$`, el precio de mercado resulta de confrontar dos fuerzas anónimas:
 
-1. **Oferta de mercado `($y_{it}$)`:** Cantidad física llevada al mercado por los productores del bien `$i$` en el período `$t$`.
-2. **Demanda efectiva `($y_i p_i$)`:** Poder de compra total de quienes están dispuestos a pagar el precio natural del bien `$i$`, que se asume fijo en valor durante el ajuste.
+1. **Oferta de mercado ($y_{it}$):** Cantidad física llevada al mercado por los productores del bien `$i$` en el período `$t$`.
+2. **Demanda efectiva ($y_i p_i$):** Poder de compra total de quienes están dispuestos a pagar el precio natural del bien `$i$`, que se asume fijo en valor durante el ajuste.
 
 El cociente entre la demanda efectiva en valor y la cantidad ofrecida constituye la **regla Cantillon-Smith** de formación de precios de desequilibrio:
 
@@ -65,7 +65,7 @@ p_{it} - p_i &= \phi(y_i - y_{it}) \\tag{ec34-2} \\
 \end{align*}
 $$
 
-donde `$\phi$` y `$\varphi$` son funciones continuas estrictamente crecientes que pasan por cero `($\phi(0) = \varphi(0) = 0$)` y `$\dot{y}_i = dy_{it}/dt$`. Sustituyendo (2) en (3) obtenemos:
+donde `$\phi$` y `$\varphi$` son funciones continuas estrictamente crecientes que pasan por cero ($\phi(0) = \varphi(0) = 0$) y `$\dot{y}_i = dy_{it}/dt$`. Sustituyendo (2) en (3) obtenemos:
 
 $$
 \begin{align*}
@@ -106,7 +106,7 @@ Partiendo de una escasez inicial `$y_{i1} = 3$`, la primera iteración arroja `$
   <figcaption>Figura: convergencia del precio de mercado hacia p* = 4 desde escasez o abundancia (izquierda) sobre la hipérbola de demanda efectiva yᵢₜ·pᵢₜ = 36 (derecha).</figcaption>
 </figure>
 
-> **Advertencia metodológica:** El propio Boggio advierte tres limitaciones de este modelo elemental: supone constante el valor de la demanda efectiva `($y_{it}p_{it} = 36$)`, ignora las demandas interindustriales de insumos y asume que un precio alto `($p_{it} > p_i$)` siempre implica una tasa de ganancia alta `($r_{it} > r$)`, lo cual puede fallar si los insumos del sector también están caros en desequilibrio (Bolaños, 2012).
+> **Advertencia metodológica:** El propio Boggio advierte tres limitaciones de este modelo elemental: supone constante el valor de la demanda efectiva ($y_{it}p_{it} = 36$), ignora las demandas interindustriales de insumos y asume que un precio alto ($p_{it} > p_i$) siempre implica una tasa de ganancia alta ($r_{it} > r$), lo cual puede fallar si los insumos del sector también están caros en desequilibrio (Bolaños, 2012).
 
 ### Simulador Interactivo: Gravitación Clásica y Demanda Efectiva
 
@@ -116,7 +116,7 @@ Modifica la oferta inicial $y_0$, la demanda efectiva $D$ y la velocidad de ajus
 
 ## Mini-glosario
 
-- **Regla Cantillon-Smith:** Mecanismo de formación del precio de mercado como cociente entre demanda efectiva en valor y cantidad ofrecida `($p_{it} = y_i p_i / y_{it}$)`.
+- **Regla Cantillon-Smith:** Mecanismo de formación del precio de mercado como cociente entre demanda efectiva en valor y cantidad ofrecida ($p_{it} = y_i p_i / y_{it}$).
 - **Dualidad cruzada:** Mecanismo dinámico en el que los excesos de demanda ajustan los precios y los diferenciales de rentabilidad ajustan las cantidades producidas.
 - **Competencia real:** Funcionamiento empírico de los mercados sujeto a monopolios, secretos técnicos y fricciones que requieren regulación estatal.
 - **Estabilidad global asintótica:** Propiedad matemática según la cual, desde cualquier condición inicial de desequilibrio, la trayectoria converge al equilibrio cuando `$t \to \infty$`.

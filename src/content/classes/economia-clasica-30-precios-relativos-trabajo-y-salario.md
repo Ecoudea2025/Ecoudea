@@ -38,12 +38,12 @@ Definimos las variables de valor para `$i = 1, \dots, n$`:
 
 - `$p_i > 0$`: precio del bien `$i$` —el vector columna de precios es `$\mathbf{p} = [p_1, p_2, \dots, p_n]^T$`, .
 - `$r_i$`: tasa de ganancia del sector `$i$`, definida como la razón entre ganancia unitaria `$m_i$` y capital unitario invertido; en matriz diagonal se denota `$\hat{\mathbf{r}} = \operatorname{diag}(r_1, \dots, r_n)$`.
-- `$r$`: tasa de ganancia uniforme de equilibrio `($r_1 = r_2 = \dots = r_n = r$)`.
+- `$r$`: tasa de ganancia uniforme de equilibrio ($r_1 = r_2 = \dots = r_n = r$).
 - `$w = \mathbf{s}\mathbf{p}$`: tasa de salario natural igual al costo de la canasta de subsistencia.
 
 ### Forma 1: Sistema de Precios de Desequilibrio (de Mercado)
 
-Cuando las tasas de ganancia difieren entre industrias `($r_i \neq r_j$)`, la economía se encuentra en una **situación de mercado o desequilibrio**. Para cada sector `$i$`, el valor del capital adelantado (insumos más subsistencias) multiplicado por `$(1+r_i)$` iguala el precio de venta:
+Cuando las tasas de ganancia difieren entre industrias ($r_i \neq r_j$), la economía se encuentra en una **situación de mercado o desequilibrio**. Para cada sector `$i$`, el valor del capital adelantado (insumos más subsistencias) multiplicado por `$(1+r_i)$` iguala el precio de venta:
 
 $$
 \begin{align*}
@@ -66,7 +66,7 @@ $$
 
 Esta formulación se denomina **forma ricardiana** porque los salarios están integrados en el capital adelantado al inicio del período. El sistema (2) tiene `$n$` ecuaciones y `$n$` incógnitas,`$n-1$` precios relativos y `$r$`, determinando simultáneamente precios y rentabilidad en función de la matriz sociotécnica `$\mathbf{B}$` (sraffa1966).
 
-### Forma 3: Desagregación Salarial `($\mathbf{A}\mathbf{p} + \mathbf{l}w$)`
+### Forma 3: Desagregación Salarial ($\mathbf{A}\mathbf{p} + \mathbf{l}w$)
 
 Como `$\mathbf{B} = \mathbf{A} + \mathbf{l}\mathbf{s}$` y `$w = \mathbf{s}\mathbf{p}$`, podemos sustituir en (2) para separar explícitamente el capital material del capital salarial:
 
@@ -101,7 +101,7 @@ $$
 \end{align*}
 $$
 
-| Escenario de Mercado | Precio Relativo `($p_{21}$)` | Tasa Trigo `($r_1$)` | Tasa Hierro `($r_2$)` | Dinámica Competitiva |
+| Escenario de Mercado | Precio Relativo ($p_{21}$) | Tasa Trigo ($r_1$) | Tasa Hierro ($r_2$) | Dinámica Competitiva |
 | :--- | :--- | :--- | :--- | :--- |
 | **Desequilibrio 1** | `$p_{21} = 10.00$` | `$43.75\%$` | `$0.00\%$` | Sale capital del hierro hacia el trigo; baja oferta de hierro y sube `$p_{21}$` |
 | **Equilibrio clásico** | `$p_{21} = 15.00$` | `$25.00\%$` | `$25.00\%$` | Rentabilidad uniforme; reposición exacta y ausencia de migración de capital |

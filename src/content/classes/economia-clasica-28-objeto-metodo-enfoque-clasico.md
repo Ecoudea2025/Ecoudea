@@ -57,9 +57,9 @@ Las dos grandes teorías generales ortodoxas son la **teoría clásica de los pr
 | **Agente económico esencial** | Productor capitalista (controla técnicas, inversión y escala productiva) | Consumidor (maximiza utilidad subjetiva sujeta a restricción presupuestaria) |
 | **Naturaleza de la producción** | Proceso circular: mercancías producidas por medio de mercancías | Proceso unidireccional (austriaco) o circular con factores primarios escasos |
 | **Trabajo y tierra** | Específicos: el salario y la renta no se determinan como precios de mercancías | Mercancías corrientes: salario y renta se fijan por oferta y demanda (pleno empleo) |
-| **Datos exógenos de partida** | Condiciones técnicas `($\mathbf{A}, \mathbf{l}$)`, salario normal `($\mathbf{s}$)` o tasa de ganancia `($r$)`, excedente | Preferencias subjetivas, dotaciones iniciales de bienes y tecnología |
-| **Variables endógenas** | Precios relativos de producción `($\mathbf{p}$)` y una variable distributiva,`$r$` o `$w$` | Precios relativos y cantidades físicas transadas en todos los mercados |
-| **Noción de equilibrio** | Uniformidad de la tasa de ganancia sectorial `($r_1 = r_2 = \dots = r_n = r$)`; no exige pleno empleo | Vaciado simultáneo de todos los mercados (oferta = demanda) con pleno empleo |
+| **Datos exógenos de partida** | Condiciones técnicas ($\mathbf{A}, \mathbf{l}$), salario normal ($\mathbf{s}$) o tasa de ganancia ($r$), excedente | Preferencias subjetivas, dotaciones iniciales de bienes y tecnología |
+| **Variables endógenas** | Precios relativos de producción ($\mathbf{p}$) y una variable distributiva,`$r$` o `$w$` | Precios relativos y cantidades físicas transadas en todos los mercados |
+| **Noción de equilibrio** | Uniformidad de la tasa de ganancia sectorial ($r_1 = r_2 = \dots = r_n = r$); no exige pleno empleo | Vaciado simultáneo de todos los mercados (oferta = demanda) con pleno empleo |
 
 > **Error común:** Es un error frecuente equiparar "economía clásica" con "economía neoclásica" bajo la etiqueta genérica de "ortodoxia". Aunque ambas comparten el enfoque real (precios relativos antes que monetarios), la teoría clásica es una teoría **objetiva** del excedente, la reproducción y el conflicto distributivo entre clases, mientras que la teoría neoclásica es una teoría **subjetiva** de la escasez, la utilidad marginal y la asignación óptima (Bolaños, 2012).
 

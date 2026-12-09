@@ -18,14 +18,14 @@ En esta práctica resolverás problemas de nivel parcial sobre el sistema defini
 
 ### Bloque A: Sistema de Sraffa y Mercancía Compuesta Patrón (MCP)
 
-> **Consejo de parcial:** Al construir la Mercancía Compuesta Patrón, recuerda que los multiplicadores `$\mathbf{k}$` forman el **vector propio a izquierda** de `$\mathbf{A}$` `($\mathbf{k}\mathbf{A} = \alpha^*\mathbf{k}$)`, mientras que los precios de equilibrio forman el vector propio a derecha de `$\mathbf{B}$`.
+> **Consejo de parcial:** Al construir la Mercancía Compuesta Patrón, recuerda que los multiplicadores `$\mathbf{k}$` forman el **vector propio a izquierda** de `$\mathbf{A}$` ($\mathbf{k}\mathbf{A} = \alpha^*\mathbf{k}$), mientras que los precios de equilibrio forman el vector propio a derecha de `$\mathbf{B}$`.
 
 1. **(Ejemplo resuelto guiado)** Considere la economía básica de dos sectores con matriz técnica `$\mathbf{A} = \begin{bmatrix} 0.2 & 0.1 \\ 0.4 & 0.3 \end{bmatrix}$` y vector de trabajo `$\mathbf{l} = \begin{bmatrix} 0.5 \\ 0.5 \end{bmatrix}$`.
    - a) Calcule el valor propio dominante `$\alpha^*$` de `$\mathbf{A}$` y la razón patrón `$R$`.
    - b) Halle el vector propio a izquierda `$\mathbf{k} = [k_1, k_2]$` normalizado con `$k_1 = 1$` y verifique que la proporción entre producto y medios de producción en la MCP es idéntica para ambos bienes.
    - c) Si los trabajadores reciben `$\omega = 0.60$` del Producto Neto Patrón (PNP), calcule la tasa de ganancia `$r$` mediante la fórmula lineal de Sraffa.
 
-2. **(Ejercicio guiado)** Sobre el sistema básico del punto 1, agregue un tercer bien no básico, perfume, bien 3, que utiliza `$(0.2)$` del bien 1, `$(0.1)$` del bien 2, `$(0)$` de sí mismo y `$(0.4)$` de trabajo. Con el bien 1 como numerario `($p_1 = 1$)`, `$r = 0.50$` y `$w_{l1}^E = 0.80$`, determine `$p_{21}$` y `$p_{31}$`. *, Pista: resuelva primero el subsistema básico `$2\times 2$` para hallar `$p_{21}$` y luego evalúe la tercera ecuación.*
+2. **(Ejercicio guiado)** Sobre el sistema básico del punto 1, agregue un tercer bien no básico, perfume, bien 3, que utiliza `$(0.2)$` del bien 1, `$(0.1)$` del bien 2, `$(0)$` de sí mismo y `$(0.4)$` de trabajo. Con el bien 1 como numerario ($p_1 = 1$), `$r = 0.50$` y `$w_{l1}^E = 0.80$`, determine `$p_{21}$` y `$p_{31}$`. *, Pista: resuelva primero el subsistema básico `$2\times 2$` para hallar `$p_{21}$` y luego evalúe la tercera ecuación.*
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-p2-recta-sraffa-light.svg" alt="Recta sraffiana r = R(1 - omega) con R = 1.1920 y punto (0.60, 47.68%)." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -35,7 +35,7 @@ En esta práctica resolverás problemas de nivel parcial sobre el sistema defini
 
 ### Bloque B: Gravitación (Boggio) y Precios de Reproducción (Torrens y BBK)
 
-> **Consejo de parcial:** En Torrens `($\mathbf{y}_t = (\mathbf{u}+\mathbf{g}_t)\hat{\mathbf{y}}_t \mathbf{B}$)`, la suma de insumos por columna debe igualar la producción total del bien correspondiente. En BBK, la diferencia entre la producción total y esa suma da el consumo improductivo `$\mathbf{F}_t$`.
+> **Consejo de parcial:** En Torrens ($\mathbf{y}_t = (\mathbf{u}+\mathbf{g}_t)\hat{\mathbf{y}}_t \mathbf{B}$), la suma de insumos por columna debe igualar la producción total del bien correspondiente. En BBK, la diferencia entre la producción total y esa suma da el consumo improductivo `$\mathbf{F}_t$`.
 
 3. **(Iteraciones de Boggio)** En el mercado de un bien cuyo precio natural es `$p_i = 5$` y cuya demanda natural es `$y_i = 10$`, la regla Cantillon-Smith es `$p_{it} = 50 / y_{it}$` y la ecuación de ajuste es `$\dot{y}_i = 0.4(p_{it} - 5)$`. Calcule las dos primeras iteraciones discretas, `$t = 1$` y `$t = 2$` partiendo de `$y_{i1} = 20$`.
 
@@ -55,12 +55,12 @@ En esta práctica resolverás problemas de nivel parcial sobre el sistema defini
 
 > **Consejo de parcial:** Para verificar si una trayectoria de reproducción física en Torrens es viable en el período siguiente, multiplica `$\mathbf{y}_t \mathbf{B}^{-1}$` y comprueba que ambas componentes sigan siendo estrictamente positivas.
 
-5. **(Reto de precios BBK en desequilibrio)** Con los datos y tasas exógenas del Punto 4b, `$g_{1t} = 30\%$`, `$g_{2t} = 10\%$`, `$f_{1t} = 0.0870$`, `$f_{2t} = 0.1300$`, resuelva las ecuaciones de circulación BBK tomando el trigo como numerario `($p_1 = 1$)` para hallar el precio relativo `$p_{21(t)}$` y las tasas de ganancia sectoriales `$r_{1t}$` y `$r_{2t}$`.
+5. **(Reto de precios BBK en desequilibrio)** Con los datos y tasas exógenas del Punto 4b, `$g_{1t} = 30\%$`, `$g_{2t} = 10\%$`, `$f_{1t} = 0.0870$`, `$f_{2t} = 0.1300$`, resuelva las ecuaciones de circulación BBK tomando el trigo como numerario ($p_1 = 1$) para hallar el precio relativo `$p_{21(t)}$` y las tasas de ganancia sectoriales `$r_{1t}$` y `$r_{2t}$`.
 
 6. **(Reto de dinámica física de Torrens)** Usando la matriz sociotécnica `$\mathbf{B} = \begin{bmatrix} 6/23 & 3/46 \\ 4 & 1/5 \end{bmatrix}$` y el vector inicial `$\mathbf{y}_0 = [460, \; 60]$`, calcule `$\mathbf{B}^{-1}$` y determine el vector de producciones del período siguiente `$\mathbf{y}_1 = \mathbf{y}_0 \mathbf{B}^{-1}$`.
 
 7. **Verdadero, Falso o Incierto (justifique analíticamente):**
-   *"Si en el modelo BBK los capitalistas de todos los sectores deciden una misma tasa exógena de acumulación `($g_1 = g_2 = g^*$)`, la economía alcanza automáticamente el equilibrio clásico con tasas de ganancia uniformes `($r_1 = r_2$)`."*
+   *"Si en el modelo BBK los capitalistas de todos los sectores deciden una misma tasa exógena de acumulación ($g_1 = g_2 = g^*$), la economía alcanza automáticamente el equilibrio clásico con tasas de ganancia uniformes ($r_1 = r_2$)."*
 
 ## Solucionario y Guía Analítica Paso a Paso
 
@@ -120,7 +120,7 @@ r = R(1 - \omega) = 1.1920(1 - 0.60) = 0.4768 \; (47.68\%) \\tag{ec37-5}
 \end{align*}
 $$
 
-> **Errores frecuentes:** Confundir el vector propio a derecha `($\mathbf{A}\mathbf{v} = \alpha^*\mathbf{v}$)` con el vector propio a izquierda `($\mathbf{k}\mathbf{A} = \alpha^*\mathbf{k}$)`. Las cantidades de la MCP multiplican las **filas** de `$\mathbf{A}$`, por lo que siempre corresponden al vector propio a izquierda.
+> **Errores frecuentes:** Confundir el vector propio a derecha ($\mathbf{A}\mathbf{v} = \alpha^*\mathbf{v}$) con el vector propio a izquierda ($\mathbf{k}\mathbf{A} = \alpha^*\mathbf{k}$). Las cantidades de la MCP multiplican las **filas** de `$\mathbf{A}$`, por lo que siempre corresponden al vector propio a izquierda.
 
 ### Solución Punto 2 (Subsistema Básico y Bien No Básico)
 
@@ -232,6 +232,6 @@ $$
 
 ### Solución Punto 7 (Verdadero/Falso/Incierto)
 
-**Falso.** En el modelo BBK, igualar las tasas de acumulación `($g_1 = g_2 = g^*$)` garantiza únicamente el equilibrio físico de las proporciones de crecimiento, pero **no** garantiza la igualdad de las tasas de ganancia `($r_1 = r_2$)`. Para alcanzar el equilibrio completo de rentabilidad se requiere además que la estructura inicial de producciones posea las buenas proporciones homotéticas, `$\mathbf{y}^*$` vector propio a izquierda de `$\mathbf{B}$`.
+**Falso.** En el modelo BBK, igualar las tasas de acumulación ($g_1 = g_2 = g^*$) garantiza únicamente el equilibrio físico de las proporciones de crecimiento, pero **no** garantiza la igualdad de las tasas de ganancia ($r_1 = r_2$). Para alcanzar el equilibrio completo de rentabilidad se requiere además que la estructura inicial de producciones posea las buenas proporciones homotéticas, `$\mathbf{y}^*$` vector propio a izquierda de `$\mathbf{B}$`.
 
 > **Siguiente paso:** Has finalizado todo el material teórico y práctico del curso **Economía Clásica (1503720)**. Repasa las tablas de síntesis comparativa y verifica tus resultados con los ejemplos numéricos de Bolaños antes de tus evaluaciones.

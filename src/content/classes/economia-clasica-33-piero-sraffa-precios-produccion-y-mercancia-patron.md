@@ -35,7 +35,7 @@ Si `$w^E = 0$`, todo el excedente va a los capitalistas y el sistema (1) coincid
 
 ### Forma Sraffiana Pura (Teoría Definitiva)
 
-Para evitar esa arbitrariedad, Sraffa trata **todo el salario como variable** `($w^E$)` pagado al final del período de producción. Formalmente, la matriz sociotécnica `$\mathbf{B}$` se reemplaza por la matriz técnica `$\mathbf{A}$` y se toma como numerario el **ingreso neto o renta nacional** `$\mathbf{y}(\mathbf{I}-\mathbf{A})\mathbf{p} = 1$`:
+Para evitar esa arbitrariedad, Sraffa trata **todo el salario como variable** ($w^E$) pagado al final del período de producción. Formalmente, la matriz sociotécnica `$\mathbf{B}$` se reemplaza por la matriz técnica `$\mathbf{A}$` y se toma como numerario el **ingreso neto o renta nacional** `$\mathbf{y}(\mathbf{I}-\mathbf{A})\mathbf{p} = 1$`:
 
 $$
 \begin{align*}
@@ -74,11 +74,11 @@ $$
 \end{align*}
 $$
 
-Las dos primeras ecuaciones conforman un **subsistema autónomo e indescomponible** que determina simultáneamente `$p_{21}$` y `$r$` —si `$w_{l1}^E = 15$`, resulta `$p_{21} = 15.66$` y `$r = 36\%$`, . La tercera ecuación calcula el precio del bien no básico `$p_{31}$` de forma puramente pasiva `($p_{31} = 9.83$)` sin influir jamás sobre `$r$` ni sobre los precios básicos (Abraham-Frois & Berrebi, 1976; Bolaños, 2012).
+Las dos primeras ecuaciones conforman un **subsistema autónomo e indescomponible** que determina simultáneamente `$p_{21}$` y `$r$` —si `$w_{l1}^E = 15$`, resulta `$p_{21} = 15.66$` y `$r = 36\%$`, . La tercera ecuación calcula el precio del bien no básico `$p_{31}$` de forma puramente pasiva ($p_{31} = 9.83$) sin influir jamás sobre `$r$` ni sobre los precios básicos (Abraham-Frois & Berrebi, 1976; Bolaños, 2012).
 
 > **Intuición económica:** Un impuesto o una innovación tecnológica en la industria de diamantes solo cambia el precio de los diamantes; en cambio, una mejora técnica en el trigo o el hierro altera toda la estructura de precios y la tasa de ganancia de la economía.
 
-## La Frontera Salario-Beneficio `($w^E - r$)`
+## La Frontera Salario-Beneficio ($w^E - r$)
 
 Para un sistema bisectorial con numerario bien 1, resolviendo (2) obtenemos la relación implícita entre `$w_{l1}^E$` y `$r$`:
 
@@ -88,7 +88,7 @@ l_1 w_{l1}^E + \gamma w_{l1}^E (1 + r) + a_{22}(1 + r) &= 1, \qquad \gamma = a_{
 \end{align*}
 $$
 
-De (5) se derivan los extremos de la frontera: la tasa máxima de ganancia `$R = (1-a_{22})/a_{22}$`, cuando `$w_{l1}^E = 0$`,  y el salario máximo `$\hat{W}_{l1} = (1-a_{22})/(l_1+\gamma)$`,cuando `$r = 0$`, . Además, la primera derivada es estrictamente negativa `($dw_{l1}^E / dr < 0$)` y la segunda derivada tiene el signo de `$\gamma$`, lo que determina la concavidad o convexidad de la curva.
+De (5) se derivan los extremos de la frontera: la tasa máxima de ganancia `$R = (1-a_{22})/a_{22}$`, cuando `$w_{l1}^E = 0$`,  y el salario máximo `$\hat{W}_{l1} = (1-a_{22})/(l_1+\gamma)$`,cuando `$r = 0$`, . Además, la primera derivada es estrictamente negativa ($dw_{l1}^E / dr < 0$) y la segunda derivada tiene el signo de `$\gamma$`, lo que determina la concavidad o convexidad de la curva.
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-frontera-composiciones-light.svg" alt="Frontera salario-beneficio según el signo de gamma y límite de subsistencia del Ejemplo 11." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -143,7 +143,7 @@ El valor propio dominante es `$\alpha^* = 0.3899$`, lo que arroja la razón patr
 
 ### La Relación Lineal Exacta `$r = R(1 - \omega)$`
 
-Si normalizamos el sistema de precios usando el PNP como numerario `($\mathbf{k}(\mathbf{I}-\mathbf{A})\mathbf{p} = 1$)` y denotamos por `$\omega = w^E L$` la fracción del PNP destinada a salarios, la tasa de ganancia del sistema concreto obedece la célebre ecuación lineal sraffiana:
+Si normalizamos el sistema de precios usando el PNP como numerario ($\mathbf{k}(\mathbf{I}-\mathbf{A})\mathbf{p} = 1$) y denotamos por `$\omega = w^E L$` la fracción del PNP destinada a salarios, la tasa de ganancia del sistema concreto obedece la célebre ecuación lineal sraffiana:
 
 $$
 \begin{align*}
@@ -192,6 +192,6 @@ Ajusta la participación salarial $\omega$ en el Producto Neto Patrón y los coe
 - **Forma sraffiana pura:** Sistema `$\mathbf{A}\mathbf{p}(1+r)+\mathbf{l}w^E = \mathbf{p}$` donde todo el salario es variable y se paga *post-factum* desde el excedente.
 - **Matriz descomponible:** Matriz técnica en la que existe al menos un subconjunto de bienes (no básicos) que no entran como insumos en la producción de los bienes básicos.
 - **Mercancía Compuesta Patrón (MCP):** Canasta de bienes básicos construida mediante el vector propio a izquierda de `$\mathbf{A}$` cuyo valor es invariante ante cambios en `$r$` o `$w^E$`.
-- **Razón patrón `($R$)`:** Tasa física máxima de excedente del sistema patrón `($R = (1-\alpha^*)/\alpha^*$)`, independiente de los precios.
+- **Razón patrón ($R$):** Tasa física máxima de excedente del sistema patrón ($R = (1-\alpha^*)/\alpha^*$), independiente de los precios.
 
 > **Siguiente paso:** Hasta aquí hemos explicado los precios de equilibrio de largo plazo. En la **Clase 7** abandonaremos el reposo del equilibrio para estudiar los **precios de mercado**, la metáfora de la **gravitación** de Cantillon y Smith y su demostración matemática en el **modelo de Boggio**.

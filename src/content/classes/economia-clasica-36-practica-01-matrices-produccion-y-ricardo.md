@@ -54,7 +54,7 @@ En esta práctica entrenarás la formulación matricial del sistema productivo c
 
 6. **(Reto de composición de capital)** En un sistema bisectorial sin capital circulante en el sector 1, los coeficientes son `$a_{12} = 0.25$`, `$l_1 = 0.50$`, `$a_{22} = 0.20$` y `$l_2 = 0.80$`. Calcule `$\gamma$`, determine cuál sector tiene mayor composición de capital y prediga el efecto sobre `$p_{21}$` cuando la tasa de ganancia `$r$` aumenta de `$(10\%)$` a `$(20\%)$` con salario `$w$` decreciente.
 
-7. **(Reto de trabajo comandado vs. incorporado)** En la sociedad civilizada de Adam Smith, la producción de una unidad de paño incorpora `$L_1 = 4$` unidades de trabajo directo y no usa medios de producción materiales. Si la tasa natural de ganancia es `$r = 0.25$`, determine cuántas unidades de trabajo comanda una unidad de paño en equilibrio `($P_{1l}$)` y verifique la brecha respecto al trabajo incorporado.
+7. **(Reto de trabajo comandado vs. incorporado)** En la sociedad civilizada de Adam Smith, la producción de una unidad de paño incorpora `$L_1 = 4$` unidades de trabajo directo y no usa medios de producción materiales. Si la tasa natural de ganancia es `$r = 0.25$`, determine cuántas unidades de trabajo comanda una unidad de paño en equilibrio ($P_{1l}$) y verifique la brecha respecto al trabajo incorporado.
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-p1-wr-gamma-light.svg" alt="Frontera w_l1 - r convexa para gamma = +0.10 frente al caso lineal gamma = 0." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -240,7 +240,7 @@ Por lo tanto, `$r = \frac{1}{\lambda^*} - 1 = \frac{1}{0.7702} - 1 = 0.2984$`, e
 
 ### Solución Punto 5 (Modelo Trigo-Trigo)
 
-Aplicando directamente las ecuaciones de equilibrio sobre la tierra marginal `($\bar{b}_{11} = 0.80$)`:
+Aplicando directamente las ecuaciones de equilibrio sobre la tierra marginal ($\bar{b}_{11} = 0.80$):
 
 $$
 \begin{align*}

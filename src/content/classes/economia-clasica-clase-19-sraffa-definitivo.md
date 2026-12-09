@@ -41,7 +41,7 @@ $$
 <details>
 <summary>Contar incógnitas en el 2×2 del curso</summary>
 
-Con `$n = 2$` y numerario `$p_2 = 1$`: 2 ecuaciones, 3 incógnitas (`$p_1$, `$r$`, `$w$`). Fija `$w$` por negociación (digamos `$w = \bar{w}$`) y resuelve `$p_1, r$`; o fija `$r$` por la tasa monetaria y resuelve `$p_1, w$`. Caso límite `$w = 0$`: el sistema vuelve al homogéneo y `$r$` salta a `$R = 44{,}9\%$` sin necesidad de precios previos — la técnica manda cuando nadie reclama salario.
+Con `$n = 2$` y numerario `$p_2 = 1$`: 2 ecuaciones, 3 incógnitas ($p_1$, $r$`, `$w$`). Fija `$w$` por negociación (digamos `$w = \bar{w}$`) y resuelve `$p_1, r$`; o fija `$r$` por la tasa monetaria y resuelve `$p_1, w$`. Caso límite `$w = 0$`: el sistema vuelve al homogéneo y `$r$` salta a `$R = 44{,}9\%$` sin necesidad de precios previos — la técnica manda cuando nadie reclama salario.
 
 </details>
 

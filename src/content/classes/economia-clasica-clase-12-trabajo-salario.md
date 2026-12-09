@@ -49,7 +49,7 @@ $$
 
 <Ejemplo>
 
-Verifica la consistencia: con `$n_1 = 50{.}000$`, `$n_2 = 10{.}000$`, `$w_2 = 2w_1$, la masa salarial es `$W = 50{.}000\,w_1 + 10{.}000 \times 2w_1 = 70{.}000\,w_1$`. Participaciones: `$W_1/W = 50/70$`, `$W_2/W = 20/70$`. Luego `$L_1 = \frac{5}{7} \times 140{.}000 = 100{.}000$` y `$L_2 = \frac{2}{7} \times 140{.}000 = 40{.}000$`. Exacto: las dos vías (equivalentes metalúrgicos y jornada social) coinciden porque ambas ponderan por salarios.
+Verifica la consistencia: con `$n_1 = 50{.}000$`, `$n_2 = 10{.}000$`, $w_2 = 2w_1$, la masa salarial es $W = 50{.}000\,w_1 + 10{.}000 \times 2w_1 = 70{.}000\,w_1$`. Participaciones: `$W_1/W = 50/70$`, `$W_2/W = 20/70$`. Luego `$L_1 = \frac{5}{7} \times 140{.}000 = 100{.}000$` y `$L_2 = \frac{2}{7} \times 140{.}000 = 40{.}000$`. Exacto: las dos vías (equivalentes metalúrgicos y jornada social) coinciden porque ambas ponderan por salarios.
 
 </Ejemplo>
 

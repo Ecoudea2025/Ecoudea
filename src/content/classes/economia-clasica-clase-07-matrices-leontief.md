@@ -78,5 +78,5 @@ Solo un excedente compuesto de básicos (en cantidades suficientes) puede acumul
 3. **Puente a precios**: `$\mathbf{B}$` será el determinante fundamental de los precios naturales (clase 11).
 
 <Ejercicio>
-Con los `$b_{ij}$` del trigo-hierro (`$b_{11}=0{,}4$, `$b_{12}=0{,}1463$, `$b_{21}=1{,}3666$, `$b_{22}=0$`), verifica `$\mathbf{B}-\mathbf{A} = \mathbf{l}\mathbf{s}$` celda por celda antes de la práctica 09.
+Con los `$b_{ij}$` del trigo-hierro ($b_{11}=0{,}4$, $b_{12}=0{,}1463$, $b_{21}=1{,}3666$, $b_{22}=0$`), verifica `$\mathbf{B}-\mathbf{A} = \mathbf{l}\mathbf{s}$` celda por celda antes de la práctica 09.
 </Ejercicio>
