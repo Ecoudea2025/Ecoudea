@@ -48,19 +48,15 @@ Un Principal neutral al riesgo contrata a un Agente con utilidad `$V(w, e) = \sq
 ### Solución 1
 1. **Valor esperado:** `$E[W] = 0.5(100) + 0.5(400) = 250$`.
 2. **Utilidad esperada y equivalente cierto:**
-   `
    $$
    E[U(W)] = 0.5 \ln(100) + 0.5 \ln(400) = \ln\left(\sqrt{100 \times 400}\right) = \ln(200)
    $$
-`
    Por tanto, `$\ln(C) = \ln(200) \implies C(f, U) = 200$`.
 3. **Prima de riesgo:** `$\Pi = E[W] - C = 250 - 200 = 50$`.
 4. **Coeficientes de Arrow-Pratt:** Para `$U(W) = \ln(W)$`, `$U'(W) = 1/W$` y `$U''(W) = -1/W^2$`, luego:
-   `
    $$
    \gamma_A(W) = -\frac{-1/W^2}{1/W} = \frac{1}{W}, \qquad \gamma_R(W) = W \cdot \frac{1}{W} = 1
    $$
-`
 
 ### Solución 2
 1. **Comparación binaria (sin seguro frente a póliza completa de `$\$75$`, respectivamente):**
@@ -69,17 +65,13 @@ Un Principal neutral al riesgo contrata a un Agente con utilidad `$V(w, e) = \sq
    Como `$30.5897 > 30.4138$`, Samara **rechaza la póliza completa** de `$\$75$` porque el recargo sobre la prima justa (como `$75$` frente a `$0.2(300) = 60$`, respectivamente) es demasiado alto para su nivel de aversión.
 2. **Cobertura óptima continua `$q^*$` con `$\pi = 0.25$`:**
    Igualamos la condición de primer orden de la [Clase 19](/cursos/microeconomia-ii/microeconomia-ii-23-clase-19-seguros-capm-paradojas "Recorderis: Clase 19: Seguros, Administración del Riesgo, CAPM y Paradojas"):
-   `
    $$
    \frac{U'(W_{\text{malo}})}{U'(W_{\text{bueno}})} = \sqrt{\frac{W_{\text{bueno}}}{W_{\text{malo}}}} = \frac{0.8(0.25)}{0.2(0.75)} = \frac{0.20}{0.15} = \frac{4}{3}
    $$
-`
    Elevando al cuadrado: `$\frac{1000 - 0.25 q^*}{700 + 0.75 q^*} = \frac{16}{9}$`. Resolviendo:
-   `
 $$
 9000 - 2.25 q^* = 11200 + 12 q^* \implies 14.25 q^* = -2200
 $$
-`
    Como `$q^* < 0$` y las coberturas no pueden ser negativas `$(q \ge 0)$`, la solución óptima restringida es de esquina: **`$q^* = 0$`** (autoaseguramiento total).
 
 ### Solución 3
@@ -98,22 +90,16 @@ La banda de equilibrios separadores es `$e^* \in [5, 10]$`, y el equilibrio sepa
 Sean `$u_1 = \sqrt{w_1}$` y `$u_2 = \sqrt{w_2}$`, de modo que `$w_1 = u_1^2$` y `$w_2 = u_2^2$`.
 - **(a) First best (esfuerzo observable):** Se asegura por completo al agente `$(u_1 = u_2 = u)$` y se satura `$RP$`: `$u - 2 = 4 \implies u^* = 6 \implies w^* = 36$`. El costo esperado para el Principal es `$36$` y su beneficio esperado neto es `$0.2(50) + 0.8(200) - 36 = 170 - 36 = 134$`.
 - **(b) Second best (acción oculta):** Como `$RP$` y `$RI$` están activas con igualdad para inducir `$e_H$`:
-  `
   $$
   0.2 u_1 + 0.8 u_2 - 2 = 4 \implies 0.2 u_1 + 0.8 u_2 = 6
   $$
-`
-  `
 $$
 0.2 u_1 + 0.8 u_2 - 2 = 0.6 u_1 + 0.4 u_2 - 0 \implies 0.4(u_2 - u_1) = 2 \implies u_2 - u_1 = 5
 $$
-`
   Sustituyendo `$u_2 = u_1 + 5$` en la primera ecuación:
-  `
 $$
 0.2 u_1 + 0.8(u_1 + 5) = 6 \implies u_1 + 4 = 6 \implies u_1^* = 2, \qquad u_2^* = 7
 $$
-`
   Elevando al cuadrado para recuperar los salarios: **`$w_1^* = 4$`** (si fracasa) y **`$w_2^* = 49$`** (si tiene éxito). El costo salarial esperado sube a `$0.2(4) + 0.8(49) = 0.8 + 39.2 = 40$`, generando un **costo de agencia** de `$40 - 36 = 4$` unidades monetarias respecto al *first best*.
 
 > **Siguiente paso:** Has completado todas las unidades y talleres de Microeconomía II. Repasa los simuladores interactivos de las Clases 07, 13 y 15 y utiliza las cinco prácticas como autoevaluación antes de tus parciales.

@@ -38,7 +38,7 @@ Una red social local tiene demanda inversa dada por `$p(n) = n(40 - n)$` pesos, 
 El bar cultural *Las Ruinas Circulares* tiene un costo fijo de montaje nocturno y un costo marginal por asistente casi nulo hasta llenar su aforo. Su atractivo depende de la cantidad de asistentes `$n$` según `$p(n) = 0.5 n (100 - n)$`. Si fija un cover único de `$p = 800$`, halla la masa crítica mínima necesaria para que el bar no se quede vacío y la concurrencia estable esperada.
 
 ### Ejercicio 6 (Conexión: [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") — Mecanismo de Clarke-Groves)
-Tres vecinos evalúan construir un parque que cuesta `\$900$` (repartido en `\$300$` por vecino). Sus beneficios brutos reales son `\$500$` (Ana), `\$400$` (Beto) y `\$200$` (Camilo), de modo que sus beneficios netos si se construye son `+200`, `+100` y `-100`. Explica por qué el proyecto es socialmente deseable y calcula el impuesto pivote de Clarke que paga cada uno al votar honestamente.
+Tres vecinos evalúan construir un parque que cuesta \$900 (repartido en \$300 por vecino). Sus beneficios brutos reales son \$500 (Ana), \$400 (Beto) y \$200 (Camilo), de modo que sus beneficios netos si se construye son `+200`, `+100` y `-100`. Explica por qué el proyecto es socialmente deseable y calcula el impuesto pivote de Clarke que paga cada uno al votar honestamente.
 
 ## Soluciones paso a paso
 
@@ -53,17 +53,13 @@ Las ponderaciones de `$Y$` son `$1-\alpha = 3/4 = 0.75$` para el Agente 1 y `$1-
 - **(a) Viven solos:** `$Y_1^{\text{solo}} = \frac{0.75(100)}{2} = 37.5$`, `$Y_2^{\text{solo}} = \frac{0.80(160)}{2} = 64$`.
 - **(b) Contribuciones voluntarias (Nash):** Como el Agente 2 por sí solo ya provee `$64 > 37.5$`, el Agente 1 actúa como polizón (como `$y_1 = 0$`, gasta todo `$X_1 = 100$`, respectivamente), y el equilibrio voluntario queda en `$Y_{\text{Nash}} = 64$`.
 - **(c) Samuelson y Lindahl:** La Regla de Samuelson con Cobb-Douglas da:
-  `
   $$
   Y^* = \frac{0.75(100) + 0.80(160)}{2} = \frac{75 + 128}{2} = \frac{203}{2} = 101.5
   $$
-`
   Los consumos privados son `$X_1 = 0.25(100) = 25$` y `$X_2 = 0.20(160) = 32$`. Verificamos la suma vertical de `$RMS$`:
-  `
 $$
 RMS_1 + RMS_2 = \frac{3 X_1}{Y^*} + \frac{4 X_2}{Y^*} = \frac{75 + 128}{101.5} = \frac{203}{101.5} = 2 = \frac{P_y}{P_x}
 $$
-`
   Los precios personalizados de Lindahl son `$\phi_1 = 2 \cdot \frac{75}{203} \approx 0.739$` y `$\phi_2 = 2 \cdot \frac{128}{203} \approx 1.261$` (suman `$2.00 = P_y$`, respectivamente).
 
 ### Solución 3

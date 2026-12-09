@@ -48,7 +48,7 @@ Tomemos los valores iniciales del simulador: `$BMg(Q) = 100 - Q$`, `$CMgP = 20$`
 
 1. **Sin intervención estatal:** El mercado iguala `$100 - Q = 20$`, produciendo `$Q_m = 80$` a un precio `$P_m = 20$`. Como el daño externo es `$15$` por unidad, el costo social verdadero es `$35$`, generando una pérdida irrecuperable de `$\frac{1}{2}(80 - 65)(15) = 112.5$`.
 2. **Con impuesto pigouviano `$t^* = 15$`:** El nuevo costo marginal efectivo para la firma es `$20 + 15 = 35$`. La firma reduce la producción al óptimo social `$Q^* = 65$`, el precio al consumidor sube a `$35$` y el Estado recauda `$15 \times 65 = 975$`.
-3. **Con norma de comando y control `$(Q \le 65)$`:** Se alcanza también `$Q^* = 65$` y `$P^* = 35$`, eliminando la pérdida de `$112.5$`, pero el recaudo fiscal es cero y los `\$975$` quedan como renta extraordinaria en manos de la firma regulada.
+3. **Con norma de comando y control `$(Q \le 65)$`:** Se alcanza también `$Q^* = 65$` y `$P^* = 35$`, eliminando la pérdida de `$112.5$`, pero el recaudo fiscal es cero y los \$975 quedan como renta extraordinaria en manos de la firma regulada.
 4. **Salto tecnológico de mitigación:** Con umbral en `$\bar{q} = 42$` (el `$65\%$` de `$Q^*$`, respectivamente), el costo marginal salta de `$2(0.4)(42) = 33.6$` a `$2(0.8)(42) = 67.2$`, un salto de `$33.6$` unidades monetarias.
 
 > **Error común:** Asumir que la curva de costo marginal de mitigación siempre es continua. En la práctica industrial, pasar de un filtro mecánico básico a una planta de tratamiento químico introduce saltos discretos que explican por qué ciertas empresas responden rápido a impuestos bajos y luego se vuelven insensibles hasta que la tasa supera el umbral `$\beta$`.

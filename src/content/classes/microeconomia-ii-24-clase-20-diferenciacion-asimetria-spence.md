@@ -44,17 +44,13 @@ Supongamos dos tipos de trabajadores: productividad alta `$(y_H = 25)$` y produc
 Buscamos un **equilibrio separador** donde las empresas pagan `$w = 25$` a quien alcance al menos `$e^*$` años de estudio y `$w = 10$` a quien estudie `$0$`. Para que los dos tipos se separen voluntariamente deben cumplirse dos desigualdades de autoselección:
 
 1. **El tipo bajo no imita al tipo alto:**
-   `
    $$
    y_L \ge y_H - c_L e^* \implies 10 \ge 25 - 3 e^* \implies 3 e^* \ge 15 \implies e^* \ge 5 = e_{\min}
    $$
-`
 2. **El tipo alto sí prefiere estudiar `$e^*$` antes que ganar `$y_L$` sin estudiar:**
-   `
    $$
    y_H - c_H e^* \ge y_L \implies 25 - 1.5 e^* \ge 10 \implies 1.5 e^* \le 15 \implies e^* \le 10 = e_{\max}
    $$
-`
 
 Por tanto, cualquier nivel de señal `$e^* \in [5, 10]$` sostiene un equilibrio separador. El más eficiente (el de menor desperdicio de señalización, elegido bajo el criterio intuitivo) es `$e^* = e_{\min} = 5$`. Si `$c_H \ge c_L$`, el intervalo se vacía y la separación sería imposible.
 

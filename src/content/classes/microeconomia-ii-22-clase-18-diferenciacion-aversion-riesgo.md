@@ -28,32 +28,24 @@ Kenneth Arrow y John Pratt resolvieron este problema definiendo dos coeficientes
 
 1. **Familia CARA (Aversión Absoluta Constante):** `$U(W) = -e^{-a W}$` con `$a > 0$`.
    Calculamos sus dos primeras derivadas:
-   `
    $$
    U'(W) = a e^{-a W} > 0, \qquad U''(W) = -a^2 e^{-a W} < 0
    $$
-`
    Dividiendo:
-   `
 $$
 \gamma_A(W) = -\frac{-a^2 e^{-a W}}{a e^{-a W}} = a \text{ (constante)}, \qquad \gamma_R(W) = a W \text{ (creciente)}
 $$
-`
    Bajo CARA, el monto óptimo en dólares invertido en activos riesgosos es independiente de la riqueza inicial `$W$`.
 
 2. **Familia CRRA (Aversión Relativa Constante):** `$U(W) = \frac{W^{1-\rho}}{1-\rho}$` para `$\rho \neq 1$` (y `$U(W) = \ln W$` cuando `$\rho = 1$`, respectivamente).
    Derivamos paso a paso:
-   `
    $$
    U'(W) = W^{-\rho} > 0, \qquad U''(W) = -\rho W^{-\rho - 1} < 0
    $$
-`
    Calculamos ambos coeficientes de Arrow-Pratt:
-   `
 $$
 \gamma_A(W) = -\frac{-\rho W^{-\rho-1}}{W^{-\rho}} = \frac{\rho}{W} \text{ (decreciente: DARA)}, \qquad \gamma_R(W) = W \cdot \frac{\rho}{W} = \rho \text{ (constante)}
 $$
-`
    Bajo CRRA, la **proporción** de la riqueza invertida en activos riesgosos permanece constante a medida que crece el patrimonio.
 
 <figure class="eco-figure">
@@ -67,17 +59,13 @@ $$
 Para traducir la aversión al riesgo en pesos concretos definimos dos cantidades que el estudiante no debe confundir:
 
 - **Equivalente cierto `$(C(f, U))$`:** Es la cantidad de dinero **segura** que entrega exactamente la misma utilidad que la lotería riesgosa `$f$`:
-  `
   $$
   U(C) = E[U(W)] \implies C(f, U) = U^{-1}\left(E[U(W)]\right)
   $$
-`
 - **Prima de riesgo `$(\Pi)$`:** Es la diferencia entre el valor esperado de la lotería y su equivalente cierto:
-  `
   $$
   \Pi = E[W] - C(f, U)
   $$
-`
   Representa la cantidad máxima de dinero que el agente está dispuesto a sacrificar (o pagar por encima de la pérdida esperada) para eliminar por completo la incertidumbre.
 
 Retomando el ejemplo de la [Clase 17](/cursos/microeconomia-ii/microeconomia-ii-21-clase-17-riesgo-vnm-jensen "Recorderis: Clase 17: Loterías, Utilidad Esperada VNM y Jensen") (como `$W_1 = 16, W_2 = 100, p = 0.5$` y `$U(W) = \sqrt{W}$`, donde `$\rho = 0.5$`, respectivamente): como `$E[U(W)] = 7.00$`, invertimos `$U(C) = \sqrt{C} = 7.00 \implies C = 49$`. Como `$E[W] = 58$`, la prima de riesgo es `$\Pi = 58 - 49 = 9$`. El agente está dispuesto a aceptar `$49$` seguros (renunciando a `$9$` de esperanza matemática) antes que enfrentar la lotería.

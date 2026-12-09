@@ -34,17 +34,13 @@ $$
 sujeto a dos restricciones fundamentales:
 
 1. **Restricción de Participación `$(RP)$`:** El Agente debe aceptar el contrato obteniendo al menos su utilidad de reserva:
-   `
    $$
    (1 - p_H) u(w_1) + p_H u(w_2) - c(e_H) \ge \bar{u}
    $$
-`
 2. **Restricción de Compatibilidad de Incentivos `$(RI)$`:** El Agente debe preferir elegir `$e_H$` frente a `$e_L$` (y frente a cualquier otro esfuerzo posible):
-   `
    $$
    (1 - p_H) u(w_1) + p_H u(w_2) - c(e_H) \ge (1 - p_L) u(w_1) + p_L u(w_2) - c(e_L)
    $$
-`
 
 Si el esfuerzo fuera observable (**First Best**), no necesitaríamos `$RI$`. El Principal simplemente igualaría las utilidades marginales asegurando por completo al Agente (como `$w_1 = w_2 = w^*$` tal que `$u(w^*) = \bar{u} + c(e_H)$`, respectivamente). Con acción oculta (**Second Best**), si pagara `$w_1 = w_2$`, la `$RI$` se reduciría a `$-c(e_H) \ge -c(e_L)$`, lo cual es imposible. Por tanto, en el *second best* el Principal debe romper el seguro completo pagando **`$w_2 > w_1$`**, imponiendo riesgo al Agente como costo inevitable de agencia (Grossman y Hart, 1983).
 
@@ -62,11 +58,9 @@ El **Teorema de Fudenberg y Tirole (1991)** demuestra que si la distribución de
 
 1. Basta considerar la **Restricción de Participación `$(RP)$`** activa con igualdad y la **Restricción de Incentivos local adyacente `$(RI)$`** activa con igualdad (reduciendo por ejemplo cuatro restricciones de incentivos a dos restricciones activas o a una sola condición de primer orden en el caso continuo).
 2. Matemáticamente, el multiplicador `$\mu$` de la restricción `$RI$` es estrictamente positivo `$(\mu > 0)$`, y los salarios óptimos cumplen la condición de Euler de agencia:
-   `
    $$
    \frac{1}{u'(w_s)} = \lambda + \mu \left[ 1 - \frac{p_L(x_s)}{p_H(x_s)} \right]
    $$
-`
    Como el cociente `$p_L / p_H$` decrece cuando mejora el resultado `$x_s$` (por MLRP), el lado derecho crece con `$x_s$`, probando que el salario óptimo `$w_s$` es **estrictamente creciente con el desempeño**.
 
 > **Intuición económica:** El Principal no paga más cuando hay buena cosecha porque quiera premiar la suerte, sino porque la buena cosecha es una **señal estadística** (MLRP) de que es más probable que el agente haya trabajado duro.

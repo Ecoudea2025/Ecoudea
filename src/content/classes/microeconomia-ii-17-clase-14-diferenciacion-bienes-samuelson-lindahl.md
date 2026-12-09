@@ -35,11 +35,9 @@ Además de estos dos ejes, la literatura distingue tres conceptos complementario
 ¿Cómo cambia la condición de eficiencia cuando pasamos de un bien privado `$X$` a un bien público puro `$Y$`?
 
 1. **Bien privado `$(X)$`:** La oferta total se reparte entre los consumidores `$(X = x_1 + x_2)$`, y todos enfrentan el mismo precio `$P_x$`. Por ello, la demanda de mercado se obtiene mediante **suma horizontal de cantidades**, y la eficiencia exige igualar las `$RMS$` individuales al costo marginal relativo:
-   `
    $$
    RMS_1 = RMS_2 = \frac{P_x}{P_y} = TMT_{x,y}
    $$
-`
 2. **Bien público puro `$(Y)$`:** Como es no rival, ambos consumen exactamente la **misma cantidad** `$(Y_1 = Y_2 = Y)$`. En cambio, cada agente puede valorar ese bien de forma distinta. Para hallar el beneficio marginal social de una unidad adicional de `$Y$`, debemos sumar verticalmente lo que cada individuo está dispuesto a pagar por esa misma unidad (Samuelson, 1954).
 
 <figure class="eco-figure">

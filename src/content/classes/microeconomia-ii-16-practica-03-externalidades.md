@@ -51,18 +51,14 @@ La vacunación contra un virus tiene demanda privada `$BMgP(Q) = 80 - Q$`, costo
 ### Solución 1
 1. **Equilibrio privado:** `$BMg(Q_m) = CMgP(Q_m) \implies 120 - Q_m = 20 \implies Q_m = 100$`, `$P_m = 20$`.
 2. **Óptimo social:** El daño marginal externo es `$CMgE(Q) = D'(Q) = Q$`. Por tanto `$CMgS(Q) = 20 + Q$`. Igualando `$BMg = CMgS$`:
-   `
    $$
    120 - Q^* = 20 + Q^* \implies 2Q^* = 100 \implies Q^* = 50, \qquad P^* = 70
    $$
-`
 3. **Impuesto pigouviano óptimo:** Debe igualar al `$CMgE$` evaluado en `$Q^* = 50$`, luego `$t^* = Q^* = 50$` por unidad. Nota que si alguien evaluara en `$Q_m = 100$`, pondría un impuesto erróneo de `$100$`.
 4. **Pérdida Irrecuperable `$(PIE)$`:** Entre `$Q^* = 50$` y `$Q_m = 100$`, la base es `$50$` y la altura vertical es `$CMgS(100) - CMgP(100) = 120 - 20 = 100$`:
-   `
    $$
    PIE = \frac{1}{2}(100 - 50)(100) = 2500
    $$
-`
 
 ### Solución 2
 El beneficio neto social es `$W(x) = 40x - x^2 - x^2 = 40x - 2x^2$`. Derivando: `$W'(x) = 40 - 4x = 0 \implies x^* = 10$`. Sin acuerdo, el óptimo privado de la acería es `$40 - 2x = 0 \implies x_m = 20$`.
@@ -86,11 +82,9 @@ Derivando ambas tecnologías: `$CMg_D(q) = q$` para `$q \le 10$` y `$CMg_C(q) = 
 ### Solución 6
 1. **Mercado libre:** `$BMgP = CMg \implies 80 - Q_m = 30 \implies Q_m = 50$`.
 2. **Óptimo social:** El Beneficio Marginal Social es `$BMgS = BMgP + BMgE = (80 - Q) + 20 = 100 - Q$`. Igualando `$BMgS = CMg$`:
-   `
    $$
    100 - Q^* = 30 \implies Q^* = 70
    $$
-`
 3. **Subsidio pigouviano óptimo:** `$s^* = BMgE(Q^*) = 20$` por dosis, que reduce el precio pagado por el usuario a `$30 - 20 = 10$`, elevando la demanda hasta `$80 - 10 = 70$`.
 
 > **Siguiente paso:** En la [Clase 14](/cursos/microeconomia-ii/microeconomia-ii-17-clase-14-diferenciacion-bienes-samuelson-lindahl "Recorderis: Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)") iniciamos la Unidad 4 (Bienes Públicos y Economía de Redes) con nuestra segunda clase de diferenciación conceptual: tipología de bienes y contraste entre bienes privados y regla de Samuelson.
