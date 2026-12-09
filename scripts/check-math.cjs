@@ -34,6 +34,13 @@ for (const f of files(DIST)) {
     bad++;
     console.error(`[math] ${path.relative(DIST, f)}: ${dm.length / 2} bloque(s) $$ sin convertir.`);
   }
+  // Detecta prosa/Markdown rota dentro de <code> por backticks sueltos (fuera de <pre>)
+  const noPre = noScript.replace(/<pre[\s\S]*?<\/pre>/g, '');
+  const brokenCode = noPre.match(/<code>[^<]{0,200}(?:\*\*|\d+\.\s+\*\*|\$[^<$]+\$)[^<]*<\/code>/g);
+  if (brokenCode) {
+    bad++;
+    console.error(`[math] ${path.relative(DIST, f)}: ${brokenCode.length} span(s) <code> con Markdown/math roto (revisa backticks).`);
+  }
 }
 if (bad > 0) {
   console.error(`[math] ${bad} fórmula(s) rota(s). Revisa el TeX indicado arriba.`);

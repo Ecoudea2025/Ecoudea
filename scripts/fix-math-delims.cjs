@@ -37,18 +37,42 @@ for (const file of files) {
       out.push(line);
       continue;
     }
-    if (fence || line.indexOf('$$') === -1) {
+    if (fence) {
       out.push(line);
       continue;
     }
 
-    if (line.trim() === '$$') {
-      out.push(line);
+    // Elimina líneas que solo contienen un backtick suelto (`), que suelen
+    // aparecer envolviendo bloques $$...$$ y rompen la prosa siguiente en <code>.
+    if (/^\s*`\s*$/.test(line)) {
+      continue;
+    }
+
+    // Desenvuelve code-spans inline que mezclan `$...$` con paréntesis o
+    // puntuación (ej. `($\mathbf{A}$)`, `$p_1$, `), porque remarkNormalizeMath
+    // solo desenvuelve `` `$...$` `` exactos.
+    let cleaned = line.replace(/`([^`]+)`/g, (full, inner) => {
+      if (
+        !(inner.startsWith('$') && inner.endsWith('$')) &&
+        /(^|[^\\])\$[^$]+\$/.test(inner)
+      ) {
+        return inner;
+      }
+      return full;
+    });
+
+    if (cleaned.indexOf('$$') === -1) {
+      out.push(cleaned);
+      continue;
+    }
+
+    if (cleaned.trim() === '$$') {
+      out.push(cleaned);
       continue;
     }
 
     // Cada `$$` queda solo en su propia línea.
-    const parts = line.split('$$');
+    const parts = cleaned.split('$$');
     let rebuilt = '';
     for (let i = 0; i < parts.length; i++) {
       if (i > 0) rebuilt += '\n$$\n';
