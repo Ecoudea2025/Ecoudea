@@ -689,6 +689,171 @@
   };
 
   // =========================================================================
+  // 5b. REGRESIÓN LINEAL SIMPLE: MCO, BANDAS IC/IP, RESIDUALES Y R²
+  // =========================================================================
+  // Secuencia determinista de pares (u_x, z_eps) para que los sliders sean suaves
+  const REG_SEED = (() => {
+    const arr = [];
+    let s = 42197;
+    const next = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    for (let i = 0; i < 80; i++) {
+      const ux = 1.5 + 8.5 * ((i + 0.3 + 0.4 * next()) / 80);
+      const u1 = Math.max(1e-9, next());
+      const u2 = next();
+      const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      arr.push([ux, z]);
+    }
+    return arr;
+  })();
+
+  const REGRESION_LINEAL = {
+    id: 'regresion-lineal',
+    title: 'Regresión Lineal Simple: MCO, Bandas IC/IP y Residuales',
+    caption: 'Panel 1: nube de puntos, recta MCO, banda de confianza (media) y banda de predicción (nueva obs.). Panel 2: residuales eᵢ vs. ŷᵢ. Panel 3: R² en función de la dispersión σ.',
+    defaultLayout: '3',
+    supportedLayouts: ['3'],
+    defaults: { b1: 2.0, sigma: 1.5, n: 30, x0: 8.5 },
+    sliders: [
+      { key: 'b1', label: 'Pendiente (β₁)', min: -2.0, max: 4.0, step: 0.2, fmt: (v) => v.toFixed(1) },
+      { key: 'sigma', label: 'Error (σ)', min: 0.5, max: 5.0, step: 0.25, fmt: (v) => v.toFixed(2) },
+      { key: 'n', label: 'Muestra (n)', min: 15, max: 80, step: 5, fmt: (v) => String(Math.round(v)) },
+      { key: 'x0', label: 'Punto x₀', min: 2.0, max: 10.0, step: 0.5, fmt: (v) => v.toFixed(1) },
+    ],
+    presets: [
+      { label: 'Base (ajuste fuerte)', params: { b1: 2.0, sigma: 1.5, n: 30, x0: 8.5 } },
+      { label: 'Alta dispersión (σ ↑)', params: { b1: 2.0, sigma: 4.5, n: 30, x0: 8.5 } },
+      { label: 'Pendiente nula (β₁ = 0)', params: { b1: 0.0, sigma: 2.0, n: 30, x0: 8.5 } },
+      { label: 'Muestra grande (n = 80)', params: { b1: 2.0, sigma: 1.5, n: 80, x0: 8.5 } },
+    ],
+    solve(p) {
+      const n = Math.round(p.n);
+      const b0True = 6.0;
+      const pts = [];
+      let sx = 0, sy = 0;
+      for (let i = 0; i < n; i++) {
+        const [x, z] = REG_SEED[i];
+        const y = b0True + p.b1 * x + p.sigma * z;
+        pts.push([x, y]);
+        sx += x; sy += y;
+      }
+      const xbar = sx / n, ybar = sy / n;
+      let Sxx = 0, Sxy = 0, Syy = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = pts[i][0] - xbar;
+        const dy = pts[i][1] - ybar;
+        Sxx += dx * dx;
+        Sxy += dx * dy;
+        Syy += dy * dy;
+      }
+      const b1Hat = Sxy / Sxx;
+      const b0Hat = ybar - b1Hat * xbar;
+      const resids = pts.map(([x, y]) => {
+        const yh = b0Hat + b1Hat * x;
+        return [yh, y - yh];
+      });
+      const SCE = resids.reduce((acc, [, e]) => acc + e * e, 0);
+      const SCR = Math.max(0, Syy - SCE);
+      const R2 = Syy > 0 ? SCR / Syy : 0;
+      const s2 = SCE / (n - 2);
+      const se = Math.sqrt(s2);
+      const seB1 = Math.sqrt(s2 / Sxx);
+      const tB1 = seB1 > 0 ? b1Hat / seB1 : 0;
+      // Aproximación t_{0.025, df} = 1.96 + 2.37/df
+      const df = n - 2;
+      const tCrit = 1.96 + 2.37 / df + 2.8 / (df * df);
+      const y0Hat = b0Hat + b1Hat * p.x0;
+      const h0 = 1 / n + Math.pow(p.x0 - xbar, 2) / Sxx;
+      const halfIC = tCrit * se * Math.sqrt(h0);
+      const halfIP = tCrit * se * Math.sqrt(1 + h0);
+      return { p, n, pts, resids, xbar, ybar, Sxx, b0Hat, b1Hat, SCE, Syy, R2, se, tB1, tCrit, y0Hat, halfIC, halfIP };
+    },
+    buildPanels(st) {
+      const xgrid = linspace(1.2, 10.3, 90);
+      const df = st.n - 2;
+      const tCrit = st.tCrit;
+      const icLo = [], icHi = [], ipLo = [], ipHi = [];
+      for (const x of xgrid) {
+        const yh = st.b0Hat + st.b1Hat * x;
+        const h = 1 / st.n + Math.pow(x - st.xbar, 2) / st.Sxx;
+        const dIC = tCrit * st.se * Math.sqrt(h);
+        const dIP = tCrit * st.se * Math.sqrt(1 + h);
+        icLo.push([x, yh - dIC]);
+        icHi.push([x, yh + dIC]);
+        ipLo.push([x, yh - dIP]);
+        ipHi.push([x, yh + dIP]);
+      }
+      const ysAll = st.pts.map(([, y]) => y).concat(ipLo.map(([, y]) => y), ipHi.map(([, y]) => y));
+      const ymin1 = Math.floor(Math.min(...ysAll) - 1);
+      const ymax1 = Math.ceil(Math.max(...ysAll) + 1);
+
+      const xhVals = st.resids.map(([yh]) => yh);
+      const xmin2 = Math.floor(Math.min(...xhVals) - 1);
+      const xmax2 = Math.ceil(Math.max(...xhVals) + 1);
+      const eMax = Math.max(3.5, Math.ceil(Math.max(...st.resids.map(([, e]) => Math.abs(e)), 2.2 * st.se) + 0.5));
+
+      const sgrid = linspace(0.5, 5.0, 50);
+      const r2Curve = sgrid.map((sig) => {
+        const varX = st.Sxx / st.n;
+        const r2th = (st.b1Hat * st.b1Hat * varX) / (st.b1Hat * st.b1Hat * varX + sig * sig + 1e-9);
+        return [sig, r2th];
+      });
+
+      return [
+        {
+          id: 'rls-fit',
+          title: '1. Recta MCO, IC (media) e IP (predicción)',
+          domain: { xmin: 1.0, xmax: 10.5, ymin: ymin1, ymax: ymax1, xlabel: 'X', ylabel: 'Y' },
+          curves: [
+            { id: 'reg', pts: [[1.2, st.b0Hat + st.b1Hat * 1.2], [10.3, st.b0Hat + st.b1Hat * 10.3]], color: C.primary, width: 2.8, label: 'ŷ MCO' },
+            { id: 'ic-hi', pts: icHi, color: C.macro, width: 1.6, label: 'IC 95%' },
+            { id: 'ic-lo', pts: icLo, color: C.macro, width: 1.6 },
+            { id: 'ip-hi', pts: ipHi, color: C.amber, width: 1.5, dashed: true, label: 'IP 95%' },
+            { id: 'ip-lo', pts: ipLo, color: C.amber, width: 1.5, dashed: true },
+          ],
+          guides: [{ x1: st.p.x0, y1: st.y0Hat - st.halfIP, x2: st.p.x0, y2: st.y0Hat + st.halfIP, color: C.rose }],
+          points: st.pts.map(([x, y]) => ({ x, y, color: C.muted, r: 3.3, ghost: true })).concat([
+            { x: st.p.x0, y: st.y0Hat, color: C.rose, label: `ŷ(${st.p.x0.toFixed(1)})=${st.y0Hat.toFixed(1)}`, r: 6, priority: 10 },
+          ]),
+          labels: [],
+        },
+        {
+          id: 'rls-resid',
+          title: '2. Diagnóstico de Residuales (eᵢ vs. ŷᵢ)',
+          domain: { xmin: xmin2, xmax: xmax2, ymin: -eMax, ymax: eMax, xlabel: 'Ajustado (ŷᵢ)', ylabel: 'Residual (eᵢ)' },
+          curves: [
+            { id: 'zero', pts: [[xmin2, 0], [xmax2, 0]], color: C.primary, width: 2.0, label: 'e = 0' },
+            { id: 's2p', pts: [[xmin2, 2 * st.se], [xmax2, 2 * st.se]], color: C.rose, width: 1.4, dashed: true, label: '±2σ̂ₑ' },
+            { id: 's2m', pts: [[xmin2, -2 * st.se], [xmax2, -2 * st.se]], color: C.rose, width: 1.4, dashed: true },
+          ],
+          guides: [],
+          points: st.resids.map(([yh, e]) => ({ x: yh, y: e, color: C.secondary, r: 3.8 })),
+          labels: [],
+        },
+        {
+          id: 'rls-r2',
+          title: '3. Bondad de Ajuste (R²) vs. Dispersión σ',
+          domain: { xmin: 0.4, xmax: 5.1, ymin: 0, ymax: 1.05, xlabel: 'Desviación del error (σ)', ylabel: 'R²', yfmt: (v) => (v * 100).toFixed(0) + '%' },
+          curves: [
+            { id: 'r2c', pts: r2Curve, color: C.violet, width: 2.6, label: 'R²(σ)' },
+            { id: 'r80', pts: [[0.4, 0.8], [5.1, 0.8]], color: C.muted, width: 1.3, dashed: true, label: '80%' },
+          ],
+          guides: [{ x1: st.p.sigma, y1: 0, x2: st.p.sigma, y2: st.R2, color: C.violet }],
+          points: [{ x: st.p.sigma, y: st.R2, color: C.violet, label: `R²=${(st.R2 * 100).toFixed(1)}%`, r: 6, priority: 10 }],
+          labels: [],
+        },
+      ];
+    },
+    stats(st) {
+      const sig = Math.abs(st.tB1) > st.tCrit;
+      return [
+        { k: 'Recta MCO (ŷ)', val: `${st.b0Hat.toFixed(2)} + ${st.b1Hat.toFixed(2)}x`, delta: `σ̂ₑ = ${st.se.toFixed(2)}` },
+        { k: 'R² y Estadístico t(β₁)', val: `R²=${(st.R2 * 100).toFixed(1)}% | t=${st.tB1.toFixed(2)}`, delta: sig ? 'Rechaza H₀: β₁=0' : 'No rechaza H₀' },
+        { k: `En x₀=${st.p.x0.toFixed(1)}: IC vs IP`, val: `ŷ₀=${st.y0Hat.toFixed(2)}`, delta: `±${st.halfIC.toFixed(2)} (IC) vs ±${st.halfIP.toFixed(2)} (IP)` },
+      ];
+    },
+  };
+
+  // =========================================================================
   // 6. OFERTA Y DEMANDA DE TRABAJO (Clase 19)
   // =========================================================================
   const MERCADO_LABORAL = {
@@ -3089,6 +3254,7 @@
     'fisher-intertemporal': FISHER,
     'deuda-sostenibilidad': DEUDA,
     'hipotesis-potencia': HIPOTESIS,
+    'regresion-lineal': REGRESION_LINEAL,
     'transformaciones-funciones': TRANSFORMACIONES,
     'limites-epsilon-delta': LIMITES_ED,
     'derivada-optimizacion': DERIVADA_OPT,

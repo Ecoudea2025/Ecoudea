@@ -4,6 +4,7 @@ course: "estadistica-ii"
 order: 23
 classType: "clase"
 description: "Análisis de Regresión Lineal Simple - Prueba de hipótesis - Intervalos de confianza Análisis de Regresión Lineal Múltiple - Prueba de hipótesis - Intervalos de confianza Revisión de supuestos del modelo - Linealidad - Normalidad - Homocedasticidad - Independencia - Multicolinealidad"
+math: true
 ---
 
 ## Análisis de Regresión Lineal Simple
@@ -95,9 +96,105 @@ $$
   la variable independiente `$X$`. En caso contrario, no existe relación
   lineal entre `$X$` y `$Y$`, es decir, la variable `$X$` no es adecuada
   para predecir el comportamiento de `$Y$`.
-- En <tt>R</tt>, los intervalos de confianza para todos los coeficientes
+- En <tt>R</tt>, los intervalos de confianza del $(1-\alpha)\times 100\%$ para todos los coeficientes
   del modelo pueden obtenerse mediante la función <tt>confint(modelo,
-  level = 0.95)</tt>.
+  level = 1 - alpha)</tt> (por ejemplo, <tt>level = 0.95</tt>).
+
+<button id="Show1" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide1" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito1">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Retome los resultados obtenidos en el <strong>Caso 1 de la Clase 17</strong> (espacio asignado $X$ en estanterías y ventas semanales $Y$, con $n=15$), donde se encontró que:
+
+$$
+\begin{align*}
+  \bar{X} = 5, \qquad S_{xx} = 40, \qquad \hat{\beta}_0 = 443.6833, \qquad \hat{\beta}_1 = 12.25, \qquad \hat{\sigma}^2_e = 159.2641
+\end{align*}
+$$
+
+Con un nivel de significancia $\alpha = 0.05$:
+<ol>
+<li>Pruebe si el espacio asignado $X$ tiene una relación lineal significativa con las ventas semanales $Y$ ($H_0: \beta_1 = 0$ vs. $H_1: \beta_1 \neq 0$) usando región crítica y P-valor.</li>
+<li>Calcule los intervalos de confianza del $95\%$ para $\beta_0$ y $\beta_1$, e interprételos.</li>
+</ol>
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+<strong>1. Prueba de hipótesis para $\beta_1$:</strong><br>
+Se plantea el juego de hipótesis para evaluar la significancia de la pendiente:
+
+$$
+\begin{align*}
+  H_0 &: \beta_1 = 0 \\
+  H_1 &: \beta_1 \neq 0
+\end{align*}
+$$
+
+El error estándar y el estadístico de prueba para $\hat{\beta}_1$ están dados por:
+
+$$
+\begin{align*}
+  t_{\hat{\beta}_1} = \frac{\hat{\beta}_1 - 0}{\sqrt{\frac{\hat{\sigma}^2_e}{S_{xx}}}} = \frac{12.25}{\sqrt{\frac{159.2641}{40}}} = \frac{12.25}{1.9954} = 6.1391 \sim t_{13}
+\end{align*}
+$$
+
+Con $\alpha = 0.05$ y $n - 2 = 13$ grados de libertad, el valor crítico bilateral es $t_{0.025, 13} = 2.1604$, por lo que la región crítica está dada por:
+
+$$
+\begin{align*}
+  RC: \{t \mid t < -2.1604 \quad \text{o} \quad t > 2.1604\}
+\end{align*}
+$$
+
+Dado que $t_{\hat{\beta}_1} = 6.1391 \in RC$ (y el $\text{P-valor} = 2\mathbb{P}(t_{13} \geq 6.1391) = 3.56 \times 10^{-5} < 0.05$), se rechaza $H_0$. Por tanto, existe evidencia estadística suficiente para afirmar que el espacio asignado en estanterías aporta significativamente a explicar las ventas semanales.<br><br>
+
+<strong>2. Intervalos de confianza del $95\%$ para $\beta_0$ y $\beta_1$:</strong><br>
+Para $\beta_0$, se calcula primero su error estándar:
+
+$$
+\begin{align*}
+  \sqrt{\hat{\sigma}^2_e\left(\frac{1}{n} + \frac{\bar{X}^2}{S_{xx}}\right)} = \sqrt{159.2641\left(\frac{1}{15} + \frac{5^2}{40}\right)} = 10.4956
+\end{align*}
+$$
+
+y luego se construye el intervalo del $95\%$:
+
+$$
+\begin{align*}
+  443.6833 \pm 2.1604(10.4956) \quad \Longrightarrow \quad 421.0090 < \beta_0 < 466.3577
+\end{align*}
+$$
+
+Para $\beta_1$, el intervalo de confianza del $95\%$ está dado por:
+
+$$
+\begin{align*}
+  12.25 \pm 2.1604(1.9954) \quad \Longrightarrow \quad 7.9392 < \beta_1 < 16.5608
+\end{align*}
+$$
+
+Como el intervalo de confianza para $\beta_1$ no contiene al cero, se confirma con un $95\%$ de confianza que existe una relación lineal positiva y significativa entre el espacio asignado y las ventas semanales.<br><br>
+
+<strong>Verificación en <code>R</code>:</strong>
+
+<pre><code class="language-r">summary(modelo)         # Reporta t value = 6.139 y Pr(&gt;|t|) = 3.56e-05 para espacio
+confint(modelo, level = 0.95)
+#                  2.5 %    97.5 %
+# (Intercept) 421.008983 466.35768
+# espacio       7.939214  16.56079
+</code></pre>
+</p>
+</main>
 
 ## Análisis de Regresión Lineal Múltiple
 
@@ -401,3 +498,102 @@ explicativas del modelo.
 Para calcular el VIF de cada una de las variables explicativas del
 modelo en <tt>R</tt>, se emplea la función <tt>vif(modelo)</tt> de la
 librería <tt>car</tt>.
+
+<button id="Show2" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide2" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito2">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Retome el modelo de regresión lineal múltiple ajustado en el <strong>Ejercicio de la Clase 18</strong> ($n=8$, $k=2$, donaciones $Y$ en función del gasto en publicidad $X_1$ y número de eventos $X_2$), donde se obtuvo:
+
+$$
+\begin{align*}
+  \hat{\boldsymbol{\beta}} = \begin{bmatrix} 7.5095 \\ 2.9924 \\ 4.3130 \end{bmatrix}, \qquad
+  \hat{\sigma}^2_e = 0.1198, \qquad
+  (\mathbf{X}^\top\mathbf{X})^{-1} = \begin{bmatrix}
+    0.869275 & -0.095420 & -0.087786 \\
+    -0.095420 & 0.076336 & -0.129771 \\
+    -0.087786 & -0.129771 & 0.320611
+  \end{bmatrix}
+\end{align*}
+$$
+
+Con un nivel de significancia $\alpha = 0.05$:
+<ol>
+<li>Realice las pruebas de significancia individual $H_0: \beta_j = 0$ vs. $H_1: \beta_j \neq 0$ para $j=0,1,2$ y calcule los intervalos de confianza del $95\%$ para $\beta_1$ y $\beta_2$.</li>
+<li>Evalúe la multicolinealidad mediante el $VIF$ e indique cómo verificar los cinco supuestos del modelo en <code>R</code>.</li>
+</ol>
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+<strong>1. Pruebas de significancia individual e intervalos de confianza:</strong><br>
+De la diagonal de $(\mathbf{X}^\top\mathbf{X})^{-1}$ se extraen los valores $C_{00} = 0.869275$, $C_{11} = 0.076336$ y $C_{22} = 0.320611$. Con $n - k - 1 = 8 - 2 - 1 = 5$ grados de libertad y $\alpha = 0.05$, el valor crítico bilateral es $t_{0.025, 5} = 2.5706$, por lo que la región crítica es:
+
+$$
+\begin{align*}
+  RC: \{t \mid t < -2.5706 \quad \text{o} \quad t > 2.5706\}
+\end{align*}
+$$
+
+Calculando los estadísticos de prueba $t_{\hat{\beta}_j} = \frac{\hat{\beta}_j - 0}{\sqrt{\hat{\sigma}^2_e C_{jj}}}$ para cada parámetro:
+
+$$
+\begin{align*}
+  t_{\hat{\beta}_0} &= \frac{7.5095}{\sqrt{0.1198(0.869275)}} = \frac{7.5095}{0.3228} = 23.2659 \\
+  t_{\hat{\beta}_1} &= \frac{2.9924}{\sqrt{0.1198(0.076336)}} = \frac{2.9924}{0.0956} = 31.2850 \\
+  t_{\hat{\beta}_2} &= \frac{4.3130}{\sqrt{0.1198(0.320611)}} = \frac{4.3130}{0.1960} = 22.0026
+\end{align*}
+$$
+
+Como todos los estadísticos de prueba caen dentro de la región crítica ($|t_{\hat{\beta}_j}| > 2.5706$), se rechaza $H_0$ en los tres casos. Por tanto, tanto el gasto en publicidad ($X_1$) como el número de eventos ($X_2$) aportan significativamente a explicar las donaciones ($Y$) en presencia de la otra variable.<br><br>
+
+Los intervalos de confianza del $95\%$ para $\beta_1$ y $\beta_2$ están dados por:
+
+$$
+\begin{align*}
+  \beta_1 &: \; 2.9924 \pm 2.5706(0.0956) \quad \Longrightarrow \quad 2.7465 < \beta_1 < 3.2382 \\
+  \beta_2 &: \; 4.3130 \pm 2.5706(0.1960) \quad \Longrightarrow \quad 3.8091 < \beta_2 < 4.8169
+\end{align*}
+$$
+
+Ninguno de los intervalos contiene al cero, lo cual es coherente con las pruebas de hipótesis individuales.<br><br>
+
+<strong>2. Multicolinealidad ($VIF$) y verificación de supuestos en <code>R</code>:</strong><br>
+Dado que hay $k=2$ variables explicativas, la correlación lineal entre $X_1$ y $X_2$ es $r_{12} = 0.8295$, por lo que $R^2_1 = R^2_2 = r_{12}^2 = 0.6881$. Así, el factor de inflación de la varianza para ambas variables es:
+
+$$
+\begin{align*}
+  VIF_1 = VIF_2 = \frac{1}{1 - 0.6881} = 3.2061
+\end{align*}
+$$
+
+Como $1 < VIF < 5$, se concluye que existe una multicolinealidad baja/moderada, dentro del rango aceptable, por lo que no compromete la estabilidad ni la confiabilidad de los coeficientes estimados.<br><br>
+
+Para verificar los cinco supuestos completos en <code>R</code> se ejecutan las siguientes pruebas:
+
+<pre><code class="language-r">library(lmtest)
+library(car)
+
+modelo &lt;- lm(y ~ x1 + x2)
+summary(modelo)                # Significancia individual (t value y Pr(&gt;|t|))
+confint(modelo, level = 0.95)  # Intervalos de confianza del 95%
+
+resettest(modelo)              # 1. Linealidad (RESET de Ramsey)
+shapiro.test(residuals(modelo))# 2. Normalidad de los residuales
+bptest(modelo)                 # 3. Homocedasticidad (Breusch-Pagan)
+dwtest(modelo)                 # 4. Independencia (Durbin-Watson)
+vif(modelo)                    # 5. Multicolinealidad (VIF)
+</code></pre>
+
+Si en las pruebas de linealidad, normalidad, homocedasticidad e independencia se obtienen P-valores mayores al nivel de significancia $\alpha = 0.05$, no se rechazan las hipótesis nulas respectivas y se concluye que el modelo cumple con todos los supuestos clásicos de regresión.
+</p>
+</main>

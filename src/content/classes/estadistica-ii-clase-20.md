@@ -572,3 +572,9 @@ interval = “prediction”)</tt>.
   de `$X_2$`, predecir en un punto con `$X_1$` alto y `$X_2$` bajo
   constituye una extrapolación, aun cuando ambos valores estén
   individualmente dentro de sus rangos.
+
+## Explorador Dinámico y Práctica
+
+Puedes experimentar de forma interactiva con la recta MCO, la diferencia entre el intervalo de confianza (respuesta media) y el intervalo de predicción (nueva observación), el diagnóstico de residuales y $R^2$ en el siguiente laboratorio, y luego resolver los ejercicios completos y el taller en `R` en la [Práctica 04](/cursos/estadistica-ii/estadistica-ii-practica-04 "Ejercicios estilo parcial y taller en R con CSV largo sobre regresión lineal").
+
+<eco-lab model="regresion-lineal" layout="3"></eco-lab>

@@ -359,6 +359,12 @@
     "unit": "",
     "summary": "Ejercicio sobre: - Intervalos de confianza. - Errores tipo I y tipo II - Pruebas de hipótesis - Pruebas de bondad de ajuste"
   },
+  "estadistica-ii-practica-04": {
+    "course": "estadistica-ii",
+    "title": "Práctica 04",
+    "unit": "",
+    "summary": "Práctica de Regresión Lineal Simple y Múltiple: estimación MCO, pruebas de hipótesis, intervalos de confianza, tabla ANOVA, R² ajustado, predicción y verificación de supuestos en R con CSV largo."
+  },
   "estadistica-ii-presentacion": {
     "course": "estadistica-ii",
     "title": "Presentación Curso",

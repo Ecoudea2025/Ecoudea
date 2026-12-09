@@ -441,6 +441,164 @@ estiman `$k+1$` parámetros a partir de las `$n$` observaciones.
   <figcaption>Figura: geometría algebraica de MCO en regresión múltiple: $\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol{\beta}}$ es la proyección ortogonal de $\mathbf{y}$ sobre el subespacio columna $\text{col}(\mathbf{X})$, garantizando que $\mathbf{e} \perp \text{col}(\mathbf{X})$.</figcaption>
 </figure>
 
+**Cálculo en `R`**
+
+Para ajustar un modelo de regresión lineal múltiple en `R` y obtener los estimadores de mínimos cuadrados $\hat{\beta}_0, \hat{\beta}_1, \ldots, \hat{\beta}_k$, se emplea la función `lm(y ~ x1 + x2 + ... + xk)`.
+
+<button id="Show4" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Un investigador estudia las donaciones mensuales recibidas por una fundación ($Y$, en millones de pesos) en función del gasto en publicidad ($X_1$, en millones de pesos) y el número de eventos de recaudación realizados en el mes ($X_2$). Para ello recolecta información durante $n = 8$ meses:
+
+<table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
+<thead>
+<tr>
+<th>Mes ($i$)</th>
+<th>Publicidad ($X_1$)</th>
+<th>Eventos ($X_2$)</th>
+<th>Donaciones ($Y$)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>2</td><td>1</td><td>18</td></tr>
+<tr><td>2</td><td>3</td><td>2</td><td>25</td></tr>
+<tr><td>3</td><td>4</td><td>1</td><td>24</td></tr>
+<tr><td>4</td><td>5</td><td>3</td><td>35</td></tr>
+<tr><td>5</td><td>6</td><td>2</td><td>34</td></tr>
+<tr><td>6</td><td>7</td><td>4</td><td>46</td></tr>
+<tr><td>7</td><td>8</td><td>3</td><td>44</td></tr>
+<tr><td>8</td><td>9</td><td>4</td><td>52</td></tr>
+</tbody>
+</table>
+
+<ol>
+<li>Escriba el modelo en notación matricial $\mathbf{Y} = \mathbf{X}\boldsymbol{\beta} + \boldsymbol{\varepsilon}$ especificando las matrices $\mathbf{Y}$ y $\mathbf{X}$.</li>
+<li>Estime el vector de parámetros $\hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y}$ y la varianza del error $\hat{\sigma}^2_e$.</li>
+<li>Interprete los coeficientes estimados $\hat{\beta}_0$, $\hat{\beta}_1$ y $\hat{\beta}_2$ en el contexto del problema.</li>
+</ol>
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+<strong>1. Modelo en notación matricial:</strong><br>
+Dado que se tienen $n = 8$ observaciones y $k = 2$ variables explicativas, el modelo es $Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \varepsilon$, donde el vector respuesta $\mathbf{Y}_{8\times 1}$ y la matriz de diseño $\mathbf{X}_{8\times 3}$ (con una primera columna de unos asociada al intercepto) están dados por:
+
+$$
+\begin{align*}
+  \mathbf{Y} = \begin{bmatrix} 18 \\ 25 \\ 24 \\ 35 \\ 34 \\ 46 \\ 44 \\ 52 \end{bmatrix}, \qquad
+  \mathbf{X} = \begin{bmatrix}
+    1 & 2 & 1 \\
+    1 & 3 & 2 \\
+    1 & 4 & 1 \\
+    1 & 5 & 3 \\
+    1 & 6 & 2 \\
+    1 & 7 & 4 \\
+    1 & 8 & 3 \\
+    1 & 9 & 4
+  \end{bmatrix}
+\end{align*}
+$$
+
+<strong>2. Estimación de $\hat{\boldsymbol{\beta}}$ y $\hat{\sigma}^2_e$:</strong><br>
+Se calculan primero las matrices $\mathbf{X}^\top\mathbf{X}$ y $\mathbf{X}^\top\mathbf{Y}$:
+
+$$
+\begin{align*}
+  \mathbf{X}^\top\mathbf{X} = \begin{bmatrix}
+    8 & 44 & 20 \\
+    44 & 284 & 127 \\
+    20 & 127 & 60
+  \end{bmatrix}, \qquad
+  \mathbf{X}^\top\mathbf{Y} = \begin{bmatrix}
+    278 \\
+    1728 \\
+    789
+  \end{bmatrix}
+\end{align*}
+$$
+
+Al invertir la matriz $\mathbf{X}^\top\mathbf{X}$ (cuyo determinante es $\det(\mathbf{X}^\top\mathbf{X}) = 1048 \neq 0$, lo que confirma ausencia de multicolinealidad perfecta), se obtiene:
+
+$$
+\begin{align*}
+  (\mathbf{X}^\top\mathbf{X})^{-1} = \begin{bmatrix}
+    0.869275 & -0.095420 & -0.087786 \\
+    -0.095420 & 0.076336 & -0.129771 \\
+    -0.087786 & -0.129771 & 0.320611
+  \end{bmatrix}
+\end{align*}
+$$
+
+Multiplicando $(\mathbf{X}^\top\mathbf{X})^{-1}$ por $\mathbf{X}^\top\mathbf{Y}$, se encuentra el vector de estimadores de mínimos cuadrados:
+
+$$
+\begin{align*}
+  \hat{\boldsymbol{\beta}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Y} = \begin{bmatrix}
+    7.5095 \\
+    2.9924 \\
+    4.3130
+  \end{bmatrix}
+\end{align*}
+$$
+
+Por tanto, el modelo de regresión lineal múltiple ajustado es:
+
+$$
+\begin{align*}
+  \hat{Y} = 7.5095 + 2.9924\,X_1 + 4.3130\,X_2
+\end{align*}
+$$
+
+Para calcular el estimador insesgado de la varianza $\hat{\sigma}^2_e$, se obtienen los valores ajustados $\hat{\mathbf{Y}} = \mathbf{X}\hat{\boldsymbol{\beta}}$ y los residuales $\mathbf{e} = \mathbf{Y} - \hat{\mathbf{Y}}$:
+
+$$
+\begin{align*}
+  \mathbf{e} = \begin{bmatrix}
+    0.1927 & -0.1126 & 0.2080 & -0.4103 & -0.0897 & 0.2920 & -0.3874 & 0.3073
+  \end{bmatrix}^\top
+\end{align*}
+$$
+
+de donde la suma de cuadrados del error y el cuadrado medio del error resultan:
+
+$$
+\begin{align*}
+  SCE &= \mathbf{e}^\top\mathbf{e} = \sum_{i=1}^{8} e_i^2 = 0.5992 \\
+  \hat{\sigma}^2_e &= \frac{SCE}{n - k - 1} = \frac{0.5992}{8 - 2 - 1} = \frac{0.5992}{5} = 0.1198
+\end{align*}
+$$
+
+<strong>3. Interpretación de los coeficientes:</strong>
+<ul>
+<li>$\hat{\beta}_0 = 7.5095$: representa las donaciones esperadas ($7.5095$ millones de pesos) cuando el gasto en publicidad es cero y no se realizan eventos de recaudación (valor base de ajuste fuera del rango observado).</li>
+<li>$\hat{\beta}_1 = 2.9924$: indica que, por cada millón de pesos adicional invertido en publicidad, <strong>manteniendo constante el número de eventos</strong>, se espera que las donaciones mensuales aumenten en $2.9924$ millones de pesos.</li>
+<li>$\hat{\beta}_2 = 4.3130$: indica que, por cada evento de recaudación adicional realizado en el mes, <strong>manteniendo constante el gasto en publicidad</strong>, se espera que las donaciones mensuales aumenten en $4.3130$ millones de pesos.</li>
+</ul>
+
+<strong>Cálculo en <code>R</code>:</strong>
+
+<pre><code class="language-r">x1 &lt;- c(2, 3, 4, 5, 6, 7, 8, 9)
+x2 &lt;- c(1, 2, 1, 3, 2, 4, 3, 4)
+y  &lt;- c(18, 25, 24, 35, 34, 46, 44, 52)
+
+modelo &lt;- lm(y ~ x1 + x2)
+coef(modelo)
+# (Intercept)          x1          x2
+#    7.509542    2.992366    4.312977
+</code></pre>
+</p>
+</main>
+
 ### Propiedades de `$\hat{\boldsymbol{\beta}}$`
 
 A continuación se presentan algunas propiedades que cumple el estimador

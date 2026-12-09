@@ -802,6 +802,114 @@ $$
   <figcaption>Figura: ajuste por Mínimos Cuadrados Ordinarios (MCO): la recta $\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$ pasa siempre por el centroide $(\bar{X}, \bar{Y})$ y minimiza la suma de los cuadrados de las distancias verticales $e_i = y_i - \hat{y}_i$.</figcaption>
 </figure>
 
+**Interpretación de los estimadores y cálculo en `R`**
+
+- $\hat{\beta}_0$: representa el intercepto estimado, es decir, el valor esperado que tomará la variable respuesta $y_i$ cuando $x_i = 0$ (siempre que $x_i=0$ tenga sentido dentro del contexto del problema).
+- $\hat{\beta}_1$: representa la pendiente estimada, es decir, el cambio esperado que tendrá la variable respuesta $y_i$ cuando la variable explicativa $x_i$ incrementa en $1$ unidad.
+- $\hat{\sigma}^2_e$: representa la variabilidad estimada de los errores de estimación (y por tanto de la variable respuesta alrededor de la recta ajustada). En la práctica se suelen calcular los estimadores de la regresión lineal mediante el método de mínimos cuadrados, ya que éste posee este estimador insesgado para la varianza.
+
+En `R`, es posible ajustar el modelo de regresión lineal simple y calcular los estimadores $\hat{\beta}_0$ y $\hat{\beta}_1$ mediante la función `lm(y ~ x)`.
+
+<button id="Show4" class="btn btn-secondary">
+Mostrar Ejercicio
+</button>
+<button id="Hide4" class="btn btn-info">
+Ocultar Ejercicio
+</button>
+<main id="botoncito4">
+<h3 data-toc-skip>
+Ejercicio
+</h3>
+<p>
+Retome el <strong>Caso 1 (Diseño experimental controlado)</strong> presentado al inicio de la clase, en el cual se registraron durante $n=15$ semanas el espacio asignado para la exhibición de licores ($X$, en número de estanterías) y las ventas semanales ($Y$, en miles de pesos). Con base en estos datos:
+<ol>
+<li>Estime los parámetros $\beta_0$, $\beta_1$ y $\sigma^2$ mediante el método de mínimos cuadrados y escriba la recta de regresión estimada.</li>
+<li>Interprete los estimadores $\hat{\beta}_0$ y $\hat{\beta}_1$ en el contexto del problema.</li>
+<li>Estime las ventas semanales esperadas cuando se asignan $7$ estanterías y prediga las ventas semanales si en la siguiente semana se asignan $4$ estanterías.</li>
+</ol>
+</p>
+<h3 data-toc-skip>
+Solución
+</h3>
+<p>
+
+Para calcular los estimadores de mínimos cuadrados $\hat{\beta}_1$, $\hat{\beta}_0$ y $\hat{\sigma}^2_e$, se calculan inicialmente las sumas y promedios muestrales a partir de las $n=15$ parejas de observaciones $(x_i, y_i)$:
+
+$$
+\begin{align*}
+  \sum_{i=1}^{15} x_i &= 75 \quad \Longrightarrow \quad \bar{X} = \frac{75}{15} = 5 \\
+  \sum_{i=1}^{15} y_i &= 7574 \quad \Longrightarrow \quad \bar{Y} = \frac{7574}{15} = 504.9333
+\end{align*}
+$$
+
+Luego, se calculan las sumas de cuadrados y productos cruzados $S_{xx}$, $S_{xy}$ y $S_{yy}$:
+
+$$
+\begin{align*}
+  S_{xx} &= \sum_{i=1}^{15}(x_i - \bar{X})^2 = \sum_{i=1}^{15} x_i^2 - n\bar{X}^2 = 415 - 15(5)^2 = 40 \\
+  S_{xy} &= \sum_{i=1}^{15}(x_i - \bar{X})(y_i - \bar{Y}) = \sum_{i=1}^{15} x_i y_i - n\bar{X}\bar{Y} = 38360 - 15(5)(504.9333) = 490 \\
+  S_{yy} &= \sum_{i=1}^{15}(y_i - \bar{Y})^2 = \sum_{i=1}^{15} y_i^2 - n\bar{Y}^2 = 3832438 - 15(504.9333)^2 = 8072.9333
+\end{align*}
+$$
+
+<strong>1. Estimación de parámetros:</strong><br>
+Empleando las fórmulas del método de mínimos cuadrados, se obtiene la pendiente y el intercepto estimados:
+
+$$
+\begin{align*}
+  \hat{\beta}_1 &= \frac{S_{xy}}{S_{xx}} = \frac{490}{40} = 12.25 \\
+  \hat{\beta}_0 &= \bar{Y} - \hat{\beta}_1\bar{X} = 504.9333 - 12.25(5) = 443.6833
+\end{align*}
+$$
+
+Por tanto, la recta de regresión estimada está dada por:
+
+$$
+\begin{align*}
+  \hat{y}_i = 443.6833 + 12.25\,x_i
+\end{align*}
+$$
+
+Para el estimador insesgado de la varianza $\sigma^2$, se calcula primero la suma de cuadrados del error ($SCE$):
+
+$$
+\begin{align*}
+  SCE &= S_{yy} - \hat{\beta}_1 S_{xy} = 8072.9333 - 12.25(490) = 2070.4333 \\
+  \hat{\sigma}^2_e &= \frac{SCE}{n-2} = \frac{2070.4333}{15-2} = 159.2641
+\end{align*}
+$$
+
+<strong>2. Interpretación de los estimadores:</strong>
+<ul>
+<li>$\hat{\beta}_1 = 12.25$: indica que, por cada estantería adicional asignada a la exhibición de licores, se espera que las ventas semanales promedio aumenten en $12.25$ unidades.</li>
+<li>$\hat{\beta}_0 = 443.6833$: representa las ventas semanales esperadas cuando el espacio asignado es de $0$ estanterías. Como $x=0$ está fuera del rango experimental observado ($3$ a $7$ estanterías), este valor sirve principalmente como término de ajuste de la recta.</li>
+</ul>
+
+<strong>3. Estimación y predicción puntual:</strong><br>
+Al evaluar la recta estimada en $x_0 = 7$ y $x_0 = 4$ estanterías se tiene:
+
+$$
+\begin{align*}
+  \hat{y}(7) &= 443.6833 + 12.25(7) = 529.4333 \\
+  \hat{y}(4) &= 443.6833 + 12.25(4) = 492.6833
+\end{align*}
+$$
+
+Es decir, cuando se asignan $7$ estanterías se esperan ventas semanales promedio de $529.4333$, y si la próxima semana se asignan $4$ estanterías se predicen ventas de $492.6833$.<br><br>
+
+<strong>Cálculo en <code>R</code>:</strong>
+
+<pre><code class="language-r">espacio &lt;- c(3, 7, 3, 3, 5, 7, 5, 3, 5, 5, 7, 7, 5, 3, 7)
+ventas  &lt;- c(491, 534, 495, 500, 496, 527, 491, 476, 512, 492, 546, 532, 492, 461, 529)
+
+modelo &lt;- lm(ventas ~ espacio)
+coef(modelo)
+# (Intercept)     espacio
+#    443.6833     12.2500
+</code></pre>
+</p>
+</main>
+
 
 ### Propiedades de `$\hat{\beta}_0, \hat{\beta}_1$`
 
