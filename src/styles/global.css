@@ -458,7 +458,9 @@
   .eq-ref {
     color: var(--color-accent-hover) !important;
     text-decoration: underline dotted !important;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
     font-weight: 600;
     white-space: nowrap;
   }
@@ -689,10 +691,11 @@
   padding: 0;
   margin: 0;
 }
-/* ── Inline en MÓVIL (≤640px): una sola línea + scroll solo si excede ──
-   Lectura didáctica: la fórmula nunca se parte a mitad; overflow-x:auto
-   no pinta barra si cabe (solo aparece al desbordar). */
+/* ── Inline en MÓVIL (≤640px): mantener línea base natural sin recortar paréntesis ── */
 @media (max-width: 640px) {
+  .prose-class {
+    line-height: 1.82;
+  }
   .prose-class p .katex:not(.katex-display > .katex),
   .prose-class li .katex:not(.katex-display > .katex),
   .prose-class td .katex:not(.katex-display > .katex),
@@ -700,17 +703,13 @@
   .prose-class blockquote .katex:not(.katex-display > .katex),
   .prose-class figcaption .katex:not(.katex-display > .katex),
   .prose-class h1 .katex, .prose-class h2 .katex, .prose-class h3 .katex, .prose-class h4 .katex {
-    display: inline-block;
+    display: inline;
     max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: visible;
     white-space: nowrap;
-    vertical-align: -0.15em;
-    padding-bottom: 0.15em;
-    margin-bottom: -0.15em;
-    /* Sin barra visible: el voladizo itálico de KaTeX disparaba el scroll
-       (píldora fantasma) aunque la fórmula cupiera. El scroll táctil sigue. */
-    scrollbar-width: none;
+    vertical-align: baseline;
+    padding: 0;
+    margin: 0;
   }
   .prose-class p .katex::-webkit-scrollbar, .prose-class li .katex::-webkit-scrollbar,
   .prose-class td .katex::-webkit-scrollbar, .prose-class th .katex::-webkit-scrollbar,
@@ -809,8 +808,10 @@
   color: #0284c7;
   text-decoration: underline;
   text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
   text-decoration-color: rgb(2 132 199 / 0.55);
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
   font-weight: 500;
   transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
@@ -893,8 +894,10 @@
 .prose-class def.glosa-ref {
   text-decoration: underline;
   text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
   text-decoration-color: rgb(217 119 6 / 0.55);
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
   cursor: pointer;
 }
 .prose-class def.glosa-ref:hover,
