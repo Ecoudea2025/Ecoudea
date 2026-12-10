@@ -21,8 +21,19 @@ Una clase universitaria completa **no puede ser un resumen superficial de 60–9
 5. **Ejercicio estilo parcial con solución oculta + Errores frecuentes (50–80 líneas)**
    - Incluir al menos **1 ejercicio tipo examen** con `<button id="Show2" ...>Mostrar Ejercicio</button>` y solución detallada paso a paso.
    - Cerrar con una sección de **Errores frecuentes** en parciales.
-6. **Apoyo visual, vocabulario y referencias**
-   - Incluir figura dual (`light`/`dark`) o laboratorio interactivo `<eco-lab>` cuando aplique.
+6. **Apoyo visual integrado en la teoría (pueden ser varias figuras), vocabulario y referencias**
+   - **Ubicación:** las figuras SVG o laboratorios `<eco-lab>` deben ir **justo en el momento en que se explica la teoría o el ejemplo correspondiente** (nunca relegadas todas al final de la clase), y una misma clase puede tener **varias gráficas** si aborda varios conceptos visuales.
+   - **Rol del agente generador vs. agente local:** el agente generador **no** dibuja ni crea los archivos SVG; en su lugar, inserta en el punto exacto del `.md` una especificación clara de la gráfica pendiente para que el agente local la construya con `figures/` (`light`/`dark`):
+
+```markdown
+<!-- FIGURA_PENDIENTE
+id: nombre-kebab-case
+titulo: Título breve y caption didáctico (con $LaTeX$ si aplica)
+que_muestra: Qué curvas, nodos, equilibrios, áreas o ejes deben aparecer y qué idea central ilustra
+ejemplo_o_datos: Valores numéricos o ecuaciones exactas de la clase para graficar
+-->
+```
+
    - Usar `<Def title="..." text="...">término</Def>` para conceptos auxiliares y cerrar con referencias reales.
 
 ---
