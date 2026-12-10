@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "id": "microeconomia-i",
+    "courseTitle": "Principios de Microeconomía",
+    "title": "¿Quién quiere ser millonario? — Principios de Microeconomía",
+    "language": "es",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
+    "generator": "scripts/build-millonario.cjs",
+    "questionCount": 20,
+    "levels": 15,
+    "perLevel": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4
+    },
+    "sources": [
+      "microeconomia-i-clase-01.md",
+      "microeconomia-i-clase-04.md",
+      "microeconomia-i-clase-10.md",
+      "microeconomia-i-clase-18.md"
+    ]
+  },
+  "config": {
+    "questionsPerGame": 15,
+    "safeHavens": [
+      5,
+      10
+    ],
+    "lifelines": {
+      "fifty50": true,
+      "skip": true,
+      "audience": true
+    },
+    "prizes": [
+      100,
+      200,
+      300,
+      550,
+      1000,
+      1500,
+      2500,
+      4000,
+      6500,
+      10000,
+      25000,
+      65000,
+      150000,
+      400000,
+      1000000
+    ]
+  },
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué mide la elasticidad precio de la demanda?",
+      "options": [
+        "El cambio porcentual en la cantidad demandada ante un cambio de $1\\%$ en el precio",
+        "La pendiente absoluta de la curva de oferta",
+        "La diferencia entre el ingreso total y el costo fijo",
+        "El número de empresas que compiten en un mercado"
+      ],
+      "correct": 0,
+      "explanation": "La elasticidad precio mide la sensibilidad relativa: $\\varepsilon_p = \\frac{\\%\\Delta Q}{\\%\\Delta P}$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-01.md",
+      "id": "microeconomia-i-001"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué representa una curva de indiferencia en la teoría del consumidor?",
+      "options": [
+        "Todas las combinaciones de bienes que reportan el mismo nivel de utilidad",
+        "Todas las canastas que cuestan exactamente el mismo ingreso",
+        "La frontera máxima de producción de una fábrica",
+        "El beneficio contable de un monopolista"
+      ],
+      "correct": 0,
+      "explanation": "Cada curva de indiferencia agrupa cestas entre las cuales el consumidor es indiferente ($U(x_1, x_2) = \\bar{u}$).",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-04.md",
+      "id": "microeconomia-i-002"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la diferencia fundamental entre el corto plazo y el largo plazo en la teoría de la firma?",
+      "options": [
+        "En el corto plazo al menos un factor es fijo; en el largo plazo todos los factores son variables",
+        "El corto plazo dura menos de un mes y el largo plazo más de cinco años",
+        "En el largo plazo los costos fijos son siempre mayores que los variables",
+        "En el corto plazo no existen costos marginales"
+      ],
+      "correct": 0,
+      "explanation": "La distinción económica se basa en la flexibilidad de ajuste de los insumos (capital fijo vs. todos variables).",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-10.md",
+      "id": "microeconomia-i-003"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la regla general de maximización de beneficios para cualquier empresa (competitiva o monopolista)?",
+      "options": [
+        "Producir la cantidad donde el ingreso marginal iguala al costo marginal ($IMg = CMg$)",
+        "Maximizar el ingreso total sin importar los costos",
+        "Fijar el precio igual al costo fijo medio",
+        "Producir donde el producto medio es cero"
+      ],
+      "correct": 0,
+      "explanation": "La condición de primer orden $\\pi'(q) = IMg(q) - CMg(q) = 0$ iguala el ingreso adicional con el costo adicional.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-18.md",
+      "id": "microeconomia-i-004"
+    },
+    {
+      "difficulty": 2,
+      "question": "Si dos bienes son sustitutos cercanos, ¿qué signo tiene su elasticidad precio cruzada de la demanda?",
+      "options": [
+        "Positivo, pues al subir el precio de uno aumenta la demanda del otro",
+        "Negativo, pues siempre se consumen juntos",
+        "Cero, porque son independientes",
+        "Infinito negativo en cualquier equilibrio"
+      ],
+      "correct": 0,
+      "explanation": "Cuando sube el precio del bien $Y$, los consumidores se desplazan hacia el sustituto $X$, haciendo $\\varepsilon_{XY} > 0$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-01.md",
+      "id": "microeconomia-i-005"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es la condición de optimalidad interior del consumidor con dos bienes?",
+      "options": [
+        "Igualar la Relación Marginal de Sustitución a la razón de precios: $RMS = \\frac{p_1}{p_2}$",
+        "Gastar todo el ingreso únicamente en el bien más barato",
+        "Igualar el precio al costo medio mínimo",
+        "Hacer cero la utilidad marginal de ambos bienes"
+      ],
+      "correct": 0,
+      "explanation": "La tangencia entre la curva de indiferencia y la recta presupuestaria exige $RMS = UMg_1/UMg_2 = p_1/p_2$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-04.md",
+      "id": "microeconomia-i-006"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Dónde corta la curva de costo marginal ($CMg$) a la curva de costo medio total ($CMeT$)?",
+      "options": [
+        "Exactamente en el punto mínimo del costo medio total",
+        "En el punto máximo del costo fijo medio",
+        "En el origen $(0, 0)$",
+        "Nunca se intersectan"
+      ],
+      "correct": 0,
+      "explanation": "Mientras $CMg < CMeT$ el promedio cae, y cuando $CMg > CMeT$ el promedio sube, cruzándose en el mínimo.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-10.md",
+      "id": "microeconomia-i-007"
+    },
+    {
+      "difficulty": 2,
+      "question": "En competencia perfecta, ¿por qué el ingreso marginal coincide con el precio ($IMg = P$)?",
+      "options": [
+        "Porque la empresa es precio-aceptante y puede vender cualquier cantidad al precio vigente",
+        "Porque los costos variables son iguales a cero",
+        "Porque existe un único vendedor en toda la industria",
+        "Porque la demanda del mercado es perfectamente vertical"
+      ],
+      "correct": 0,
+      "explanation": "Al ser $P$ exógeno para la firma individual, $IT(q) = P\\cdot q$ y $IMg = dIT/dq = P$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-18.md",
+      "id": "microeconomia-i-008"
+    },
+    {
+      "difficulty": 3,
+      "question": "En equilibrio competitivo de mercado, ¿qué ocurre si se fija un precio máximo por debajo del precio de equilibrio?",
+      "options": [
+        "Se genera un exceso de demanda (escasez) porque $Q_d > Q_s$",
+        "Se genera un exceso de oferta porque $Q_s > Q_d$",
+        "El excedente total alcanza su máximo posible",
+        "La curva de oferta se vuelve perfectamente horizontal"
+      ],
+      "correct": 0,
+      "explanation": "Un precio tope vinculante ($P_{max} < P^*$) estimula la cantidad demandada y reduce la ofrecida, creando escasez.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-01.md",
+      "id": "microeconomia-i-009"
+    },
+    {
+      "difficulty": 3,
+      "question": "En la ecuación de Slutsky, ¿en qué dos efectos se descompone la variación de la demanda ante un cambio de precio?",
+      "options": [
+        "Efecto sustitución y efecto renta (ingreso)",
+        "Efecto escala y efecto aprendizaje",
+        "Efecto multiplicador y efecto desplazamiento",
+        "Efecto fijo y efecto aleatorio"
+      ],
+      "correct": 0,
+      "explanation": "Slutsky separa el cambio por precios relativos (sustitución, siempre $\\le 0$) del cambio en poder adquisitivo (renta).",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-04.md",
+      "id": "microeconomia-i-010"
+    },
+    {
+      "difficulty": 3,
+      "question": "En competencia perfecta a corto plazo, ¿cuándo decide cerrar temporalmente una empresa?",
+      "options": [
+        "Cuando el precio de mercado es menor que el mínimo del costo variable medio ($P < \\min CVMe$)",
+        "Cuando el precio es menor que el costo medio total pero mayor que $CVMe$",
+        "Cuando el costo fijo es positivo",
+        "Cuando el ingreso marginal iguala al precio"
+      ],
+      "correct": 0,
+      "explanation": "Si $P < \\min CVMe$, producir genera pérdidas mayores que el costo fijo, por lo que conviene cerrar ($q=0$).",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-10.md",
+      "id": "microeconomia-i-011"
+    },
+    {
+      "difficulty": 3,
+      "question": "En un equilibrio competitivo de largo plazo con libre entrada y salida de firmas idénticas, los beneficios económicos son...",
+      "options": [
+        "Cero, operando cada firma en el mínimo de su costo medio de largo plazo",
+        "Estrictamente positivos e infinitos",
+        "Negativos en todas las empresas activas",
+        "Iguales al ingreso total de la industria"
+      ],
+      "correct": 0,
+      "explanation": "La libre entrada disipa las rentas extraordinarias hasta que $P = CMg_{LP} = \\min CMe_{LP}$ y $\\pi = 0$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-18.md",
+      "id": "microeconomia-i-012"
+    },
+    {
+      "difficulty": 4,
+      "question": "Cuando la demanda es inelástica ($|\\varepsilon_p| < 1$), un aumento en el precio provoca que el ingreso total del productor...",
+      "options": [
+        "Aumente, porque la caída porcentual de la cantidad es menor que la subida porcentual del precio",
+        "Disminuya necesariamente a cero",
+        "Permanezca exactamente constante",
+        "Caiga en la misma proporción que el precio"
+      ],
+      "correct": 0,
+      "explanation": "Como $\\Delta\\%IT \\approx \\Delta\\%P + \\Delta\\%Q$ y $|\\Delta\\%Q| < \\Delta\\%P$, el ingreso total crece.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-01.md",
+      "id": "microeconomia-i-013"
+    },
+    {
+      "difficulty": 4,
+      "question": "Para que un bien sea clasificado como un bien Giffen, ¿qué debe cumplirse?",
+      "options": [
+        "Ser un bien inferior cuyo efecto renta negativo supere en magnitud al efecto sustitución",
+        "Ser un bien normal con elasticidad ingreso mayor que $1$",
+        "Tener una curva de demanda estrictamente decreciente en todo punto",
+        "Ser un bien complementario perfecto con proporción $1:1$"
+      ],
+      "correct": 0,
+      "explanation": "En un bien Giffen el efecto renta va en dirección opuesta y domina al efecto sustitución, generando pendiente positiva.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-04.md",
+      "id": "microeconomia-i-014"
+    },
+    {
+      "difficulty": 4,
+      "question": "Una función de producción $F(K, L) = K^{0.4} L^{0.7}$ presenta rendimientos a escala...",
+      "options": [
+        "Crecientes, pues la suma de exponentes es $0.4 + 0.7 = 1.1 > 1$",
+        "Constantes, pues es de tipo Cobb-Douglas",
+        "Decrecientes, pues cada exponente es menor que $1$",
+        "Nulos en cualquier combinación de factores"
+      ],
+      "correct": 0,
+      "explanation": "Al multiplicar ambos insumos por $\\lambda > 1$, el producto se multiplica por $\\lambda^{1.1} > \\lambda$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-10.md",
+      "id": "microeconomia-i-015"
+    },
+    {
+      "difficulty": 4,
+      "question": "Si una firma competitiva tiene $C(q) = 16 + q^2$ y el precio de mercado es $P = 12$, ¿cuál es su cantidad óptima y su beneficio?",
+      "options": [
+        "$q^* = 6$ y $\\pi = 20$",
+        "$q^* = 12$ y $\\pi = 0$",
+        "$q^* = 4$ y $\\pi = 16$",
+        "$q^* = 8$ y $\\pi = 12$"
+      ],
+      "correct": 0,
+      "explanation": "Igualando $P = CMg \\Rightarrow 12 = 2q \\Rightarrow q^* = 6$. Luego $\\pi = 12(6) - (16 + 36) = 72 - 52 = 20$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-18.md",
+      "id": "microeconomia-i-016"
+    },
+    {
+      "difficulty": 5,
+      "question": "La pérdida irrecuperable de eficiencia de un impuesto específico sobre un bien depende positivamente de...",
+      "options": [
+        "Las elasticidades de oferta y demanda y el cuadrado de la cuantía del impuesto",
+        "Únicamente del costo fijo de las empresas",
+        "El nivel de inflación del año base",
+        "La cantidad de dinero fiduciario en circulación"
+      ],
+      "correct": 0,
+      "explanation": "El triángulo de Harberger crece con la sensibilidad de cantidades (elasticidades) y proporcionalmente a $t^2$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-01.md",
+      "id": "microeconomia-i-017"
+    },
+    {
+      "difficulty": 5,
+      "question": "Según la identidad de Roy, ¿cómo se recupera la demanda marshalliana $x_i(p, m)$ a partir de la función de utilidad indirecta $v(p, m)$?",
+      "options": [
+        "$x_i(p, m) = -\\frac{\\partial v / \\partial p_i}{\\partial v / \\partial m}$",
+        "$x_i(p, m) = \\frac{\\partial v}{\\partial p_i}$",
+        "$x_i(p, m) = \\frac{\\partial e(p, u)}{\\partial u}$",
+        "$x_i(p, m) = \\frac{p_i}{m}$"
+      ],
+      "correct": 0,
+      "explanation": "La identidad de Roy relaciona la utilidad indirecta con las demandas marshallianas vía el cociente negativo de derivadas.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-04.md",
+      "id": "microeconomia-i-018"
+    },
+    {
+      "difficulty": 5,
+      "question": "Según el lema de Shephard, ¿qué se obtiene al derivar la función de costo mínimo $C(w, r, q)$ respecto al precio de un factor $w$?",
+      "options": [
+        "La demanda condicionada (hicksiana) del factor trabajo $L^c(w, r, q)$",
+        "La productividad marginal del capital",
+        "El beneficio extraordinario de largo plazo",
+        "El grado de rendimientos a escala"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema de la envolvente, $\\partial C(w, r, q)/\\partial w = L^c(w, r, q)$.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-10.md",
+      "id": "microeconomia-i-019"
+    },
+    {
+      "difficulty": 5,
+      "question": "En un mercado competitivo con externalidades negativas ausentes y sin fallos de información, el equilibrio competitivo maximiza...",
+      "options": [
+        "La suma del excedente del consumidor y el excedente del productor (excedente total)",
+        "Únicamente el recaudo tributario del Estado",
+        "Solo el beneficio de las firmas más grandes",
+        "La pérdida irrecuperable de eficiencia"
+      ],
+      "correct": 0,
+      "explanation": "Cuando $P = BM_g = CMg$, no quedan intercambios mutuamente beneficiosos sin realizar.",
+      "category": "microeconomia",
+      "source": "microeconomia-i-clase-18.md",
+      "id": "microeconomia-i-020"
+    }
+  ]
+}

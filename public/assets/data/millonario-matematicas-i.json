@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "id": "matematicas-i",
+    "courseTitle": "Matemáticas I",
+    "title": "¿Quién quiere ser millonario? — Matemáticas I",
+    "language": "es",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
+    "generator": "scripts/build-millonario.cjs",
+    "questionCount": 20,
+    "levels": 15,
+    "perLevel": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4
+    },
+    "sources": [
+      "matematicas-i-clase-08-la-derivada-y-reglas.md"
+    ]
+  },
+  "config": {
+    "questionsPerGame": 15,
+    "safeHavens": [
+      5,
+      10
+    ],
+    "lifelines": {
+      "fifty50": true,
+      "skip": true,
+      "audience": true
+    },
+    "prizes": [
+      100,
+      200,
+      300,
+      550,
+      1000,
+      1500,
+      2500,
+      4000,
+      6500,
+      10000,
+      25000,
+      65000,
+      150000,
+      400000,
+      1000000
+    ]
+  },
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la negación lógica de la proposición 'Todos los economistas saben cálculo'?",
+      "options": [
+        "Existe al menos un economista que no sabe cálculo",
+        "Ningún economista sabe cálculo",
+        "Todos los que saben cálculo son economistas",
+        "Algunos economistas saben cálculo"
+      ],
+      "correct": 0,
+      "explanation": "La negación de $\\forall x \\, P(x)$ es $\\exists x \\, \\neg P(x)$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-001"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué representa geométricamente la derivada $f'(x_0)$ de una función en el punto $x_0$?",
+      "options": [
+        "La pendiente de la recta tangente a la gráfica de $f$ en $x_0$",
+        "El área bajo la curva entre $0$ y $x_0$",
+        "El intercepto con el eje vertical",
+        "La distancia entre el máximo y el mínimo global"
+      ],
+      "correct": 0,
+      "explanation": "Por definición, $f'(x_0) = \\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0)}{h}$ es la pendiente de la recta tangente.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-002"
+    },
+    {
+      "difficulty": 1,
+      "question": "Para que una función $f$ sea continua en $x = a$, se requiere que...",
+      "options": [
+        "$f(a)$ exista, exista $\\lim_{x\\to a} f(x)$ y ambos valores sean iguales",
+        "Únicamente que $f(a)$ sea mayor que cero",
+        "Que los límites laterales existan aunque sean distintos",
+        "Que la función sea lineal en todo $\\mathbb{R}$"
+      ],
+      "correct": 0,
+      "explanation": "La continuidad puntual exige $\\lim_{x\\to a} f(x) = f(a)$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-003"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la derivada de $f(x) = 3x^4 - 5x + 7$?",
+      "options": [
+        "$12x^3 - 5$",
+        "$3x^3 - 5$",
+        "$12x^4 - 5x$",
+        "$4x^3 + 7$"
+      ],
+      "correct": 0,
+      "explanation": "Aplicando linealidad y regla de la potencia: $f'(x) = 12x^3 - 5$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-004"
+    },
+    {
+      "difficulty": 2,
+      "question": "Si el costo total es $C(q) = 50 + 4q + 0.5q^2$, ¿cuál es el costo marginal en $q = 10$?",
+      "options": [
+        "$14$",
+        "$140$",
+        "$4$",
+        "$19$"
+      ],
+      "correct": 0,
+      "explanation": "El costo marginal es $C'(q) = 4 + q$, luego $C'(10) = 14$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-005"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es el límite $\\lim_{x\\to 2} \\frac{x^2 - 4}{x - 2}$?",
+      "options": [
+        "$4$",
+        "$0$",
+        "$2$",
+        "No existe"
+      ],
+      "correct": 0,
+      "explanation": "Factorizando $\\frac{(x-2)(x+2)}{x-2} = x+2$, al evaluar en $x \\to 2$ resulta $4$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-006"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es la derivada de $g(x) = e^{3x}$ usando la regla de la cadena?",
+      "options": [
+        "$3e^{3x}$",
+        "$e^{3x}$",
+        "$3xe^{3x-1}$",
+        "$\\frac{1}{3}e^{3x}$"
+      ],
+      "correct": 0,
+      "explanation": "Por regla de la cadena, $(e^{u})' = e^u u' = 3e^{3x}$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-007"
+    },
+    {
+      "difficulty": 2,
+      "question": "Una ecuación de la recta con pendiente $m = -2$ que pasa por el punto $(1, 5)$ es...",
+      "options": [
+        "$y = -2x + 7$",
+        "$y = -2x + 5$",
+        "$y = 2x + 3$",
+        "$y = -2x - 7$"
+      ],
+      "correct": 0,
+      "explanation": "Usando punto-pendiente: $y - 5 = -2(x - 1) \\Rightarrow y = -2x + 7$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-008"
+    },
+    {
+      "difficulty": 3,
+      "question": "Si $f'(c) = 0$ y $f''(c) < 0$ en un punto interior $c$, el criterio de la segunda derivada garantiza que $c$ es un...",
+      "options": [
+        "Máximo local estricto",
+        "Mínimo local estricto",
+        "Punto de inflexión horizontal",
+        "Punto de discontinuidad evitable"
+      ],
+      "correct": 0,
+      "explanation": "Pendiente nula con concavidad hacia abajo ($f'' < 0$) implica un máximo local.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-009"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué establece el Teorema del Valor Intermedio para una función continua $f$ en $[a, b]$?",
+      "options": [
+        "Que $f$ toma todos los valores intermedios comprendidos entre $f(a)$ y $f(b)$",
+        "Que la derivada se anula exactamente en $(a+b)/2$",
+        "Que $f(a)$ debe ser igual a $f(b)$",
+        "Que la función es estrictamente creciente en $[a,b]$"
+      ],
+      "correct": 0,
+      "explanation": "Si $k$ está entre $f(a)$ y $f(b)$, existe $c \\in [a,b]$ tal que $f(c) = k$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-010"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuál es la derivada de $h(x) = x \\ln(x)$ para $x > 0$?",
+      "options": [
+        "$\\ln(x) + 1$",
+        "$\\frac{1}{x}$",
+        "$\\ln(x)$",
+        "$x + \\ln(x)$"
+      ],
+      "correct": 0,
+      "explanation": "Por regla del producto: $1\\cdot\\ln(x) + x\\cdot\\frac{1}{x} = \\ln(x) + 1$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-011"
+    },
+    {
+      "difficulty": 3,
+      "question": "Al factorizar $x^2 - 5x + 6$ y descomponer $\\frac{1}{x^2 - 5x + 6}$ en fracciones parciales, se obtiene...",
+      "options": [
+        "$\\frac{1}{x - 3} - \\frac{1}{x - 2}$",
+        "$\\frac{1}{x - 3} + \\frac{1}{x - 2}$",
+        "$\\frac{2}{x - 3} - \\frac{1}{x - 2}$",
+        "$\\frac{1}{x + 3} - \\frac{1}{x + 2}$"
+      ],
+      "correct": 0,
+      "explanation": "$\\frac{1}{x-3} - \\frac{1}{x-2} = \\frac{(x-2)-(x-3)}{(x-3)(x-2)} = \\frac{1}{x^2-5x+6}$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-012"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Para qué valor de $x > 0$ alcanza su mínimo la función de costo medio $CMe(x) = \\frac{100}{x} + 4x$?",
+      "options": [
+        "$x = 5$",
+        "$x = 25$",
+        "$x = 10$",
+        "$x = 2$"
+      ],
+      "correct": 0,
+      "explanation": "Igualando a cero: $CMe'(x) = -\\frac{100}{x^2} + 4 = 0 \\Rightarrow x^2 = 25 \\Rightarrow x = 5$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-013"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Cuál es el valor de $\\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$?",
+      "options": [
+        "$3$",
+        "$1$",
+        "$0$",
+        "$\\frac{1}{3}$"
+      ],
+      "correct": 0,
+      "explanation": "Multiplicando por $3/3$, $\\lim_{x\\to 0} 3\\frac{\\sin(3x)}{3x} = 3(1) = 3$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-014"
+    },
+    {
+      "difficulty": 4,
+      "question": "Si una función $f$ es diferenciable en $x=a$, ¿qué relación existe con la continuidad en $x=a$?",
+      "options": [
+        "Toda función diferenciable en $a$ es necesariamente continua en $a$, pero el recíproco no siempre vale",
+        "Toda función continua en $a$ es necesariamente diferenciable en $a$",
+        "Diferenciabilidad y continuidad son conceptos sin relación alguna",
+        "Ninguna función polinómica es diferenciable"
+      ],
+      "correct": 0,
+      "explanation": "Un ejemplo clásico de continua no diferenciable es $f(x) = |x|$ en $x=0$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-015"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿En qué intervalo es cóncava hacia arriba ($f''(x) > 0$) la función $f(x) = x^3 - 6x^2 + 9x$?",
+      "options": [
+        "$(2, +\\infty)$",
+        "$(-\\infty, 2)$",
+        "$(0, 2)$",
+        "En todo $\\mathbb{R}$"
+      ],
+      "correct": 0,
+      "explanation": "Como $f'(x) = 3x^2 - 12x + 9$ y $f''(x) = 6x - 12 > 0$, se cumple para $x > 2$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-016"
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Cuál es la derivada implícita $\\frac{dy}{dx}$ de la curva $x^2 + xy + y^2 = 7$?",
+      "options": [
+        "$-\\frac{2x + y}{x + 2y}$",
+        "$\\frac{2x + y}{x + 2y}$",
+        "$-\\frac{x + 2y}{2x + y}$",
+        "$\\frac{7 - 2x}{2y}$"
+      ],
+      "correct": 0,
+      "explanation": "Derivando respecto a $x$: $2x + y + x y' + 2y y' = 0 \\Rightarrow y' = -\\frac{2x+y}{x+2y}$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-017"
+    },
+    {
+      "difficulty": 5,
+      "question": "Según la regla de L'Hôpital o expansión elemental, ¿cuál es $\\lim_{x\\to 0} \\frac{e^x - 1 - x}{x^2}$?",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$1$",
+        "$0$",
+        "$2$"
+      ],
+      "correct": 0,
+      "explanation": "Aplicando L'Hôpital dos veces: $\\lim_{x\\to 0} \\frac{e^x - 1}{2x} = \\lim_{x\\to 0} \\frac{e^x}{2} = \\frac{1}{2}$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-018"
+    },
+    {
+      "difficulty": 5,
+      "question": "Si una demostración prueba $P \\implies Q$ demostrando su contrarrecíproca, ¿qué proposición demuestra?",
+      "options": [
+        "$\\neg Q \\implies \\neg P$",
+        "$Q \\implies P$",
+        "$\\neg P \\implies \\neg Q$",
+        "$P \\land \\neg Q$"
+      ],
+      "correct": 0,
+      "explanation": "La implicación $P \\implies Q$ es lógicamente equivalente a su contrarrecíproca $\\neg Q \\implies \\neg P$.",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-019"
+    },
+    {
+      "difficulty": 5,
+      "question": "En $\\mathbb{R}$, el supremo del conjunto $S = \\{1 - \\frac{1}{n} : n \\in \\mathbb{N}, n \\ge 1\\}$ es...",
+      "options": [
+        "$1$, aunque no pertenece al conjunto $S$",
+        "$0$, y es su mínimo",
+        "No existe porque $S$ es infinito",
+        "$1 - \\frac{1}{100}$"
+      ],
+      "correct": 0,
+      "explanation": "La sucesión crece hacia $1$ sin alcanzarlo jamás; $1$ es la menor cota superior (supremo).",
+      "category": "matematicas",
+      "source": "matematicas-i-clase-08-la-derivada-y-reglas.md",
+      "id": "matematicas-i-020"
+    }
+  ]
+}

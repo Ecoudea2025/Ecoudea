@@ -1,0 +1,66 @@
+{
+  "class": "microeconomia-i-clase-18",
+  "category": "microeconomia",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la regla general de maximización de beneficios para cualquier empresa (competitiva o monopolista)?",
+      "options": [
+        "Producir la cantidad donde el ingreso marginal iguala al costo marginal ($IMg = CMg$)",
+        "Maximizar el ingreso total sin importar los costos",
+        "Fijar el precio igual al costo fijo medio",
+        "Producir donde el producto medio es cero"
+      ],
+      "correct": 0,
+      "explanation": "La condición de primer orden $\\pi'(q) = IMg(q) - CMg(q) = 0$ iguala el ingreso adicional con el costo adicional."
+    },
+    {
+      "difficulty": 2,
+      "question": "En competencia perfecta, ¿por qué el ingreso marginal coincide con el precio ($IMg = P$)?",
+      "options": [
+        "Porque la empresa es precio-aceptante y puede vender cualquier cantidad al precio vigente",
+        "Porque los costos variables son iguales a cero",
+        "Porque existe un único vendedor en toda la industria",
+        "Porque la demanda del mercado es perfectamente vertical"
+      ],
+      "correct": 0,
+      "explanation": "Al ser $P$ exógeno para la firma individual, $IT(q) = P\\cdot q$ y $IMg = dIT/dq = P$."
+    },
+    {
+      "difficulty": 3,
+      "question": "En un equilibrio competitivo de largo plazo con libre entrada y salida de firmas idénticas, los beneficios económicos son...",
+      "options": [
+        "Cero, operando cada firma en el mínimo de su costo medio de largo plazo",
+        "Estrictamente positivos e infinitos",
+        "Negativos en todas las empresas activas",
+        "Iguales al ingreso total de la industria"
+      ],
+      "correct": 0,
+      "explanation": "La libre entrada disipa las rentas extraordinarias hasta que $P = CMg_{LP} = \\min CMe_{LP}$ y $\\pi = 0$."
+    },
+    {
+      "difficulty": 4,
+      "question": "Si una firma competitiva tiene $C(q) = 16 + q^2$ y el precio de mercado es $P = 12$, ¿cuál es su cantidad óptima y su beneficio?",
+      "options": [
+        "$q^* = 6$ y $\\pi = 20$",
+        "$q^* = 12$ y $\\pi = 0$",
+        "$q^* = 4$ y $\\pi = 16$",
+        "$q^* = 8$ y $\\pi = 12$"
+      ],
+      "correct": 0,
+      "explanation": "Igualando $P = CMg \\Rightarrow 12 = 2q \\Rightarrow q^* = 6$. Luego $\\pi = 12(6) - (16 + 36) = 72 - 52 = 20$."
+    },
+    {
+      "difficulty": 5,
+      "question": "En un mercado competitivo con externalidades negativas ausentes y sin fallos de información, el equilibrio competitivo maximiza...",
+      "options": [
+        "La suma del excedente del consumidor y el excedente del productor (excedente total)",
+        "Únicamente el recaudo tributario del Estado",
+        "Solo el beneficio de las firmas más grandes",
+        "La pérdida irrecuperable de eficiencia"
+      ],
+      "correct": 0,
+      "explanation": "Cuando $P = BM_g = CMg$, no quedan intercambios mutuamente beneficiosos sin realizar."
+    }
+  ]
+}

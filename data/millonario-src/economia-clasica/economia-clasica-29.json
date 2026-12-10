@@ -1,0 +1,66 @@
+{
+  "class": "economia-clasica-29-estructura-productiva-y-matrices",
+  "category": "economia-clasica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En la matriz técnica $\\mathbf{A} = [a_{ij}]$, ¿qué representa el coeficiente $a_{ij}$?",
+      "options": [
+        "La cantidad física del bien $j$ requerida como insumo para producir $1$ unidad del bien $i$",
+        "El precio relativo del bien $i$ en términos del bien $j$",
+        "La tasa de ganancia del sector $j$",
+        "El salario nominal pagado en la industria $i$"
+      ],
+      "correct": 0,
+      "explanation": "Cada fila $i$ de $\\mathbf{A}$ describe la receta de insumos materiales por unidad producida del bien $i$."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cómo se construye la matriz sociotécnica $\\mathbf{B}$ a partir de $\\mathbf{A}$, el vector de trabajo $\\mathbf{l}$ y la canasta salarial $\\mathbf{s}$?",
+      "options": [
+        "$\\mathbf{B} = \\mathbf{A} + \\mathbf{l}\\mathbf{s}$",
+        "$\\mathbf{B} = \\mathbf{A} - \\mathbf{l}\\mathbf{s}$",
+        "$\\mathbf{B} = \\mathbf{I} + \\mathbf{A}$",
+        "$\\mathbf{B} = \\mathbf{s}\\mathbf{l}$"
+      ],
+      "correct": 0,
+      "explanation": "La matriz sociotécnica suma a los insumos físicos $\\mathbf{A}$ los bienes de subsistencia adelantados a los trabajadores $\\mathbf{l}\\mathbf{s}$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué indica la matriz inversa de Leontief $[\\mathbf{I} - \\mathbf{B}]^{-1}$ cuando existe y es no negativa?",
+      "options": [
+        "Los requerimientos totales (directos e indirectos) para generar una unidad de excedente neto, garantizando viabilidad",
+        "La tasa máxima de inflación compatible con equilibrio fiscal",
+        "La elasticidad de sustitución entre capital y trabajo",
+        "El vector de utilidades marginales de los consumidores"
+      ],
+      "correct": 0,
+      "explanation": "Por las condiciones de Hawkins-Simon, $[\\mathbf{I}-\\mathbf{B}]^{-1} \\ge \\mathbf{0}$ asegura que el sistema es productivo y viable."
+    },
+    {
+      "difficulty": 4,
+      "question": "Si una economía tiene matriz técnica $\\mathbf{A}$ con autovalor dominante $\\lambda^*(\\mathbf{A}) < 1$, entonces...",
+      "options": [
+        "El sistema físico es viable y puede generar un excedente positivo",
+        "La economía colapsa por consumir más insumos de los que produce",
+        "La tasa máxima de ganancia $R$ es negativa",
+        "Todos los precios relativos son necesariamente cero"
+      ],
+      "correct": 0,
+      "explanation": "Por Perron-Frobenius, $\\lambda^*(\\mathbf{A}) < 1$ equivale a que exista una tasa de excedente física positiva $R = (1-\\lambda^*)/\\lambda^* > 0$."
+    },
+    {
+      "difficulty": 5,
+      "question": "Cuando el sistema clásico con capital adelantado se expresa como $\\mathbf{B}\\mathbf{p}(1+r) = \\mathbf{p}$, ¿qué ecuación caracteriza la tasa de ganancia uniforme $r$?",
+      "options": [
+        "$\\mathbf{B}\\mathbf{p} = \\frac{1}{1+r}\\mathbf{p}$, siendo $\\frac{1}{1+r}$ el autovalor dominante de $\\mathbf{B}$",
+        "$\\det(\\mathbf{B}) = r$",
+        "$\\mathbf{B}\\mathbf{p} = (1+r)\\mathbf{p}$",
+        "$r = 1 - \\text{traza}(\\mathbf{B})$"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema de Perron-Frobenius para matrices no negativas e indescomponibles, $\\lambda^*(\\mathbf{B}) = \\frac{1}{1+r}$ determina un único $r$ y precios positivos."
+    }
+  ]
+}

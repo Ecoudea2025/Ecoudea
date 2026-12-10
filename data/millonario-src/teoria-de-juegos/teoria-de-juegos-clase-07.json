@@ -1,0 +1,66 @@
+{
+  "class": "teoria-de-juegos-clase-07-cournot-bertrand-comunes",
+  "category": "teoria-de-juegos",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el modelo clásico de duopolio de Cournot, ¿cuál es la variable estratégica que eligen las empresas simultáneamente?",
+      "options": [
+        "Las cantidades producidas $(q_1, q_2)$",
+        "Los precios de venta $(p_1, p_2)$",
+        "El presupuesto de publicidad en redes",
+        "La tasa impositiva del sector"
+      ],
+      "correct": 0,
+      "explanation": "En Cournot las firmas compiten fijando cantidades, y el precio de mercado se ajusta según la demanda inversa."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿En qué consiste la paradoja de Bertrand con bienes homogéneos y costos marginales constantes iguales a $c$?",
+      "options": [
+        "Con solo dos empresas compitiendo en precios, el equilibrio arroja $p_1 = p_2 = c$ y beneficios cero",
+        "Las dos empresas cobran el precio de monopolio",
+        "El precio de equilibrio sube al aumentar el número de firmas",
+        "No existe equilibrio en estrategias puras"
+      ],
+      "correct": 0,
+      "explanation": "La competencia agresiva por capturar todo el mercado empuja ambos precios hasta el costo marginal $c$."
+    },
+    {
+      "difficulty": 3,
+      "question": "En el modelo secuencial de Stackelberg (líder-seguidora en cantidades), respecto al equilibrio simultáneo de Cournot, la firma líder...",
+      "options": [
+        "Produce una cantidad mayor y obtiene un beneficio mayor (ventaja de primer movimiento)",
+        "Produce exactamente la misma cantidad que la seguidora",
+        "Obtiene siempre un beneficio menor que en Cournot",
+        "Cobra un precio igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "La líder internaliza la función de reacción de la seguidora y se compromete con un nivel de producción superior."
+    },
+    {
+      "difficulty": 4,
+      "question": "En un juego en forma extensiva con información perfecta, ¿qué método elimina amenazas no creíbles para hallar el Equilibrio de Nash Perfecto en Subjuegos (ENPS)?",
+      "options": [
+        "Inducción hacia atrás (backward induction)",
+        "Eliminación de estrategias puras únicamente en la raíz",
+        "Promedio aritmético de los pagos terminales",
+        "Ignorar los nodos de decisión de la seguidora"
+      ],
+      "correct": 0,
+      "explanation": "La inducción hacia atrás exige racionalidad secuencial en cada nodo, descartando amenazas que no convendría ejecutar."
+    },
+    {
+      "difficulty": 5,
+      "question": "En un juego de señalización de Spence (educación y productividad), ¿qué condición permite que exista un equilibrio separador?",
+      "options": [
+        "Condición de cruce único (single-crossing): el costo marginal de educarse es menor para el tipo de alta productividad",
+        "Que ambos tipos tengan exactamente el mismo costo de educación",
+        "Que el empleador observe directamente la productividad sin necesidad de señal",
+        "Que la educación tenga costo cero para el tipo bajo"
+      ],
+      "correct": 0,
+      "explanation": "Si $c_H < c_L$, existe un nivel de educación $e^*$ rentable solo para el tipo alto, separando ambos tipos."
+    }
+  ]
+}

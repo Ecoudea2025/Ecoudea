@@ -1,14 +1,26 @@
 {
   "banks": [
     {
+      "id": "economia-clasica",
+      "title": "Economía Clásica",
+      "file": "millonario-economia-clasica.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
       "id": "estadistica-ii",
       "title": "Estadística II",
       "file": "millonario-estadistica-ii.json",
-      "questionCount": 10,
-      "levels": 10,
+      "questionCount": 25,
+      "levels": 15,
       "safeHavens": [
-        3,
-        6
+        5,
+        10
       ],
       "topPrize": 1000000
     },
@@ -16,23 +28,83 @@
       "id": "macroeconomia-i",
       "title": "Macroeconomía I",
       "file": "millonario-macroeconomia-i.json",
-      "questionCount": 30,
-      "levels": 30,
+      "questionCount": 20,
+      "levels": 15,
       "safeHavens": [
-        10,
-        20
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
+      "id": "matematicas-i",
+      "title": "Matemáticas I",
+      "file": "millonario-matematicas-i.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
+      "id": "matematicas-ii",
+      "title": "Matemáticas II",
+      "file": "millonario-matematicas-ii.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
+      "id": "matematicas-iii",
+      "title": "Matemáticas III",
+      "file": "millonario-matematicas-iii.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
+      "id": "microeconomia-i",
+      "title": "Principios de Microeconomía",
+      "file": "millonario-microeconomia-i.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
       ],
       "topPrize": 1000000
     },
     {
       "id": "microeconomia-ii",
-      "title": "Microeconomía II (Unidad 1)",
+      "title": "Microeconomía II",
       "file": "millonario-microeconomia-ii.json",
       "questionCount": 30,
-      "levels": 30,
+      "levels": 15,
       "safeHavens": [
-        10,
-        20
+        5,
+        10
+      ],
+      "topPrize": 1000000
+    },
+    {
+      "id": "teoria-de-juegos",
+      "title": "Teoría de Juegos",
+      "file": "millonario-teoria-de-juegos.json",
+      "questionCount": 20,
+      "levels": 15,
+      "safeHavens": [
+        5,
+        10
       ],
       "topPrize": 1000000
     }

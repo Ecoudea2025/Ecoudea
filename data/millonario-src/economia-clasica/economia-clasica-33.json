@@ -1,0 +1,66 @@
+{
+  "class": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron",
+  "category": "economia-clasica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En Sraffa, ¿qué distingue a un bien básico de un bien no básico (de lujo)?",
+      "options": [
+        "Un bien básico entra directa o indirectamente en la producción de todos los bienes; uno no básico no",
+        "Un bien básico siempre tiene precio menor que un bien no básico",
+        "Los bienes no básicos no utilizan trabajo directo",
+        "Los bienes básicos solo se consumen por los capitalistas"
+      ],
+      "correct": 0,
+      "explanation": "Los bienes básicos forman el núcleo indescomponible que determina la tasa máxima de ganancia $R$ y los precios básicos."
+    },
+    {
+      "difficulty": 2,
+      "question": "Cuando el salario se paga post-factum desde el excedente, la ecuación sraffiana de precios es...",
+      "options": [
+        "$\\mathbf{A}\\mathbf{p}(1+r) + \\mathbf{l}w^E = \\mathbf{p}$",
+        "$\\mathbf{B}\\mathbf{p}(1+r) = \\mathbf{p}$",
+        "$\\mathbf{A}\\mathbf{p} = \\mathbf{l}w^E$",
+        "$\\mathbf{p} = \\mathbf{I} - \\mathbf{A}$"
+      ],
+      "correct": 0,
+      "explanation": "En la forma sraffiana pura, el capital material $\\mathbf{A}\\mathbf{p}$ devenga $(1+r)$ y el salario $w^E$ se paga sobre el producto neto."
+    },
+    {
+      "difficulty": 3,
+      "question": "Si en un sistema sraffiano la razón patrón es $R = 1.50$ y la participación salarial en el Producto Neto Patrón es $\\omega = 0.40$, ¿cuál es la tasa de ganancia $r$?",
+      "options": [
+        "$r = 0.90$ ($90\\%$)",
+        "$r = 0.60$ ($60\\%$)",
+        "$r = 1.10$ ($110\\%$)",
+        "$r = 0.375$ ($37.5\\%$)"
+      ],
+      "correct": 0,
+      "explanation": "Aplicando $r = R(1 - \\omega) = 1.50(1 - 0.40) = 1.50(0.60) = 0.90$."
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Por qué un cambio en el método de producción de un bien de lujo (no básico) NO altera la tasa de ganancia uniforme $r$?",
+      "options": [
+        "Porque su ecuación de precio se determina de forma pasiva después de resolver el subsistema básico",
+        "Porque los bienes de lujo tienen precio igual a cero",
+        "Porque no pagan salario a sus trabajadores",
+        "Porque su tasa de ganancia es siempre nula"
+      ],
+      "correct": 0,
+      "explanation": "Al ser la matriz técnica triangular por bloques, los precios básicos y $r$ dependen solo del bloque básico."
+    },
+    {
+      "difficulty": 5,
+      "question": "Para encontrar las proporciones $\\mathbf{k}$ de la Mercancía Compuesta Patrón, ¿qué problema espectral se resuelve?",
+      "options": [
+        "Vector propio a izquierda de la matriz básica: $\\mathbf{k}\\mathbf{A} = \\alpha^* \\mathbf{k}$",
+        "Vector propio a derecha de $\\mathbf{B}$: $\\mathbf{B}\\mathbf{p} = \\lambda \\mathbf{p}$",
+        "Determinante de la matriz de subsistencias $\\mathbf{l}\\mathbf{s}$",
+        "Traza de la inversa de Leontief"
+      ],
+      "correct": 0,
+      "explanation": "Las cantidades sectoriales $\\mathbf{k}$ multiplican las filas de $\\mathbf{A}$, correspondiendo al autovector izquierdo dominante."
+    }
+  ]
+}

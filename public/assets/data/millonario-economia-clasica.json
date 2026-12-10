@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "id": "economia-clasica",
+    "courseTitle": "Economía Clásica",
+    "title": "¿Quién quiere ser millonario? — Economía Clásica",
+    "language": "es",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
+    "generator": "scripts/build-millonario.cjs",
+    "questionCount": 20,
+    "levels": 15,
+    "perLevel": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4
+    },
+    "sources": [
+      "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md"
+    ]
+  },
+  "config": {
+    "questionsPerGame": 15,
+    "safeHavens": [
+      5,
+      10
+    ],
+    "lifelines": {
+      "fifty50": true,
+      "skip": true,
+      "audience": true
+    },
+    "prizes": [
+      100,
+      200,
+      300,
+      550,
+      1000,
+      1500,
+      2500,
+      4000,
+      6500,
+      10000,
+      25000,
+      65000,
+      150000,
+      400000,
+      1000000
+    ]
+  },
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el enfoque clásico de los precios, ¿cuál es el concepto central de equilibrio?",
+      "options": [
+        "La uniformidad de la tasa de ganancia sectorial ($r_1 = r_2 = \\dots = r_n = r$)",
+        "El vaciado simultáneo de mercados basado en preferencias subjetivas",
+        "La maximización de la utilidad esperada de un agente representativo",
+        "La fijación administrativa de precios por un planificador"
+      ],
+      "correct": 0,
+      "explanation": "Los clásicos definen los precios naturales o de producción como aquellos que garantizan una tasa de ganancia uniforme.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "id": "economia-clasica-001"
+    },
+    {
+      "difficulty": 1,
+      "question": "En la matriz técnica $\\mathbf{A} = [a_{ij}]$, ¿qué representa el coeficiente $a_{ij}$?",
+      "options": [
+        "La cantidad física del bien $j$ requerida como insumo para producir $1$ unidad del bien $i$",
+        "El precio relativo del bien $i$ en términos del bien $j$",
+        "La tasa de ganancia del sector $j$",
+        "El salario nominal pagado en la industria $i$"
+      ],
+      "correct": 0,
+      "explanation": "Cada fila $i$ de $\\mathbf{A}$ describe la receta de insumos materiales por unidad producida del bien $i$.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "id": "economia-clasica-002"
+    },
+    {
+      "difficulty": 1,
+      "question": "En el sistema $(\\mathbf{A}\\mathbf{p} + \\mathbf{l}w)(1 + r) = \\mathbf{p}$, ¿por qué es necesario elegir un bien o canasta como numerario?",
+      "options": [
+        "Porque el sistema homogéneo solo determina precios relativos, quedando $n-1$ razones independientes",
+        "Porque sin numerario la tasa de ganancia es negativa",
+        "Para eliminar la matriz técnica $\\mathbf{A}$ del modelo",
+        "Para transformar el modelo en un problema de monopolio"
+      ],
+      "correct": 0,
+      "explanation": "Si $\\mathbf{p}$ es solución, cualquier múltiplo positivo $c\\mathbf{p}$ también lo es; fijar un numerario (ej. $p_1 = 1$) fija la escala.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "id": "economia-clasica-003"
+    },
+    {
+      "difficulty": 1,
+      "question": "En Sraffa, ¿qué distingue a un bien básico de un bien no básico (de lujo)?",
+      "options": [
+        "Un bien básico entra directa o indirectamente en la producción de todos los bienes; uno no básico no",
+        "Un bien básico siempre tiene precio menor que un bien no básico",
+        "Los bienes no básicos no utilizan trabajo directo",
+        "Los bienes básicos solo se consumen por los capitalistas"
+      ],
+      "correct": 0,
+      "explanation": "Los bienes básicos forman el núcleo indescomponible que determina la tasa máxima de ganancia $R$ y los precios básicos.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md",
+      "id": "economia-clasica-004"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál de los siguientes es un dato exógeno de partida en la teoría clásica de los precios?",
+      "options": [
+        "Las condiciones técnicas de producción ($\\mathbf{A}, \\mathbf{l}$) y el salario real normal ($\\mathbf{s}$)",
+        "Las dotaciones iniciales y funciones de utilidad marginal",
+        "La curva de indiferencia agregada de la economía",
+        "La tasa de descuento intertemporal subjetiva"
+      ],
+      "correct": 0,
+      "explanation": "El enfoque clásico parte de la estructura técnica, el volumen de producción y una variable distributiva dada.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "id": "economia-clasica-005"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cómo se construye la matriz sociotécnica $\\mathbf{B}$ a partir de $\\mathbf{A}$, el vector de trabajo $\\mathbf{l}$ y la canasta salarial $\\mathbf{s}$?",
+      "options": [
+        "$\\mathbf{B} = \\mathbf{A} + \\mathbf{l}\\mathbf{s}$",
+        "$\\mathbf{B} = \\mathbf{A} - \\mathbf{l}\\mathbf{s}$",
+        "$\\mathbf{B} = \\mathbf{I} + \\mathbf{A}$",
+        "$\\mathbf{B} = \\mathbf{s}\\mathbf{l}$"
+      ],
+      "correct": 0,
+      "explanation": "La matriz sociotécnica suma a los insumos físicos $\\mathbf{A}$ los bienes de subsistencia adelantados a los trabajadores $\\mathbf{l}\\mathbf{s}$.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "id": "economia-clasica-006"
+    },
+    {
+      "difficulty": 2,
+      "question": "En la economía de dos sectores (trigo y hierro), si la tasa de ganancia del trigo es mayor que la del hierro ($r_1 > r_2$), ¿hacia dónde fluye el capital en desequilibrio?",
+      "options": [
+        "Desde el sector del hierro hacia el sector del trigo buscando mayor rentabilidad",
+        "Desde el trigo hacia el hierro para igualar las cantidades",
+        "No hay movilidad de capital entre sectores",
+        "El salario real cae inmediatamente a cero"
+      ],
+      "correct": 0,
+      "explanation": "La competencia clásica impulsa la migración de capital hacia los sectores más rentables, haciendo gravitar los precios.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "id": "economia-clasica-007"
+    },
+    {
+      "difficulty": 2,
+      "question": "Cuando el salario se paga post-factum desde el excedente, la ecuación sraffiana de precios es...",
+      "options": [
+        "$\\mathbf{A}\\mathbf{p}(1+r) + \\mathbf{l}w^E = \\mathbf{p}$",
+        "$\\mathbf{B}\\mathbf{p}(1+r) = \\mathbf{p}$",
+        "$\\mathbf{A}\\mathbf{p} = \\mathbf{l}w^E$",
+        "$\\mathbf{p} = \\mathbf{I} - \\mathbf{A}$"
+      ],
+      "correct": 0,
+      "explanation": "En la forma sraffiana pura, el capital material $\\mathbf{A}\\mathbf{p}$ devenga $(1+r)$ y el salario $w^E$ se paga sobre el producto neto.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md",
+      "id": "economia-clasica-008"
+    },
+    {
+      "difficulty": 3,
+      "question": "En el enfoque clásico, la distribución del ingreso entre salarios y ganancias...",
+      "options": [
+        "Requiere fijar exógenamente una variable distributiva ($w$ o $r$) por razones históricas e institucionales",
+        "Se determina exclusivamente por las productividades marginales de Euler",
+        "Es siempre $50\\%$ para salarios y $50\\%$ para ganancias",
+        "No guarda ninguna relación con los precios relativos"
+      ],
+      "correct": 0,
+      "explanation": "El sistema de precios tiene un grado de libertad distributivo que se cierra fijando $w$ o $r$ desde fuera de la técnica.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "id": "economia-clasica-009"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué indica la matriz inversa de Leontief $[\\mathbf{I} - \\mathbf{B}]^{-1}$ cuando existe y es no negativa?",
+      "options": [
+        "Los requerimientos totales (directos e indirectos) para generar una unidad de excedente neto, garantizando viabilidad",
+        "La tasa máxima de inflación compatible con equilibrio fiscal",
+        "La elasticidad de sustitución entre capital y trabajo",
+        "El vector de utilidades marginales de los consumidores"
+      ],
+      "correct": 0,
+      "explanation": "Por las condiciones de Hawkins-Simon, $[\\mathbf{I}-\\mathbf{B}]^{-1} \\ge \\mathbf{0}$ asegura que el sistema es productivo y viable.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "id": "economia-clasica-010"
+    },
+    {
+      "difficulty": 3,
+      "question": "En el modelo de Adam Smith de la 'sociedad ruda y primitiva' ($r = 0$, sin renta de la tierra), los precios relativos están determinados exactamente por...",
+      "options": [
+        "Las cantidades de trabajo incorporado (teoría del valor-trabajo)",
+        "La escasez relativa de diamantes frente al agua",
+        "El costo de reposición del capital financiero",
+        "El tipo de cambio nominal"
+      ],
+      "correct": 0,
+      "explanation": "Sin capital adelantado ni renta, el trabajo comandado coincide con el trabajo incorporado.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "id": "economia-clasica-011"
+    },
+    {
+      "difficulty": 3,
+      "question": "Si en un sistema sraffiano la razón patrón es $R = 1.50$ y la participación salarial en el Producto Neto Patrón es $\\omega = 0.40$, ¿cuál es la tasa de ganancia $r$?",
+      "options": [
+        "$r = 0.90$ ($90\\%$)",
+        "$r = 0.60$ ($60\\%$)",
+        "$r = 1.10$ ($110\\%$)",
+        "$r = 0.375$ ($37.5\\%$)"
+      ],
+      "correct": 0,
+      "explanation": "Aplicando $r = R(1 - \\omega) = 1.50(1 - 0.40) = 1.50(0.60) = 0.90$.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md",
+      "id": "economia-clasica-012"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Por qué el enfoque clásico no exige pleno empleo del trabajo como condición de equilibrio de los precios de producción?",
+      "options": [
+        "Porque los precios naturales dependen de la reproducción material y la tasa de ganancia uniforme, no del vaciado walrasiano",
+        "Porque en el modelo clásico no existe el factor trabajo",
+        "Porque los salarios son siempre iguales a cero",
+        "Porque las empresas producen sin insumos materiales"
+      ],
+      "correct": 0,
+      "explanation": "La determinación clásica de precios y distribución es compatible con desempleo estructural.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "id": "economia-clasica-013"
+    },
+    {
+      "difficulty": 4,
+      "question": "Si una economía tiene matriz técnica $\\mathbf{A}$ con autovalor dominante $\\lambda^*(\\mathbf{A}) < 1$, entonces...",
+      "options": [
+        "El sistema físico es viable y puede generar un excedente positivo",
+        "La economía colapsa por consumir más insumos de los que produce",
+        "La tasa máxima de ganancia $R$ es negativa",
+        "Todos los precios relativos son necesariamente cero"
+      ],
+      "correct": 0,
+      "explanation": "Por Perron-Frobenius, $\\lambda^*(\\mathbf{A}) < 1$ equivale a que exista una tasa de excedente física positiva $R = (1-\\lambda^*)/\\lambda^* > 0$.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "id": "economia-clasica-014"
+    },
+    {
+      "difficulty": 4,
+      "question": "En el modelo trigo de David Ricardo, ¿por qué la tasa de ganancia de toda la economía queda determinada en la agricultura?",
+      "options": [
+        "Porque en el sector trigo tanto el producto como el capital adelantado (semilla y salario en grano) se miden en el mismo bien físico",
+        "Porque la manufactura no utiliza trabajadores",
+        "Porque los precios industriales son fijados por el Estado",
+        "Porque el trigo no tiene rendimientos decrecientes en tierras marginales"
+      ],
+      "correct": 0,
+      "explanation": "En el sector básico trigo la razón excedente/capital adelantado es puramente física e independiente de los precios relativos.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "id": "economia-clasica-015"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Por qué un cambio en el método de producción de un bien de lujo (no básico) NO altera la tasa de ganancia uniforme $r$?",
+      "options": [
+        "Porque su ecuación de precio se determina de forma pasiva después de resolver el subsistema básico",
+        "Porque los bienes de lujo tienen precio igual a cero",
+        "Porque no pagan salario a sus trabajadores",
+        "Porque su tasa de ganancia es siempre nula"
+      ],
+      "correct": 0,
+      "explanation": "Al ser la matriz técnica triangular por bloques, los precios básicos y $r$ dependen solo del bloque básico.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md",
+      "id": "economia-clasica-016"
+    },
+    {
+      "difficulty": 5,
+      "question": "Al comparar la metodología clásica con la neoclásica, ¿qué papel cumple el excedente social?",
+      "options": [
+        "Es la magnitud física producida por encima de los medios de producción y subsistencias consumidos",
+        "Es sinónimo del excedente del consumidor bajo una curva de demanda marshalliana",
+        "Es siempre nulo en una economía viable",
+        "Representa únicamente la variación de reservas internacionales"
+      ],
+      "correct": 0,
+      "explanation": "Para los clásicos, el excedente físico es el núcleo del crecimiento y del conflicto distributivo.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-28-objeto-metodo-enfoque-clasico.md",
+      "id": "economia-clasica-017"
+    },
+    {
+      "difficulty": 5,
+      "question": "Cuando el sistema clásico con capital adelantado se expresa como $\\mathbf{B}\\mathbf{p}(1+r) = \\mathbf{p}$, ¿qué ecuación caracteriza la tasa de ganancia uniforme $r$?",
+      "options": [
+        "$\\mathbf{B}\\mathbf{p} = \\frac{1}{1+r}\\mathbf{p}$, siendo $\\frac{1}{1+r}$ el autovalor dominante de $\\mathbf{B}$",
+        "$\\det(\\mathbf{B}) = r$",
+        "$\\mathbf{B}\\mathbf{p} = (1+r)\\mathbf{p}$",
+        "$r = 1 - \\text{traza}(\\mathbf{B})$"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema de Perron-Frobenius para matrices no negativas e indescomponibles, $\\lambda^*(\\mathbf{B}) = \\frac{1}{1+r}$ determina un único $r$ y precios positivos.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-29-estructura-productiva-y-matrices.md",
+      "id": "economia-clasica-018"
+    },
+    {
+      "difficulty": 5,
+      "question": "En la teoría de Piero Sraffa, ¿qué propiedad especial posee la Mercancía Compuesta Patrón (MCP)?",
+      "options": [
+        "Su relación lineal $r = R(1 - \\omega)$ permanece invariante ante cambios distributivos entre $r$ y $w^E$",
+        "Está compuesta únicamente por bienes de lujo no básicos",
+        "Hace que todos los sectores tengan la misma composición orgánica del capital",
+        "Elimina la necesidad de trabajo directo en la economía"
+      ],
+      "correct": 0,
+      "explanation": "Al construir las proporciones con el vector propio a izquierda de $\\mathbf{A}$, la frontera salario-beneficio se vuelve lineal.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-30-precios-relativos-trabajo-y-salario.md",
+      "id": "economia-clasica-019"
+    },
+    {
+      "difficulty": 5,
+      "question": "Para encontrar las proporciones $\\mathbf{k}$ de la Mercancía Compuesta Patrón, ¿qué problema espectral se resuelve?",
+      "options": [
+        "Vector propio a izquierda de la matriz básica: $\\mathbf{k}\\mathbf{A} = \\alpha^* \\mathbf{k}$",
+        "Vector propio a derecha de $\\mathbf{B}$: $\\mathbf{B}\\mathbf{p} = \\lambda \\mathbf{p}$",
+        "Determinante de la matriz de subsistencias $\\mathbf{l}\\mathbf{s}$",
+        "Traza de la inversa de Leontief"
+      ],
+      "correct": 0,
+      "explanation": "Las cantidades sectoriales $\\mathbf{k}$ multiplican las filas de $\\mathbf{A}$, correspondiendo al autovector izquierdo dominante.",
+      "category": "economia-clasica",
+      "source": "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron.md",
+      "id": "economia-clasica-020"
+    }
+  ]
+}

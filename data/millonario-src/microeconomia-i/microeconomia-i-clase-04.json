@@ -1,0 +1,66 @@
+{
+  "class": "microeconomia-i-clase-04",
+  "category": "microeconomia",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué representa una curva de indiferencia en la teoría del consumidor?",
+      "options": [
+        "Todas las combinaciones de bienes que reportan el mismo nivel de utilidad",
+        "Todas las canastas que cuestan exactamente el mismo ingreso",
+        "La frontera máxima de producción de una fábrica",
+        "El beneficio contable de un monopolista"
+      ],
+      "correct": 0,
+      "explanation": "Cada curva de indiferencia agrupa cestas entre las cuales el consumidor es indiferente ($U(x_1, x_2) = \\bar{u}$)."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es la condición de optimalidad interior del consumidor con dos bienes?",
+      "options": [
+        "Igualar la Relación Marginal de Sustitución a la razón de precios: $RMS = \\frac{p_1}{p_2}$",
+        "Gastar todo el ingreso únicamente en el bien más barato",
+        "Igualar el precio al costo medio mínimo",
+        "Hacer cero la utilidad marginal de ambos bienes"
+      ],
+      "correct": 0,
+      "explanation": "La tangencia entre la curva de indiferencia y la recta presupuestaria exige $RMS = UMg_1/UMg_2 = p_1/p_2$."
+    },
+    {
+      "difficulty": 3,
+      "question": "En la ecuación de Slutsky, ¿en qué dos efectos se descompone la variación de la demanda ante un cambio de precio?",
+      "options": [
+        "Efecto sustitución y efecto renta (ingreso)",
+        "Efecto escala y efecto aprendizaje",
+        "Efecto multiplicador y efecto desplazamiento",
+        "Efecto fijo y efecto aleatorio"
+      ],
+      "correct": 0,
+      "explanation": "Slutsky separa el cambio por precios relativos (sustitución, siempre $\\le 0$) del cambio en poder adquisitivo (renta)."
+    },
+    {
+      "difficulty": 4,
+      "question": "Para que un bien sea clasificado como un bien Giffen, ¿qué debe cumplirse?",
+      "options": [
+        "Ser un bien inferior cuyo efecto renta negativo supere en magnitud al efecto sustitución",
+        "Ser un bien normal con elasticidad ingreso mayor que $1$",
+        "Tener una curva de demanda estrictamente decreciente en todo punto",
+        "Ser un bien complementario perfecto con proporción $1:1$"
+      ],
+      "correct": 0,
+      "explanation": "En un bien Giffen el efecto renta va en dirección opuesta y domina al efecto sustitución, generando pendiente positiva."
+    },
+    {
+      "difficulty": 5,
+      "question": "Según la identidad de Roy, ¿cómo se recupera la demanda marshalliana $x_i(p, m)$ a partir de la función de utilidad indirecta $v(p, m)$?",
+      "options": [
+        "$x_i(p, m) = -\\frac{\\partial v / \\partial p_i}{\\partial v / \\partial m}$",
+        "$x_i(p, m) = \\frac{\\partial v}{\\partial p_i}$",
+        "$x_i(p, m) = \\frac{\\partial e(p, u)}{\\partial u}$",
+        "$x_i(p, m) = \\frac{p_i}{m}$"
+      ],
+      "correct": 0,
+      "explanation": "La identidad de Roy relaciona la utilidad indirecta con las demandas marshallianas vía el cociente negativo de derivadas."
+    }
+  ]
+}

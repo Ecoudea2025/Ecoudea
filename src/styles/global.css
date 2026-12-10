@@ -1359,20 +1359,35 @@
 
 /* ── Movimiento en vivo ────────────────────────────────────────────── */
 @keyframes mq-in {
-  from { opacity: 0; transform: translateY(7px); }
+  from { opacity: 0; transform: translateY(10px) scale(0.975); }
   to { opacity: 1; transform: none; }
 }
-.mq-anim { animation: mq-in 260ms ease-out both; }
+@keyframes mq-question-pop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+  100% { opacity: 1; transform: none; }
+}
+.mq-anim { animation: mq-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.mq-question.mq-anim { animation: mq-question-pop 420ms cubic-bezier(0.18, 0.9, 0.28, 1.15) both; }
 @keyframes mq-bar-grow { from { transform: scaleX(0); } }
-.mq-audience-fill { transform-origin: left center; animation: mq-bar-grow 550ms ease-out both; }
+.mq-audience-fill { transform-origin: left center; animation: mq-bar-grow 580ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .mq-audience-row:nth-child(2) .mq-audience-fill { animation-delay: 70ms; }
 .mq-audience-row:nth-child(3) .mq-audience-fill { animation-delay: 140ms; }
 .mq-audience-row:nth-child(4) .mq-audience-fill { animation-delay: 210ms; }
 @keyframes mq-ladder-flash {
-  from { box-shadow: 0 0 0 oklch(from var(--color-accent) l c h / 0); }
-  to { box-shadow: 0 4px 14px -4px oklch(from var(--color-accent) l c h / 0.5); }
+  0% { box-shadow: 0 0 0 oklch(from var(--color-accent) l c h / 0); transform: scale(0.97); }
+  55% { box-shadow: 0 6px 20px -2px oklch(from var(--color-accent) l c h / 0.65); transform: scale(1.03); }
+  100% { box-shadow: 0 4px 14px -4px oklch(from var(--color-accent) l c h / 0.5); transform: scale(1); }
 }
-.mq-ladder li.mq-current { animation: mq-ladder-flash 500ms ease-out; }
+.mq-ladder li.mq-current { animation: mq-ladder-flash 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes mq-win-glow {
+  0%, 100% { text-shadow: 0 0 12px rgba(245, 158, 11, 0.35); transform: scale(1); }
+  50% { text-shadow: 0 0 26px rgba(245, 158, 11, 0.75); transform: scale(1.04); }
+}
+#mq-screen-gameover[data-outcome="win"] .mq-gameover-prize strong {
+  display: inline-block;
+  animation: mq-win-glow 1.8s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   #mq-app .mq-anim,

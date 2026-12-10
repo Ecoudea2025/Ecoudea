@@ -1,0 +1,66 @@
+{
+  "class": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas",
+  "category": "teoria-de-juegos",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la definición de un Equilibrio de Nash?",
+      "options": [
+        "Un perfil de estrategias donde cada jugador elige una mejor respuesta ante las estrategias de los demás",
+        "El resultado que maximiza la suma de los pagos de todos los jugadores",
+        "Cualquier perfil donde todos los jugadores usan la misma acción",
+        "Una estrategia que domina a todas las demás sin importar el rival"
+      ],
+      "correct": 0,
+      "explanation": "En un Equilibrio de Nash ningún jugador tiene incentivos para desviarse unilateralmente."
+    },
+    {
+      "difficulty": 2,
+      "question": "En un equilibrio de Nash en estrategias mixtas completamente mixto, ¿qué debe cumplirse para las acciones en el soporte de un jugador?",
+      "options": [
+        "El jugador debe estar indiferente entre todas las estrategias puras que juega con probabilidad positiva",
+        "Todas las probabilidades deben ser exactamente iguales a $0.5$",
+        "El pago esperado debe ser igual a cero",
+        "El rival debe jugar siempre una estrategia pura"
+      ],
+      "correct": 0,
+      "explanation": "Por el principio de indiferencia, si dos acciones tienen probabilidad $>0$, deben rendir el mismo pago esperado."
+    },
+    {
+      "difficulty": 3,
+      "question": "Según el Teorema de Existencia de Nash (1950), todo juego finito (finitos jugadores y finitas estrategias puras) posee...",
+      "options": [
+        "Al menos un equilibrio de Nash en estrategias mixtas (o puras)",
+        "Exactamente un único equilibrio de Nash en estrategias puras",
+        "Ningún equilibrio si es un juego simétrico",
+        "Infinitos equilibrios en estrategias dominadas"
+      ],
+      "correct": 0,
+      "explanation": "Mediante el teorema de punto fijo de Kakutani se garantiza al menos un EN en el espacio de estrategias mixtas."
+    },
+    {
+      "difficulty": 4,
+      "question": "En un juego $2\\times 2$ sin equilibrios en estrategias puras (como Cara o Sello), ¿cuántos equilibrios de Nash existen?",
+      "options": [
+        "Exactamente un equilibrio en estrategias mixtas",
+        "Dos equilibrios en estrategias puras",
+        "Ningún equilibrio posible",
+        "Tres equilibrios estrictos"
+      ],
+      "correct": 0,
+      "explanation": "Al cruzarse las correspondencias de mejor respuesta en el interior del intervalo $(0,1)^2$, surge un único EN mixto."
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Por qué en un juego finito genérico el número total de equilibrios de Nash suele ser impar?",
+      "options": [
+        "Por el teorema del índice / paridad en correspondencias de mejor respuesta (Wilson, 1971)",
+        "Porque siempre hay un número impar de jugadores",
+        "Porque las estrategias mixtas nunca cuentan como equilibrios",
+        "Porque el dilema del prisionero tiene tres equilibrios"
+      ],
+      "correct": 0,
+      "explanation": "En juegos no degenerados, los equilibrios de Nash son un conjunto finito de cardinalidad impar."
+    }
+  ]
+}

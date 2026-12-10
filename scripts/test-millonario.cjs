@@ -143,17 +143,18 @@ if (ltRaw) {
 check('récord por banco guardado (' + recordKey + ')', win.localStorage.getItem(recordKey) === '1000000');
 check('las llaves globales viejas NO se usan', win.localStorage.getItem('ecoudea-millonario-stats') === null);
 
-/* 3. Premios con safe havens ⅓/⅔ (est II: [3,6]) ----------------------- */
+/* 3. Premios con safe havens ⅓/⅔ -------------------------------------- */
 console.log('3) Premios con safe havens ' + JSON.stringify(bankA.config.safeHavens));
 const havens = bankA.config.safeHavens;
 const prizes = bankA.config.prizes;
-check('refugios en ⅓ y ⅔ de ' + TOTAL, havens[0] === Math.floor(TOTAL / 3) && havens[1] === Math.floor(2 * TOTAL / 3));
-check('fallos sin refugio (2 aciertos) conservan 0', MQ.core.keptLevel(2, havens) === 0);
-check('fallos tras 3 aciertos conservan nivel 3', MQ.core.keptLevel(3, havens) === 3);
-check('fallos con 5 aciertos conservan nivel 3', MQ.core.keptLevel(5, havens) === 3);
-check('fallos con 6 aciertos conservan nivel 6', MQ.core.keptLevel(6, havens) === 6);
-check('prizeAmount(nivel 3) = ' + prizes[2], MQ.core.prizeAmount(3, prizes) === 1000);
-check('prizeAmount(nivel 6) = ' + prizes[5], MQ.core.prizeAmount(6, prizes) === 10000);
+const h1 = havens[0], h2 = havens[1];
+check('refugios en ⅓ y ⅔ de ' + TOTAL, h1 === Math.floor(TOTAL / 3) && h2 === Math.floor(2 * TOTAL / 3));
+check('fallos sin refugio (' + (h1 - 1) + ' aciertos) conservan 0', MQ.core.keptLevel(h1 - 1, havens) === 0);
+check('fallos tras ' + h1 + ' aciertos conservan nivel ' + h1, MQ.core.keptLevel(h1, havens) === h1);
+check('fallos con ' + (h2 - 1) + ' aciertos conservan nivel ' + h1, MQ.core.keptLevel(h2 - 1, havens) === h1);
+check('fallos con ' + h2 + ' aciertos conservan nivel ' + h2, MQ.core.keptLevel(h2, havens) === h2);
+check('prizeAmount(nivel ' + h1 + ') = 1000', MQ.core.prizeAmount(h1, prizes) === 1000);
+check('prizeAmount(nivel ' + h2 + ') = 10000', MQ.core.prizeAmount(h2, prizes) === 10000);
 check('prizeAmount(0) = 0', MQ.core.prizeAmount(0, prizes) === 0);
 check('escalera monótona ascendente', prizes.every((p, i) => i === 0 || p > prizes[i - 1]));
 
@@ -170,27 +171,44 @@ check('la correcta sigue única tras el salto',
   st.options.filter(function (o) { return o.isCorrect; }).length === 1);
 check('Saltar de uso único (2ª vez rechazada)', MQ.useLifeline('skip') === false);
 check('ids usados/quemados únicos', new Set(st.usedIds).size === st.usedIds.length);
-check('bucket map parametrizado: nivel 7 → dificultad 4, nivel 6 → 3 (tamaños 2/2/2/2/2)',
-  MQ.core.difficultyForLevel(7, TOTAL) === 4 && MQ.core.difficultyForLevel(6, TOTAL) === 3);
+check('bucket map parametrizado: nivel 7 → dificultad 3, nivel 10 → 4',
+  MQ.core.difficultyForLevel(7, TOTAL) === 3 && MQ.core.difficultyForLevel(10, TOTAL) === 4);
 
-/* 4b. 2º banco: Macro I (30 niveles, tamaños 6×5) ----------------------- */
-console.log('4b) Banco independiente macroeconomia-i (30 niveles)');
-check('config del banco B: 30 niveles, refugios [10,20]',
-  bankB.config.questionsPerGame === 30 && JSON.stringify(bankB.config.safeHavens) === '[10,20]');
+/* 4b. 2º banco: Macro I ------------------------------------------------ */
+const totalB = bankB.config.questionsPerGame;
+const havensB = bankB.config.safeHavens;
+console.log('4b) Banco independiente macroeconomia-i (' + totalB + ' niveles)');
+check('config del banco B: ' + totalB + ' niveles, refugios ' + JSON.stringify(havensB),
+  totalB === Math.min(15, bankB.questions.length) && havensB[0] === Math.floor(totalB / 3) && havensB[1] === Math.floor(2 * totalB / 3));
 check('ids del banco B prefijados por curso',
   bankB.questions.every((q) => q.id.startsWith('macroeconomia-i-')));
 check('dificultad nivel 7 (de 30) → 2', MQ.core.difficultyForLevel(7, 30) === 2);
 check('dificultad nivel 24 (de 30) → 4 y nivel 25 → 5', MQ.core.difficultyForLevel(24, 30) === 4 && MQ.core.difficultyForLevel(25, 30) === 5);
 MQ.loadBank(bankB);
 MQ.startGame();
-for (let lv = 1; lv <= 30; lv++) {
+const round1B = [];
+for (let lv = 1; lv <= totalB; lv++) {
+  round1B.push(MQ.state().question.id);
   answer(correctIdxOf(MQ.state()));
-  if (lv < 30) MQ.advance();
+  if (lv < totalB) MQ.advance();
 }
 MQ.advance();
-check('victoria en el banco B (30 niveles)', MQ.state().outcome === 'win');
+check('victoria en el banco B (' + totalB + ' niveles)', MQ.state().outcome === 'win');
 check('stats por banco B separadas',
   JSON.parse(win.localStorage.getItem('ecoudea-millonario-stats-macroeconomia-i')).wins === 1);
+
+// 2ª ronda en banco B (20 preguntas en pool, 15 por ronda → debe traer preguntas nuevas no vistas)
+MQ.loadBank(bankB);
+MQ.startGame();
+const round2B = [];
+for (let lv = 1; lv <= totalB; lv++) {
+  round2B.push(MQ.state().question.id);
+  answer(correctIdxOf(MQ.state()));
+  if (lv < totalB) MQ.advance();
+}
+MQ.advance();
+const unseenCount = round2B.filter((id) => round1B.indexOf(id) === -1).length;
+check('2ª ronda prioriza preguntas no vistas (' + unseenCount + ' nuevas)', unseenCount >= 5);
 
 /* 5. Cero estados inválidos ------------------------------------------ */
 console.log('5) Cero estados inválidos');
@@ -211,18 +229,18 @@ let threw = false;
 try { MQ.transition('feedback'); } catch (e) { threw = true; }
 check('transición ilegal (intro → feedback) lanza error', threw);
 
-// derrota bajo refugio: 3 aciertos (cruza el refugio 3) y fallo en el nivel 4
+// derrota bajo refugio: h1 aciertos (cruza el refugio 1) y fallo en el siguiente nivel
 MQ.loadBank(bankA);
 MQ.startGame();
-for (let i = 1; i <= 3; i++) {
+for (let i = 1; i <= h1; i++) {
   answer(correctIdxOf(MQ.state()));
   MQ.advance();
 }
-check('partida cruzada refugio: nivel 4 tras 3 correctas', MQ.state().level === 4 && MQ.state().solved === 3);
+check('partida cruzada refugio: nivel ' + (h1 + 1) + ' tras ' + h1 + ' correctas', MQ.state().level === h1 + 1 && MQ.state().solved === h1);
 answer(wrongIdxOf(MQ.state()));
 MQ.advance();
-check('fallo tras cruzar refugio 3 → conserva Ecopuntos 1.000 (premio final)',
-  MQ.core.prizeAmount(MQ.core.keptLevel(3, havens), prizes) === 1000);
+check('fallo tras cruzar refugio ' + h1 + ' → conserva Ecopuntos 1.000 (premio final)',
+  MQ.core.prizeAmount(MQ.core.keptLevel(h1, havens), prizes) === 1000);
 
 /* 6. SUSPENSO (Fase 12+): bloqueo, aborto en pausa, resolución ---------- */
 console.log('6) Suspenso de revelación');

@@ -4,28 +4,31 @@
     "courseTitle": "Estadística II",
     "title": "¿Quién quiere ser millonario? — Estadística II",
     "language": "es",
-    "version": "2.0.0",
-    "updated": "2026-10-25",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
     "generator": "scripts/build-millonario.cjs",
-    "questionCount": 10,
-    "levels": 10,
+    "questionCount": 25,
+    "levels": 15,
     "perLevel": {
-      "1": 2,
-      "2": 2,
-      "3": 2,
-      "4": 2,
-      "5": 2
+      "1": 5,
+      "2": 5,
+      "3": 5,
+      "4": 5,
+      "5": 5
     },
     "sources": [
-      "estadistica-ii-clase-20.md",
-      "estadistica-ii-clase-13.md"
+      "estadistica-ii-clase-13.md",
+      "estadistica-ii-clase-17.md",
+      "estadistica-ii-clase-18.md",
+      "estadistica-ii-clase-19.md",
+      "estadistica-ii-clase-20.md"
     ]
   },
   "config": {
-    "questionsPerGame": 10,
+    "questionsPerGame": 15,
     "safeHavens": [
-      3,
-      6
+      5,
+      10
     ],
     "lifelines": {
       "fifty50": true,
@@ -34,33 +37,23 @@
     },
     "prizes": [
       100,
+      200,
       300,
+      550,
       1000,
-      2000,
-      4500,
+      1500,
+      2500,
+      4000,
+      6500,
       10000,
-      30000,
-      100000,
-      300000,
+      25000,
+      65000,
+      150000,
+      400000,
       1000000
     ]
   },
   "questions": [
-    {
-      "difficulty": 1,
-      "question": "El análisis de varianza de una regresión descompone la variabilidad total de la variable respuesta como...",
-      "options": [
-        "$SCT = SCR + SCE$",
-        "$SCT = SCR - SCE$",
-        "$SCT = SCE - SCR$",
-        "$SCR = SCT + SCE$"
-      ],
-      "correct": 0,
-      "explanation": "La variación total se separa en la explicada por el modelo ($SCR$) y la no explicada ($SCE$): $SCT = SCR + SCE$.",
-      "category": "estadistica",
-      "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-001"
-    },
     {
       "difficulty": 1,
       "question": "El P-valor de una prueba de hipótesis se define como...",
@@ -74,22 +67,67 @@
       "explanation": "Un P-valor pequeño indica que el valor observado del estadístico es poco probable bajo $H_0$, y si es menor que $\\alpha$ se rechaza la hipótesis nula.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-13.md",
+      "id": "estadistica-ii-001"
+    },
+    {
+      "difficulty": 1,
+      "question": "En el modelo de regresión lineal simple $Y = \\beta_0 + \\beta_1 X + \\varepsilon$, ¿qué representa la pendiente $\\beta_1$?",
+      "options": [
+        "El cambio esperado en $Y$ cuando $X$ aumenta en una unidad",
+        "El valor esperado de $Y$ cuando $X = 0$",
+        "La varianza de los errores de estimación $\\varepsilon$",
+        "La proporción de variabilidad explicada por el modelo"
+      ],
+      "correct": 0,
+      "explanation": "La pendiente $\\beta_1$ mide el cambio marginal esperado de la variable respuesta $Y$ ante un incremento unitario en $X$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-17.md",
       "id": "estadistica-ii-002"
     },
     {
-      "difficulty": 2,
-      "question": "En la tabla ANOVA de una regresión lineal simple, los grados de libertad asociados a $SCR$ y a $SCE$ son, respectivamente...",
+      "difficulty": 1,
+      "question": "En el modelo matricial $\\mathbf{Y} = \\mathbf{X}\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$ con $n$ observaciones y $k$ regresores, ¿qué dimensión tiene la matriz de diseño $\\mathbf{X}$?",
       "options": [
-        "$1$ y $n - 2$",
-        "$n - 1$ y $n - 2$",
-        "$n - 2$ y $1$",
-        "$k$ y $n - k - 1$"
+        "$n \\times (k + 1)$",
+        "$n \\times k$",
+        "$(k + 1) \\times n$",
+        "$n \\times n$"
       ],
       "correct": 0,
-      "explanation": "$\\underbrace{SCT}_{n-1} = \\underbrace{SCR}_{1} + \\underbrace{SCE}_{n-2}$; el caso simple es particular del múltiple con $k = 1$.",
+      "explanation": "La matriz $\\mathbf{X}$ tiene $n$ filas (observaciones) y $k+1$ columnas (una columna de unos para el intercepto más $k$ variables).",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-18.md",
+      "id": "estadistica-ii-003"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué función de R permite verificar el supuesto de homocedasticidad mediante la prueba de Breusch-Pagan?",
+      "options": [
+        "bptest(modelo) de la librería lmtest",
+        "dwtest(modelo) de la librería lmtest",
+        "resettest(modelo) de la librería lmtest",
+        "vif(modelo) de la librería car"
+      ],
+      "correct": 0,
+      "explanation": "Breusch-Pagan (bptest) contrasta $H_0$: homocedasticidad frente a $H_1$: heterocedasticidad.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-19.md",
+      "id": "estadistica-ii-004"
+    },
+    {
+      "difficulty": 1,
+      "question": "El análisis de varianza de una regresión descompone la variabilidad total de la variable respuesta como...",
+      "options": [
+        "$SCT = SCR + SCE$",
+        "$SCT = SCR - SCE$",
+        "$SCT = SCE - SCR$",
+        "$SCR = SCT + SCE$"
+      ],
+      "correct": 0,
+      "explanation": "La variación total se separa en la explicada por el modelo ($SCR$) y la no explicada ($SCE$): $SCT = SCR + SCE$.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-003"
+      "id": "estadistica-ii-005"
     },
     {
       "difficulty": 2,
@@ -104,22 +142,67 @@
       "explanation": "La alternativa es el complemento lógico de la nula y no contiene la igualdad; en las pruebas unilaterales es $\\theta < \\theta_0$ (izquierda) o $\\theta > \\theta_0$ (derecha).",
       "category": "estadistica",
       "source": "estadistica-ii-clase-13.md",
-      "id": "estadistica-ii-004"
+      "id": "estadistica-ii-006"
     },
     {
-      "difficulty": 3,
-      "question": "Si en una regresión $SCT = 100$ y $SCE = 30$, el coeficiente de determinación $R^2$ vale...",
+      "difficulty": 2,
+      "question": "La recta ajustada por Mínimos Cuadrados Ordinarios $\\hat{y} = \\hat{\\beta}_0 + \\hat{\\beta}_1 x$ pasa siempre por...",
       "options": [
-        "$0.7$",
-        "$0.3$",
-        "$1.3$",
-        "$\\frac{SCE}{SCR} \\approx 0.43$"
+        "El centroide muestral $(\\bar{X}, \\bar{Y})$",
+        "El origen $(0, 0)$ sin importar los datos",
+        "El punto de máxima varianza $(S_{xx}, S_{yy})$",
+        "La mediana de $Y$ evaluada en $X = 1$"
       ],
       "correct": 0,
-      "explanation": "$R^2 = SCR/SCT = 1 - SCE/SCT = 1 - 30/100 = 0.7$: el $70\\%$ de la variación de $Y$ queda explicado por la relación lineal con $X$.",
+      "explanation": "Como $\\hat{\\beta}_0 = \\bar{Y} - \\hat{\\beta}_1\\bar{X}$, al evaluar en $x = \\bar{X}$ se obtiene exactamente $\\hat{y} = \\bar{Y}$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-17.md",
+      "id": "estadistica-ii-007"
+    },
+    {
+      "difficulty": 2,
+      "question": "En regresión lineal múltiple, ¿cómo se interpreta el coeficiente parcial $\\hat{\\beta}_j$?",
+      "options": [
+        "Cambio esperado en $Y$ por unidad adicional de $X_j$, manteniendo constantes las demás variables",
+        "Cambio total en $Y$ cuando todas las variables $X_1, \\dots, X_k$ suben simultáneamente",
+        "Correlación lineal simple entre $X_j$ y $Y$ ignorando los demás regresores",
+        "Varianza residual explicada exclusivamente por el intercepto"
+      ],
+      "correct": 0,
+      "explanation": "Cada $\\beta_j$ mide el efecto marginal ceteris paribus de $X_j$ sobre $Y$ manteniendo fijas las restantes explicativas.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-18.md",
+      "id": "estadistica-ii-008"
+    },
+    {
+      "difficulty": 2,
+      "question": "Si la prueba de Shapiro-Wilk sobre los residuales arroja un P-valor de $0.42$ con $\\alpha = 0.05$, ¿qué se concluye?",
+      "options": [
+        "No se rechaza $H_0$: hay evidencia compatible con normalidad en los residuales",
+        "Se rechaza $H_0$: los residuales no son normales",
+        "El modelo presenta multicolinealidad grave",
+        "Los residuales tienen autocorrelación positiva"
+      ],
+      "correct": 0,
+      "explanation": "Como $0.42 > 0.05$, no se rechaza la hipótesis nula de normalidad de los errores de estimación.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-19.md",
+      "id": "estadistica-ii-009"
+    },
+    {
+      "difficulty": 2,
+      "question": "En la tabla ANOVA de una regresión lineal simple, los grados de libertad asociados a $SCR$ y a $SCE$ son, respectivamente...",
+      "options": [
+        "$1$ y $n - 2$",
+        "$n - 1$ y $n - 2$",
+        "$n - 2$ y $1$",
+        "$k$ y $n - k - 1$"
+      ],
+      "correct": 0,
+      "explanation": "$\\underbrace{SCT}_{n-1} = \\underbrace{SCR}_{1} + \\underbrace{SCE}_{n-2}$; el caso simple es particular del múltiple con $k = 1$.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-005"
+      "id": "estadistica-ii-010"
     },
     {
       "difficulty": 3,
@@ -134,7 +217,112 @@
       "explanation": "Error tipo I = rechazar $H_0$ verdadera (probabilidad $\\alpha$); error tipo II = no rechazar una $H_0$ falsa.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-13.md",
-      "id": "estadistica-ii-006"
+      "id": "estadistica-ii-011"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Por qué en la práctica se prefiere el estimador $\\hat{\\sigma}^2_e = \\frac{SCE}{n-2}$ de mínimos cuadrados frente al de máxima verosimilitud $\\frac{SCE}{n}$?",
+      "options": [
+        "Porque dividir entre $n-2$ lo convierte en un estimador insesgado de $\\sigma^2$",
+        "Porque el estimador de máxima verosimilitud siempre es negativo",
+        "Porque $n-2$ maximiza la suma de los residuales",
+        "Porque en regresión simple $\\hat{\\beta}_0$ y $\\hat{\\beta}_1$ difieren entre ambos métodos"
+      ],
+      "correct": 0,
+      "explanation": "En RLS se estiman 2 parámetros ($\\beta_0, \\beta_1$), por lo que los grados de libertad del error son $n-2$ y $\\mathbb{E}(\\hat{\\sigma}^2_e) = \\sigma^2$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-17.md",
+      "id": "estadistica-ii-012"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuál es la expresión del estimador de mínimos cuadrados $\\hat{\\boldsymbol{\\beta}}$ en regresión lineal múltiple?",
+      "options": [
+        "$(\\mathbf{X}^\\top\\mathbf{X})^{-1}\\mathbf{X}^\\top\\mathbf{Y}$",
+        "$(\\mathbf{X}\\mathbf{X}^\\top)^{-1}\\mathbf{Y}$",
+        "$\\mathbf{X}^\\top\\mathbf{Y}$",
+        "$(\\mathbf{X}^\\top\\mathbf{Y})^{-1}\\mathbf{X}^\\top\\mathbf{X}$"
+      ],
+      "correct": 0,
+      "explanation": "De las ecuaciones normales $\\mathbf{X}^\\top\\mathbf{X}\\hat{\\boldsymbol{\\beta}} = \\mathbf{X}^\\top\\mathbf{Y}$ se despeja $\\hat{\\boldsymbol{\\beta}} = (\\mathbf{X}^\\top\\mathbf{X})^{-1}\\mathbf{X}^\\top\\mathbf{Y}$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-18.md",
+      "id": "estadistica-ii-013"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué evalúa la prueba RESET de Ramsey (`resettest(modelo)`) en un modelo de regresión?",
+      "options": [
+        "Si la especificación lineal es adecuada frente a términos polinómicos omitidos",
+        "Si los errores de estimación son independientes entre sí",
+        "Si existen variables explicativas altamente correlacionadas",
+        "Si la varianza del error es igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "RESET contrasta $H_0$: el modelo lineal está bien especificado frente a formas funcionales no lineales omitidas.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-19.md",
+      "id": "estadistica-ii-014"
+    },
+    {
+      "difficulty": 3,
+      "question": "Si en una regresión $SCT = 100$ y $SCE = 30$, el coeficiente de determinación $R^2$ vale...",
+      "options": [
+        "$0.7$",
+        "$0.3$",
+        "$1.3$",
+        "$\\frac{SCE}{SCR} \\approx 0.43$"
+      ],
+      "correct": 0,
+      "explanation": "$R^2 = SCR/SCT = 1 - SCE/SCT = 1 - 30/100 = 0.7$: el $70\\%$ de la variación de $Y$ queda explicado por la relación lineal con $X$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-20.md",
+      "id": "estadistica-ii-015"
+    },
+    {
+      "difficulty": 4,
+      "question": "Si en una regresión lineal simple $S_{xx} = 40$ y $S_{xy} = 490$ con $\\bar{X} = 5$ y $\\bar{Y} = 504.93$, ¿cuál es el valor de $\\hat{\\beta}_1$?",
+      "options": [
+        "$12.25$",
+        "$0.0816$",
+        "$443.68$",
+        "$98.00$"
+      ],
+      "correct": 0,
+      "explanation": "El estimador MCO de la pendiente es $\\hat{\\beta}_1 = S_{xy}/S_{xx} = 490/40 = 12.25$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-17.md",
+      "id": "estadistica-ii-016"
+    },
+    {
+      "difficulty": 4,
+      "question": "En regresión múltiple, ¿por qué se exige ausencia de multicolinealidad perfecta entre las variables explicativas?",
+      "options": [
+        "Para garantizar que la matriz $\\mathbf{X}^\\top\\mathbf{X}$ sea invertible",
+        "Para asegurar que la media de $Y$ sea exactamente cero",
+        "Para que el coeficiente de determinación $R^2$ sea igual a $1$",
+        "Para que los grados de libertad del error sean $n - 1$"
+      ],
+      "correct": 0,
+      "explanation": "Si una columna de $\\mathbf{X}$ es combinación lineal exacta de otras, $\\det(\\mathbf{X}^\\top\\mathbf{X}) = 0$ y no existe $(\\mathbf{X}^\\top\\mathbf{X})^{-1}$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-18.md",
+      "id": "estadistica-ii-017"
+    },
+    {
+      "difficulty": 4,
+      "question": "Al ejecutar `vif(modelo)` en R se obtiene `VIF = 14.3` para dos regresores. Según los umbrales de decisión, esto indica...",
+      "options": [
+        "Multicolinealidad grave ($VIF \\ge 10$) que infla los errores estándar",
+        "Ausencia total de colinealidad entre regresores",
+        "Multicolinealidad baja y totalmente aceptable",
+        "Falta de normalidad en la variable respuesta"
+      ],
+      "correct": 0,
+      "explanation": "Valores $VIF \\ge 10$ señalan multicolinealidad severa, inflando $Var(\\hat{\\beta}_j)$ y ocultando significancia individual.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-19.md",
+      "id": "estadistica-ii-018"
     },
     {
       "difficulty": 4,
@@ -149,7 +337,7 @@
       "explanation": "$R^2_{adj} = 1 - \\frac{SCE/(n-k-1)}{SCT/(n-1)}$; la variable irrelevante baja $SCE$ muy poco y sube $k$, con lo que el ajustado cae. Esa es la razón por la que se prefiere el $R^2$ ajustado para comparar modelos.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-007"
+      "id": "estadistica-ii-019"
     },
     {
       "difficulty": 4,
@@ -164,22 +352,7 @@
       "explanation": "$F_c = \\frac{CMR}{CME} = \\frac{SCR/k}{SCE/(n-k-1)} \\sim F_{k,\\, n-k-1}$; valores grandes del estadístico llevan a rechazar $H_0$.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-008"
-    },
-    {
-      "difficulty": 5,
-      "question": "Para el mismo punto $x_0$, el intervalo de predicción de una nueva observación $y_0$ es más amplio que el intervalo de confianza para la respuesta media porque...",
-      "options": [
-        "Suma la variabilidad propia del error $\\varepsilon$ de la nueva observación a la incertidumbre del estimador $\\hat{y}_0$",
-        "Usa un nivel de confianza mayor, $100(1-\\alpha)\\%$ con doble $\\alpha$",
-        "Cubre todas las posibles medias de $Y$ en el rango completo de $X$",
-        "Ninguno: ambos intervalos tienen la misma amplitud por construcción"
-      ],
-      "correct": 0,
-      "explanation": "$Var(\\hat{y}_0 - y_0) = \\sigma^2\\left[1 + \\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$ frente a $Var(\\hat{y}_0) = \\sigma^2\\left[\\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$: la predicción añade $\\sigma^2$, el error aleatorio de la nueva observación.",
-      "category": "estadistica",
-      "source": "estadistica-ii-clase-20.md",
-      "id": "estadistica-ii-009"
+      "id": "estadistica-ii-020"
     },
     {
       "difficulty": 5,
@@ -194,7 +367,67 @@
       "explanation": "La potencia es la probabilidad de detectar correctamente que $H_0$ es falsa: rechazar cuando $H_1$ es verdadera, el complemento del error tipo II.",
       "category": "estadistica",
       "source": "estadistica-ii-clase-13.md",
-      "id": "estadistica-ii-010"
+      "id": "estadistica-ii-021"
+    },
+    {
+      "difficulty": 5,
+      "question": "Bajo los supuestos clásicos de regresión lineal simple, ¿cuál es la varianza del estimador $\\hat{\\beta}_0$?",
+      "options": [
+        "$\\sigma^2 \\left(\\frac{1}{n} + \\frac{\\bar{X}^2}{S_{xx}}\\right)$",
+        "$\\frac{\\sigma^2}{S_{xx}}$",
+        "$\\frac{\\sigma^2}{n-2}$",
+        "$\\sigma^2 \\left(1 + \\frac{1}{n}\\right)$"
+      ],
+      "correct": 0,
+      "explanation": "Expresando $\\hat{\\beta}_0 = \\sum d_i y_i$ con $d_i = \\frac{1}{n} - c_i\\bar{X}$, resulta $Var(\\hat{\\beta}_0) = \\sigma^2(\\frac{1}{n} + \\frac{\\bar{X}^2}{S_{xx}})$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-17.md",
+      "id": "estadistica-ii-022"
+    },
+    {
+      "difficulty": 5,
+      "question": "En la matriz de varianzas $Var(\\hat{\\boldsymbol{\\beta}}) = \\sigma^2(\\mathbf{X}^\\top\\mathbf{X})^{-1}$, ¿cuál es el estimador del error estándar de $\\hat{\\beta}_j$?",
+      "options": [
+        "$\\sqrt{\\hat{\\sigma}^2_e \\, C_{jj}}$, donde $C_{jj}$ es el $j$-ésimo elemento diagonal de $(\\mathbf{X}^\\top\\mathbf{X})^{-1}$",
+        "$\\frac{\\hat{\\sigma}^2_e}{C_{jj}}$",
+        "$\\hat{\\sigma}^2_e \\sqrt{n - k - 1}$",
+        "$\\sqrt{\\frac{SCE}{n}}$"
+      ],
+      "correct": 0,
+      "explanation": "La varianza individual es $Var(\\hat{\\beta}_j) = \\sigma^2 C_{jj}$, que al estimar $\\sigma^2$ con $\\hat{\\sigma}^2_e = SCE/(n-k-1)$ da error estándar $\\sqrt{\\hat{\\sigma}^2_e C_{jj}}$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-18.md",
+      "id": "estadistica-ii-023"
+    },
+    {
+      "difficulty": 5,
+      "question": "En la salida de `summary(modelo)` de una regresión múltiple, la columna `Pr(>|t|)` corresponde a...",
+      "options": [
+        "El P-valor de la prueba de significancia individual $H_0: \\beta_j = 0$ dado que las demás variables están en el modelo",
+        "El P-valor de la prueba global ANOVA $H_0: \\beta_1 = \\dots = \\beta_k = 0$",
+        "El coeficiente de determinación ajustado $R^2_{adj}$",
+        "El P-valor de la prueba Durbin-Watson de independencia"
+      ],
+      "correct": 0,
+      "explanation": "Cada fila de `summary()` evalúa el aporte marginal de $X_j$ mediante el estadístico $t_{n-k-1}$.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-19.md",
+      "id": "estadistica-ii-024"
+    },
+    {
+      "difficulty": 5,
+      "question": "Para el mismo punto $x_0$, el intervalo de predicción de una nueva observación $y_0$ es más amplio que el intervalo de confianza para la respuesta media porque...",
+      "options": [
+        "Suma la variabilidad propia del error $\\varepsilon$ de la nueva observación a la incertidumbre del estimador $\\hat{y}_0$",
+        "Usa un nivel de confianza mayor, $100(1-\\alpha)\\%$ con doble $\\alpha$",
+        "Cubre todas las posibles medias de $Y$ en el rango completo de $X$",
+        "Ninguno: ambos intervalos tienen la misma amplitud por construcción"
+      ],
+      "correct": 0,
+      "explanation": "$Var(\\hat{y}_0 - y_0) = \\sigma^2\\left[1 + \\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$ frente a $Var(\\hat{y}_0) = \\sigma^2\\left[\\frac{1}{n} + \\frac{(x_0-\\bar{X})^2}{S_{xx}}\\right]$: la predicción añade $\\sigma^2$, el error aleatorio de la nueva observación.",
+      "category": "estadistica",
+      "source": "estadistica-ii-clase-20.md",
+      "id": "estadistica-ii-025"
     }
   ]
 }

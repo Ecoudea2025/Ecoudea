@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "id": "teoria-de-juegos",
+    "courseTitle": "Teoría de Juegos",
+    "title": "¿Quién quiere ser millonario? — Teoría de Juegos",
+    "language": "es",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
+    "generator": "scripts/build-millonario.cjs",
+    "questionCount": 20,
+    "levels": 15,
+    "perLevel": {
+      "1": 4,
+      "2": 4,
+      "3": 4,
+      "4": 4,
+      "5": 4
+    },
+    "sources": [
+      "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md"
+    ]
+  },
+  "config": {
+    "questionsPerGame": 15,
+    "safeHavens": [
+      5,
+      10
+    ],
+    "lifelines": {
+      "fifty50": true,
+      "skip": true,
+      "audience": true
+    },
+    "prizes": [
+      100,
+      200,
+      300,
+      550,
+      1000,
+      1500,
+      2500,
+      4000,
+      6500,
+      10000,
+      25000,
+      65000,
+      150000,
+      400000,
+      1000000
+    ]
+  },
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué tres elementos mínimos definen un juego en forma estratégica (normal)?",
+      "options": [
+        "Conjunto de jugadores, conjuntos de estrategias y funciones de pagos",
+        "Únicamente precios, cantidades y costos marginales",
+        "Un árbol con nodos aleatorios y tasas de interés",
+        "Solo una matriz de varianzas y covarianzas"
+      ],
+      "correct": 0,
+      "explanation": "La forma normal se especifica como $G = (N, (S_i)_{i\\in N}, (u_i)_{i\\in N})$.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "id": "teoria-de-juegos-001"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la definición de un Equilibrio de Nash?",
+      "options": [
+        "Un perfil de estrategias donde cada jugador elige una mejor respuesta ante las estrategias de los demás",
+        "El resultado que maximiza la suma de los pagos de todos los jugadores",
+        "Cualquier perfil donde todos los jugadores usan la misma acción",
+        "Una estrategia que domina a todas las demás sin importar el rival"
+      ],
+      "correct": 0,
+      "explanation": "En un Equilibrio de Nash ningún jugador tiene incentivos para desviarse unilateralmente.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "id": "teoria-de-juegos-002"
+    },
+    {
+      "difficulty": 1,
+      "question": "En el modelo clásico de duopolio de Cournot, ¿cuál es la variable estratégica que eligen las empresas simultáneamente?",
+      "options": [
+        "Las cantidades producidas $(q_1, q_2)$",
+        "Los precios de venta $(p_1, p_2)$",
+        "El presupuesto de publicidad en redes",
+        "La tasa impositiva del sector"
+      ],
+      "correct": 0,
+      "explanation": "En Cournot las firmas compiten fijando cantidades, y el precio de mercado se ajusta según la demanda inversa.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "id": "teoria-de-juegos-003"
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué representa un nodo de la 'Naturaleza' en un juego bayesiano en forma extensiva?",
+      "options": [
+        "La asignación aleatoria inicial del tipo privado de los jugadores según una distribución de probabilidad común",
+        "Un jugador humano que busca maximizar los impuestos",
+        "El final del juego donde todos reciben pago cero",
+        "Una estrategia dominada del líder"
+      ],
+      "correct": 0,
+      "explanation": "Siguiendo a Harsanyi, la Naturaleza sortea el tipo de cada jugador al inicio con probabilidades conocidas.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md",
+      "id": "teoria-de-juegos-004"
+    },
+    {
+      "difficulty": 2,
+      "question": "En el Dilema del Prisionero clásico, ¿por qué el equilibrio (Confesar, Confesar) es ineficiente en el sentido de Pareto?",
+      "options": [
+        "Porque ambos jugadores estarían estrictamente mejor si cooperaran (Callar, Callar)",
+        "Porque ningún jugador tiene estrategia dominante",
+        "Porque solo existe un jugador racional",
+        "Porque los pagos suman cero en todas las celdas"
+      ],
+      "correct": 0,
+      "explanation": "La racionalidad individual lleva a elegir la estrategia dominante Confesar, produciendo un resultado Pareto-dominado.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "id": "teoria-de-juegos-005"
+    },
+    {
+      "difficulty": 2,
+      "question": "En un equilibrio de Nash en estrategias mixtas completamente mixto, ¿qué debe cumplirse para las acciones en el soporte de un jugador?",
+      "options": [
+        "El jugador debe estar indiferente entre todas las estrategias puras que juega con probabilidad positiva",
+        "Todas las probabilidades deben ser exactamente iguales a $0.5$",
+        "El pago esperado debe ser igual a cero",
+        "El rival debe jugar siempre una estrategia pura"
+      ],
+      "correct": 0,
+      "explanation": "Por el principio de indiferencia, si dos acciones tienen probabilidad $>0$, deben rendir el mismo pago esperado.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "id": "teoria-de-juegos-006"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿En qué consiste la paradoja de Bertrand con bienes homogéneos y costos marginales constantes iguales a $c$?",
+      "options": [
+        "Con solo dos empresas compitiendo en precios, el equilibrio arroja $p_1 = p_2 = c$ y beneficios cero",
+        "Las dos empresas cobran el precio de monopolio",
+        "El precio de equilibrio sube al aumentar el número de firmas",
+        "No existe equilibrio en estrategias puras"
+      ],
+      "correct": 0,
+      "explanation": "La competencia agresiva por capturar todo el mercado empuja ambos precios hasta el costo marginal $c$.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "id": "teoria-de-juegos-007"
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Qué dos requisitos exige un Equilibrio Bayesiano Perfecto (EBP)?",
+      "options": [
+        "Racionalidad secuencial dadas las creencias, y consistencia de creencias mediante la regla de Bayes donde aplique",
+        "Que todos los jugadores oculten sus creencias y jueguen al azar",
+        "Que los pagos sean idénticos en todos los subjuegos",
+        "Que el juego tenga un único nodo terminal"
+      ],
+      "correct": 0,
+      "explanation": "Un EBP combina optimalidad en cada conjunto de información y actualización bayesiana de creencias en la senda.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md",
+      "id": "teoria-de-juegos-008"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuándo una estrategia $s_i^*$ domina estrictamente a otra estrategia $s_i'$?",
+      "options": [
+        "Cuando $u_i(s_i^*, s_{-i}) > u_i(s_i', s_{-i})$ para todo perfil posible $s_{-i}$ de los demás jugadores",
+        "Cuando solo es mejor si el rival elige su mejor respuesta",
+        "Cuando iguala los pagos de ambos jugadores",
+        "Cuando pertenece al borde de la frontera de Pareto"
+      ],
+      "correct": 0,
+      "explanation": "La dominancia estricta exige que $s_i^*$ dé un pago estrictamente mayor sin importar lo que hagan los rivales.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "id": "teoria-de-juegos-009"
+    },
+    {
+      "difficulty": 3,
+      "question": "Según el Teorema de Existencia de Nash (1950), todo juego finito (finitos jugadores y finitas estrategias puras) posee...",
+      "options": [
+        "Al menos un equilibrio de Nash en estrategias mixtas (o puras)",
+        "Exactamente un único equilibrio de Nash en estrategias puras",
+        "Ningún equilibrio si es un juego simétrico",
+        "Infinitos equilibrios en estrategias dominadas"
+      ],
+      "correct": 0,
+      "explanation": "Mediante el teorema de punto fijo de Kakutani se garantiza al menos un EN en el espacio de estrategias mixtas.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "id": "teoria-de-juegos-010"
+    },
+    {
+      "difficulty": 3,
+      "question": "En el modelo secuencial de Stackelberg (líder-seguidora en cantidades), respecto al equilibrio simultáneo de Cournot, la firma líder...",
+      "options": [
+        "Produce una cantidad mayor y obtiene un beneficio mayor (ventaja de primer movimiento)",
+        "Produce exactamente la misma cantidad que la seguidora",
+        "Obtiene siempre un beneficio menor que en Cournot",
+        "Cobra un precio igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "La líder internaliza la función de reacción de la seguidora y se compromete con un nivel de producción superior.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "id": "teoria-de-juegos-011"
+    },
+    {
+      "difficulty": 3,
+      "question": "En el arbitraje de oferta final (final-offer arbitration), el árbitro elige...",
+      "options": [
+        "Íntegramente una de las dos ofertas presentadas por las partes (sin promediarlas)",
+        "Siempre el promedio exacto entre ambas ofertas",
+        "Un valor aleatorio independiente de las ofertas",
+        "La oferta más baja multiplicada por dos"
+      ],
+      "correct": 0,
+      "explanation": "Al no poder promediar, el arbitraje de oferta final incentiva a las partes a moderar sus propuestas.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md",
+      "id": "teoria-de-juegos-012"
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Qué propiedad tiene la Eliminación Iterada de Estrategias Estrictamente Dominadas (EIEED) respecto al orden de eliminación?",
+      "options": [
+        "El conjunto sobreviviente es único e independiente del orden en que se eliminen las estrategias",
+        "El resultado final cambia completamente según qué jugador se elimine primero",
+        "Siempre deja un único perfil de estrategias en cualquier juego",
+        "Elimina los equilibrios de Nash en estrategias puras"
+      ],
+      "correct": 0,
+      "explanation": "En dominancia estricta el orden no altera el conjunto final (a diferencia de la dominancia débil).",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "id": "teoria-de-juegos-013"
+    },
+    {
+      "difficulty": 4,
+      "question": "En un juego $2\\times 2$ sin equilibrios en estrategias puras (como Cara o Sello), ¿cuántos equilibrios de Nash existen?",
+      "options": [
+        "Exactamente un equilibrio en estrategias mixtas",
+        "Dos equilibrios en estrategias puras",
+        "Ningún equilibrio posible",
+        "Tres equilibrios estrictos"
+      ],
+      "correct": 0,
+      "explanation": "Al cruzarse las correspondencias de mejor respuesta en el interior del intervalo $(0,1)^2$, surge un único EN mixto.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "id": "teoria-de-juegos-014"
+    },
+    {
+      "difficulty": 4,
+      "question": "En un juego en forma extensiva con información perfecta, ¿qué método elimina amenazas no creíbles para hallar el Equilibrio de Nash Perfecto en Subjuegos (ENPS)?",
+      "options": [
+        "Inducción hacia atrás (backward induction)",
+        "Eliminación de estrategias puras únicamente en la raíz",
+        "Promedio aritmético de los pagos terminales",
+        "Ignorar los nodos de decisión de la seguidora"
+      ],
+      "correct": 0,
+      "explanation": "La inducción hacia atrás exige racionalidad secuencial en cada nodo, descartando amenazas que no convendría ejecutar.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "id": "teoria-de-juegos-015"
+    },
+    {
+      "difficulty": 4,
+      "question": "En un Equilibrio Bayesiano de Nash en juegos estáticos de información incompleta, la estrategia de un jugador es una función que asigna...",
+      "options": [
+        "Una acción a cada uno de sus posibles tipos privados",
+        "Un único número constante sin importar su tipo",
+        "El pago del rival antes de jugar",
+        "La probabilidad de que termine el juego"
+      ],
+      "correct": 0,
+      "explanation": "Cada tipo del jugador maximiza su utilidad esperada condicionada a la distribución de tipos del oponente.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md",
+      "id": "teoria-de-juegos-016"
+    },
+    {
+      "difficulty": 5,
+      "question": "En un juego de suma cero para dos jugadores, si $(s_1^*, s_2^*)$ es un equilibrio de Nash, entonces coincide con...",
+      "options": [
+        "El par de estrategias minimax / maximin con un único valor del juego $v$",
+        "Una solución de cooperación con pagos positivos para ambos",
+        "Un equilibrio donde ambos obtienen exactamente cero de utilidad",
+        "Un perfil que siempre es dominado por otro perfil puro"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema minimax de von Neumann, en suma cero todo EN iguala el valor maximin del jugador 1 y el minimax del 2.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-01-introduccion-dilemas.md",
+      "id": "teoria-de-juegos-017"
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Por qué en un juego finito genérico el número total de equilibrios de Nash suele ser impar?",
+      "options": [
+        "Por el teorema del índice / paridad en correspondencias de mejor respuesta (Wilson, 1971)",
+        "Porque siempre hay un número impar de jugadores",
+        "Porque las estrategias mixtas nunca cuentan como equilibrios",
+        "Porque el dilema del prisionero tiene tres equilibrios"
+      ],
+      "correct": 0,
+      "explanation": "En juegos no degenerados, los equilibrios de Nash son un conjunto finito de cardinalidad impar.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-05-equilibrio-nash-puras-mixtas.md",
+      "id": "teoria-de-juegos-018"
+    },
+    {
+      "difficulty": 5,
+      "question": "En un juego de señalización de Spence (educación y productividad), ¿qué condición permite que exista un equilibrio separador?",
+      "options": [
+        "Condición de cruce único (single-crossing): el costo marginal de educarse es menor para el tipo de alta productividad",
+        "Que ambos tipos tengan exactamente el mismo costo de educación",
+        "Que el empleador observe directamente la productividad sin necesidad de señal",
+        "Que la educación tenga costo cero para el tipo bajo"
+      ],
+      "correct": 0,
+      "explanation": "Si $c_H < c_L$, existe un nivel de educación $e^*$ rentable solo para el tipo alto, separando ambos tipos.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-07-cournot-bertrand-comunes.md",
+      "id": "teoria-de-juegos-019"
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Qué diferencia a un equilibrio agrupador (pooling) de uno separador (separating) en juegos de señalización?",
+      "options": [
+        "En el agrupador todos los tipos envían la misma señal; en el separador cada tipo envía una señal distinta",
+        "En el agrupador el receptor ignora la regla de Bayes por definición",
+        "En el separador ambos tipos reciben el mismo salario de equilibrio",
+        "El equilibrio agrupador nunca existe bajo incertidumbre"
+      ],
+      "correct": 0,
+      "explanation": "En un equilibrio pooling el receptor no puede distinguir los tipos por la señal y mantiene su creencia a priori.",
+      "category": "teoria-de-juegos",
+      "source": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto.md",
+      "id": "teoria-de-juegos-020"
+    }
+  ]
+}

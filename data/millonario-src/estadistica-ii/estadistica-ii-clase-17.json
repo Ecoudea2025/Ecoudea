@@ -1,0 +1,66 @@
+{
+  "class": "estadistica-ii-clase-17",
+  "category": "estadistica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el modelo de regresión lineal simple $Y = \\beta_0 + \\beta_1 X + \\varepsilon$, ¿qué representa la pendiente $\\beta_1$?",
+      "options": [
+        "El cambio esperado en $Y$ cuando $X$ aumenta en una unidad",
+        "El valor esperado de $Y$ cuando $X = 0$",
+        "La varianza de los errores de estimación $\\varepsilon$",
+        "La proporción de variabilidad explicada por el modelo"
+      ],
+      "correct": 0,
+      "explanation": "La pendiente $\\beta_1$ mide el cambio marginal esperado de la variable respuesta $Y$ ante un incremento unitario en $X$."
+    },
+    {
+      "difficulty": 2,
+      "question": "La recta ajustada por Mínimos Cuadrados Ordinarios $\\hat{y} = \\hat{\\beta}_0 + \\hat{\\beta}_1 x$ pasa siempre por...",
+      "options": [
+        "El centroide muestral $(\\bar{X}, \\bar{Y})$",
+        "El origen $(0, 0)$ sin importar los datos",
+        "El punto de máxima varianza $(S_{xx}, S_{yy})$",
+        "La mediana de $Y$ evaluada en $X = 1$"
+      ],
+      "correct": 0,
+      "explanation": "Como $\\hat{\\beta}_0 = \\bar{Y} - \\hat{\\beta}_1\\bar{X}$, al evaluar en $x = \\bar{X}$ se obtiene exactamente $\\hat{y} = \\bar{Y}$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Por qué en la práctica se prefiere el estimador $\\hat{\\sigma}^2_e = \\frac{SCE}{n-2}$ de mínimos cuadrados frente al de máxima verosimilitud $\\frac{SCE}{n}$?",
+      "options": [
+        "Porque dividir entre $n-2$ lo convierte en un estimador insesgado de $\\sigma^2$",
+        "Porque el estimador de máxima verosimilitud siempre es negativo",
+        "Porque $n-2$ maximiza la suma de los residuales",
+        "Porque en regresión simple $\\hat{\\beta}_0$ y $\\hat{\\beta}_1$ difieren entre ambos métodos"
+      ],
+      "correct": 0,
+      "explanation": "En RLS se estiman 2 parámetros ($\\beta_0, \\beta_1$), por lo que los grados de libertad del error son $n-2$ y $\\mathbb{E}(\\hat{\\sigma}^2_e) = \\sigma^2$."
+    },
+    {
+      "difficulty": 4,
+      "question": "Si en una regresión lineal simple $S_{xx} = 40$ y $S_{xy} = 490$ con $\\bar{X} = 5$ y $\\bar{Y} = 504.93$, ¿cuál es el valor de $\\hat{\\beta}_1$?",
+      "options": [
+        "$12.25$",
+        "$0.0816$",
+        "$443.68$",
+        "$98.00$"
+      ],
+      "correct": 0,
+      "explanation": "El estimador MCO de la pendiente es $\\hat{\\beta}_1 = S_{xy}/S_{xx} = 490/40 = 12.25$."
+    },
+    {
+      "difficulty": 5,
+      "question": "Bajo los supuestos clásicos de regresión lineal simple, ¿cuál es la varianza del estimador $\\hat{\\beta}_0$?",
+      "options": [
+        "$\\sigma^2 \\left(\\frac{1}{n} + \\frac{\\bar{X}^2}{S_{xx}}\\right)$",
+        "$\\frac{\\sigma^2}{S_{xx}}$",
+        "$\\frac{\\sigma^2}{n-2}$",
+        "$\\sigma^2 \\left(1 + \\frac{1}{n}\\right)$"
+      ],
+      "correct": 0,
+      "explanation": "Expresando $\\hat{\\beta}_0 = \\sum d_i y_i$ con $d_i = \\frac{1}{n} - c_i\\bar{X}$, resulta $Var(\\hat{\\beta}_0) = \\sigma^2(\\frac{1}{n} + \\frac{\\bar{X}^2}{S_{xx}})$."
+    }
+  ]
+}

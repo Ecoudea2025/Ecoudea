@@ -1,0 +1,66 @@
+{
+  "class": "estadistica-ii-clase-18",
+  "category": "estadistica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el modelo matricial $\\mathbf{Y} = \\mathbf{X}\\boldsymbol{\\beta} + \\boldsymbol{\\varepsilon}$ con $n$ observaciones y $k$ regresores, ¿qué dimensión tiene la matriz de diseño $\\mathbf{X}$?",
+      "options": [
+        "$n \\times (k + 1)$",
+        "$n \\times k$",
+        "$(k + 1) \\times n$",
+        "$n \\times n$"
+      ],
+      "correct": 0,
+      "explanation": "La matriz $\\mathbf{X}$ tiene $n$ filas (observaciones) y $k+1$ columnas (una columna de unos para el intercepto más $k$ variables)."
+    },
+    {
+      "difficulty": 2,
+      "question": "En regresión lineal múltiple, ¿cómo se interpreta el coeficiente parcial $\\hat{\\beta}_j$?",
+      "options": [
+        "Cambio esperado en $Y$ por unidad adicional de $X_j$, manteniendo constantes las demás variables",
+        "Cambio total en $Y$ cuando todas las variables $X_1, \\dots, X_k$ suben simultáneamente",
+        "Correlación lineal simple entre $X_j$ y $Y$ ignorando los demás regresores",
+        "Varianza residual explicada exclusivamente por el intercepto"
+      ],
+      "correct": 0,
+      "explanation": "Cada $\\beta_j$ mide el efecto marginal ceteris paribus de $X_j$ sobre $Y$ manteniendo fijas las restantes explicativas."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuál es la expresión del estimador de mínimos cuadrados $\\hat{\\boldsymbol{\\beta}}$ en regresión lineal múltiple?",
+      "options": [
+        "$(\\mathbf{X}^\\top\\mathbf{X})^{-1}\\mathbf{X}^\\top\\mathbf{Y}$",
+        "$(\\mathbf{X}\\mathbf{X}^\\top)^{-1}\\mathbf{Y}$",
+        "$\\mathbf{X}^\\top\\mathbf{Y}$",
+        "$(\\mathbf{X}^\\top\\mathbf{Y})^{-1}\\mathbf{X}^\\top\\mathbf{X}$"
+      ],
+      "correct": 0,
+      "explanation": "De las ecuaciones normales $\\mathbf{X}^\\top\\mathbf{X}\\hat{\\boldsymbol{\\beta}} = \\mathbf{X}^\\top\\mathbf{Y}$ se despeja $\\hat{\\boldsymbol{\\beta}} = (\\mathbf{X}^\\top\\mathbf{X})^{-1}\\mathbf{X}^\\top\\mathbf{Y}$."
+    },
+    {
+      "difficulty": 4,
+      "question": "En regresión múltiple, ¿por qué se exige ausencia de multicolinealidad perfecta entre las variables explicativas?",
+      "options": [
+        "Para garantizar que la matriz $\\mathbf{X}^\\top\\mathbf{X}$ sea invertible",
+        "Para asegurar que la media de $Y$ sea exactamente cero",
+        "Para que el coeficiente de determinación $R^2$ sea igual a $1$",
+        "Para que los grados de libertad del error sean $n - 1$"
+      ],
+      "correct": 0,
+      "explanation": "Si una columna de $\\mathbf{X}$ es combinación lineal exacta de otras, $\\det(\\mathbf{X}^\\top\\mathbf{X}) = 0$ y no existe $(\\mathbf{X}^\\top\\mathbf{X})^{-1}$."
+    },
+    {
+      "difficulty": 5,
+      "question": "En la matriz de varianzas $Var(\\hat{\\boldsymbol{\\beta}}) = \\sigma^2(\\mathbf{X}^\\top\\mathbf{X})^{-1}$, ¿cuál es el estimador del error estándar de $\\hat{\\beta}_j$?",
+      "options": [
+        "$\\sqrt{\\hat{\\sigma}^2_e \\, C_{jj}}$, donde $C_{jj}$ es el $j$-ésimo elemento diagonal de $(\\mathbf{X}^\\top\\mathbf{X})^{-1}$",
+        "$\\frac{\\hat{\\sigma}^2_e}{C_{jj}}$",
+        "$\\hat{\\sigma}^2_e \\sqrt{n - k - 1}$",
+        "$\\sqrt{\\frac{SCE}{n}}$"
+      ],
+      "correct": 0,
+      "explanation": "La varianza individual es $Var(\\hat{\\beta}_j) = \\sigma^2 C_{jj}$, que al estimar $\\sigma^2$ con $\\hat{\\sigma}^2_e = SCE/(n-k-1)$ da error estándar $\\sqrt{\\hat{\\sigma}^2_e C_{jj}}$."
+    }
+  ]
+}

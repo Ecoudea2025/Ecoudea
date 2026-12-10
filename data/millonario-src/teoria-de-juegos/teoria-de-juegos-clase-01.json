@@ -1,0 +1,66 @@
+{
+  "class": "teoria-de-juegos-clase-01-introduccion-dilemas",
+  "category": "teoria-de-juegos",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué tres elementos mínimos definen un juego en forma estratégica (normal)?",
+      "options": [
+        "Conjunto de jugadores, conjuntos de estrategias y funciones de pagos",
+        "Únicamente precios, cantidades y costos marginales",
+        "Un árbol con nodos aleatorios y tasas de interés",
+        "Solo una matriz de varianzas y covarianzas"
+      ],
+      "correct": 0,
+      "explanation": "La forma normal se especifica como $G = (N, (S_i)_{i\\in N}, (u_i)_{i\\in N})$."
+    },
+    {
+      "difficulty": 2,
+      "question": "En el Dilema del Prisionero clásico, ¿por qué el equilibrio (Confesar, Confesar) es ineficiente en el sentido de Pareto?",
+      "options": [
+        "Porque ambos jugadores estarían estrictamente mejor si cooperaran (Callar, Callar)",
+        "Porque ningún jugador tiene estrategia dominante",
+        "Porque solo existe un jugador racional",
+        "Porque los pagos suman cero en todas las celdas"
+      ],
+      "correct": 0,
+      "explanation": "La racionalidad individual lleva a elegir la estrategia dominante Confesar, produciendo un resultado Pareto-dominado."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuándo una estrategia $s_i^*$ domina estrictamente a otra estrategia $s_i'$?",
+      "options": [
+        "Cuando $u_i(s_i^*, s_{-i}) > u_i(s_i', s_{-i})$ para todo perfil posible $s_{-i}$ de los demás jugadores",
+        "Cuando solo es mejor si el rival elige su mejor respuesta",
+        "Cuando iguala los pagos de ambos jugadores",
+        "Cuando pertenece al borde de la frontera de Pareto"
+      ],
+      "correct": 0,
+      "explanation": "La dominancia estricta exige que $s_i^*$ dé un pago estrictamente mayor sin importar lo que hagan los rivales."
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Qué propiedad tiene la Eliminación Iterada de Estrategias Estrictamente Dominadas (EIEED) respecto al orden de eliminación?",
+      "options": [
+        "El conjunto sobreviviente es único e independiente del orden en que se eliminen las estrategias",
+        "El resultado final cambia completamente según qué jugador se elimine primero",
+        "Siempre deja un único perfil de estrategias en cualquier juego",
+        "Elimina los equilibrios de Nash en estrategias puras"
+      ],
+      "correct": 0,
+      "explanation": "En dominancia estricta el orden no altera el conjunto final (a diferencia de la dominancia débil)."
+    },
+    {
+      "difficulty": 5,
+      "question": "En un juego de suma cero para dos jugadores, si $(s_1^*, s_2^*)$ es un equilibrio de Nash, entonces coincide con...",
+      "options": [
+        "El par de estrategias minimax / maximin con un único valor del juego $v$",
+        "Una solución de cooperación con pagos positivos para ambos",
+        "Un equilibrio donde ambos obtienen exactamente cero de utilidad",
+        "Un perfil que siempre es dominado por otro perfil puro"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema minimax de von Neumann, en suma cero todo EN iguala el valor maximin del jugador 1 y el minimax del 2."
+    }
+  ]
+}

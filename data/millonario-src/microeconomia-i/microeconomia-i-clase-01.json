@@ -1,0 +1,66 @@
+{
+  "class": "microeconomia-i-clase-01",
+  "category": "microeconomia",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué mide la elasticidad precio de la demanda?",
+      "options": [
+        "El cambio porcentual en la cantidad demandada ante un cambio de $1\\%$ en el precio",
+        "La pendiente absoluta de la curva de oferta",
+        "La diferencia entre el ingreso total y el costo fijo",
+        "El número de empresas que compiten en un mercado"
+      ],
+      "correct": 0,
+      "explanation": "La elasticidad precio mide la sensibilidad relativa: $\\varepsilon_p = \\frac{\\%\\Delta Q}{\\%\\Delta P}$."
+    },
+    {
+      "difficulty": 2,
+      "question": "Si dos bienes son sustitutos cercanos, ¿qué signo tiene su elasticidad precio cruzada de la demanda?",
+      "options": [
+        "Positivo, pues al subir el precio de uno aumenta la demanda del otro",
+        "Negativo, pues siempre se consumen juntos",
+        "Cero, porque son independientes",
+        "Infinito negativo en cualquier equilibrio"
+      ],
+      "correct": 0,
+      "explanation": "Cuando sube el precio del bien $Y$, los consumidores se desplazan hacia el sustituto $X$, haciendo $\\varepsilon_{XY} > 0$."
+    },
+    {
+      "difficulty": 3,
+      "question": "En equilibrio competitivo de mercado, ¿qué ocurre si se fija un precio máximo por debajo del precio de equilibrio?",
+      "options": [
+        "Se genera un exceso de demanda (escasez) porque $Q_d > Q_s$",
+        "Se genera un exceso de oferta porque $Q_s > Q_d$",
+        "El excedente total alcanza su máximo posible",
+        "La curva de oferta se vuelve perfectamente horizontal"
+      ],
+      "correct": 0,
+      "explanation": "Un precio tope vinculante ($P_{max} < P^*$) estimula la cantidad demandada y reduce la ofrecida, creando escasez."
+    },
+    {
+      "difficulty": 4,
+      "question": "Cuando la demanda es inelástica ($|\\varepsilon_p| < 1$), un aumento en el precio provoca que el ingreso total del productor...",
+      "options": [
+        "Aumente, porque la caída porcentual de la cantidad es menor que la subida porcentual del precio",
+        "Disminuya necesariamente a cero",
+        "Permanezca exactamente constante",
+        "Caiga en la misma proporción que el precio"
+      ],
+      "correct": 0,
+      "explanation": "Como $\\Delta\\%IT \\approx \\Delta\\%P + \\Delta\\%Q$ y $|\\Delta\\%Q| < \\Delta\\%P$, el ingreso total crece."
+    },
+    {
+      "difficulty": 5,
+      "question": "La pérdida irrecuperable de eficiencia de un impuesto específico sobre un bien depende positivamente de...",
+      "options": [
+        "Las elasticidades de oferta y demanda y el cuadrado de la cuantía del impuesto",
+        "Únicamente del costo fijo de las empresas",
+        "El nivel de inflación del año base",
+        "La cantidad de dinero fiduciario en circulación"
+      ],
+      "correct": 0,
+      "explanation": "El triángulo de Harberger crece con la sensibilidad de cantidades (elasticidades) y proporcionalmente a $t^2$."
+    }
+  ]
+}

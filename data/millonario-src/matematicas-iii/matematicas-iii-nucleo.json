@@ -1,0 +1,246 @@
+{
+  "class": "matematicas-iii-01-clase-01-reglas-basicas-e-integracion-por-partes",
+  "category": "matematicas",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la fórmula de integración por partes?",
+      "options": [
+        "$\\int u\\,dv = uv - \\int v\\,du$",
+        "$\\int u\\,dv = uv + \\int v\\,du$",
+        "$\\int u\\,dv = u'v + uv'$",
+        "$\\int u\\,dv = \\frac{u}{v} - \\int v\\,du$"
+      ],
+      "correct": 0,
+      "explanation": "Se deduce integrando la regla de la derivada de un producto: $(uv)' = u'v + uv'$."
+    },
+    {
+      "difficulty": 1,
+      "question": "En la regla mnemotécnica ILATE para elegir $u$ al integrar por partes, ¿qué significa la letra 'L'?",
+      "options": [
+        "Funciones logarítmicas",
+        "Funciones lineales exclusivamente",
+        "Límites laterales",
+        "Lagrangianos"
+      ],
+      "correct": 0,
+      "explanation": "ILATE ordena prioridad de $u$: Inversas trigonométricas, Logarítmicas, Algebraicas, Trigonométricas y Exponenciales."
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué condición necesaria debe cumplir una serie $\\sum_{n=1}^{\\infty} a_n$ para poder converger?",
+      "options": [
+        "$\\lim_{n\\to\\infty} a_n = 0$",
+        "$\\lim_{n\\to\\infty} a_n = 1$",
+        "Que todos los términos sean negativos",
+        "Que $a_1$ sea igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "Por el criterio del término n-ésimo, si $\\lim a_n \\neq 0$ la serie necesariamente diverge."
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Para qué valores de la razón $r$ converge la serie geométrica $\\sum_{n=0}^{\\infty} a r^n$ ($a \\neq 0$)?",
+      "options": [
+        "$|r| < 1$, con suma igual a $\\frac{a}{1-r}$",
+        "$|r| > 1$, con suma igual a $\\frac{a}{r-1}$",
+        "$r = 1$, con suma igual a $a$",
+        "Para todo $r \\in \\mathbb{R}$"
+      ],
+      "correct": 0,
+      "explanation": "Las sumas parciales $a\\frac{1-r^{n+1}}{1-r}$ convergen a $\\frac{a}{1-r}$ si y solo si $|r| < 1$."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Para qué valores de $p$ converge la $p$-serie $\\sum_{n=1}^{\\infty} \\frac{1}{n^p}$?",
+      "options": [
+        "$p > 1$",
+        "$p \\ge 1$",
+        "$0 < p < 1$",
+        "$p < 0$"
+      ],
+      "correct": 0,
+      "explanation": "Para $p=1$ es la serie armónica (diverge), y por el criterio de la integral converge si y solo si $p > 1$."
+    },
+    {
+      "difficulty": 2,
+      "question": "Al evaluar la integral impropia $\\int_1^{\\infty} \\frac{1}{x^2}\\,dx$, su valor es...",
+      "options": [
+        "$1$ (convergente)",
+        "$\\infty$ (divergente)",
+        "$0$",
+        "$\\frac{1}{2}$"
+      ],
+      "correct": 0,
+      "explanation": "$\\lim_{b\\to\\infty} [-\\frac{1}{x}]_1^b = \\lim_{b\\to\\infty}(1 - \\frac{1}{b}) = 1$."
+    },
+    {
+      "difficulty": 2,
+      "question": "En el método numérico de Euler para $y' = f(t, y)$ con paso $h$, la iteración está dada por...",
+      "options": [
+        "$y_{n+1} = y_n + h f(t_n, y_n)$",
+        "$y_{n+1} = y_n - \\frac{f(t_n, y_n)}{h}$",
+        "$y_{n+1} = h y_n$",
+        "$y_{n+1} = y_n + f'(t_n, y_n)$"
+      ],
+      "correct": 0,
+      "explanation": "Euler avanza linealmente usando la pendiente local $f(t_n, y_n)$ sobre un paso $h$."
+    },
+    {
+      "difficulty": 2,
+      "question": "En economía, el valor presente de un flujo perpetuo constante $C$ descontado continuamente a tasa $r > 0$ es $\\int_0^{\\infty} C e^{-rt}\\,dt$, que resulta igual a...",
+      "options": [
+        "$\\frac{C}{r}$",
+        "$C r$",
+        "$\\infty$",
+        "$C e^{-r}$"
+      ],
+      "correct": 0,
+      "explanation": "$\\lim_{b\\to\\infty} [-\\frac{C}{r}e^{-rt}]_0^b = \\frac{C}{r}$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuál es la relación entre coordenadas polares $(r, \\theta)$ y cartesianas $(x, y)$?",
+      "options": [
+        "$x = r\\cos\\theta$, $y = r\\sin\\theta$ y $dA = r\\,dr\\,d\\theta$",
+        "$x = r\\sin\\theta$, $y = r\\cos\\theta$ y $dA = dr\\,d\\theta$",
+        "$x = r^2\\cos\\theta$, $y = r^2\\sin\\theta$",
+        "$x = r + \\theta$, $y = r - \\theta$"
+      ],
+      "correct": 0,
+      "explanation": "El jacobiano de la transformación polar aporta el factor $r$ en el diferencial de área $dA = r\\,dr\\,d\\theta$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Cuál es la expresión general de la serie de Maclaurin de $e^x$ alrededor de $x = 0$?",
+      "options": [
+        "$\\sum_{n=0}^{\\infty} \\frac{x^n}{n!} = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots$",
+        "$\\sum_{n=0}^{\\infty} x^n$",
+        "$\\sum_{n=0}^{\\infty} (-1)^n \\frac{x^{2n}}{(2n)!}$",
+        "$\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$"
+      ],
+      "correct": 0,
+      "explanation": "Todas las derivadas de $e^x$ en $0$ valen $1$, generando coeficientes $\\frac{1}{n!}$ con radio de convergencia $\\infty$."
+    },
+    {
+      "difficulty": 3,
+      "question": "En la sustitución trigonométrica para integrales con $\\sqrt{a^2 - x^2}$ ($a > 0$), la sustitución estándar es...",
+      "options": [
+        "$x = a\\sin\\theta$",
+        "$x = a\\tan\\theta$",
+        "$x = a\\sec\\theta$",
+        "$x = a e^\\theta$"
+      ],
+      "correct": 0,
+      "explanation": "Usando $x = a\\sin\\theta$ se simplifica $\\sqrt{a^2 - a^2\\sin^2\\theta} = a\\cos\\theta$."
+    },
+    {
+      "difficulty": 3,
+      "question": "Si una serie alternante $\\sum_{n=1}^{\\infty} (-1)^{n-1} b_n$ tiene $b_n > 0$ decreciente y $\\lim_{n\\to\\infty} b_n = 0$, el criterio de Leibniz afirma que...",
+      "options": [
+        "La serie converge",
+        "La serie diverge a $+\\infty$",
+        "El criterio no decide nada",
+        "La serie converge solo si $b_1 = 1$"
+      ],
+      "correct": 0,
+      "explanation": "Estas dos condiciones garantizan la convergencia de cualquier serie alternante."
+    },
+    {
+      "difficulty": 4,
+      "question": "Según el criterio de la razón (D'Alembert), si $\\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = L$, la serie $\\sum a_n$ converge absolutamente cuando...",
+      "options": [
+        "$L < 1$",
+        "$L > 1$",
+        "$L = 1$",
+        "$L = \\infty$"
+      ],
+      "correct": 0,
+      "explanation": "Si $L < 1$ la serie converge absolutamente; si $L > 1$ diverge; si $L = 1$ el criterio es inconcluyente."
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Cuál es el valor de la integral impropia $\\int_0^{\\infty} x e^{-x}\\,dx$ (función Gamma en $2$)?",
+      "options": [
+        "$1$",
+        "$0$",
+        "$2$",
+        "$e$"
+      ],
+      "correct": 0,
+      "explanation": "Integrando por partes, $[-x e^{-x} - e^{-x}]_0^{\\infty} = 0 - (-1) = 1$."
+    },
+    {
+      "difficulty": 4,
+      "question": "En el teorema de Fubini para integrales dobles sobre un rectángulo $R = [a,b]\\times[c,d]$ con $f$ continua, se cumple que...",
+      "options": [
+        "$\\iint_R f(x,y)\\,dA = \\int_a^b \\int_c^d f(x,y)\\,dy\\,dx = \\int_c^d \\int_a^b f(x,y)\\,dx\\,dy$",
+        "Solo se puede integrar primero respecto a $x$",
+        "El orden de integración invierte el signo de la integral",
+        "La integral doble siempre es igual al producto de las áreas"
+      ],
+      "correct": 0,
+      "explanation": "La continuidad en el rectángulo permite intercambiar el orden de las integrales iteradas."
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Qué valor tiene la integral gaussiana $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx$, base de la distribución normal?",
+      "options": [
+        "$\\sqrt{\\pi}$",
+        "$\\pi$",
+        "$1$",
+        "$2\\pi$"
+      ],
+      "correct": 0,
+      "explanation": "Elevando al cuadrado y pasando a coordenadas polares se demuestra que $I^2 = \\pi \\Rightarrow I = \\sqrt{\\pi}$."
+    },
+    {
+      "difficulty": 5,
+      "question": "En el análisis de estabilidad de una EDO autónoma $y' = g(y)$, un punto de equilibrio $y^*$ ($g(y^*) = 0$) es localmente estable si...",
+      "options": [
+        "$g'(y^*) < 0$",
+        "$g'(y^*) > 0$",
+        "$g(y^*) > 1$",
+        "$g'(y^*) = 1$"
+      ],
+      "correct": 0,
+      "explanation": "Si $g'(y^*) < 0$, perturbaciones por encima de $y^*$ tienen $y' < 0$ y por debajo $y' > 0$, retornando al equilibrio."
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Cuál es el radio de convergencia de la serie de potencias $\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$?",
+      "options": [
+        "$R = 1$ (converge en $[-1, 1)$)",
+        "$R = \\infty$",
+        "$R = 0$",
+        "$R = e$"
+      ],
+      "correct": 0,
+      "explanation": "Por el criterio de la razón $|x| < 1 \\Rightarrow R = 1$; en $x=-1$ converge (armónica alternante) y en $x=1$ diverge."
+    },
+    {
+      "difficulty": 5,
+      "question": "Al aplicar el criterio de comparación en el límite con $\\sum b_n > 0$ convergente, si $\\lim_{n\\to\\infty} \\frac{a_n}{b_n} = c$ con $0 < c < \\infty$, entonces $\\sum a_n$...",
+      "options": [
+        "También converge",
+        "Diverge necesariamente",
+        "Oscila sin límite",
+        "Tiene suma igual a $c$"
+      ],
+      "correct": 0,
+      "explanation": "Si el límite es finito y positivo, ambas series comparten el mismo comportamiento de convergencia."
+    },
+    {
+      "difficulty": 5,
+      "question": "En el cálculo de $\\int \\sec^3(x)\\,dx$, ¿qué técnica estándar permite resolverla?",
+      "options": [
+        "Integración por partes tomando $u = \\sec(x)$ y $dv = \\sec^2(x)\\,dx$, obteniendo una integral cíclica",
+        "Fracciones parciales lineales directas",
+        "Sustitución $u = \\sin(x)$ sin identidades",
+        "Regla de L'Hôpital"
+      ],
+      "correct": 0,
+      "explanation": "Al integrar por partes reaparece $\\int \\sec^3(x)\\,dx$ en el lado derecho y se despeja algebraicamente."
+    }
+  ]
+}

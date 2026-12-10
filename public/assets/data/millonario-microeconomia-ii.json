@@ -1,14 +1,14 @@
 {
   "meta": {
     "id": "microeconomia-ii",
-    "courseTitle": "Microeconomía II (Unidad 1)",
-    "title": "¿Quién quiere ser millonario? — Microeconomía II (Unidad 1)",
+    "courseTitle": "Microeconomía II",
+    "title": "¿Quién quiere ser millonario? — Microeconomía II",
     "language": "es",
-    "version": "2.0.0",
-    "updated": "2026-10-25",
+    "version": "2.1.0",
+    "updated": "2026-12-10",
     "generator": "scripts/build-millonario.cjs",
     "questionCount": 30,
-    "levels": 30,
+    "levels": 15,
     "perLevel": {
       "1": 6,
       "2": 6,
@@ -17,19 +17,19 @@
       "5": 6
     },
     "sources": [
-      "microeconomia-ii-clase-01-mano-invisible.md",
-      "microeconomia-ii-clase-02-fundamentos-intercambio.md",
-      "microeconomia-ii-clase-03-pareto-edgeworth.md",
-      "microeconomia-ii-clase-04-ley-walras.md",
-      "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "microeconomia-ii-clase-06-produccion-comercio.md"
+      "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
+      "microeconomia-ii-02-clase-02-topologia-preferencias.md",
+      "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
+      "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
+      "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md"
     ]
   },
   "config": {
-    "questionsPerGame": 30,
+    "questionsPerGame": 15,
     "safeHavens": [
-      10,
-      20
+      5,
+      10
     ],
     "lifelines": {
       "fifty50": true,
@@ -38,34 +38,19 @@
     },
     "prizes": [
       100,
-      150,
-      150,
       200,
       300,
-      350,
-      450,
-      600,
-      750,
+      550,
       1000,
       1500,
-      1500,
-      2000,
       2500,
-      3000,
       4000,
-      5000,
       6500,
-      8000,
       10000,
-      15000,
       25000,
-      40000,
       65000,
-      100000,
       150000,
-      250000,
       400000,
-      650000,
       1000000
     ]
   },
@@ -82,7 +67,7 @@
       "correct": 0,
       "explanation": "Es la pregunta fundacional del curso: coordinación descentralizada sin caos mediante el sistema de precios.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-01-mano-invisible.md",
+      "source": "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
       "id": "microeconomia-ii-001"
     },
     {
@@ -97,7 +82,7 @@
       "correct": 0,
       "explanation": "LNS: arbitrariamente cerca de cualquier cesta siempre hay una estrictamente mejor; por eso el consumidor gasta todo su presupuesto.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-02-fundamentos-intercambio.md",
+      "source": "microeconomia-ii-02-clase-02-topologia-preferencias.md",
       "id": "microeconomia-ii-002"
     },
     {
@@ -112,7 +97,7 @@
       "correct": 0,
       "explanation": "Pareto-eficiencia es ausencia de mejoras paretianas factibles; no dice nada sobre equidad.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-03-pareto-edgeworth.md",
+      "source": "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
       "id": "microeconomia-ii-003"
     },
     {
@@ -127,23 +112,8 @@
       "correct": 0,
       "explanation": "Demanda mayor que dotación: el agente compra la diferencia en el mercado.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-04-ley-walras.md",
+      "source": "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
       "id": "microeconomia-ii-004"
-    },
-    {
-      "difficulty": 1,
-      "question": "La FPP de Robinson con 8 horas, 20 cocos/hora y 10 pescados/hora es...",
-      "options": [
-        "$C_R = 160 - 2 P_R$",
-        "$C_R = 80 - 0.5 P_R$",
-        "$C_R = 160 - 0.5 P_R$",
-        "$C_R = 8 - 20 P_R$"
-      ],
-      "correct": 0,
-      "explanation": "De $8 = C_R/20 + P_R/10$, multiplicando por 20: $160 = C_R + 2P_R$.",
-      "category": "microeconomia",
-      "source": "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "id": "microeconomia-ii-005"
     },
     {
       "difficulty": 1,
@@ -157,7 +127,22 @@
       "correct": 0,
       "explanation": "Sin comercio no hay intercambio exterior: producción y consumo coinciden sobre la FPP.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-06-produccion-comercio.md",
+      "source": "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "id": "microeconomia-ii-005"
+    },
+    {
+      "difficulty": 1,
+      "question": "La FPP de Robinson con 8 horas, 20 cocos/hora y 10 pescados/hora es...",
+      "options": [
+        "$C_R = 160 - 2 P_R$",
+        "$C_R = 80 - 0.5 P_R$",
+        "$C_R = 160 - 0.5 P_R$",
+        "$C_R = 8 - 20 P_R$"
+      ],
+      "correct": 0,
+      "explanation": "De $8 = C_R/20 + P_R/10$, multiplicando por 20: $160 = C_R + 2P_R$.",
+      "category": "microeconomia",
+      "source": "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md",
       "id": "microeconomia-ii-006"
     },
     {
@@ -172,7 +157,7 @@
       "correct": 0,
       "explanation": "En la Teoría de los Sentimientos Morales (1759) el mercado se sostiene sobre la justicia: abstenerse de menoscabar vida, libertad y propiedad ajenas.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-01-mano-invisible.md",
+      "source": "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
       "id": "microeconomia-ii-007"
     },
     {
@@ -187,7 +172,7 @@
       "correct": 0,
       "explanation": "Sin tramos lineales, la tangencia con la recta presupuestal ocurre en un solo punto: demanda función, no correspondencia.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-02-fundamentos-intercambio.md",
+      "source": "microeconomia-ii-02-clase-02-topologia-preferencias.md",
       "id": "microeconomia-ii-008"
     },
     {
@@ -202,7 +187,7 @@
       "correct": 0,
       "explanation": "La tangencia de indiferencias ($RMS_1 = RMS_2$) caracteriza el contrato; es geometría, sin precios.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-03-pareto-edgeworth.md",
+      "source": "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
       "id": "microeconomia-ii-009"
     },
     {
@@ -217,23 +202,8 @@
       "correct": 0,
       "explanation": "Vale dentro y fuera del equilibrio: es identidad presupuestal agregada, no condición de equilibrio.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-04-ley-walras.md",
+      "source": "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
       "id": "microeconomia-ii-010"
-    },
-    {
-      "difficulty": 2,
-      "question": "El costo de oportunidad de 1 pescado para Venus (10 cocos/hora, 20 pescados/hora) es...",
-      "options": [
-        "$0.5$ cocos: su TMT es $dC_V/dP_V = -1/2$",
-        "$2$ cocos, igual que el de Robinson",
-        "$20$ cocos, su productividad pesquera",
-        "$8$ cocos, su dotación de horas"
-      ],
-      "correct": 0,
-      "explanation": "Cada pescado le toma $1/20$ de hora que rinde $10/20 = 0.5$ cocos.",
-      "category": "microeconomia",
-      "source": "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "id": "microeconomia-ii-011"
     },
     {
       "difficulty": 2,
@@ -247,7 +217,22 @@
       "correct": 0,
       "explanation": "Producir maximiza el valor a precios mundiales: TMT = precio relativo mundial.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-06-produccion-comercio.md",
+      "source": "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "id": "microeconomia-ii-011"
+    },
+    {
+      "difficulty": 2,
+      "question": "El costo de oportunidad de 1 pescado para Venus (10 cocos/hora, 20 pescados/hora) es...",
+      "options": [
+        "$0.5$ cocos: su TMT es $dC_V/dP_V = -1/2$",
+        "$2$ cocos, igual que el de Robinson",
+        "$20$ cocos, su productividad pesquera",
+        "$8$ cocos, su dotación de horas"
+      ],
+      "correct": 0,
+      "explanation": "Cada pescado le toma $1/20$ de hora que rinde $10/20 = 0.5$ cocos.",
+      "category": "microeconomia",
+      "source": "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md",
       "id": "microeconomia-ii-012"
     },
     {
@@ -262,7 +247,7 @@
       "correct": 0,
       "explanation": "Atomicidad: cada agente es tan pequeño que toma los precios como dados, pero el subastador los ajusta hasta vaciar los mercados.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-01-mano-invisible.md",
+      "source": "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
       "id": "microeconomia-ii-013"
     },
     {
@@ -277,7 +262,7 @@
       "correct": 0,
       "explanation": "Las indiferencias lineales son el caso límite de convexidad débil: la mezcla deja indiferente, no mejora.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-02-fundamentos-intercambio.md",
+      "source": "microeconomia-ii-02-clase-02-topologia-preferencias.md",
       "id": "microeconomia-ii-014"
     },
     {
@@ -292,7 +277,7 @@
       "correct": 0,
       "explanation": "Con $\\alpha = \\beta$ el término $(\\beta-\\alpha)X_{11}$ del denominador se anula y $X_{12}^*$ es lineal en $X_{11}$.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-03-pareto-edgeworth.md",
+      "source": "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
       "id": "microeconomia-ii-015"
     },
     {
@@ -307,23 +292,8 @@
       "correct": 0,
       "explanation": "Al escalar $(P_1,P_2)$ por $\\lambda$, las rentas escalan igual y $\\lambda$ se cancela en $\\alpha R_i/P_j$.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-04-ley-walras.md",
+      "source": "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
       "id": "microeconomia-ii-016"
-    },
-    {
-      "difficulty": 3,
-      "question": "¿Quién tiene ventaja comparativa en pescado?",
-      "options": [
-        "Venus: su costo (0.5 cocos) es menor que el de Robinson (2 cocos)",
-        "Robinson: produce más pescado por hora en términos absolutos",
-        "Ninguno: ambos tienen el mismo costo de oportunidad",
-        "Venus solo si dedica sus 8 horas al pescado"
-      ],
-      "correct": 0,
-      "explanation": "Comparativa es costo relativo, no absoluto: $0.5 < 2$.",
-      "category": "microeconomia",
-      "source": "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "id": "microeconomia-ii-017"
     },
     {
       "difficulty": 3,
@@ -337,7 +307,22 @@
       "correct": 0,
       "explanation": "$\\sqrt{10.30 \\times 5.15} = \\sqrt{53.05} \\approx 7.28 > 5$: hay ganancia de bienestar.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-06-produccion-comercio.md",
+      "source": "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "id": "microeconomia-ii-017"
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Quién tiene ventaja comparativa en pescado?",
+      "options": [
+        "Venus: su costo (0.5 cocos) es menor que el de Robinson (2 cocos)",
+        "Robinson: produce más pescado por hora en términos absolutos",
+        "Ninguno: ambos tienen el mismo costo de oportunidad",
+        "Venus solo si dedica sus 8 horas al pescado"
+      ],
+      "correct": 0,
+      "explanation": "Comparativa es costo relativo, no absoluto: $0.5 < 2$.",
+      "category": "microeconomia",
+      "source": "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md",
       "id": "microeconomia-ii-018"
     },
     {
@@ -352,7 +337,7 @@
       "correct": 0,
       "explanation": "Las cuatro dimensiones son propiedades físico-químicas, lugar, momento y contingencia; el precio es el mecanismo, no una dimensión del bien.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-01-mano-invisible.md",
+      "source": "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
       "id": "microeconomia-ii-019"
     },
     {
@@ -367,7 +352,7 @@
       "correct": 0,
       "explanation": "El orden lexicográfico prioriza un bien de forma absoluta: una sucesión que converge puede perder la relación, rompiendo conjuntos cerrados.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-02-fundamentos-intercambio.md",
+      "source": "microeconomia-ii-02-clase-02-topologia-preferencias.md",
       "id": "microeconomia-ii-020"
     },
     {
@@ -382,7 +367,7 @@
       "correct": 0,
       "explanation": "Con preferencias extremas opuestas, la única asignación Pareto-eficiente entrega cada bien a quien lo valora.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-03-pareto-edgeworth.md",
+      "source": "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
       "id": "microeconomia-ii-021"
     },
     {
@@ -397,23 +382,8 @@
       "correct": 0,
       "explanation": "Sale de vaciar el mercado 1: $W_{11}+W_{21} = X_{11}(P_1^*,1)+X_{21}(P_1^*,1)$, despejando $P_1^*$.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-04-ley-walras.md",
+      "source": "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
       "id": "microeconomia-ii-022"
-    },
-    {
-      "difficulty": 4,
-      "question": "El vértice $(160,160)$ de la FPP conjunta corresponde a...",
-      "options": [
-        "Especialización óptima: Venus todo al pescado y Robinson todo al coco",
-        "Reparto igualitario: ambos dividen sus horas mitad y mitad",
-        "Especialización invertida con pérdida de eficiencia",
-        "El punto de autarquía de Robinson en solitario"
-      ],
-      "correct": 0,
-      "explanation": "Cada uno produce donde su costo de oportunidad es menor: el quiebre marca el pleno aprovechamiento.",
-      "category": "microeconomia",
-      "source": "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "id": "microeconomia-ii-023"
     },
     {
       "difficulty": 4,
@@ -427,7 +397,22 @@
       "correct": 0,
       "explanation": "El comercio separa producir de consumir: se vende caro lo abundante y se compra barato lo escaso.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-06-produccion-comercio.md",
+      "source": "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "id": "microeconomia-ii-023"
+    },
+    {
+      "difficulty": 4,
+      "question": "El vértice $(160,160)$ de la FPP conjunta corresponde a...",
+      "options": [
+        "Especialización óptima: Venus todo al pescado y Robinson todo al coco",
+        "Reparto igualitario: ambos dividen sus horas mitad y mitad",
+        "Especialización invertida con pérdida de eficiencia",
+        "El punto de autarquía de Robinson en solitario"
+      ],
+      "correct": 0,
+      "explanation": "Cada uno produce donde su costo de oportunidad es menor: el quiebre marca el pleno aprovechamiento.",
+      "category": "microeconomia",
+      "source": "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md",
       "id": "microeconomia-ii-024"
     },
     {
@@ -442,7 +427,7 @@
       "correct": 0,
       "explanation": "Provisión (financiar y garantizar acceso) no equivale a producción estatal: se puede corregir desigualdad y fallos regulando sin monopolio público.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-01-mano-invisible.md",
+      "source": "microeconomia-ii-01-clase-01-mano-invisible-supuestos.md",
       "id": "microeconomia-ii-025"
     },
     {
@@ -457,7 +442,7 @@
       "correct": 0,
       "explanation": "Sin $Z(p)$ continua no aplica Brouwer; la continuidad (más convexidad estricta y LNS) sostiene la existencia del $P^*$ de equilibrio.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-02-fundamentos-intercambio.md",
+      "source": "microeconomia-ii-02-clase-02-topologia-preferencias.md",
       "id": "microeconomia-ii-026"
     },
     {
@@ -472,7 +457,7 @@
       "correct": 0,
       "explanation": "Requiere convexidad y continuidad: el Estado redistribuye la base y deja operar los precios, logrando eficiencia con la equidad elegida.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-03-pareto-edgeworth.md",
+      "source": "microeconomia-ii-04-clase-04-edgeworth-pareto.md",
       "id": "microeconomia-ii-027"
     },
     {
@@ -487,23 +472,8 @@
       "correct": 0,
       "explanation": "Walras exige gastar el 100% del presupuesto (vía LNS); el atesoramiento rompe la identidad en los mercados de bienes.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-04-ley-walras.md",
+      "source": "microeconomia-ii-05-clase-05-walras-existencia-bienestar.md",
       "id": "microeconomia-ii-028"
-    },
-    {
-      "difficulty": 5,
-      "question": "El punto $(80,80)$ con $\\alpha = 0$ y $\\beta = 1$ muestra que...",
-      "options": [
-        "Especializarse al revés (cada uno en su desventaja) deja producción sobre la mesa frente a $(160,160)$",
-        "Cualquier punto interior es Pareto-eficiente si hay comercio",
-        "La FPP conjunta es lineal entre $(0,240)$ y $(240,0)$",
-        "Robinson debe producir pescado y Venus cocos"
-      ],
-      "correct": 0,
-      "explanation": "Invertir la especialización produce $(80,80)$, estrictamente dentro de la frontera: ganancia desperdiciada.",
-      "category": "microeconomia",
-      "source": "microeconomia-ii-clase-05-fpp-robinson-venus.md",
-      "id": "microeconomia-ii-029"
     },
     {
       "difficulty": 5,
@@ -517,7 +487,22 @@
       "correct": 0,
       "explanation": "Con $\\Delta U = 7.28 - 5 > 0$: el país consume una canasta infactible en autarquía.",
       "category": "microeconomia",
-      "source": "microeconomia-ii-clase-06-produccion-comercio.md",
+      "source": "microeconomia-ii-06-clase-06-produccion-comercio.md",
+      "id": "microeconomia-ii-029"
+    },
+    {
+      "difficulty": 5,
+      "question": "El punto $(80,80)$ con $\\alpha = 0$ y $\\beta = 1$ muestra que...",
+      "options": [
+        "Especializarse al revés (cada uno en su desventaja) deja producción sobre la mesa frente a $(160,160)$",
+        "Cualquier punto interior es Pareto-eficiente si hay comercio",
+        "La FPP conjunta es lineal entre $(0,240)$ y $(240,0)$",
+        "Robinson debe producir pescado y Venus cocos"
+      ],
+      "correct": 0,
+      "explanation": "Invertir la especialización produce $(80,80)$, estrictamente dentro de la frontera: ganancia desperdiciada.",
+      "category": "microeconomia",
+      "source": "microeconomia-ii-07-clase-07-simulador-robinson-viernes.md",
       "id": "microeconomia-ii-030"
     }
   ]

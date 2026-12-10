@@ -28,10 +28,18 @@ const SRC_DIR = path.join(ROOT, 'data', 'millonario-src');
 const CLASSES_DIR = path.join(ROOT, 'src', 'content', 'classes');
 const DATA_OUT = path.join(ROOT, 'public', 'assets', 'data');
 
+const COURSES_DIR = path.join(ROOT, 'src', 'content', 'courses');
+
 const COURSE_TITLES = {
   'estadistica-ii': 'Estadística II',
   'macroeconomia-i': 'Macroeconomía I',
-  'microeconomia-ii': 'Microeconomía II (Unidad 1)'
+  'microeconomia-ii': 'Microeconomía II',
+  'microeconomia-i': 'Principios de Microeconomía',
+  'economia-clasica': 'Economía Clásica',
+  'teoria-de-juegos': 'Teoría de Juegos',
+  'matematicas-i': 'Matemáticas I',
+  'matematicas-ii': 'Matemáticas II',
+  'matematicas-iii': 'Matemáticas III'
 };
 
 function fail(msg) {
@@ -40,6 +48,12 @@ function fail(msg) {
 }
 
 function courseTitle(id) {
+  const courseFile = path.join(COURSES_DIR, `${id}.md`);
+  if (fs.existsSync(courseFile)) {
+    const raw = fs.readFileSync(courseFile, 'utf8');
+    const m = raw.match(/^title:\s*"([^"]+)"/m);
+    if (m) return m[1].replace(/\s*\(UdeA\)\s*$/i, '').trim();
+  }
   return COURSE_TITLES[id] || id
     .split('-')
     .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : w))
@@ -109,7 +123,8 @@ for (const course of courseDirs) {
     }
     const source = doc.class + '.md';
     if (!knownSources.has(source)) {
-      fail(`${course}/${file}: la clase ${source} no existe en src/content/classes/.`);
+      const suggestions = [...knownSources].filter((s) => s.startsWith(course + '-')).slice(0, 6);
+      fail(`${course}/${file}: la clase ${source} no existe en src/content/classes/. Clases disponibles: ${suggestions.join(', ')}`);
     }
     doc.questions.forEach((q, i) => {
       if (q && q.id !== undefined) fail(`${course}/${file}: pregunta ${i} trae "id" (los ids los asigna el build).`);
@@ -128,17 +143,18 @@ for (const course of courseDirs) {
   });
 
   const n = pool.length;
-  const sizes = levelSizes(n);
-  const havens = [Math.floor(n / 3), Math.floor(2 * n / 3)];
+  const levels = Math.min(15, n);
+  const sizes = levelSizes(levels);
+  const havens = [Math.floor(levels / 3), Math.floor(2 * levels / 3)];
   const config = {
-    questionsPerGame: n,
+    questionsPerGame: levels,
     safeHavens: havens,
     lifelines: { fifty50: true, skip: true, audience: true },
-    prizes: gamePrizes(n)
+    prizes: gamePrizes(levels)
   };
   const perLevel = countPerLevel(pool);
 
-  // Cobertura: cada bucket de dificultad necesita todas sus preguntas jugables.
+  // Cobertura: cada bucket de dificultad necesita al menos las preguntas jugables por ronda.
   const shortages = [];
   for (let d = 1; d <= 5; d++) {
     const need = sizes[d - 1];
@@ -146,7 +162,7 @@ for (const course of courseDirs) {
     if (have < need) shortages.push(`dificultad ${d}: necesita ${need}, hay ${have}`);
   }
   if (shortages.length > 0) {
-    fail(`${course}: el banco no alcanza para ${n} niveles → ${shortages.join('; ')}`);
+    fail(`${course}: el banco no alcanza para ${levels} niveles → ${shortages.join('; ')}`);
   }
 
   const bank = {
@@ -155,11 +171,11 @@ for (const course of courseDirs) {
       courseTitle: courseTitle(course),
       title: `¿Quién quiere ser millonario? — ${courseTitle(course)}`,
       language: 'es',
-      version: '2.0.0',
+      version: '2.1.0',
       updated: new Date().toISOString().slice(0, 10),
       generator: 'scripts/build-millonario.cjs',
       questionCount: pool.length,
-      levels: n,
+      levels,
       perLevel,
       sources: [...new Set(pool.map((q) => q.source))]
     },
@@ -177,7 +193,7 @@ for (const course of courseDirs) {
   const out = path.join(DATA_OUT, `millonario-${course}.json`);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(bank, null, 2) + '\n', 'utf8');
-  console.log(`OK: ${course} → ${pool.length} preguntas, ${n} niveles, refugios ${havens.join('/')} → ${path.relative(ROOT, out)}`);
+  console.log(`OK: ${course} → ${pool.length} preguntas (ronda de ${levels} niveles), refugios ${havens.join('/')} → ${path.relative(ROOT, out)}`);
   console.log(`   Por dificultad: ${Object.entries(perLevel).map(([k, v]) => `N${k}=${v}`).join('  ')}`);
   console.log(`   Escalera: ${config.prizes.join(', ')}`);
   console.log(`   Fuentes: ${bank.meta.sources.join(', ')}`);
@@ -187,9 +203,9 @@ for (const course of courseDirs) {
     title: courseTitle(course),
     file: `millonario-${course}.json`,
     questionCount: pool.length,
-    levels: n,
+    levels,
     safeHavens: havens,
-    topPrize: config.prizes[n - 1]
+    topPrize: config.prizes[levels - 1]
   });
 }
 

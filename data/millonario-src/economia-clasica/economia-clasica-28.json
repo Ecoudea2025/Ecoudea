@@ -1,0 +1,66 @@
+{
+  "class": "economia-clasica-28-objeto-metodo-enfoque-clasico",
+  "category": "economia-clasica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el enfoque clásico de los precios, ¿cuál es el concepto central de equilibrio?",
+      "options": [
+        "La uniformidad de la tasa de ganancia sectorial ($r_1 = r_2 = \\dots = r_n = r$)",
+        "El vaciado simultáneo de mercados basado en preferencias subjetivas",
+        "La maximización de la utilidad esperada de un agente representativo",
+        "La fijación administrativa de precios por un planificador"
+      ],
+      "correct": 0,
+      "explanation": "Los clásicos definen los precios naturales o de producción como aquellos que garantizan una tasa de ganancia uniforme."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál de los siguientes es un dato exógeno de partida en la teoría clásica de los precios?",
+      "options": [
+        "Las condiciones técnicas de producción ($\\mathbf{A}, \\mathbf{l}$) y el salario real normal ($\\mathbf{s}$)",
+        "Las dotaciones iniciales y funciones de utilidad marginal",
+        "La curva de indiferencia agregada de la economía",
+        "La tasa de descuento intertemporal subjetiva"
+      ],
+      "correct": 0,
+      "explanation": "El enfoque clásico parte de la estructura técnica, el volumen de producción y una variable distributiva dada."
+    },
+    {
+      "difficulty": 3,
+      "question": "En el enfoque clásico, la distribución del ingreso entre salarios y ganancias...",
+      "options": [
+        "Requiere fijar exógenamente una variable distributiva ($w$ o $r$) por razones históricas e institucionales",
+        "Se determina exclusivamente por las productividades marginales de Euler",
+        "Es siempre $50\\%$ para salarios y $50\\%$ para ganancias",
+        "No guarda ninguna relación con los precios relativos"
+      ],
+      "correct": 0,
+      "explanation": "El sistema de precios tiene un grado de libertad distributivo que se cierra fijando $w$ o $r$ desde fuera de la técnica."
+    },
+    {
+      "difficulty": 4,
+      "question": "¿Por qué el enfoque clásico no exige pleno empleo del trabajo como condición de equilibrio de los precios de producción?",
+      "options": [
+        "Porque los precios naturales dependen de la reproducción material y la tasa de ganancia uniforme, no del vaciado walrasiano",
+        "Porque en el modelo clásico no existe el factor trabajo",
+        "Porque los salarios son siempre iguales a cero",
+        "Porque las empresas producen sin insumos materiales"
+      ],
+      "correct": 0,
+      "explanation": "La determinación clásica de precios y distribución es compatible con desempleo estructural."
+    },
+    {
+      "difficulty": 5,
+      "question": "Al comparar la metodología clásica con la neoclásica, ¿qué papel cumple el excedente social?",
+      "options": [
+        "Es la magnitud física producida por encima de los medios de producción y subsistencias consumidos",
+        "Es sinónimo del excedente del consumidor bajo una curva de demanda marshalliana",
+        "Es siempre nulo en una economía viable",
+        "Representa únicamente la variación de reservas internacionales"
+      ],
+      "correct": 0,
+      "explanation": "Para los clásicos, el excedente físico es el núcleo del crecimiento y del conflicto distributivo."
+    }
+  ]
+}

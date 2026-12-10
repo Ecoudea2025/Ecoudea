@@ -493,14 +493,46 @@ function refreshMath() {
     return true;
   }
 
-  /** Rellena `state.pools` barajados (la partida y Saltar consumen por pop). */
+  function seenKey() {
+    var id = (state.bank && state.bank.meta && state.bank.meta.id) ? state.bank.meta.id : 'default';
+    return 'ecoudea-millonario-seen-' + id;
+  }
+
+  function loadSeenIds() {
+    try {
+      var raw = window.localStorage.getItem(seenKey());
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function markSeenId(id) {
+    if (!id || !state.bank) return;
+    try {
+      var arr = loadSeenIds().filter(function (x) { return x !== id; });
+      arr.push(id);
+      var maxKeep = Math.max(1, (state.bank.questions ? state.bank.questions.length : 15) - 1);
+      if (arr.length > maxKeep) arr = arr.slice(arr.length - maxKeep);
+      window.localStorage.setItem(seenKey(), JSON.stringify(arr));
+    } catch (e) { }
+  }
+
+  /** Rellena `state.pools` barajados priorizando preguntas NO vistas en rondas previas (.pop saca del final). */
   function buildPools() {
     state.pools = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+    var seenArr = loadSeenIds();
+    var seenSet = {};
+    seenArr.forEach(function (id) { seenSet[id] = true; });
+
+    var unseenByDiff = { 1: [], 2: [], 3: [], 4: [], 5: [] };
+    var seenByDiff = { 1: [], 2: [], 3: [], 4: [], 5: [] };
     state.bank.questions.forEach(function (q) {
-      if (state.pools[q.difficulty]) state.pools[q.difficulty].push(q);
+      if (!state.pools[q.difficulty]) return;
+      if (seenSet[q.id]) seenByDiff[q.difficulty].push(q);
+      else unseenByDiff[q.difficulty].push(q);
     });
     Object.keys(state.pools).forEach(function (k) {
-      state.pools[k] = core.shuffle(state.pools[k]);
+      state.pools[k] = core.shuffle(seenByDiff[k]).concat(core.shuffle(unseenByDiff[k]));
     });
   }
 
@@ -534,6 +566,7 @@ function refreshMath() {
   function mountQuestion(q) {
     state.question = q;
     state.usedIds.push(q.id);
+    markSeenId(q.id);
     state.options = core.shuffledOptions(q);
     state.hiddenIdx = [];
     renderQuestion();

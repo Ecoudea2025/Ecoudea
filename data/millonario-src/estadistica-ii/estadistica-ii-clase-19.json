@@ -1,0 +1,66 @@
+{
+  "class": "estadistica-ii-clase-19",
+  "category": "estadistica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué función de R permite verificar el supuesto de homocedasticidad mediante la prueba de Breusch-Pagan?",
+      "options": [
+        "bptest(modelo) de la librería lmtest",
+        "dwtest(modelo) de la librería lmtest",
+        "resettest(modelo) de la librería lmtest",
+        "vif(modelo) de la librería car"
+      ],
+      "correct": 0,
+      "explanation": "Breusch-Pagan (bptest) contrasta $H_0$: homocedasticidad frente a $H_1$: heterocedasticidad."
+    },
+    {
+      "difficulty": 2,
+      "question": "Si la prueba de Shapiro-Wilk sobre los residuales arroja un P-valor de $0.42$ con $\\alpha = 0.05$, ¿qué se concluye?",
+      "options": [
+        "No se rechaza $H_0$: hay evidencia compatible con normalidad en los residuales",
+        "Se rechaza $H_0$: los residuales no son normales",
+        "El modelo presenta multicolinealidad grave",
+        "Los residuales tienen autocorrelación positiva"
+      ],
+      "correct": 0,
+      "explanation": "Como $0.42 > 0.05$, no se rechaza la hipótesis nula de normalidad de los errores de estimación."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué evalúa la prueba RESET de Ramsey (`resettest(modelo)`) en un modelo de regresión?",
+      "options": [
+        "Si la especificación lineal es adecuada frente a términos polinómicos omitidos",
+        "Si los errores de estimación son independientes entre sí",
+        "Si existen variables explicativas altamente correlacionadas",
+        "Si la varianza del error es igual a cero"
+      ],
+      "correct": 0,
+      "explanation": "RESET contrasta $H_0$: el modelo lineal está bien especificado frente a formas funcionales no lineales omitidas."
+    },
+    {
+      "difficulty": 4,
+      "question": "Al ejecutar `vif(modelo)` en R se obtiene `VIF = 14.3` para dos regresores. Según los umbrales de decisión, esto indica...",
+      "options": [
+        "Multicolinealidad grave ($VIF \\ge 10$) que infla los errores estándar",
+        "Ausencia total de colinealidad entre regresores",
+        "Multicolinealidad baja y totalmente aceptable",
+        "Falta de normalidad en la variable respuesta"
+      ],
+      "correct": 0,
+      "explanation": "Valores $VIF \\ge 10$ señalan multicolinealidad severa, inflando $Var(\\hat{\\beta}_j)$ y ocultando significancia individual."
+    },
+    {
+      "difficulty": 5,
+      "question": "En la salida de `summary(modelo)` de una regresión múltiple, la columna `Pr(>|t|)` corresponde a...",
+      "options": [
+        "El P-valor de la prueba de significancia individual $H_0: \\beta_j = 0$ dado que las demás variables están en el modelo",
+        "El P-valor de la prueba global ANOVA $H_0: \\beta_1 = \\dots = \\beta_k = 0$",
+        "El coeficiente de determinación ajustado $R^2_{adj}$",
+        "El P-valor de la prueba Durbin-Watson de independencia"
+      ],
+      "correct": 0,
+      "explanation": "Cada fila de `summary()` evalúa el aporte marginal de $X_j$ mediante el estadístico $t_{n-k-1}$."
+    }
+  ]
+}

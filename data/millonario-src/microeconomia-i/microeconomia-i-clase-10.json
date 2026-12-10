@@ -1,0 +1,66 @@
+{
+  "class": "microeconomia-i-clase-10",
+  "category": "microeconomia",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la diferencia fundamental entre el corto plazo y el largo plazo en la teoría de la firma?",
+      "options": [
+        "En el corto plazo al menos un factor es fijo; en el largo plazo todos los factores son variables",
+        "El corto plazo dura menos de un mes y el largo plazo más de cinco años",
+        "En el largo plazo los costos fijos son siempre mayores que los variables",
+        "En el corto plazo no existen costos marginales"
+      ],
+      "correct": 0,
+      "explanation": "La distinción económica se basa en la flexibilidad de ajuste de los insumos (capital fijo vs. todos variables)."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Dónde corta la curva de costo marginal ($CMg$) a la curva de costo medio total ($CMeT$)?",
+      "options": [
+        "Exactamente en el punto mínimo del costo medio total",
+        "En el punto máximo del costo fijo medio",
+        "En el origen $(0, 0)$",
+        "Nunca se intersectan"
+      ],
+      "correct": 0,
+      "explanation": "Mientras $CMg < CMeT$ el promedio cae, y cuando $CMg > CMeT$ el promedio sube, cruzándose en el mínimo."
+    },
+    {
+      "difficulty": 3,
+      "question": "En competencia perfecta a corto plazo, ¿cuándo decide cerrar temporalmente una empresa?",
+      "options": [
+        "Cuando el precio de mercado es menor que el mínimo del costo variable medio ($P < \\min CVMe$)",
+        "Cuando el precio es menor que el costo medio total pero mayor que $CVMe$",
+        "Cuando el costo fijo es positivo",
+        "Cuando el ingreso marginal iguala al precio"
+      ],
+      "correct": 0,
+      "explanation": "Si $P < \\min CVMe$, producir genera pérdidas mayores que el costo fijo, por lo que conviene cerrar ($q=0$)."
+    },
+    {
+      "difficulty": 4,
+      "question": "Una función de producción $F(K, L) = K^{0.4} L^{0.7}$ presenta rendimientos a escala...",
+      "options": [
+        "Crecientes, pues la suma de exponentes es $0.4 + 0.7 = 1.1 > 1$",
+        "Constantes, pues es de tipo Cobb-Douglas",
+        "Decrecientes, pues cada exponente es menor que $1$",
+        "Nulos en cualquier combinación de factores"
+      ],
+      "correct": 0,
+      "explanation": "Al multiplicar ambos insumos por $\\lambda > 1$, el producto se multiplica por $\\lambda^{1.1} > \\lambda$."
+    },
+    {
+      "difficulty": 5,
+      "question": "Según el lema de Shephard, ¿qué se obtiene al derivar la función de costo mínimo $C(w, r, q)$ respecto al precio de un factor $w$?",
+      "options": [
+        "La demanda condicionada (hicksiana) del factor trabajo $L^c(w, r, q)$",
+        "La productividad marginal del capital",
+        "El beneficio extraordinario de largo plazo",
+        "El grado de rendimientos a escala"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema de la envolvente, $\\partial C(w, r, q)/\\partial w = L^c(w, r, q)$."
+    }
+  ]
+}

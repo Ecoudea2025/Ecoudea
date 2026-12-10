@@ -1,0 +1,66 @@
+{
+  "class": "teoria-de-juegos-clase-13-equilibrio-bayesiano-perfecto",
+  "category": "teoria-de-juegos",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Qué representa un nodo de la 'Naturaleza' en un juego bayesiano en forma extensiva?",
+      "options": [
+        "La asignación aleatoria inicial del tipo privado de los jugadores según una distribución de probabilidad común",
+        "Un jugador humano que busca maximizar los impuestos",
+        "El final del juego donde todos reciben pago cero",
+        "Una estrategia dominada del líder"
+      ],
+      "correct": 0,
+      "explanation": "Siguiendo a Harsanyi, la Naturaleza sortea el tipo de cada jugador al inicio con probabilidades conocidas."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Qué dos requisitos exige un Equilibrio Bayesiano Perfecto (EBP)?",
+      "options": [
+        "Racionalidad secuencial dadas las creencias, y consistencia de creencias mediante la regla de Bayes donde aplique",
+        "Que todos los jugadores oculten sus creencias y jueguen al azar",
+        "Que los pagos sean idénticos en todos los subjuegos",
+        "Que el juego tenga un único nodo terminal"
+      ],
+      "correct": 0,
+      "explanation": "Un EBP combina optimalidad en cada conjunto de información y actualización bayesiana de creencias en la senda."
+    },
+    {
+      "difficulty": 3,
+      "question": "En el arbitraje de oferta final (final-offer arbitration), el árbitro elige...",
+      "options": [
+        "Íntegramente una de las dos ofertas presentadas por las partes (sin promediarlas)",
+        "Siempre el promedio exacto entre ambas ofertas",
+        "Un valor aleatorio independiente de las ofertas",
+        "La oferta más baja multiplicada por dos"
+      ],
+      "correct": 0,
+      "explanation": "Al no poder promediar, el arbitraje de oferta final incentiva a las partes a moderar sus propuestas."
+    },
+    {
+      "difficulty": 4,
+      "question": "En un Equilibrio Bayesiano de Nash en juegos estáticos de información incompleta, la estrategia de un jugador es una función que asigna...",
+      "options": [
+        "Una acción a cada uno de sus posibles tipos privados",
+        "Un único número constante sin importar su tipo",
+        "El pago del rival antes de jugar",
+        "La probabilidad de que termine el juego"
+      ],
+      "correct": 0,
+      "explanation": "Cada tipo del jugador maximiza su utilidad esperada condicionada a la distribución de tipos del oponente."
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Qué diferencia a un equilibrio agrupador (pooling) de uno separador (separating) en juegos de señalización?",
+      "options": [
+        "En el agrupador todos los tipos envían la misma señal; en el separador cada tipo envía una señal distinta",
+        "En el agrupador el receptor ignora la regla de Bayes por definición",
+        "En el separador ambos tipos reciben el mismo salario de equilibrio",
+        "El equilibrio agrupador nunca existe bajo incertidumbre"
+      ],
+      "correct": 0,
+      "explanation": "En un equilibrio pooling el receptor no puede distinguir los tipos por la señal y mantiene su creencia a priori."
+    }
+  ]
+}

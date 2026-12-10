@@ -71,7 +71,7 @@ for (const entry of manifest.banks) {
 
   // Coherencia índice ↔ banco
   check('questionCount coincide', bank.meta.questionCount === entry.questionCount && bank.questions.length === entry.questionCount);
-  check('niveles = tamaño del banco', bank.config.questionsPerGame === entry.levels && entry.levels === entry.questionCount);
+  check('niveles <= tamaño del banco', bank.config.questionsPerGame === entry.levels && entry.levels <= entry.questionCount);
   check('safeHavens = [floor(n/3), floor(2n/3)]',
     bank.config.safeHavens[0] === Math.floor(entry.levels / 3) &&
     bank.config.safeHavens[1] === Math.floor(2 * entry.levels / 3));

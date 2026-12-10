@@ -1,0 +1,246 @@
+{
+  "class": "matematicas-ii-01-clase-01-repaso-derivacion-y-metodo-de-newton",
+  "category": "matematicas",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la fórmula iterativa del método de Newton-Raphson para hallar una raíz de $f(x) = 0$?",
+      "options": [
+        "$x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}$",
+        "$x_{n+1} = x_n + \\frac{f'(x_n)}{f(x_n)}$",
+        "$x_{n+1} = x_n - f(x_n)f'(x_n)$",
+        "$x_{n+1} = \\frac{x_n + f(x_n)}{2}$"
+      ],
+      "correct": 0,
+      "explanation": "Newton aproxima la función por su recta tangente en $x_n$ y toma el corte con el eje $x$."
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Qué calcula la integral definida $\\int_a^b f(x)\\,dx$ cuando $f(x) \\ge 0$ en $[a, b]$?",
+      "options": [
+        "El área neta bajo la curva de $f$ entre $x=a$ y $x=b$",
+        "La pendiente media de la curva en $[a, b]$",
+        "El máximo valor de $f$ en el intervalo",
+        "La segunda derivada evaluada en $b$"
+      ],
+      "correct": 0,
+      "explanation": "Geométricamente, para una función no negativa representa el área entre la curva y el eje horizontal."
+    },
+    {
+      "difficulty": 1,
+      "question": "¿Cuál es la antiderivada general de $f(x) = 6x^2 + e^x$?",
+      "options": [
+        "$2x^3 + e^x + C$",
+        "$12x + e^x + C$",
+        "$6x^3 + e^x + C$",
+        "$2x^3 + xe^x + C$"
+      ],
+      "correct": 0,
+      "explanation": "Integrando término a término: $\\int 6x^2\\,dx = 2x^3$ y $\\int e^x\\,dx = e^x$ más la constante $C$."
+    },
+    {
+      "difficulty": 1,
+      "question": "Si $F'(x) = f(x)$, el Teorema Fundamental del Cálculo afirma que $\\int_a^b f(x)\\,dx$ es igual a...",
+      "options": [
+        "$F(b) - F(a)$",
+        "$F(a) - F(b)$",
+        "$f(b) + f(a)$",
+        "$F'(b) + F'(a)$"
+      ],
+      "correct": 0,
+      "explanation": "La regla de Barrow evalúa una primitiva $F$ en los extremos: $F(b) - F(a)$."
+    },
+    {
+      "difficulty": 2,
+      "question": "En economía, ¿qué se obtiene al integrar el costo marginal $C'(q)$ desde $0$ hasta $Q$?",
+      "options": [
+        "El costo variable total $CV(Q) = C(Q) - C(0)$",
+        "El costo fijo $C(0)$",
+        "El precio de equilibrio de monopolio",
+        "La elasticidad ingreso de la demanda"
+      ],
+      "correct": 0,
+      "explanation": "Por el TFC, $\\int_0^Q C'(q)\\,dq = C(Q) - C(0)$, que corresponde al costo variable."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es el valor de la integral $\\int_1^e \\frac{1}{x}\\,dx$?",
+      "options": [
+        "$1$",
+        "$e$",
+        "$0$",
+        "$e - 1$"
+      ],
+      "correct": 0,
+      "explanation": "La primitiva es $\\ln(x)$, y $\\ln(e) - \\ln(1) = 1 - 0 = 1$."
+    },
+    {
+      "difficulty": 2,
+      "question": "¿Cuál es la solución general de la ecuación diferencial $y'(t) = k y(t)$?",
+      "options": [
+        "$y(t) = y_0 e^{kt}$",
+        "$y(t) = y_0 + kt$",
+        "$y(t) = y_0 \\ln(kt)$",
+        "$y(t) = k t^2$"
+      ],
+      "correct": 0,
+      "explanation": "Separando variables $\\frac{dy}{y} = k\\,dt$ e integrando resulta el crecimiento exponencial $y_0 e^{kt}$."
+    },
+    {
+      "difficulty": 2,
+      "question": "Si el excedente del consumidor se calcula como $\\int_0^{Q^*} [D(q) - P^*]\\,dq$, ¿qué representa $D(q)$?",
+      "options": [
+        "La curva de demanda inversa (disposición marginal a pagar)",
+        "El costo marginal de la industria",
+        "El ingreso total del Estado",
+        "La tasa de interés nominal"
+      ],
+      "correct": 0,
+      "explanation": "El excedente del consumidor acumula la diferencia entre la disposición a pagar $D(q)$ y el precio $P^*$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿Qué establece el Teorema del Valor Medio para una función continua en $[a,b]$ y derivable en $(a,b)$?",
+      "options": [
+        "Existe $c \\in (a,b)$ tal que $f'(c) = \\frac{f(b) - f(a)}{b - a}$",
+        "La función alcanza su mínimo necesariamente en $c = a$",
+        "La segunda derivada es igual a cero en todo $(a,b)$",
+        "El área bajo la curva es igual a $f(b) - f(a)$"
+      ],
+      "correct": 0,
+      "explanation": "Existe un punto interior donde la pendiente instantánea iguala la tasa de cambio promedio."
+    },
+    {
+      "difficulty": 3,
+      "question": "Para una función $f(x, y) = x^2 y + 3y^2$, ¿cuál es su gradiente $\\nabla f(x, y)$?",
+      "options": [
+        "$(2xy, \\; x^2 + 6y)$",
+        "$(x^2 + 6y, \\; 2xy)$",
+        "$(2x, \\; 6y)$",
+        "$(2xy + 3y^2, \\; x^2)$"
+      ],
+      "correct": 0,
+      "explanation": "El gradiente agrupa las derivadas parciales: $f_x = 2xy$ y $f_y = x^2 + 6y$."
+    },
+    {
+      "difficulty": 3,
+      "question": "¿En qué dirección crece más rápidamente una función diferenciable $f(x, y)$ en un punto dado?",
+      "options": [
+        "En la dirección del vector gradiente $\\nabla f(x, y)$",
+        "En dirección perpendicular al gradiente",
+        "En la dirección negativa del eje $x$",
+        "A lo largo de la curva de nivel"
+      ],
+      "correct": 0,
+      "explanation": "La derivada direccional $D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$ alcanza su máximo cuando $\\mathbf{u}$ apunta como $\\nabla f$."
+    },
+    {
+      "difficulty": 3,
+      "question": "Al usar multiplicadores de Lagrange para maximizar $f(x, y)$ sujeto a $g(x, y) = c$, la condición de primer orden exige que...",
+      "options": [
+        "$\\nabla f(x, y) = \\lambda \\nabla g(x, y)$ y $g(x, y) = c$",
+        "$\\nabla f(x, y) = 0$ ignorando la restricción $g$",
+        "$f(x, y) = g(x, y)$",
+        "$\\lambda = 0$ en todo problema económico"
+      ],
+      "correct": 0,
+      "explanation": "En el óptimo restringido las curvas de nivel de $f$ y $g$ son tangentes, haciendo paralelos sus gradientes."
+    },
+    {
+      "difficulty": 4,
+      "question": "En el método de multiplicadores de Lagrange, ¿qué interpretación económica tiene el multiplicador $\\lambda^*$?",
+      "options": [
+        "El precio sombra: cambio aproximado en el valor óptimo de $f$ al relajar la restricción $c$ en una unidad",
+        "La varianza del error de aproximación",
+        "El valor mínimo de la función objetivo",
+        "La pendiente de la recta tangente en el origen"
+      ],
+      "correct": 0,
+      "explanation": "Por el teorema de la envolvente, $\\frac{df^*}{dc} = \\lambda^*$."
+    },
+    {
+      "difficulty": 4,
+      "question": "En el modelo logístico $P'(t) = r P(t)\\left(1 - \\frac{P(t)}{K}\\right)$, ¿qué representa la constante $K > 0$?",
+      "options": [
+        "La capacidad de carga o límite de saturación hacia el cual converge $P(t)$",
+        "La tasa instantánea de natalidad cuando $P = 0$",
+        "El tiempo en que la población se extingue",
+        "El error de truncamiento de Euler"
+      ],
+      "correct": 0,
+      "explanation": "Cuando $P \\to K$, la tasa de crecimiento se anula y el sistema alcanza su equilibrio estable."
+    },
+    {
+      "difficulty": 4,
+      "question": "Al calcular $\\int x e^{x^2}\\,dx$ por sustitución ($u = x^2$), ¿qué resultado se obtiene?",
+      "options": [
+        "$\\frac{1}{2}e^{x^2} + C$",
+        "$e^{x^2} + C$",
+        "$2x e^{x^2} + C$",
+        "$\\frac{1}{2}x^2 e^{x^2} + C$"
+      ],
+      "correct": 0,
+      "explanation": "Con $u = x^2$ y $du = 2x\\,dx$, queda $\\frac{1}{2}\\int e^u\\,du = \\frac{1}{2}e^{x^2} + C$."
+    },
+    {
+      "difficulty": 4,
+      "question": "Si la matriz Hessiana de $f(x, y)$ en un punto crítico tiene determinante $H = f_{xx}f_{yy} - (f_{xy})^2 < 0$, el punto es...",
+      "options": [
+        "Un punto de silla",
+        "Un mínimo local estricto",
+        "Un máximo local estricto",
+        "Una raíz simple"
+      ],
+      "correct": 0,
+      "explanation": "Un determinante Hessiano negativo indica autovalores de signos opuestos, es decir, un punto de silla."
+    },
+    {
+      "difficulty": 5,
+      "question": "Según la segunda parte del Teorema Fundamental del Cálculo, si $G(x) = \\int_1^{x^2} \\cos(t)\\,dt$, ¿cuál es $G'(x)$?",
+      "options": [
+        "$2x\\cos(x^2)$",
+        "$\\cos(x^2)$",
+        "$\\sin(x^2) - \\sin(1)$",
+        "$-2x\\sin(x^2)$"
+      ],
+      "correct": 0,
+      "explanation": "Combinando TFC y regla de la cadena: $G'(x) = \\cos(x^2)\\cdot (x^2)' = 2x\\cos(x^2)$."
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Cuál es la convergencia típica del método de Newton-Raphson cerca de una raíz simple $r$ donde $f'(r) \\neq 0$?",
+      "options": [
+        "Cuadrática: el error en cada paso es proporcional al cuadrado del error anterior",
+        "Lineal con razón $0.99$",
+        "Logarítmica",
+        "No converge nunca si $f$ es polinómica"
+      ],
+      "correct": 0,
+      "explanation": "Si $f'(r)\\neq 0$, $|e_{n+1}| \\approx C |e_n|^2$, duplicando las cifras significativas en cada iteración."
+    },
+    {
+      "difficulty": 5,
+      "question": "Si $f(x, y)$ es homogénea de grado $k$, el Teorema de Euler afirma que $x f_x + y f_y$ es igual a...",
+      "options": [
+        "$k f(x, y)$",
+        "$f(x, y) / k$",
+        "$0$ para todo $k$",
+        "$k(k-1)f(x, y)$"
+      ],
+      "correct": 0,
+      "explanation": "Derivando $f(\\lambda x, \\lambda y) = \\lambda^k f(x, y)$ respecto a $\\lambda$ en $\\lambda = 1$ se obtiene $xf_x + yf_y = kf$."
+    },
+    {
+      "difficulty": 5,
+      "question": "¿Cuál es la fórmula del área encerrada entre dos curvas $f(x) \\ge g(x)$ en el intervalo $[a, b]$?",
+      "options": [
+        "$\\int_a^b [f(x) - g(x)]\\,dx$",
+        "$\\int_a^b [f(x) + g(x)]\\,dx$",
+        "$[f(b) - g(a)]$",
+        "$\\int_a^b f'(x)g'(x)\\,dx$"
+      ],
+      "correct": 0,
+      "explanation": "Se integra la altura vertical entre la curva superior $f(x)$ y la inferior $g(x)$."
+    }
+  ]
+}

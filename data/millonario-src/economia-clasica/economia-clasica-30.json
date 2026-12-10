@@ -1,0 +1,66 @@
+{
+  "class": "economia-clasica-30-precios-relativos-trabajo-y-salario",
+  "category": "economia-clasica",
+  "questions": [
+    {
+      "difficulty": 1,
+      "question": "En el sistema $(\\mathbf{A}\\mathbf{p} + \\mathbf{l}w)(1 + r) = \\mathbf{p}$, ¿por qué es necesario elegir un bien o canasta como numerario?",
+      "options": [
+        "Porque el sistema homogéneo solo determina precios relativos, quedando $n-1$ razones independientes",
+        "Porque sin numerario la tasa de ganancia es negativa",
+        "Para eliminar la matriz técnica $\\mathbf{A}$ del modelo",
+        "Para transformar el modelo en un problema de monopolio"
+      ],
+      "correct": 0,
+      "explanation": "Si $\\mathbf{p}$ es solución, cualquier múltiplo positivo $c\\mathbf{p}$ también lo es; fijar un numerario (ej. $p_1 = 1$) fija la escala."
+    },
+    {
+      "difficulty": 2,
+      "question": "En la economía de dos sectores (trigo y hierro), si la tasa de ganancia del trigo es mayor que la del hierro ($r_1 > r_2$), ¿hacia dónde fluye el capital en desequilibrio?",
+      "options": [
+        "Desde el sector del hierro hacia el sector del trigo buscando mayor rentabilidad",
+        "Desde el trigo hacia el hierro para igualar las cantidades",
+        "No hay movilidad de capital entre sectores",
+        "El salario real cae inmediatamente a cero"
+      ],
+      "correct": 0,
+      "explanation": "La competencia clásica impulsa la migración de capital hacia los sectores más rentables, haciendo gravitar los precios."
+    },
+    {
+      "difficulty": 3,
+      "question": "En el modelo de Adam Smith de la 'sociedad ruda y primitiva' ($r = 0$, sin renta de la tierra), los precios relativos están determinados exactamente por...",
+      "options": [
+        "Las cantidades de trabajo incorporado (teoría del valor-trabajo)",
+        "La escasez relativa de diamantes frente al agua",
+        "El costo de reposición del capital financiero",
+        "El tipo de cambio nominal"
+      ],
+      "correct": 0,
+      "explanation": "Sin capital adelantado ni renta, el trabajo comandado coincide con el trabajo incorporado."
+    },
+    {
+      "difficulty": 4,
+      "question": "En el modelo trigo de David Ricardo, ¿por qué la tasa de ganancia de toda la economía queda determinada en la agricultura?",
+      "options": [
+        "Porque en el sector trigo tanto el producto como el capital adelantado (semilla y salario en grano) se miden en el mismo bien físico",
+        "Porque la manufactura no utiliza trabajadores",
+        "Porque los precios industriales son fijados por el Estado",
+        "Porque el trigo no tiene rendimientos decrecientes en tierras marginales"
+      ],
+      "correct": 0,
+      "explanation": "En el sector básico trigo la razón excedente/capital adelantado es puramente física e independiente de los precios relativos."
+    },
+    {
+      "difficulty": 5,
+      "question": "En la teoría de Piero Sraffa, ¿qué propiedad especial posee la Mercancía Compuesta Patrón (MCP)?",
+      "options": [
+        "Su relación lineal $r = R(1 - \\omega)$ permanece invariante ante cambios distributivos entre $r$ y $w^E$",
+        "Está compuesta únicamente por bienes de lujo no básicos",
+        "Hace que todos los sectores tengan la misma composición orgánica del capital",
+        "Elimina la necesidad de trabajo directo en la economía"
+      ],
+      "correct": 0,
+      "explanation": "Al construir las proporciones con el vector propio a izquierda de $\\mathbf{A}$, la frontera salario-beneficio se vuelve lineal."
+    }
+  ]
+}
