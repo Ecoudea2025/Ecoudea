@@ -34,6 +34,7 @@ ejemplo_o_datos: Valores numéricos o ecuaciones exactas de la clase para grafic
 -->
 ```
 
+   - **Coherencia estricta texto ↔ figura:** los nombres de estrategias ($A, B, C$ vs. $I, D$), jugadores, ejes y pagos numéricos descritos en el texto o en las tablas deben coincidir **exactamente** con los de la figura asociada (nunca reciclar otro ejemplo numérico distinto al del diagrama).
    - Usar `<Def title="..." text="...">término</Def>` para conceptos auxiliares y cerrar con referencias reales.
 
 ---

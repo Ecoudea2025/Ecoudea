@@ -58,14 +58,14 @@ De aquí nacen dos reglas de sentido común que a los profesores les encanta pre
 
 ## El Caballo de Selten (1975): Tres Jugadores y Memoria Corta
 
-Reinhard Selten (Premio Nobel) inventó un árbol famoso de tres jugadores para probar que un mismo jugador puede olvidarse de cosas o tener incertidumbre sobre qué pasó antes de su turno. En el **Caballo de Selten**, el Jugador 1 elige $D$ o $I$. Si elige $D$, el juego sigue directamente hacia el Jugador 3 (con una nube de duda). Si elige $I$, le pasa la pelota al Jugador 2, quien elige $d$ o $i$. El Jugador 3 solo entra en escena si el camino pasó por $D$ o por ($I, i$), pero **no sabe cuál de los dos ocurrió**.
+Reinhard Selten (Premio Nobel) inventó un árbol famoso de tres jugadores para probar que un mismo jugador puede tener incertidumbre sobre qué pasó antes de su turno. En el **Caballo de Selten**, el Jugador 1 elige $B$ o $C$: si elige $B$, el juego va directamente al Jugador 3; si elige $C$, le pasa el turno al Jugador 2, quien elige entre terminar el juego con $C'$ (pago $(1,1,1)$) o bajar con $B'$ hacia el Jugador 3. Cuando al Jugador 3 le toca elegir entre $I$ y $D$, **sabe que está en su conjunto de información $h \in H_3$, pero no sabe si llegó por la ruta $B$ del Jugador 1 o por la ruta $(C, B')$ pasando por el Jugador 2**.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/caballo-selten-light.svg" alt="Árbol del Caballo de Selten con tres jugadores" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/caballo-selten-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
 
-Mira la elegancia del diagrama: el Jugador 3 tiene dos nodos unidos por la línea punteada ($D$) y ($I, i$), mientras que la rama ($I, d$) termina antes. Ese simple dibujo captura la esencia de las organizaciones grandes: muchas veces el gerente (Jugador 3) recibe un reporte de crisis sin saber si la culpa fue de ventas (Jugador 1) o de producción (Jugador 2).
+Mira la elegancia del diagrama: los dos nodos del Jugador 3 están unidos por la línea punteada $h \in H_3$ (uno tras $B$ y el otro tras $(C, B')$), mientras que la rama $(C, C')$ termina antes con $(1,1,1)$. Ese simple dibujo captura la esencia de las organizaciones grandes: muchas veces el gerente (Jugador 3) debe decidir entre $I$ y $D$ sin saber si la situación vino de una decisión directa de ventas (Jugador 1 eligiendo $B$) o de la cadena ventas–producción (Jugador 1 eligiendo $C$ y Jugador 2 eligiendo $B'$).
 
 ## Mini-glosario
 

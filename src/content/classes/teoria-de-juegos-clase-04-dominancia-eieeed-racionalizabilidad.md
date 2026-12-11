@@ -27,18 +27,18 @@ Lo bonito empieza cuando el descarte se vuelve un efecto dominó. Supón que tú
   <img src="/assets/figures/teoria-de-juegos/eieeed-ejemplo1-reduccion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
 
-Veámoslo en acción con un ejemplo clásico $3 \times 3$ de las notas de clase:
+Veámoslo en acción con el ejemplo $3 \times 3$ mostrado en el diagrama:
 
 | J1 \ J2 | $A$ | $B$ | $C$ |
 | :--- | :--- | :--- | :--- |
-| $X$ | ($1, 0$) | ($1, 2$) | ($0, 1$) |
-| $Y$ | ($0, 3$) | ($0, 1$) | ($2, 0$) |
-| $Z$ | ($2, 2$) | ($1, 3$) | ($1, 2$) |
+| $X$ | $(2, 2)$ | $(1, 0)$ | $(0, 3)$ |
+| $Y$ | $(4, 4)$ | $(7, 2)$ | $(6, 1)$ |
+| $Z$ | $(3, 5)$ | $(2, 6)$ | $(8, 3)$ |
 
-1. **Ronda 1 (mira al Jugador 1):** compara fila $X$ con fila $Z$. Si J2 juega $A$, $2 > 1$. Si juega $B$, $1 = 1$ (ojo, hay empate, así que $Z$ NO domina estrictamente a $X$ ). Busquemos al Jugador 2 mejor: compara columna $A$ vs $C$? No ($3 > 0$). Compara $B$ vs $C$: en fila $X$, $2 > 1$; en fila $Y$, $1 > 0$; en fila $Z$, $3 > 2$. **Bingo:** $B$ domina estrictamente a $C$ para J2. Tachamos la columna $C$.
-2. **Ronda 2 (sin la columna $C$, vuelve a mirar a J1):** ahora en las columnas restantes ( $A$ y $B$ ), la fila $Z$ le da $(2, 1)$ mientras que $Y$ le da $(0, 0)$ y $X$ le da $(1, 1)$. Por tanto, $Z$ domina estrictamente a $Y$ ( $2 > 0$ y $1 > 0$ ). Tachamos la fila $Y$.
-3. **Ronda 3 (quedan $X$ y $Z$ para J1, y $A$ y $B$ para J2):** ahora para J2, en la fila $X$ $B$ paga $2 > 0$ y en la fila $Z$ $B$ paga $3 > 2$, así que $B$ domina estrictamente a $A$. Tachamos $A$.
-4. **Ronda 4 (solo queda la columna $B$ ):** en $B$, J1 recibe $1$ con $X$ y $1$ con $Z$ (empate). Si ajustamos levemente los pagos como en la figura de arriba (por ejemplo en el taller donde $Y$ sobrevive frente a $A$ ), cuando queda un único perfil sobreviviente, ese perfil es automáticamente el único equilibrio posible.
+1. **Ronda 1 (mira al Jugador 1):** compara la fila $X$ con la fila $Y$. Frente a $A$, $4 > 2$; frente a $B$, $7 > 1$; frente a $C$, $6 > 0$. Por tanto, **$Y$ domina estrictamente a $X$** y tachamos la fila $X$.
+2. **Ronda 2 (sin la fila $X$, mira al Jugador 2):** en las filas restantes ($Y$ y $Z$), compara las columnas para J2: frente a $Y$, $A$ paga $4 > 1$ (de $C$) y $B$ paga $2 > 1$; frente a $Z$, $A$ paga $5 > 3$ y $B$ paga $6 > 3$. Así, tanto $A$ como $B$ dominan estrictamente a $C$. Tachamos la columna $C$.
+3. **Ronda 3 (quedan $Y, Z$ para J1 y $A, B$ para J2):** ahora para J1, en $A$ se cumple $4 > 3$ y en $B$ se cumple $7 > 2$. Por tanto, **$Y$ domina estrictamente a $Z$**. Tachamos la fila $Z$.
+4. **Ronda 4 (solo queda la fila $Y$ con columnas $A$ y $B$):** para J2, $4 > 2$, así que **$A$ domina estrictamente a $B$**. Queda un único perfil sobreviviente: **$(Y, A)$** con pagos $(4, 4)$, que coincide exactamente con el resultado resaltado en el cuarto panel de la figura.
 
 Lo clave aquí es una regla matemática brutal: **el orden en que taches estrategias estrictamente dominadas jamás cambia el resultado final**. Puedes empezar por J1 o por J2, y siempre llegarás al mismo conjunto sobreviviente. (Ojo: esto **no** es cierto si tachas estrategias *débilmente* dominadas, donde sí importa el orden).
 
