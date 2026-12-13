@@ -1575,6 +1575,70 @@
         "public/assets/figures/microeconomia-ii/walras-exceso-demanda-light.svg",
         "public/assets/figures/microeconomia-ii/walras-exceso-demanda-dark.svg"
       ]
+    },
+    {
+      "id": "macroeconomia/solow-hechos-estilizados-pib",
+      "script": "figures/macro_solow_hechos_estilizados_pib.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-hechos-estilizados-pib-light.svg",
+        "public/assets/figures/macroeconomia/solow-hechos-estilizados-pib-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-ahorro-poblacion-inversion",
+      "script": "figures/macro_solow_ahorro_poblacion_inversion.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-ahorro-poblacion-inversion-light.svg",
+        "public/assets/figures/macroeconomia/solow-ahorro-poblacion-inversion-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-funcion-produccion-inada",
+      "script": "figures/macro_solow_funcion_produccion_inada.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-funcion-produccion-inada-light.svg",
+        "public/assets/figures/macroeconomia/solow-funcion-produccion-inada-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-tasa-crecimiento-k",
+      "script": "figures/macro_solow_tasa_crecimiento_k.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-tasa-crecimiento-k-light.svg",
+        "public/assets/figures/macroeconomia/solow-tasa-crecimiento-k-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-diagrama-fundamental",
+      "script": "figures/macro_solow_diagrama_fundamental.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-diagrama-fundamental-light.svg",
+        "public/assets/figures/macroeconomia/solow-diagrama-fundamental-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-choque-ahorro",
+      "script": "figures/macro_solow_choque_ahorro.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-choque-ahorro-light.svg",
+        "public/assets/figures/macroeconomia/solow-choque-ahorro-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-regla-oro-consumo",
+      "script": "figures/macro_solow_regla_oro_consumo.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-regla-oro-consumo-light.svg",
+        "public/assets/figures/macroeconomia/solow-regla-oro-consumo-dark.svg"
+      ]
+    },
+    {
+      "id": "macroeconomia/solow-ineficiencia-dinamica",
+      "script": "figures/macro_solow_ineficiencia_dinamica.py",
+      "outputs": [
+        "public/assets/figures/macroeconomia/solow-ineficiencia-dinamica-light.svg",
+        "public/assets/figures/macroeconomia/solow-ineficiencia-dinamica-dark.svg"
+      ]
     }
   ]
 }
