@@ -47,14 +47,25 @@ Ese valor $v_2$ se llama **valor Minimax**: es el techo máximo que el Jugador 2
 
 ## El Punto de Silla y el Teorema de Von Neumann (1928)
 
-¿Cuándo existe un Equilibrio de Nash en **estrategias puras** en un juego de suma cero? Exactamente cuando el piso del Jugador 1 coincide con el techo del Jugador 2 ($v_1 = v_2 = v$). A esa celda mágica—que es simultáneamente el **mínimo de su fila** y el **máximo de su columna**—se le llama **punto de silla** (como la silla de montar de un caballo, que curva hacia arriba en una dirección y hacia abajo en la otra).
+¿Cuándo existe un Equilibrio de Nash en **estrategias puras** en un juego de suma cero? Exactamente cuando el piso del Jugador 1 coincide con el techo del Jugador 2 ($v_1 = v_2 = v^*$). A esa celda —que es simultáneamente el **mínimo de su fila** y el **máximo de su columna**— se le llama **punto de silla** (como la silla de montar de un caballo, que curva hacia arriba en una dirección y hacia abajo en la otra).
 
-Mira esta matriz $3 \times 3$ de ejemplo:
+En la figura de arriba se representa una matriz $3 \times 2$ con estrategias $A, B, C$ para el Jugador 1 y $D, E$ para el Jugador 2:
+
+| J1 \ J2 | $D$ | $E$ | Mínimo de fila |
+| :--- | :--- | :--- | :--- |
+| $A$ | $2$ | $1$ | **$1$ (Maximin $v_1 = 1$)** |
+| $B$ | $0$ | $-3$ | $-3$ |
+| $C$ | $4$ | $0$ | $0$ |
+| Máximo de col. | $4$ | **$1$ (Minimax $v_2 = 1$)** | **Punto de silla $v^* = 1$** |
+
+Como $v_1 = v_2 = 1$, la celda $(A, E)$ es el **punto de silla** y único Equilibrio de Nash en estrategias puras del juego.
+
+Ahora contrasta con esta otra matriz $3 \times 3$, donde el piso y el techo **no** coinciden:
 
 | J1 \ J2 | $I$ | $C$ | $D$ | Mínimo de fila |
 | :--- | :--- | :--- | :--- | :--- |
 | $Ar$ | $3$ | $5$ | $1$ | $1$ |
-| $Me$ | $4$ | $2$ | $3$ | $2$ (Maximin $v_1 = 2$ ) |
+| $Me$ | $4$ | $2$ | $3$ | $2$ (Maximin $v_1 = 2$) |
 | $Ab$ | $-1$ | $0$ | $4$ | $-1$ |
 | Máximo de col. | $4$ | $5$ | $4$ | Techo $v_2 = 4$ |
 

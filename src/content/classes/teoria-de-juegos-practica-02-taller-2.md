@@ -21,10 +21,10 @@ Este segundo taller lleva el Equilibrio de Nash al mundo real de las empresas, l
 **Problema 1 (Pescadores en el lago):** cada pescador $i$ elige horas de pesca $h_i$ con pago $\rho(H) h_i - c(h_i)$, donde $H = \sum h_j$ y $\rho'(H) < 0$.
 * **Solución:** en equilibrio de Nash cada pescador iguala su beneficio marginal privado al costo marginal: $\rho(H^*) + h_i^* \rho'(H^*) = c'(h_i^*)$. Como desprecia el efecto negativo sobre los demás pescadores, el esfuerzo total $H^*$ excede al óptimo social eficiente.
 
-**Problema 2 (Cournot discreto en $\{1, 2, 3\}$ ):** si cada firma solo puede elegir $q_i \in \{1, 2, 3\}$, construimos la matriz $3 \times 3$ evaluando ( $a - q_1 - q_2 - c)q_i$ en cada celda y subrayamos las mejores respuestas para ubicar el Equilibrio de Nash discreto.
+**Problema 2 (Cournot discreto en $\{1, 2, 3\}$):** si cada firma solo puede elegir $q_i \in \{1, 2, 3\}$, construimos la matriz $3 \times 3$ evaluando ($a - q_1 - q_2 - c)q_i$ en cada celda y subrayamos las mejores respuestas para ubicar el Equilibrio de Nash discreto.
 
 **Problema 3 (Cournot continuo con $N$ firmas):** demanda $P(Q) = a - bQ$ y costo marginal $c$ simétrico.
-* **Solución:** cada firma $i$ maximiza ( $a - b q_i - b Q_{-i} - c)q_i$. La condición de primer orden es $a - 2b q_i - b Q_{-i} - c = 0$. Por simetría $Q_{-i} = (N-1)q^*$, luego:
+* **Solución:** cada firma $i$ maximiza $(a - b q_i - b Q_{-i} - c)q_i$. La condición de primer orden es $a - 2b q_i - b Q_{-i} - c = 0$. Por simetría $Q_{-i} = (N-1)q^*$, luego:
   $$
   \begin{aligned}
   q_i^* = \frac{a - c}{b(N + 1)}, \qquad Q^* = \frac{N(a - c)}{b(N + 1)}, \qquad P^* = \frac{a + Nc}{N + 1}
@@ -45,7 +45,7 @@ Este segundo taller lleva el Equilibrio de Nash al mundo real de las empresas, l
   <img src="/assets/figures/teoria-de-juegos/practica2-bertrand-diferenciado-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
 
-**Problema 5 (Cournot restringido a $\{q_m/2, q_c\}$ ):** cuando dos firmas eligen entre producir la mitad del monopolio ($q_m/2$) o la cuota de Cournot ($q_c$), ambas preferirían el cártel conjuntamente, pero desviarse a $q_c$ domina estrictamente a cooperar, reproduciendo un Dilema del Prisionero exacto.
+**Problema 5 (Cournot restringido a $\{q_m/2, q_c\}$):** cuando dos firmas eligen entre producir la mitad del monopolio ($q_m/2$) o la cuota de Cournot ($q_c$), ambas preferirían el cártel conjuntamente, pero desviarse a $q_c$ domina estrictamente a cooperar, reproduciendo un Dilema del Prisionero exacto.
 
 ## Problemas 6 a 13: Bienes Públicos, Farber, Pareja y Guerras Comerciales
 

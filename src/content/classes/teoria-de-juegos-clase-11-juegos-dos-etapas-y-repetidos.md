@@ -34,14 +34,14 @@ La magia ocurre cuando el juego se repite **infinitas veces** (o con una probabi
   <img src="/assets/figures/teoria-de-juegos/juegos-repetidos-colusion-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
 
-Hagamos la cuenta exacta para el duopolio de Cournot ( $P = a - Q$, costo $c$ ). Normalizando $(a-c)^2 = 1$:
-* **Cooperar en cártel (monopolio partido en dos):** cada firma produce ( $a-c)/4$ y gana $\pi_M/2 = 1/8$ en cada periodo. El valor presente de cooperar siempre es:
+Hagamos la cuenta exacta para el duopolio de Cournot ($P = a - Q$, costo $c$). Normalizando $(a-c)^2 = 1$:
+* **Cooperar en cártel (monopolio partido en dos):** cada firma produce $(a-c)/4$ y gana $\pi_M/2 = 1/8$ en cada periodo. El valor presente de cooperar siempre es:
   $$
   \begin{aligned}
   V_{\text{col}} = \frac{1}{8} + \frac{\delta}{8} + \frac{\delta^2}{8} + \cdots = \frac{1}{8(1 - \delta)}
   \end{aligned}
   $$
-* **Traicionar hoy:** si la firma $1$ sabe que la $2$ producirá ( $a-c)/4$, su mejor respuesta es producir $3(a-c)/8$, ganando hoy $\pi_{\text{des}} = 9/64$ ($9/64 > 1/8$). Pero desde mañana y para siempre caen al castigo de Cournot ( $\pi_C = 1/9$ por periodo):
+* **Traicionar hoy:** si la firma $1$ sabe que la $2$ producirá $(a-c)/4$, su mejor respuesta es producir $3(a-c)/8$, ganando hoy $\pi_{\text{des}} = 9/64$ ($9/64 > 1/8$). Pero desde mañana y para siempre caen al castigo de Cournot ($\pi_C = 1/9$ por periodo):
   $$
   \begin{aligned}
   V_{\text{des}} = \frac{9}{64} + \frac{\delta}{1 - \delta} \cdot \frac{1}{9}

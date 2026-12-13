@@ -27,7 +27,7 @@ $$
 \end{aligned}
 $$
 
-Derivando respecto a $q_1$ e igualando a cero (suponiendo $q_1 > 0$ ):
+Derivando respecto a $q_1$ e igualando a cero (suponiendo $q_1 > 0$):
 
 $$
 \begin{aligned}
@@ -64,7 +64,7 @@ Cuarenta y cinco años después, Joseph Bertrand criticó a Cournot diciendo: *"
 
 ## 3. La Tragedia de los Comunes (Hardin, 1968)
 
-Imagina $n$ campesinos que comparten un potrero comunal para pastar cabras. Cada cabra cuesta $c$ y produce leche que vale $v(G)$, donde $G = g_1 + \cdots + g_n$ es el total de cabras en el potrero. Mientras más cabras hay, menos pasto alcanza para cada una ($v'(G) < 0$). Cuando el campesino $i$ mete una cabra adicional, **él se queda con todo el beneficio de esa cabra, pero reparte el desgaste del potrero entre todos los $n$ vecinos**. Por eso, en Equilibrio de Nash cada quien mete demasiadas cabras ( $G^* > G^{**}$ óptimo social), replicando un Dilema del Prisionero multipersonal que explica desde la sobrepesca hasta los trancones vehiculares.
+Imagina $n$ campesinos que comparten un potrero comunal para pastar cabras. Cada cabra cuesta $c$ y produce leche que vale $v(G)$, donde $G = g_1 + \cdots + g_n$ es el total de cabras en el potrero. Mientras más cabras hay, menos pasto alcanza para cada una ($v'(G) < 0$). Cuando el campesino $i$ mete una cabra adicional, **él se queda con todo el beneficio de esa cabra, pero reparte el desgaste del potrero entre todos los $n$ vecinos**. Por eso, en Equilibrio de Nash cada quien mete demasiadas cabras ($G^* > G^{**}$ óptimo social), replicando un Dilema del Prisionero multipersonal que explica desde la sobrepesca hasta los trancones vehiculares.
 
 ## Mini-glosario
 

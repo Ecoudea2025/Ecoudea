@@ -38,7 +38,7 @@ En el duopolio de Cournot de la Clase 07, las dos firmas decidían su producció
    \end{aligned}
    $$
 
-Al comprometerse primero con una cantidad más agresiva ( ( $a-c)/2$ en lugar de ($a-c)/3$), la Firma 1 obliga a la Firma 2 a achicarse y gana más plata que en Cournot ($1/8 > 1/9$), mientras la Firma 2 se resigna a las sobras ($1/16 < 1/9$). Mueve los parámetros del laboratorio de abajo para comparar ambos equilibrios sobre las mismas rectas.
+Al comprometerse primero con una cantidad más agresiva ($(a-c)/2$ en lugar de $(a-c)/3$), la Firma 1 obliga a la Firma 2 a achicarse y gana más plata que en Cournot ($1/8 > 1/9$), mientras la Firma 2 se resigna a las sobras ($1/16 < 1/9$). Mueve los parámetros del laboratorio de abajo para comparar ambos equilibrios sobre las mismas rectas.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/stackelberg-vs-cournot-light.svg" alt="Comparación entre el equilibrio de Cournot y el liderazgo de Stackelberg" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -79,7 +79,7 @@ s_1^* = \frac{1 - \delta_2}{1 - \delta_1 \delta_2}, \qquad s_2^* = \frac{\delta_
 \end{aligned}
 $$
 
-La moraleja es pura sabiduría negociadora: **el que tiene más paciencia (mayor $\delta$ ) se lleva la tajada más grande**, y si la negociación es instantánea ($\delta \to 1$), la ventaja de proponer primero desaparece hacia el $50/50$.
+La moraleja es pura sabiduría negociadora: **el que tiene más paciencia (mayor $\delta$) se lleva la tajada más grande**, y si la negociación es instantánea ($\delta \to 1$), la ventaja de proponer primero desaparece hacia el $50/50$.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/negociacion-rubinstein-pastel-light.svg" alt="Reparto del pastel en función de la paciencia en el modelo de Rubinstein" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />

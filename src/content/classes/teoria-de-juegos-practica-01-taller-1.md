@@ -49,7 +49,7 @@ Este taller reúne los 19 puntos del Primer Taller oficial de la facultad, reesc
 * **Solución:** primero, todo juego finito tiene al menos un Equilibrio de Nash (en puras o en mixtas) por el Teorema de Nash, pero no siempre es único. Segundo, una estrategia que sobrevive a la EIEED no necesariamente forma parte de un Equilibrio de Nash en puras, pero **ninguna estrategia estrictamente dominada puede jugarse jamás con probabilidad positiva en un Equilibrio de Nash**.
 
 **Problema 9 (Dividir el pastel ($x, y$) ):** dos jugadores piden simultáneamente $x, y \ge 0$. Si $x + y \le 100$, cada uno recibe lo que pidió; si $x + y > 100$, ambos reciben $0$.
-* **Solución:** cualquier pareja ($x, y$) con $x + y = 100$ es un Equilibrio de Nash en puras: si alguien pide más se pasa de $100$ y cobra $0$, y si pide menos deja plata sobre la mesa. Además, ($100, 100$) (o pedir por encima de $100$ ) muestra por qué existen equilibrios degenerados cuando todos exigen demasiado.
+* **Solución:** cualquier pareja ($x, y$) con $x + y = 100$ es un Equilibrio de Nash en puras: si alguien pide más se pasa de $100$ y cobra $0$, y si pide menos deja plata sobre la mesa. Además, ($100, 100$) (o pedir por encima de $100$) muestra por qué existen equilibrios degenerados cuando todos exigen demasiado.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/practica1-pastel-frontera-light.svg" alt="Frontera de eficiencia y equilibrios al dividir el pastel" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />

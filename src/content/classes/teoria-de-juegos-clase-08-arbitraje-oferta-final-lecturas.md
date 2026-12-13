@@ -20,7 +20,7 @@ Henry Farber (1980) analizó una regla brillante llamada **Arbitraje de Oferta F
 
 ## La Matemática del Equilibrio en Farber (1980)
 
-Ninguno de los dos sabe con exactitud qué número $x$ tiene el árbitro en la cabeza antes de la audiencia, pero ambos saben que $x$ sigue una distribución normal con media $m$ y varianza $\sigma^2$ (función de distribución $F(x)$ y densidad $f(x)$ ). Como el árbitro elige la oferta más cercana a $x$, la empresa gana si $x$ cae por debajo del punto medio ( $w_e + w_s)/2$ y el sindicato gana si cae por encima:
+Ninguno de los dos sabe con exactitud qué número $x$ tiene el árbitro en la cabeza antes de la audiencia, pero ambos saben que $x$ sigue una distribución normal con media $m$ y varianza $\sigma^2$ (función de distribución $F(x)$ y densidad $f(x)$). Como el árbitro elige la oferta más cercana a $x$, la empresa gana si $x$ cae por debajo del punto medio $(w_e + w_s)/2$ y el sindicato gana si cae por encima:
 
 $$
 \begin{aligned}
@@ -45,7 +45,7 @@ w_e^* = m - \frac{1}{2 f(m)} = m - \sqrt{\frac{\pi \sigma^2}{2}}, \qquad w_s^* =
 \end{aligned}
 $$
 
-Mira la intuición poderosa de esta fórmula: **mientras más predecible sea el árbitro (menor $\sigma$ ), más cerca convergen las dos ofertas hacia $m$** porque ninguno se atreve a pasarse de listo y perder el fallo completo.
+Mira la intuición poderosa de esta fórmula: **mientras más predecible sea el árbitro (menor $\sigma$), más cerca convergen las dos ofertas hacia $m$** porque ninguno se atreve a pasarse de listo y perder el fallo completo.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/arbitraje-oferta-final-light.svg" alt="Equilibrio en el arbitraje de oferta final de Farber" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />

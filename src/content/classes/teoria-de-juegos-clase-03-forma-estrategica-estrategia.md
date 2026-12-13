@@ -40,10 +40,10 @@ $$
 $$
 
 Apliquémoslo a la **Batalla de los Sexos Secuencial** (Clase 01):
-* **Jugador 1 (Él):** solo decide una vez en la raíz ( $F$ o $C$ ). Tiene $|S_1| = 2$ estrategias: $S_1 = \{F, C\}$.
+* **Jugador 1 (Él):** solo decide una vez en la raíz ($F$ o $C$). Tiene $|S_1| = 2$ estrategias: $S_1 = \{F, C\}$.
 * **Jugador 2 (Ella):** tiene **dos** conjuntos de información distintos, porque ve si él fue a Fútbol o a Cine. En cada uno elige $F$ o $C$. Por tanto, tiene $2 \times 2 = 4$ estrategias completas:
   1. $FF$: ir a Fútbol pase lo que pase.
-  2. $FC$: imitarlo siempre (ir a $F$ si él va a $F$, ir a $C$ si él va a $C$ ).
+  2. $FC$: imitarlo siempre (ir a $F$ si él va a $F$, ir a $C$ si él va a $C$).
   3. $CF$: llevarle la contraria siempre.
   4. $CC$: ir a Cine pase lo que pase.
 

@@ -38,11 +38,11 @@ El único equilibrio creíble es **($(D, F), E$)**. Fíjate en el detalle vital 
 
 ## Traductor de Jeroglíficos: Qué Es Eso de $\widehat{K}$, $\hat{h}$ y $\widehat{\Gamma}$
 
-Cuando el árbol tiene partes simultáneas (líneas punteadas), ya no puedes ir bolita por bolita desde el final. Necesitas cortar **pedazos autocontenidos del árbol**, llamados **subjuegos propios**. Y aquí es donde los apuntes del curso sacan la artillería pesada de sombreritos sobre las letras ( $\widehat{K} \subset K$, $\hat{h}$, $\widehat{\Gamma}$, condiciones `s.1` y `s.2`). Como si ponerle un sombrero a la `K` hiciera más profunda una regla de sentido común!
+Cuando el árbol tiene partes simultáneas (líneas punteadas), ya no puedes ir bolita por bolita desde el final. Necesitas cortar **pedazos autocontenidos del árbol**, llamados **subjuegos propios**. Y aquí es donde los apuntes del curso sacan la artillería pesada de sombreritos sobre las letras ($\widehat{K} \subset K$, $\hat{h}$, $\widehat{\Gamma}$, condiciones `s.1` y `s.2`). Como si ponerle un sombrero a la `K` hiciera más profunda una regla de sentido común!
 
 Traduzcamos esas dos condiciones técnicas al español sin dolor:
 * **Regla `s.1` (Arranca limpio y llévate todo hasta el final):** un subjuego $\widehat{\Gamma}$ empieza en una única bolita solitaria ($|\hat{h}| = 1$) y se lleva **todas** las ramas que cuelgan de ella hasta las hojas finales $Z$.
-* **Regla `s.2` (Prohibido serruchar una nube de duda):** si una línea punteada (conjunto de información $h$ ) tiene una bolita dentro de tu pedazo y otra bolita por fuera, **no puedes cortar por ahí**. Un subjuego nunca puede partir en dos una nube de duda, porque destruirías la ignorancia del jugador que está moviendo.
+* **Regla `s.2` (Prohibido serruchar una nube de duda):** si una línea punteada (conjunto de información $h$) tiene una bolita dentro de tu pedazo y otra bolita por fuera, **no puedes cortar por ahí**. Un subjuego nunca puede partir en dos una nube de duda, porque destruirías la ignorancia del jugador que está moviendo.
 
 Un perfil de estrategias es **Equilibrio Perfecto en Subjuegos (ENPS)** si y solo si forma un **Equilibrio de Nash dentro de cada uno de los subjuegos del árbol**, incluido el árbol completo. En pocas palabras: *cero amenazas vacías en ningún rincón del árbol, llegues o no llegues allí*.
 

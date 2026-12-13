@@ -17,7 +17,7 @@ conceptos: ["Juego de señalización", "Equilibrio separador", "Equilibrio agrup
 En la vida real, quien tiene una cualidad oculta (ser un trabajador brillante, una empresa sólida o un tipo rudo del Lejano Oeste) no puede simplemente gritar *"créanme que soy buenísimo"*, porque cualquier charlatán diría lo mismo. Necesita enviar una **señal costosa** que sea más fácil de pagar para los buenos que para los impostores.
 
 La estructura de todo **juego de señalización** tiene tres pasos exactos:
-1. La **Naturaleza** sortea el tipo del **Emisor** (por ejemplo, Fuerte con $0.9$ o Débil con $0.1$ ).
+1. La **Naturaleza** sortea el tipo del **Emisor** (por ejemplo, Fuerte con $0.9$ o Débil con $0.1$).
 2. El Emisor ve su tipo y envía un mensaje o señal (desayuna **Cerveza** o **Leche/Quiche**, o saca un **diploma universitario**).
 3. El **Receptor** ve la señal (pero **no** el tipo original), actualiza sus sospechas $\mu$ usando el PBE (Clase 13) y decide si **retar a duelo** o **contratar**.
 

@@ -46,7 +46,7 @@ Además, cuando coexisten varias empresas con distintos costos de descontaminaci
 
 La regulación ambiental colombiana combina ambas familias de instrumentos con resultados concretos:
 
-- **Impuesto nacional al carbono:** Grava el contenido de carbono de combustibles fósiles con una tarifa que ronda los `\$29.070 COP` por tonelada de `$\text{CO}_2\text{e}$`, buscando internalizar el costo social del cambio climático e incentivar la transición energética.
+- **Impuesto nacional al carbono:** Grava el contenido de carbono de combustibles fósiles con una tarifa que ronda los \$29.070 COP por tonelada de `$\text{CO}_2\text{e}$`, buscando internalizar el costo social del cambio climático e incentivar la transición energética.
 - **Tasas retributivas por vertimientos (DBO y SST):** Cobran por cada kilogramo de demanda bioquímica de oxígeno y sólidos suspendidos totales vertidos a fuentes hídricas, ajustándose según metas regionales de descontaminación.
 - **Instrumentos de comando y control recientes:** El **Pico y Placa** en ciudades como Medellín restringe directamente la circulación por placa (medida C&C vulnerable a la compra de un segundo vehículo), mientras que la **Ley 2232 de 2022** prohíbe gradualmente los plásticos de un solo uso y la **Ley 2450 de 2025** regula la contaminación acústica y la gestión del ruido en entornos urbanos.
 

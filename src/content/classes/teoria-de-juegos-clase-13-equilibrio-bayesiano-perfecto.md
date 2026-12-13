@@ -40,9 +40,10 @@ En los libros aparecen los famosos **Requisitos 1, 2, 3 y 4** del PBE (a veces l
 
 ## El Ejemplo Clásico de la Figura de Arriba
 
-En el árbol de la figura: el Jugador 1 elige $I$, $D$ o $C$. Si elige $C$, termina en ($1, 3$) (o según el ejemplo de Gibbons pág. 176, ($2, 0$) ). Si elige $I$ o $D$, el Jugador 2 entra a su nube de duda ($\{I, D\}$) y elige $I'$ o $D'$.
-* Si J1 planea jugar $C$ siempre, la nube de J2 está **fuera de la trayectoria de equilibrio** (probabilidad cero de llegar allí).
-* Por el Requisito 4, J2 puede pensar $\mu(I) = 0, \mu(D) = 1$ o lo que quiera. Si con esa sospecha a J2 le conviene elegir una respuesta que castigue a J1 por debajo de $C$, entonces $C$ sobrevive como PBE; si **ninguna** sospecha posible hace que J2 castigue a J1 lo suficiente, entonces $C$ muere como equilibrio!
+En el árbol de la figura: el Jugador 1 elige entre **$A$**, **$B$** o **$C$**. Si elige $A$, el juego termina de inmediato en $(0, 2)$. Si elige $B$ o $C$, el Jugador 2 entra a su conjunto de información $h \in H_2$ —con creencia $\mu = \Prob(B \mid h)$ y $1 - \mu = \Prob(C \mid h)$— y elige entre **$a$** o **$b$**:
+* Si J2 elige **$a$**, obtiene pago $1$ tras $B$ (resultado $(2, 1)$) y pago $1$ tras $C$ (resultado $(1, 1)$), de modo que $\E[\pi_2(a) \mid \mu] = 1$ para **cualquier** creencia $\mu \in [0, 1]$.
+* Si J2 elige **$b$**, obtiene $-1$ tras $B$ (resultado $(-1, -1)$) y $0$ tras $C$ (resultado $(-2, 0)$), de modo que $\E[\pi_2(b) \mid \mu] = -\mu \le 0 < 1$.
+* Por racionalidad secuencial (Requisito 2), **$a$ domina estrictamente a $b$** sin importar qué sospeche J2; por tanto, la amenaza de jugar $b$ para forzar a J1 a elegir $A$ no es creíble (aunque $(A, b)$ era Equilibrio de Nash). Anticipando que J2 siempre jugará $a$, J1 elige **$B$** ($2 > 1 > 0$). Por la Regla de Bayes (Requisito 3), la única creencia consistente en trayectoria es $\mu = 1$, obteniendo el único PBE: **$(B, a)$ con $\mu = 1$** y pago $(2, 1)$.
 
 ## El Requisito 5 y el Criterio Intuitivo de Cho-Kreps (1987)
 

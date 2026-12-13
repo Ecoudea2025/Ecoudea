@@ -50,7 +50,7 @@ Este último taller reúne los 9 problemas de la Unidad 4 sobre juegos estático
 
 **Problema 5 (Batalla de los Sexos como juego de señalización):** quien invita elige primero qué mensaje o plan proponer según su tipo privado (sociable o esquivo), y la pareja actualiza su creencia por Regla de Bayes antes de aceptar ir al estadio o al cine.
 
-**Problema 6 (Bertrand asimétrico con $b_A > b_B$ ):** con demandas diferenciadas y costos privados, cada firma fija su precio óptimo igualando su ingreso marginal esperado al costo propio, obteniendo precios de equilibrio crecientes en su costo privado y en la sensibilidad cruzada del rival.
+**Problema 6 (Bertrand asimétrico con $b_A > b_B$):** con demandas diferenciadas y costos privados, cada firma fija su precio óptimo igualando su ingreso marginal esperado al costo propio, obteniendo precios de equilibrio crecientes en su costo privado y en la sensibilidad cruzada del rival.
 
 **Problema 7 (Regla de Bayes en Juegos Bayesianos):** dada una distribución a priori $P(t_1, t_2)$, las creencias interinas de cada jugador se calculan mediante $P(t_{-i} \mid t_i) = P(t_i, t_{-i}) / \sum_{t'_{-i}} P(t_i, t'_{-i})$, garantizando que las conjeturas sobre el rival sean probabilísticamente consistentes.
 

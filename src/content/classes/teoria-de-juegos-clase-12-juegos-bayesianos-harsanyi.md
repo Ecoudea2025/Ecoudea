@@ -16,27 +16,27 @@ conceptos: ["Información incompleta", "Transformación de Harsanyi", "Equilibri
 
 Hasta la Clase 11 todos sabíamos las reglas y los pagos de todo el mundo (**información completa**). Pero en la vida real casi nunca conoces el bolsillo ni el carácter exacto de tu rival: ¿tu competidor tiene costos bajos o altos?, ¿el comprador valora tu carro en \$40 millones o en \$55 millones?, ¿tu pareja hoy amaneció con ganas de verte o con ganas de quedarse sola en casa?
 
-Cuando no conoces los pagos o características del rival (**información incompleta**), parece imposible analizar el juego porque ni siquiera sabes qué tabla de pagos escribir! Aquí **John Harsanyi (1967-1968)** ganó el Premio Nobel con uno de los trucos más ingeniosos de la historia: **inventar que el azar (la Naturaleza, jugador $0$ ) sorteó en secreto el "tipo" $\theta_i$ de cada jugador antes de empezar**. Cada jugador mira su propia tarjeta de identidad (su tipo), pero solo conoce la **distribución de probabilidad** sobre la tarjeta del otro. Así, un misterio sobre reglas se transforma en un juego normal con azar!
+Cuando no conoces los pagos o características del rival (**información incompleta**), parece imposible analizar el juego porque ni siquiera sabes qué tabla de pagos escribir! Aquí **John Harsanyi (1967-1968)** ganó el Premio Nobel con uno de los trucos más ingeniosos de la historia: **inventar que el azar (la Naturaleza, jugador $0$) sorteó en secreto el "tipo" $\theta_i$ de cada jugador antes de empezar**. Cada jugador mira su propia tarjeta de identidad (su tipo), pero solo conoce la **distribución de probabilidad** sobre la tarjeta del otro. Así, un misterio sobre reglas se transforma en un juego normal con azar!
 
 ## Traductor de Jeroglíficos: El Equilibrio de Bayes-Nash (EBN)
 
-En los apuntes verás un montón de subíndices ( $\theta_i \in \Theta_i$, $p(\theta_{-i} \mid \theta_i)$, evaluación *ex ante*, *interim* y *ex post*). Traduzcámoslo a lógica limpia:
+En los apuntes verás un montón de subíndices ($\theta_i \in \Theta_i$, $p(\theta_{-i} \mid \theta_i)$, evaluación *ex ante*, *interim* y *ex post*). Traduzcámoslo a lógica limpia:
 * **Tu estrategia ya no es una sola acción, sino una regla para cada personalidad que te pudo tocar**: *"si soy tipo costos bajos hago $X$; si soy tipo costos altos hago $Y$"*.
 * **Equilibrio de Bayes-Nash:** sabiendo cuál es **tu** tipo $\theta_i$, eliges la acción que maximiza tu **pago esperado** frente a las probabilidades de los posibles tipos del rival y sus respectivas estrategias.
 
-## Ejemplo 1: Batalla de los Sexos con Pareja de Humor Incierto
+## Ejemplo 1: Batalla de los Sexos con Preferencia Privada
 
-Retomemos la Batalla de los Sexos de la Clase 01, pero con un giro realista: el Jugador 1 siempre quiere salir con el Jugador 2, mientras que el Jugador 2 puede haber amanecido de buen humor (**tipo $A$**, con probabilidad $p$, donde quiere verse con J1) o de mal humor (**tipo $E$**, con probabilidad $1-p$, donde gana $+1$ extra si logra **evitar** a J1!).
+Retomemos la Batalla de los Sexos de la Clase 01, pero con información incompleta: **Ella (Jugador 1)** conoce su propio tipo privado —puede ser **fan del fútbol** ($t_{11}$, con probabilidad $p$) o **fan de compras/cine** ($t_{12}$, con probabilidad $1-p$)— y juega la estrategia separadora $s_1^* = (F \text{ si } t_{11},\; C \text{ si } t_{12})$. **Él (Jugador 2)** ignora el tipo de Ella y solo conoce la creencia $p = \Prob(\text{Ella es fan del fútbol})$.
 
 <figure class="eco-figure">
   <img src="/assets/figures/teoria-de-juegos/bayes-nash-batalla-umbral-light.svg" alt="Umbral de probabilidad p mayor a 3/4 en la Batalla de los Sexos bayesiana" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/teoria-de-juegos/bayes-nash-batalla-umbral-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
 </figure>
 
-Probemos cuándo existe un equilibrio donde J1 va a Fútbol ($F$), J2 tipo $A$ va a $F$ (para estar juntos) y J2 tipo $E$ va a Cine ( $C$, para evitarlo):
-* Para J2 tipo $A$ frente a $F$: gana $1$ yendo a $F$ contra $0$ yendo a $C$. Cumple!
-* Para J2 tipo $E$ frente a $F$: gana $0$ yendo a $F$ contra $1$ (o $2$ según la matriz) evitando en $C$. Cumple!
-* Para J1: si elige $F$, se encuentra con tipo $A$ (probabilidad $p$ ) ganando $2p$. Si se cambia a $C$, se encuentra con tipo $E$ (probabilidad $1-p$ ) ganando $1(1-p)$ (o según los pagos exactos ($2,1$) vs ($1,2$), $2p > 1 - p$ ). En la versión del programa donde $C$ con $E$ le da $1$ y quedarse solo $0$, si J1 exige $3p > 1$ o $2p > 1-p$, obtenemos un umbral crítico de probabilidad (por ejemplo $p > 3/4$ cuando los pagos en $C$ suman $2(1-p)$ frente a $2p$, ajustando las utilidades de coordinación). Si la probabilidad de que amanezca sociable es muy baja, J1 prefiere no arriesgarse y el equilibrio cambia!
+Calculemos el pago esperado de Él (Jugador 2) frente a la estrategia $s_1^*$ de Ella, tal como muestra la figura:
+* Si Él elige **Fútbol ($F$)**: se coordina cuando Ella es $t_{11}$ (gana $2$) y queda solo si es $t_{12}$ (gana $0$), por lo que $\E[\pi_2(F)] = 2p + 0(1-p) = 2p$.
+* Si Él elige **Compras/Cine ($C$)**: gana $1$ si Ella es $t_{11}$ y $3$ si Ella es $t_{12}$, por lo que $\E[\pi_2(C)] = 1p + 3(1-p) = 3 - 2p$.
+* **Umbral crítico $p^*$:** igualando ambos pagos esperados, $2p = 3 - 2p \implies 4p = 3 \implies p^* = 3/4$ (donde ambos dan $1.5$). Si $p > 3/4$, la mejor respuesta de Él es elegir **$F$**; si $p < 3/4$, elige **$C$**. Si la probabilidad de que Ella sea fan del fútbol cae por debajo de $3/4$, Él prefiere asegurar $C$ y el equilibrio cambia.
 
 ## Ejemplo 2: Cournot con Costos Privados y Subastas
 
@@ -44,7 +44,7 @@ En el duopolio de Cournot ($P = a - Q$), la Firma 1 tiene costo conocido $c$, pe
 * La Firma 2 sabe su propio costo, así que tiene **dos** mejores respuestas: $q_2^*(c_B)$ y $q_2^*(c_A)$.
 * La Firma 1 no sabe con quién compite, así que maximiza su ganancia frente al **promedio esperado** de lo que producirá la Firma 2: $\theta q_2^*(c_B) + (1-\theta) q_2^*(c_A)$.
 
-En una **subasta de primer precio en sobre cerrado**, cada postor conoce su valoración privada $v_i \sim U[0, 1]$ y puja $b_i(v_i)$. Si pujas justo tu valor ($b = v$), aunque ganes obtienes ganancia cero! Por eso todos **recortan su puja por debajo de su valoración** ( $b^*(v) = \frac{n-1}{n} v$; con dos postores, $b^*(v) = v/2$ ), balanceando el margen ganado si triunfas contra el riesgo de perder la subasta. En una **subasta doble** (comprador y vendedor envían precios simultáneos), el equilibrio lineal clásico de Chatterjee-Samuelson da $p_b = \frac{2}{3} v_b + \frac{1}{12}$ y $p_s = \frac{2}{3} v_s + \frac{1}{4}$, y por el **Principio de Revelación** de Myerson cualquier mecanismo complejo puede replicarse pidiendo que todos digan la verdad con incentivos bien diseñados.
+En una **subasta de primer precio en sobre cerrado**, cada postor conoce su valoración privada $v_i \sim U[0, 1]$ y puja $b_i(v_i)$. Si pujas justo tu valor ($b = v$), aunque ganes obtienes ganancia cero! Por eso todos **recortan su puja por debajo de su valoración** ($b^*(v) = \frac{n-1}{n} v$; con dos postores, $b^*(v) = v/2$), balanceando el margen ganado si triunfas contra el riesgo de perder la subasta. En una **subasta doble** (comprador y vendedor envían precios simultáneos), el equilibrio lineal clásico de Chatterjee-Samuelson da $p_b = \frac{2}{3} v_b + \frac{1}{12}$ y $p_s = \frac{2}{3} v_s + \frac{1}{4}$, y por el **Principio de Revelación** de Myerson cualquier mecanismo complejo puede replicarse pidiendo que todos digan la verdad con incentivos bien diseñados.
 
 ## Mini-glosario
 

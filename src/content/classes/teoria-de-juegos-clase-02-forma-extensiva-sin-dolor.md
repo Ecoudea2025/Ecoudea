@@ -46,7 +46,7 @@ Cada símbolo de esa fórmula gigante corresponde a una pieza visual del árbol 
 
 ## El Secreto de las Líneas Punteadas: Conjuntos de Información
 
-Si solo te llevas una cosa técnica de esta clase, que sea esta: **la línea punteada (conjunto de información $h$ ) representa la ignorancia de un jugador**. Cuando dos o más bolitas de un mismo jugador están conectadas por una línea punteada (o encerradas en un óvalo), significa que el jugador **sabe que le toca mover**, pero **no sabe en cuál de esas bolitas está parado** porque no vio lo que pasó justo antes.
+Si solo te llevas una cosa técnica de esta clase, que sea esta: **la línea punteada (conjunto de información $h$) representa la ignorancia de un jugador**. Cuando dos o más bolitas de un mismo jugador están conectadas por una línea punteada (o encerradas en un óvalo), significa que el jugador **sabe que le toca mover**, pero **no sabe en cuál de esas bolitas está parado** porque no vio lo que pasó justo antes.
 
 De aquí nacen dos reglas de sentido común que a los profesores les encanta preguntar en falso y verdadero:
 1. Si dos nodos están en la misma nube de duda $h$, deben pertenecer al mismo jugador y tener exactamente **las mismas acciones disponibles** ($A(x) = A(y)$). ¿Por qué? Porque si en la bolita de arriba tuvieras 3 botones y en la de abajo solo 2, mirando los botones ya sabrías en cuál bolita estás y la nube de duda se rompería.
@@ -54,7 +54,7 @@ De aquí nacen dos reglas de sentido común que a los profesores les encanta pre
 
 ## Cómo Dibujar Algo Simultáneo en un Árbol
 
-¿Cómo dibujas el juego de Cara o Sello (*Matching Pennies*) si las flechas de un árbol siempre van una después de la otra? Muy fácil: haces trampa visual. Dibujas al Jugador 1 moviendo primero ( $Cara$ o $Sello$), y luego dibujas al Jugador 2 en ambas ramas **conectando sus dos bolitas con una línea punteada**. Al conectarlas, le estás diciendo al modelo: *"el Jugador 2 mueve después en el papel, pero como no vio qué eligió el Jugador 1, estratégicamente es idéntico a mover al mismo tiempo"*.
+¿Cómo dibujas el juego de Cara o Sello (*Matching Pennies*) si las flechas de un árbol siempre van una después de la otra? Muy fácil: haces trampa visual. Dibujas al Jugador 1 moviendo primero ($Cara$ o $Sello$), y luego dibujas al Jugador 2 en ambas ramas **conectando sus dos bolitas con una línea punteada**. Al conectarlas, le estás diciendo al modelo: *"el Jugador 2 mueve después en el papel, pero como no vio qué eligió el Jugador 1, estratégicamente es idéntico a mover al mismo tiempo"*.
 
 ## El Caballo de Selten (1975): Tres Jugadores y Memoria Corta
 
