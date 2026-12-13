@@ -509,6 +509,24 @@
     "unit": "Unidad 5: Dinero, Política Monetaria e Inflación",
     "summary": "Definición y funciones del dinero, modelo cash-in-advance con crédito para transacciones (Xd), homogeneidad de grado 1 en precios sin ilusión monetaria, Banco Central independiente vs. financiamien…"
   },
+  "macroeconomia-i-clase-24": {
+    "course": "macroeconomia-i",
+    "title": "Clase 24: Hechos del Crecimiento y Función Neoclásica",
+    "unit": "Unidad 6: Crecimiento Económico",
+    "summary": "Hechos estilizados del crecimiento (PWT), función de producción neoclásica, condiciones de Inada y contabilidad del crecimiento."
+  },
+  "macroeconomia-i-clase-25": {
+    "course": "macroeconomia-i",
+    "title": "Clase 25: Modelo de Solow-Swan, Dinámica y Convergencia",
+    "unit": "Unidad 6: Crecimiento Económico",
+    "summary": "Acumulación de capital, ecuación fundamental de Solow-Swan, diagrama de fase, estado estacionario, estática comparativa y convergencia."
+  },
+  "macroeconomia-i-clase-26": {
+    "course": "macroeconomia-i",
+    "title": "Clase 26: Regla de Oro, Ineficiencia Dinámica y Límites",
+    "unit": "Unidad 6: Crecimiento Económico",
+    "summary": "Maximización del consumo en estado estacionario (Regla de Oro), tasa de ahorro óptima s = alpha, ineficiencia dinámica y límites de Solow."
+  },
   "macroeconomia-i-practica-01": {
     "course": "macroeconomia-i",
     "title": "Práctica 01: Consumo Intertemporal, Liquidez, Ciclo de Vida e Inversión (Parcial 1)",
@@ -532,6 +550,12 @@
     "title": "Práctica 04: Banco de Ejercicios Resueltos (Consumo, Inversión y Política Fiscal)",
     "unit": "Práctica y Ejercicios",
     "summary": "Ejercicios sobre: - Restricción Presupuestaria Intertemporal y Condición de Transversalidad - Optimización con Preferencias Cobb-Douglas, CES y CRRA - Impuestos Distorsionantes y Estática Comparati…"
+  },
+  "macroeconomia-i-practica-05": {
+    "course": "macroeconomia-i",
+    "title": "Práctica 05: Crecimiento Económico y Solow (Estilo Wilman)",
+    "unit": "Práctica y Ejercicios",
+    "summary": "Ejercicios analíticos y numéricos estilo Wilman Gómez sobre hechos del crecimiento, ecuación de Solow-Swan, estática comparativa y Regla de Oro."
   },
   "macroeconomia-i-practica-williamson-cap11": {
     "course": "macroeconomia-i",

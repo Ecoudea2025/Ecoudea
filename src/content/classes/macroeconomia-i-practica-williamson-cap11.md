@@ -1,7 +1,7 @@
 ---
 title: "Práctica Especial: Modelo Intertemporal Real con Inversión (Williamson, Cap. 11)"
 course: "macroeconomia-i"
-order: 28
+order: 32
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Compendio completo y solucionario riguroso de los 14 problemas del Capítulo 11 de Stephen D. Williamson con fórmulas específicas por enunciado, figuras duales y enlaces directos con recordatorios a las clases de Ecoudea."

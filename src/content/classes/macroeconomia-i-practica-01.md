@@ -1,7 +1,7 @@
 ---
 title: "Práctica 01: Consumo Intertemporal, Liquidez, Ciclo de Vida e Inversión (Parcial 1)"
 course: "macroeconomia-i"
-order: 24
+order: 28
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Ejercicios analíticos estilo Wilman Gómez para el Parcial 1: - Trampa de liquidez e impaciencia - Preferencias Cobb-Douglas y CRRA - Teoría del ciclo de vida y reforma pensional - Destrucción de capital y costos de ajuste - q de Tobin con expectativas e incertidumbre"

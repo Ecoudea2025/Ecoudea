@@ -1,7 +1,7 @@
 ---
 title: "Práctica 03: Crecimiento Económico (Solow-Swan), Dinero e Inflación (Parcial 3)"
 course: "macroeconomia-i"
-order: 26
+order: 30
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Ejercicios analíticos estilo Wilman Gómez para el Parcial 3: - Modelo de crecimiento de Solow-Swan y Regla de Oro - Progreso técnico exógeno en estado estacionario - Funciones del dinero y evaluación de activos - Neutralidad del dinero y dicotomía clásica - Ecuación cuantitativa e hiperinflación"

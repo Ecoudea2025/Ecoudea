@@ -1,7 +1,7 @@
 ---
 title: "Práctica 04: Banco de Ejercicios Resueltos (Consumo, Inversión y Política Fiscal)"
 course: "macroeconomia-i"
-order: 27
+order: 31
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Ejercicios sobre: - Restricción Presupuestaria Intertemporal y Condición de Transversalidad - Optimización con Preferencias Cobb-Douglas, CES y CRRA - Impuestos Distorsionantes y Estática Comparativa - Teoría del Ingreso Permanente, Ciclo de Vida e Incertidumbre - Restricciones de Liquidez y Riesgo de Impago - Teoría de la Inversión, Costo de Uso, Costos de Ajuste y q de Tobin - Política Fiscal, Inflación y Sostenibilidad de la Deuda Pública"
