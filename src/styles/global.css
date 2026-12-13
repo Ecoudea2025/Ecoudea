@@ -348,18 +348,23 @@
 
   /* ── Términos del glosario (<Term>) ───────────────────────────── */
   .prose-class term[id] {
-    border-bottom: 1px dotted var(--color-accent);
+    text-decoration: underline dotted var(--color-accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
     cursor: help;
     font-style: inherit;
   }
   .prose-class .term-ref {
     color: inherit !important;
-    text-decoration: none !important;
-    border-bottom: 1px dotted var(--color-accent);
+    text-decoration: underline dotted var(--color-accent) !important;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: auto;
   }
   .prose-class .term-ref:hover {
     color: var(--color-accent-hover) !important;
-    border-bottom-style: solid;
+    text-decoration-style: solid !important;
   }
 
   /* ── Listado de curso: render único, vista por CSS ────────────── */
