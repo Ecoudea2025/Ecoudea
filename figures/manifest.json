@@ -2,1407 +2,1337 @@
   "figures": [
     {
       "id": "microeconomia/oferta-demanda",
-      "script": "figures/oferta_demanda.py",
+      "script": "figures/microeconomia-i/oferta_demanda.py",
       "title": "Equilibrio de mercado y excedentes",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-23"
     },
     {
       "id": "macroeconomia/linea-tiempo",
-      "script": "figures/macro_linea_tiempo.py",
+      "script": "figures/macroeconomia/macro_linea_tiempo.py",
       "title": "Línea de tiempo intertemporal de flujos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/curvas-indiferencia",
-      "script": "figures/macro_curvas_indiferencia.py",
+      "script": "figures/macroeconomia/macro_curvas_indiferencia.py",
       "title": "Mapa de curvas de indiferencia intertemporales",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/factor-descuento",
-      "script": "figures/macro_factor_descuento.py",
+      "script": "figures/macroeconomia/macro_factor_descuento.py",
       "title": "Trayectorias del factor subjetivo de descuento",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/equilibrio",
-      "script": "figures/macro_equilibrio.py",
+      "script": "figures/macroeconomia/macro_equilibrio.py",
       "title": "Equilibrio del consumidor intertemporal",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/alza-r",
-      "script": "figures/macro_alza_r.py",
+      "script": "figures/macroeconomia/macro_alza_r.py",
       "title": "Efecto de un alza en la tasa de interés real",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/jensen",
-      "script": "figures/macro_jensen.py",
+      "script": "figures/macroeconomia/macro_jensen.py",
       "title": "Desigualdad de Jensen y concavidad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/senda-expansion",
-      "script": "figures/macro_senda_expansion.py",
+      "script": "figures/macroeconomia/macro_senda_expansion.py",
       "title": "Senda de expansión del consumo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/jensen-lambda",
-      "script": "figures/macro_jensen_lambda.py",
+      "script": "figures/macroeconomia/macro_jensen_lambda.py",
       "title": "Desigualdad de Jensen con ponderación lambda",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/tasa-riesgo",
-      "script": "figures/macro_tasa_riesgo.py",
+      "script": "figures/macroeconomia/macro_tasa_riesgo.py",
       "title": "Tasa efectiva según riesgo de impago y exclusión",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/restriccion-cuantitativa",
-      "script": "figures/macro_restriccion_cuantitativa.py",
+      "script": "figures/macroeconomia/macro_restriccion_cuantitativa.py",
       "title": "Restricción cuantitativa y solución de esquina",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/restriccion-precios",
-      "script": "figures/macro_restriccion_precios.py",
+      "script": "figures/macroeconomia/macro_restriccion_precios.py",
       "title": "Restricción vía precios: First Best vs Second Best",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/ciclo-vida",
-      "script": "figures/macro_ciclo_vida.py",
+      "script": "figures/macroeconomia/macro_ciclo_vida.py",
       "title": "Ciclo de vida: ingreso, consumo y activos netos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/respuesta-q",
-      "script": "figures/macro_respuesta_q.py",
+      "script": "figures/macroeconomia/macro_respuesta_q.py",
       "title": "Respuesta marginal esperada según transitoriedad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/ces-tres-periodos",
-      "script": "figures/macro_ces_tres_periodos.py",
+      "script": "figures/macroeconomia/macro_ces_tres_periodos.py",
       "title": "Perfil temporal del consumo según la elasticidad de sustitución CES",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-31"
     },
     {
       "id": "macroeconomia/convergencia-phi",
-      "script": "figures/macro_convergencia_phi.py",
+      "script": "figures/macroeconomia/macro_convergencia_phi.py",
       "title": "Convergencia de la serie geométrica del descuento",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/ciclo-etapas",
-      "script": "figures/macro_ciclo_etapas.py",
+      "script": "figures/macroeconomia/macro_ciclo_etapas.py",
       "title": "Ciclo de vida por etapas de edad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/capital-optimo",
-      "script": "figures/macro_capital_optimo.py",
+      "script": "figures/macroeconomia/macro_capital_optimo.py",
       "title": "Determinación del capital óptimo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/fisher",
-      "script": "figures/macro_fisher.py",
+      "script": "figures/macroeconomia/macro_fisher.py",
       "title": "Factor real y aproximación de Fisher",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/demanda-inversion",
-      "script": "figures/macro_demanda_inversion.py",
+      "script": "figures/macroeconomia/macro_demanda_inversion.py",
       "title": "Demanda de inversión y sus desplazamientos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/q-tobin",
-      "script": "figures/macro_q_tobin.py",
+      "script": "figures/macroeconomia/macro_q_tobin.py",
       "title": "q de Tobin e inversión",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/superavits",
-      "script": "figures/macro_superavits.py",
+      "script": "figures/macroeconomia/macro_superavits.py",
       "title": "Déficit hoy y senda de superávits futuros",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
       "id": "macroeconomia/deuda-dinamica",
-      "script": "figures/macro_deuda_dinamica.py",
+      "script": "figures/macroeconomia/macro_deuda_dinamica.py",
       "title": "Dinámica de la deuda según rho",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-10-24"
     },
     {
-      "id": "clasica/circuito-produccion",
-      "script": "figures/clasica_circuito_produccion.py",
-      "title": "Circuito circular: producción, reposición y excedente",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-24"
-    },
-    {
-      "id": "clasica/gravitacion",
-      "script": "figures/clasica_gravitacion.py",
-      "title": "Gravitación del precio de mercado en torno al natural",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-24"
-    },
-    {
-      "id": "clasica/frontera-w-r",
-      "script": "figures/clasica_frontera_w_r.py",
-      "title": "Frontera salario-beneficio en mercancía patrón",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-24"
-    },
-    {
-      "id": "clasica/sistema-precios-2x2",
-      "script": "figures/clasica_sistema_precios.py",
-      "title": "Tasas sectoriales y precio de equilibrio",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/tablas-io",
-      "script": "figures/clasica_tablas_io.py",
-      "title": "Matrices A y B e inversa de Leontief",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/trigo-trigo-numerico",
-      "script": "figures/clasica_trigo_trigo.py",
-      "title": "Tasa como pendiente cosecha-adelanto",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/frontera-alternativa",
-      "script": "figures/clasica_frontera_alt.py",
-      "title": "Frontera recta patron vs curva en trigo",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/renta-diferencial",
-      "script": "figures/clasica_renta.py",
-      "title": "Renta diferencial por fertilidad",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/composicion-mcp",
-      "script": "figures/clasica_mcp.py",
-      "title": "Canasta patron: insumos vs producto",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
-      "id": "clasica/torrens-vs-bbk",
-      "script": "figures/clasica_torrens.py",
-      "title": "Crecimiento balanceado vs senda desigual",
-      "seed": "determinista (sin aleatoriedad)",
-      "updated": "2026-10-25"
-    },
-    {
       "id": "macroeconomia/ricardiana",
-      "script": "figures/macro_ricardiana.py",
+      "script": "figures/macroeconomia/macro_ricardiana.py",
       "title": "Ricardianos vs no ricardianos ante rebaja tributaria con deuda",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-12"
     },
     {
       "id": "macroeconomia/flujo-williamson",
-      "script": "figures/macro_flujo_williamson.py",
+      "script": "figures/macroeconomia/macro_flujo_williamson.py",
       "title": "Flujo circular del modelo intertemporal real en economia cerrada",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-12"
     },
     {
       "id": "macroeconomia/oferta-trabajo",
-      "script": "figures/macro_oferta_trabajo.py",
+      "script": "figures/macroeconomia/macro_oferta_trabajo.py",
       "title": "Oferta de trabajo y desplazamientos con la tasa de interes real",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-12"
     },
     {
       "id": "estadistica/hipotesis-curvas",
-      "script": "figures/estadistica_hipotesis_curvas.py",
+      "script": "figures/estadistica/estadistica_hipotesis_curvas.py",
       "title": "Distribuciones H0 y H1 con alfa, beta y potencia",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-22"
     },
     {
       "id": "estadistica/error-tradeoff",
-      "script": "figures/estadistica_error_tradeoff.py",
+      "script": "figures/estadistica/estadistica_error_tradeoff.py",
       "title": "Compensacion entre error tipo I y tipo II",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-22"
     },
     {
       "id": "estadistica/potencia-n",
-      "script": "figures/estadistica_potencia_n.py",
+      "script": "figures/estadistica/estadistica_potencia_n.py",
       "title": "Curvas de potencia segun tamano muestral n",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-22"
     },
     {
       "id": "estadistica/pvalor-interpretacion",
-      "script": "figures/estadistica_pvalor_interpretacion.py",
+      "script": "figures/estadistica/estadistica_pvalor_interpretacion.py",
       "title": "Comparacion entre Region Critica y P-valor",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-22"
     },
     {
       "id": "macroeconomia/equilibrio-laboral-rigidez",
-      "script": "figures/macro_equilibrio_laboral_rigidez.py",
+      "script": "figures/macroeconomia/macro_equilibrio_laboral_rigidez.py",
       "title": "Equilibrio laboral: desempleo voluntario vs. involuntario",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "macroeconomia/choques-factoriales",
-      "script": "figures/macro_choques_factoriales.py",
+      "script": "figures/macroeconomia/macro_choques_factoriales.py",
       "title": "Choques factoriales simultaneos en (N, w) y (N, Y)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "macroeconomia/derivacion-ys-3paneles",
-      "script": "figures/macro_derivacion_ys_3paneles.py",
+      "script": "figures/macroeconomia/macro_derivacion_ys_3paneles.py",
       "title": "Derivacion simultanea de la oferta agregada Ys en 3 paneles",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "macroeconomia/derivacion-yd-45grados",
-      "script": "figures/macro_derivacion_yd_45grados.py",
+      "script": "figures/macroeconomia/macro_derivacion_yd_45grados.py",
       "title": "Derivacion de la demanda agregada Yd desde la linea de 45 grados",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "macroeconomia/demanda-dinero-cia",
-      "script": "figures/macro_demanda_dinero_cia.py",
+      "script": "figures/macroeconomia/macro_demanda_dinero_cia.py",
       "title": "Demanda de dinero Md(P, y, R) en el modelo Cash-in-Advance",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "macroeconomia/equilibrio-monetario",
-      "script": "figures/macro_equilibrio_monetario.py",
+      "script": "figures/macroeconomia/macro_equilibrio_monetario.py",
       "title": "Equilibrio en el mercado monetario Ms = Md y neutralidad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-11-30"
     },
     {
       "id": "estadistica/rls-ajuste-residuales",
-      "script": "figures/estadistica_rls_ajuste.py",
+      "script": "figures/estadistica/estadistica_rls_ajuste.py",
       "title": "Regresión lineal simple: recta MCO, centroide y residuales verticales",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "estadistica/rls-normalidad-condicional",
-      "script": "figures/estadistica_rls_normalidad.py",
+      "script": "figures/estadistica/estadistica_rls_normalidad.py",
       "title": "Normalidad condicional y homocedasticidad en regresión lineal",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "estadistica/rlm-proyeccion-ortogonal",
-      "script": "figures/estadistica_rlm_proyeccion.py",
+      "script": "figures/estadistica/estadistica_rlm_proyeccion.py",
       "title": "Geometría de MCO en RLM: proyección ortogonal sobre col(X)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "estadistica/supuestos-residuales",
-      "script": "figures/estadistica_supuestos_residuales.py",
+      "script": "figures/estadistica/estadistica_supuestos_residuales.py",
       "title": "Diagnóstico visual de residuales: linealidad y homocedasticidad",
       "seed": "determinista (np.random.default_rng(42))",
       "updated": "2026-12-01"
     },
     {
       "id": "estadistica/bandas-confianza-prediccion",
-      "script": "figures/estadistica_bandas_prediccion.py",
+      "script": "figures/estadistica/estadistica_bandas_prediccion.py",
       "title": "Intervalo de confianza de la respuesta media vs intervalo de predicción",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/panorama-curso",
-      "script": "figures/juegos_panorama_curso.py",
+      "script": "figures/juegos/juegos_panorama_curso.py",
       "title": "Panorama completo del curso de Teoría de Juegos (Información x Tiempo)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/batalla-sexos-secuencial",
-      "script": "figures/juegos_batalla_sexos_secuencial.py",
+      "script": "figures/juegos/juegos_batalla_sexos_secuencial.py",
       "title": "La Batalla de los Sexos Secuencial: ventaja de mover primero",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/anatomia-arbol-extensivo",
-      "script": "figures/juegos_anatomia_arbol_extensivo.py",
+      "script": "figures/juegos/juegos_anatomia_arbol_extensivo.py",
       "title": "Anatomía de un juego en forma extensiva (nodos, acciones, conjuntos de información)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/caballo-selten",
-      "script": "figures/juegos_caballo_selten.py",
+      "script": "figures/juegos/juegos_caballo_selten.py",
       "title": "El Caballo de Selten (1975): árbol con conjunto de información de 3 jugadores",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/eieeed-ejemplo1-reduccion",
-      "script": "figures/juegos_eieeed_reduccion.py",
+      "script": "figures/juegos/juegos_eieeed_reduccion.py",
       "title": "Reducción iterativa E.I.E.E.D. paso a paso (Ejemplo 1)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/mejor-respuesta-monedas",
-      "script": "figures/juegos_mejor_respuesta_monedas.py",
+      "script": "figures/juegos/juegos_mejor_respuesta_monedas.py",
       "title": "Correspondencias de mejor respuesta y Equilibrio de Nash mixto en Matching Pennies",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/dominancia-mixta-ejemplo3",
-      "script": "figures/juegos_dominancia_mixta_ejemplo3.py",
+      "script": "figures/juegos/juegos_dominancia_mixta_ejemplo3.py",
       "title": "Dominancia estricta de estrategia pura por estrategia mixta (Ejemplo 3, Tabla 7)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/punto-silla-suma-cero",
-      "script": "figures/juegos_punto_silla_suma_cero.py",
+      "script": "figures/juegos/juegos_punto_silla_suma_cero.py",
       "title": "Punto de Silla Maximin = Minimax en juego bilateral de suma cero",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/cournot-mejores-respuestas",
-      "script": "figures/juegos_cournot_mejores_respuestas.py",
+      "script": "figures/juegos/juegos_cournot_mejores_respuestas.py",
       "title": "Curvas de mejor respuesta en el Duopolio de Cournot vs. colusión",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/arbitraje-oferta-final",
-      "script": "figures/juegos_arbitraje_oferta_final.py",
+      "script": "figures/juegos/juegos_arbitraje_oferta_final.py",
       "title": "Arbitraje de Oferta Final (Farber, 1980): ofertas de equilibrio y distribución normal",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/subjuegos-ejemplo2-enps",
-      "script": "figures/juegos_subjuegos_ejemplo2_enps.py",
+      "script": "figures/juegos/juegos_subjuegos_ejemplo2_enps.py",
       "title": "Subjuegos propios e inducción hacia atrás en forma extensiva (Ejemplo 2)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/stackelberg-vs-cournot",
-      "script": "figures/juegos_stackelberg_vs_cournot.py",
+      "script": "figures/juegos/juegos_stackelberg_vs_cournot.py",
       "title": "Oligopolio de Stackelberg vs. Cournot: reacción de la seguidora e isobeneficio",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/pbe-ejemplo1-creencias",
-      "script": "figures/juegos_pbe_ejemplo1_creencias.py",
+      "script": "figures/juegos/juegos_pbe_ejemplo1_creencias.py",
       "title": "Equilibrio Bayesiano Perfecto (Ejemplo 1): conjeturas mu y racionalidad secuencial",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/bayes-nash-batalla-umbral",
-      "script": "figures/juegos_bayes_nash_batalla_umbral.py",
+      "script": "figures/juegos/juegos_bayes_nash_batalla_umbral.py",
       "title": "Umbral crítico p* = 3/4 en la Batalla de los Sexos Bayesiana",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/senalizacion-ejemplo1-arbol",
-      "script": "figures/juegos_senalizacion_ejemplo1_arbol.py",
+      "script": "figures/juegos/juegos_senalizacion_ejemplo1_arbol.py",
       "title": "Árbol de Juego de Señalización (Ejemplo 1): tipos, mensajes y creencias",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "teoria-de-juegos/desayuno-lejano-oeste",
-      "script": "figures/juegos_desayuno_lejano_oeste.py",
+      "script": "figures/juegos/juegos_desayuno_lejano_oeste.py",
       "title": "Desayuno en el Lejano Oeste (Beer-Quiche Game): tipos, señales y duelos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-01"
     },
     {
       "id": "macroeconomia/williamson-tom-cocos",
-      "script": "figures/macro_williamson_tom_cocos.py",
+      "script": "figures/macroeconomia/macro_williamson_tom_cocos.py",
       "title": "Problema 2 (Williamson Cap. 11): Huerto de cocos de Tom — Y'(K') y MP_K' - d",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-02"
     },
     {
       "id": "macroeconomia/williamson-colateral-k",
-      "script": "figures/macro_williamson_colateral_k.py",
+      "script": "figures/macroeconomia/macro_williamson_colateral_k.py",
       "title": "Problema 12 (Williamson Cap. 11): Destrucción de capital K como colateral",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-02"
     },
     {
       "id": "macroeconomia/williamson-choque-sectorial",
-      "script": "figures/macro_williamson_choque_sectorial.py",
+      "script": "figures/macroeconomia/macro_williamson_choque_sectorial.py",
       "title": "Problema 14 (Williamson Cap. 11): Choque sectorial combinado con gasto público",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-02"
     },
     {
       "id": "teoria-de-juegos/practica1-arbol-fig1",
-      "script": "figures/juegos_practica1_arbol_fig1.py",
+      "script": "figures/juegos/juegos_practica1_arbol_fig1.py",
       "title": "Árbol en forma extensiva de la Figura 1 del Taller 1",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica1-batalla-mixtas",
-      "script": "figures/juegos_practica1_batalla_mixtas.py",
+      "script": "figures/juegos/juegos_practica1_batalla_mixtas.py",
       "title": "Correspondencias de mejor respuesta en la Batalla de los Sexos (3 equilibrios)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica1-cabras-comunes",
-      "script": "figures/juegos_practica1_cabras_comunes.py",
+      "script": "figures/juegos/juegos_practica1_cabras_comunes.py",
       "title": "Tragedia de los Comunes (cabras): óptimo social vs. Equilibrio de Nash",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica1-pastel-frontera",
-      "script": "figures/juegos_practica1_pastel_frontera.py",
+      "script": "figures/juegos/juegos_practica1_pastel_frontera.py",
       "title": "Dividir el pastel: frontera eficiente g(x, y) = 1 y Equilibrios de Nash",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica2-cournot-n",
-      "script": "figures/juegos_practica2_cournot_n.py",
+      "script": "figures/juegos/juegos_practica2_cournot_n.py",
       "title": "Convergencia del Oligopolio de Cournot con N empresas hacia competencia perfecta",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica2-relacion-sentimental",
-      "script": "figures/juegos_practica2_relacion_sentimental.py",
+      "script": "figures/juegos/juegos_practica2_relacion_sentimental.py",
       "title": "Mejores respuestas en esfuerzo en una relación sentimental: equilibrio (c, c)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica2-bertrand-diferenciado",
-      "script": "figures/juegos_practica2_bertrand_diferenciado.py",
+      "script": "figures/juegos/juegos_practica2_bertrand_diferenciado.py",
       "title": "Bertrand con productos diferenciados: mejores respuestas en precios (a+c, a+c)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica3-dilema-umbral",
-      "script": "figures/juegos_practica3_dilema_umbral.py",
+      "script": "figures/juegos/juegos_practica3_dilema_umbral.py",
       "title": "Dilema del Prisionero con información incompleta: umbral p* = 1/2",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica3-senalizacion-fig1",
-      "script": "figures/juegos_practica3_senalizacion_fig1.py",
+      "script": "figures/juegos/juegos_practica3_senalizacion_fig1.py",
       "title": "Árbol del Juego de Señalización (Figura 1 del Taller 4)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "teoria-de-juegos/practica3-senalizacion-fig2",
-      "script": "figures/juegos_practica3_senalizacion_fig2.py",
+      "script": "figures/juegos/juegos_practica3_senalizacion_fig2.py",
       "title": "Árbol del Juego de Señalización (Figura 2 del Taller 4)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-03"
     },
     {
       "id": "matematicas-i/venn-operaciones",
-      "script": "figures/mat1_venn_operaciones.py",
+      "script": "figures/matematicas-i/mat1_venn_operaciones.py",
       "title": "Operaciones con conjuntos en diagramas de Venn 2x2",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/recta-real",
-      "script": "figures/mat1_recta_real.py",
+      "script": "figures/matematicas-i/mat1_recta_real.py",
       "title": "Recta real graduada e inclusión de conjuntos numéricos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/oferta-demanda-lineal",
-      "script": "figures/mat1_oferta_demanda.py",
+      "script": "figures/matematicas-i/mat1_oferta_demanda.py",
       "title": "Equilibrio de mercado oferta y demanda lineales",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/rectas-pendientes",
-      "script": "figures/mat1_rectas_pendientes.py",
+      "script": "figures/matematicas-i/mat1_rectas_pendientes.py",
       "title": "Pendiente constante por semejanza y rectas perpendiculares",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/circunferencia-tangente",
-      "script": "figures/mat1_circunferencia_tangente.py",
+      "script": "figures/matematicas-i/mat1_circunferencia_tangente.py",
       "title": "Circunferencia y recta tangente perpendicular al radio",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/practica1-venn",
-      "script": "figures/mat1_practica1_venn.py",
+      "script": "figures/matematicas-i/mat1_practica1_venn.py",
       "title": "Diagrama de Venn aplicado al Parcial 1",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/practica2-impuesto",
-      "script": "figures/mat1_practica2_impuesto.py",
+      "script": "figures/matematicas-i/mat1_practica2_impuesto.py",
       "title": "Impuesto por unidad y cuña fiscal en equilibrio parcial",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/funciones-mayor-entero",
-      "script": "figures/mat1_funciones_mayor_entero.py",
+      "script": "figures/matematicas-i/mat1_funciones_mayor_entero.py",
       "title": "Prueba de la recta vertical y función mayor entero",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/transformaciones-raiz",
-      "script": "figures/mat1_transformaciones_raiz.py",
+      "script": "figures/matematicas-i/mat1_transformaciones_raiz.py",
       "title": "Transformación de raíz cuadrada y = 2 - 2√(x-3)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/funcion-racional-hueco",
-      "script": "figures/mat1_funcion_racional_hueco.py",
+      "script": "figures/matematicas-i/mat1_funcion_racional_hueco.py",
       "title": "Función racional con asíntotas y hueco removible",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/trigonometricas",
-      "script": "figures/mat1_trigonometricas.py",
+      "script": "figures/matematicas-i/mat1_trigonometricas.py",
       "title": "Funciones trigonométricas sen(x), cos(x) y tan(x)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/inversas-trig",
-      "script": "figures/mat1_inversas_trig.py",
+      "script": "figures/matematicas-i/mat1_inversas_trig.py",
       "title": "Trigonométricas inversas arcsen(x) y arctan(x)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/exp-log",
-      "script": "figures/mat1_exp_log.py",
+      "script": "figures/matematicas-i/mat1_exp_log.py",
       "title": "Exponencial y logaritmo natural",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/emparedado-asintotas",
-      "script": "figures/mat1_practica4_emparedado_asintota.py",
+      "script": "figures/matematicas-i/mat1_practica4_emparedado_asintota.py",
       "title": "Teorema del emparedado y asíntotas horizontales",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/limites-laterales",
-      "script": "figures/mat1_limites_laterales.py",
+      "script": "figures/matematicas-i/mat1_limites_laterales.py",
       "title": "Límites laterales con salto frente a hueco removible",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/limite-epsilon-delta",
-      "script": "figures/mat1_limite_epsilon_delta.py",
+      "script": "figures/matematicas-i/mat1_limite_epsilon_delta.py",
       "title": "Definición formal ε-δ de límite",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/secante-tangente",
-      "script": "figures/mat1_secante_tangente.py",
+      "script": "figures/matematicas-i/mat1_secante_tangente.py",
       "title": "Recta secante convergiendo a recta tangente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/derivada-no-existe",
-      "script": "figures/mat1_derivada_no_existe.py",
+      "script": "figures/matematicas-i/mat1_derivada_no_existe.py",
       "title": "Esquina |x| y tangente vertical x^(1/3)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/gaussiana-extremos",
-      "script": "figures/mat1_gaussiana_extremos.py",
+      "script": "figures/matematicas-i/mat1_gaussiana_extremos.py",
       "title": "Tangentes horizontales de y = 3x²e^(-x²)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/inversa-pendientes",
-      "script": "figures/mat1_inversa_pendientes.py",
+      "script": "figures/matematicas-i/mat1_inversa_pendientes.py",
       "title": "Derivada de la función inversa y pendientes recíprocas",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/tvm-extremos",
-      "script": "figures/mat1_tvm_extremos.py",
+      "script": "figures/matematicas-i/mat1_tvm_extremos.py",
       "title": "Teorema del Valor Medio y extremos en [a, b]",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/concavidad-inflexion",
-      "script": "figures/mat1_concavidad_inflexion.py",
+      "script": "figures/matematicas-i/mat1_concavidad_inflexion.py",
       "title": "Concavidad y punto de inflexión",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/optimizacion-cerca",
-      "script": "figures/mat1_optimizacion_cerca.py",
+      "script": "figures/matematicas-i/mat1_optimizacion_cerca.py",
       "title": "Optimización económica: cerca mínima L(x) = 2x + 4500/x",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/diferencial-newton",
-      "script": "figures/mat1_diferencial_newton.py",
+      "script": "figures/matematicas-i/mat1_diferencial_newton.py",
       "title": "Aproximación diferencial y método de Newton",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/descartes-cubica",
-      "script": "figures/mat1_practica5_descartes_cubica.py",
+      "script": "figures/matematicas-i/mat1_practica5_descartes_cubica.py",
       "title": "Hoja de Descartes y análisis de función cúbica",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c01-ln-area",
-      "script": "figures/mat3_c01_ln_area.py",
+      "script": "figures/matematicas-iii/mat3_c01_ln_area.py",
       "title": "Área bajo y = ln x en [1, e] mediante integración por partes",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c01-ciclico-amortiguado",
-      "script": "figures/mat3_c01_ciclico_amortiguado.py",
+      "script": "figures/matematicas-iii/mat3_c01_ciclico_amortiguado.py",
       "title": "Flujo cíclico amortiguado y = e^{-0.2t} cos(2t) con envolvente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c02-cos3-sin3",
-      "script": "figures/mat3_c02_cos3_sin3.py",
+      "script": "figures/matematicas-iii/mat3_c02_cos3_sin3.py",
       "title": "Área encerrada entre cos^3(x) y sin^3(x) en [-3pi/4, pi/4]",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c02-triangulos-sustitucion",
-      "script": "figures/mat3_c02_triangulos_sustitucion.py",
+      "script": "figures/matematicas-iii/mat3_c02_triangulos_sustitucion.py",
       "title": "Triángulos de sustitución trigonométrica y f(x) = sqrt(x^2-1)/x",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c03-fracciones-parciales",
-      "script": "figures/mat3_c03_fracciones_parciales.py",
+      "script": "figures/matematicas-iii/mat3_c03_fracciones_parciales.py",
       "title": "Fracciones parciales y = 1/(x(x+1)) con área ln 2",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c03-racional-impropia",
-      "script": "figures/mat3_c03_racional_impropia.py",
+      "script": "figures/matematicas-iii/mat3_c03_racional_impropia.py",
       "title": "Fracción impropia (x^3-2x)/(x^2+3x+2) y asíntota oblicua",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c04-impropias-dual",
-      "script": "figures/mat3_c04_impropias_dual.py",
+      "script": "figures/matematicas-iii/mat3_c04_impropias_dual.py",
       "title": "Integrales impropias: Tipo I convergente vs Tipo II divergente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c04-ln-impropia-cero",
-      "script": "figures/mat3_c04_ln_impropia_cero.py",
+      "script": "figures/matematicas-iii/mat3_c04_ln_impropia_cero.py",
       "title": "Integral impropia de ln(x) en (0, e] con área neta cero",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c05-campo-direcciones",
-      "script": "figures/mat3_c05_campo_direcciones.py",
+      "script": "figures/matematicas-iii/mat3_c05_campo_direcciones.py",
       "title": "Campo de direcciones de dy/dx = x - y y curvas solución",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c05-logistica-euler",
-      "script": "figures/mat3_c05_logistica_euler.py",
+      "script": "figures/matematicas-iii/mat3_c05_logistica_euler.py",
       "title": "Retrato de fase logístico y comparación exacta vs Euler",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c06-sucesion-epsilon",
-      "script": "figures/mat3_c06_sucesion_epsilon.py",
+      "script": "figures/matematicas-iii/mat3_c06_sucesion_epsilon.py",
       "title": "Definición epsilon-N de límite de sucesión y función continua",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c06-multiplicador-keynesiano",
-      "script": "figures/mat3_c06_multiplicador_keynesiano.py",
+      "script": "figures/matematicas-iii/mat3_c06_multiplicador_keynesiano.py",
       "title": "Multiplicador keynesiano como serie geométrica acumulada",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c07-criterio-integral",
-      "script": "figures/mat3_c07_criterio_integral.py",
+      "script": "figures/matematicas-iii/mat3_c07_criterio_integral.py",
       "title": "Criterio de la integral: serie p=2 vs serie armónica",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c07-comparacion-lenta",
-      "script": "figures/mat3_c07_comparacion_lenta.py",
+      "script": "figures/matematicas-iii/mat3_c07_comparacion_lenta.py",
       "title": "Comparación asintótica entre 1/(x ln x) y 1/x^1.0001",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c08-serie-alternada",
-      "script": "figures/mat3_c08_serie_alternada.py",
+      "script": "figures/matematicas-iii/mat3_c08_serie_alternada.py",
       "title": "Sumas parciales de serie alternada armónica y cota de error",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c08-radio-potencias",
-      "script": "figures/mat3_c08_radio_potencias.py",
+      "script": "figures/matematicas-iii/mat3_c08_radio_potencias.py",
       "title": "Intervalo de convergencia [2, 8) y aproximación de 1/(1-x)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c09-taylor-cos",
-      "script": "figures/mat3_c09_taylor_cos.py",
+      "script": "figures/matematicas-iii/mat3_c09_taylor_cos.py",
       "title": "Polinomios de Maclaurin P0, P2, P4, P10 para cos(x)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c09-taylor-utilidad",
-      "script": "figures/mat3_c09_taylor_utilidad.py",
+      "script": "figures/matematicas-iii/mat3_c09_taylor_utilidad.py",
       "title": "Aproximación de Taylor a U(c) = ln(1+c) y brecha de riesgo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c10-regiones-tipo1-tipo2",
-      "script": "figures/mat3_c10_regiones_tipo1_tipo2.py",
+      "script": "figures/matematicas-iii/mat3_c10_regiones_tipo1_tipo2.py",
       "title": "Regiones de integración Tipo I y Tipo II para Teorema de Fubini",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c10-region-polar",
-      "script": "figures/mat3_c10_region_polar.py",
+      "script": "figures/matematicas-iii/mat3_c10_region_polar.py",
       "title": "Región polar 0 <= r <= sqrt(8), pi/4 <= theta <= pi/2",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p01-flujo-descontado",
-      "script": "figures/mat3_p01_flujo_descontado.py",
+      "script": "figures/matematicas-iii/mat3_p01_flujo_descontado.py",
       "title": "Flujo nominal vs flujo descontado 200t e^{-0.06t}",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p01-cos2-sin2",
-      "script": "figures/mat3_p01_cos2_sin2.py",
+      "script": "figures/matematicas-iii/mat3_p01_cos2_sin2.py",
       "title": "Área simétrica entre cos^2(x) y sin^2(x) en [0, pi/2]",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p02-impropia-lhopital",
-      "script": "figures/mat3_p02_impropia_lhopital.py",
+      "script": "figures/matematicas-iii/mat3_p02_impropia_lhopital.py",
       "title": "Integral impropia convergente de (t+2)e^{-0.5t}",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p02-logistica-euler",
-      "script": "figures/mat3_p02_logistica_euler.py",
+      "script": "figures/matematicas-iii/mat3_p02_logistica_euler.py",
       "title": "Ecuación logística dy/dx = y(4-y): exacta vs Euler",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p03-alternada-k2",
-      "script": "figures/mat3_p03_alternada_k2.py",
+      "script": "figures/matematicas-iii/mat3_p03_alternada_k2.py",
       "title": "Sumas parciales alternantes hacia pi^2/12",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p03-intervalo-multiplicador",
-      "script": "figures/mat3_p03_intervalo_multiplicador.py",
+      "script": "figures/matematicas-iii/mat3_p03_intervalo_multiplicador.py",
       "title": "Intervalo de convergencia (-1, 3) y multiplicador 50(0.6)^k",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p04-binomial-taylor",
-      "script": "figures/mat3_p04_binomial_taylor.py",
+      "script": "figures/matematicas-iii/mat3_p04_binomial_taylor.py",
       "title": "Serie binomial (1+2x)^{-1/2} vs P1 y P3",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/p04-triangulo-fubini",
-      "script": "figures/mat3_p04_triangulo_fubini.py",
+      "script": "figures/matematicas-iii/mat3_p04_triangulo_fubini.py",
       "title": "Triángulo R e inversión del orden de integración",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/venn-demorgan-simetrica",
-      "script": "figures/mat1_venn_demorgan_simetrica.py",
+      "script": "figures/matematicas-i/mat1_venn_demorgan_simetrica.py",
       "title": "Leyes de De Morgan y diferencia simétrica",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/valor-absoluto-recta",
-      "script": "figures/mat1_valor_absoluto_recta.py",
+      "script": "figures/matematicas-i/mat1_valor_absoluto_recta.py",
       "title": "Desigualdad con valor absoluto |2x - 3| < 5",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/capitalizacion-continua",
-      "script": "figures/mat1_capitalizacion_continua.py",
+      "script": "figures/matematicas-i/mat1_capitalizacion_continua.py",
       "title": "Capitalización discreta convergiendo a continua e^(rt)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/limite-senx-x",
-      "script": "figures/mat1_limite_senx_x.py",
+      "script": "figures/matematicas-i/mat1_limite_senx_x.py",
       "title": "Límite trigonométrico fundamental sen(x)/x -> 1",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/signo-derivadas-alineado",
-      "script": "figures/mat1_signo_derivadas_alineado.py",
+      "script": "figures/matematicas-i/mat1_signo_derivadas_alineado.py",
       "title": "Signos de f'(x) y f''(x) alineados bajo la curva",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-i/beneficio-marginal",
-      "script": "figures/mat1_beneficio_marginal.py",
+      "script": "figures/matematicas-i/mat1_beneficio_marginal.py",
       "title": "Optimización económica: IMg = CMg y beneficio máximo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c02a-angulo-mitad",
-      "script": "figures/mat3_c02a_angulo_mitad.py",
+      "script": "figures/matematicas-iii/mat3_c02a_angulo_mitad.py",
       "title": "Identidad de ángulo mitad sin^2(x) vs cos^2(x) en [0, pi]",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c04a-tasas-lhopital",
-      "script": "figures/mat3_c04a_tasas_lhopital.py",
+      "script": "figures/matematicas-iii/mat3_c04a_tasas_lhopital.py",
       "title": "Jerarquía asintótica ln x << x << e^{0.5x} en regla de L Hopital",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c04b-trompeta-gabriel",
-      "script": "figures/mat3_c04b_trompeta_gabriel.py",
+      "script": "figures/matematicas-iii/mat3_c04b_trompeta_gabriel.py",
       "title": "Trompeta de Gabriel: volumen finito pi frente a área infinita",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c05a-logistica-verhulst",
-      "script": "figures/mat3_c05a_logistica_verhulst.py",
+      "script": "figures/matematicas-iii/mat3_c05a_logistica_verhulst.py",
       "title": "Curva logística de Verhulst P(t) con inflexión en K/2",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "matematicas-iii/c10b-probabilidad-conjunta",
-      "script": "figures/mat3_c10b_probabilidad_conjunta.py",
+      "script": "figures/matematicas-iii/mat3_c10b_probabilidad_conjunta.py",
       "title": "Región triangular de probabilidad conjunta y evento Y <= 0.5",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/apartamentos-equilibrio",
-      "script": "figures/micro1_apartamentos_equilibrio.py",
+      "script": "figures/microeconomia-i/micro1_apartamentos_equilibrio.py",
       "title": "Modelo del mercado de apartamentos y control de alquileres",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/paradoja-agua-diamante",
-      "script": "figures/micro1_paradoja_agua_diamante.py",
+      "script": "figures/microeconomia-i/micro1_paradoja_agua_diamante.py",
       "title": "Paradoja del agua y el diamante: utilidad total vs marginal",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/monopolio-ordinario-vs-discriminador",
-      "script": "figures/micro1_monopolio_ordinario_vs_discriminador.py",
+      "script": "figures/microeconomia-i/micro1_monopolio_ordinario_vs_discriminador.py",
       "title": "Monopolista ordinario vs discriminador perfecto en apartamentos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/optimizacion-restriccion",
-      "script": "figures/micro1_optimizacion_restriccion.py",
+      "script": "figures/microeconomia-i/micro1_optimizacion_restriccion.py",
       "title": "Optimización restringida con curvas de nivel y Lagrange",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/optimizacion-envolvente",
-      "script": "figures/micro1_optimizacion_envolvente.py",
+      "script": "figures/microeconomia-i/micro1_optimizacion_envolvente.py",
       "title": "Optimización parametrizada y Teorema de la Envolvente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/restriccion-presupuestaria-base",
-      "script": "figures/micro1_restriccion_presupuestaria_base.py",
+      "script": "figures/microeconomia-i/micro1_restriccion_presupuestaria_base.py",
       "title": "Geometría de la recta y conjunto presupuestario",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/restriccion-estatica-comparativa",
-      "script": "figures/micro1_restriccion_estatica_comparativa.py",
+      "script": "figures/microeconomia-i/micro1_restriccion_estatica_comparativa.py",
       "title": "Estática comparativa de la restricción presupuestaria",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/restricciones-no-lineales",
-      "script": "figures/micro1_restricciones_no_lineales.py",
+      "script": "figures/microeconomia-i/micro1_restricciones_no_lineales.py",
       "title": "Restricciones presupuestarias no lineales: racionamiento, cupones y bloques",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/impuestos-especifico-advalorem-sumafija",
-      "script": "figures/micro1_impuestos_especifico_advalorem_sumafija.py",
+      "script": "figures/microeconomia-i/micro1_impuestos_especifico_advalorem_sumafija.py",
       "title": "Impuesto específico vs ad valorem vs suma fija",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/curvas-indiferencia-tms",
-      "script": "figures/micro1_curvas_indiferencia_tms.py",
+      "script": "figures/microeconomia-i/micro1_curvas_indiferencia_tms.py",
       "title": "Curvas de indiferencia convexas y tasa marginal de sustitución",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/preferencias-especiales-transitividad",
-      "script": "figures/micro1_preferencias_especiales_transitividad.py",
+      "script": "figures/microeconomia-i/micro1_preferencias_especiales_transitividad.py",
       "title": "Bienes neutrales, males, saciedad y quiebre de transitividad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/familias-utilidad",
-      "script": "figures/micro1_familias_utilidad.py",
+      "script": "figures/microeconomia-i/micro1_familias_utilidad.py",
       "title": "Familias clásicas de funciones de utilidad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/transformacion-monotona-invariancia",
-      "script": "figures/micro1_transformacion_monotona_invariancia.py",
+      "script": "figures/microeconomia-i/micro1_transformacion_monotona_invariancia.py",
       "title": "Invariancia ordinal ante transformaciones monótonas crecientes",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/eleccion-optima-casos",
-      "script": "figures/micro1_eleccion_optima_casos.py",
+      "script": "figures/microeconomia-i/micro1_eleccion_optima_casos.py",
       "title": "Elección óptima: interior, esquina y vértice Leontief",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/cuasilineal-interior-vs-esquina",
-      "script": "figures/micro1_cuasilineal_interior_vs_esquina.py",
+      "script": "figures/microeconomia-i/micro1_cuasilineal_interior_vs_esquina.py",
       "title": "Utilidad cuasilineal: solución interior vs esquina según ingreso",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/dualidad-pmu-pmg",
-      "script": "figures/micro1_dualidad_pmu_pmg.py",
+      "script": "figures/microeconomia-i/micro1_dualidad_pmu_pmg.py",
       "title": "Dualidad del consumidor: PMU y PMG en el óptimo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/concavidad-funcion-gasto",
-      "script": "figures/micro1_concavidad_funcion_gasto.py",
+      "script": "figures/microeconomia-i/micro1_concavidad_funcion_gasto.py",
       "title": "Concavidad de la función de gasto y Lema de Shephard",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/engel-y-oferta-renta",
-      "script": "figures/micro1_engel_y_oferta_renta.py",
+      "script": "figures/microeconomia-i/micro1_engel_y_oferta_renta.py",
       "title": "Curva oferta-renta y curvas de Engel",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/agregacion-demanda-y-elasticidad",
-      "script": "figures/micro1_agregacion_demanda_y_elasticidad.py",
+      "script": "figures/microeconomia-i/micro1_agregacion_demanda_y_elasticidad.py",
       "title": "Agregación de demanda e ingreso total vs elasticidad",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/slutsky-normal-y-giffen",
-      "script": "figures/micro1_slutsky_normal_y_giffen.py",
+      "script": "figures/microeconomia-i/micro1_slutsky_normal_y_giffen.py",
       "title": "Descomposición de Slutsky: bien normal vs bien Giffen",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/slutsky-vs-hicks",
-      "script": "figures/micro1_slutsky_vs_hicks.py",
+      "script": "figures/microeconomia-i/micro1_slutsky_vs_hicks.py",
       "title": "Descomposición comparada: Slutsky vs Hicks",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/preferencia-revelada-warp",
-      "script": "figures/micro1_preferencia_revelada_warp.py",
+      "script": "figures/microeconomia-i/micro1_preferencia_revelada_warp.py",
       "title": "Violación del Axioma Débil de Preferencias Reveladas (WARP)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/indices-laspeyres-paasche",
-      "script": "figures/micro1_indices_laspeyres_paasche.py",
+      "script": "figures/microeconomia-i/micro1_indices_laspeyres_paasche.py",
       "title": "Índices de precios y cantidades de Laspeyres y Paasche",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/dotaciones-y-oferta-trabajo",
-      "script": "figures/micro1_dotaciones_y_oferta_trabajo.py",
+      "script": "figures/microeconomia-i/micro1_dotaciones_y_oferta_trabajo.py",
       "title": "Dotaciones iniciales y curva de oferta de trabajo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/eleccion-intertemporal",
-      "script": "figures/micro1_eleccion_intertemporal.py",
+      "script": "figures/microeconomia-i/micro1_eleccion_intertemporal.py",
       "title": "Elección intertemporal: prestamista vs prestatario",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/excedente-vc-ve",
-      "script": "figures/micro1_excedente_vc_ve.py",
+      "script": "figures/microeconomia-i/micro1_excedente_vc_ve.py",
       "title": "Medidas de bienestar: VC, ΔEC y VE ante caída de precio",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/produccion-corto-plazo",
-      "script": "figures/micro1_produccion_corto_plazo.py",
+      "script": "figures/microeconomia-i/micro1_produccion_corto_plazo.py",
       "title": "Producción a corto plazo: producto total, medio y marginal",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/dualidad-producto-costo-cp",
-      "script": "figures/micro1_dualidad_producto_costo_cp.py",
+      "script": "figures/microeconomia-i/micro1_dualidad_producto_costo_cp.py",
       "title": "Dualidad inversa entre productividad y costos de corto plazo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/isocuantas-y-elasticidad-sustitucion",
-      "script": "figures/micro1_isocuantas_y_elasticidad_sustitucion.py",
+      "script": "figures/microeconomia-i/micro1_isocuantas_y_elasticidad_sustitucion.py",
       "title": "Mapa de isocuantas, TMST y elasticidad de sustitución",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/rendimientos-a-escala",
-      "script": "figures/micro1_rendimientos_a_escala.py",
+      "script": "figures/microeconomia-i/micro1_rendimientos_a_escala.py",
       "title": "Rendimientos crecientes, constantes y decrecientes a escala",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/minimizacion-costos-senda",
-      "script": "figures/micro1_minimizacion_costos_senda.py",
+      "script": "figures/microeconomia-i/micro1_minimizacion_costos_senda.py",
       "title": "Minimización de costos y senda de expansión de largo plazo",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/costos-factor-inferior-y-esquina",
-      "script": "figures/micro1_costos_factor_inferior_y_esquina.py",
+      "script": "figures/microeconomia-i/micro1_costos_factor_inferior_y_esquina.py",
       "title": "Senda de expansión con factor inferior y caso Leontief",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/costos-cp-y-envolvente-lp",
-      "script": "figures/micro1_costos_cp_y_envolvente_lp.py",
+      "script": "figures/microeconomia-i/micro1_costos_cp_y_envolvente_lp.py",
       "title": "Costos medios y marginales de corto plazo y envolvente LP",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/asignacion-dos-plantas",
-      "script": "figures/micro1_asignacion_dos_plantas.py",
+      "script": "figures/microeconomia-i/micro1_asignacion_dos_plantas.py",
       "title": "Asignación óptima de producción entre dos plantas",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/maximizacion-beneficio-cp",
-      "script": "figures/micro1_maximizacion_beneficio_cp.py",
+      "script": "figures/microeconomia-i/micro1_maximizacion_beneficio_cp.py",
       "title": "Maximización del beneficio a corto plazo con rectas isobeneficio",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/descomposicion-demanda-factor",
-      "script": "figures/micro1_descomposicion_demanda_factor.py",
+      "script": "figures/microeconomia-i/micro1_descomposicion_demanda_factor.py",
       "title": "Descomposición de demanda de factores ante caída del salario",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/oferta-empresa-cierre",
-      "script": "figures/micro1_oferta_empresa_cierre.py",
+      "script": "figures/microeconomia-i/micro1_oferta_empresa_cierre.py",
       "title": "Curva de oferta a corto plazo y punto de cierre",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/industria-lp-costos",
-      "script": "figures/micro1_industria_lp_costos.py",
+      "script": "figures/microeconomia-i/micro1_industria_lp_costos.py",
       "title": "Oferta de la industria a largo plazo según estructura de costos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/equilibrio-parcial-y-telarana",
-      "script": "figures/micro1_equilibrio_parcial_y_telarana.py",
+      "script": "figures/microeconomia-i/micro1_equilibrio_parcial_y_telarana.py",
       "title": "Equilibrio competitivo, bienestar y telaraña convergente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/telarana-convergente-vs-divergente",
-      "script": "figures/micro1_telarana_convergente_vs_divergente.py",
+      "script": "figures/microeconomia-i/micro1_telarana_convergente_vs_divergente.py",
       "title": "Estabilidad dinámica de la telaraña: convergente vs divergente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/controles-precios-y-cuotas",
-      "script": "figures/micro1_controles_precios_y_cuotas.py",
+      "script": "figures/microeconomia-i/micro1_controles_precios_y_cuotas.py",
       "title": "Controles de precios máximos, mínimos y pérdida de eficiencia",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/incidencia-impuestos-pie",
-      "script": "figures/micro1_incidencia_impuestos_pie.py",
+      "script": "figures/microeconomia-i/micro1_incidencia_impuestos_pie.py",
       "title": "Incidencia fiscal y triángulo de Harberger (PIE)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/practica-tarifas-tramos",
-      "script": "figures/micro1_practica_tarifas_tramos.py",
+      "script": "figures/microeconomia-i/micro1_practica_tarifas_tramos.py",
       "title": "Práctica 01: restricción presupuestaria con tarifas por tramos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/practica-slutsky-gasolina",
-      "script": "figures/micro1_practica_slutsky_gasolina.py",
+      "script": "figures/microeconomia-i/micro1_practica_slutsky_gasolina.py",
       "title": "Práctica 01: subsidio a la gasolina vs transferencia equivalente",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/practica-envolvente-dos-plantas",
-      "script": "figures/micro1_practica_envolvente_dos_plantas.py",
+      "script": "figures/microeconomia-i/micro1_practica_envolvente_dos_plantas.py",
       "title": "Práctica 02: minimización multi-planta y envolvente de costos",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-i/practica-frijolandia-arancel",
-      "script": "figures/micro1_practica_frijolandia_arancel.py",
+      "script": "figures/microeconomia-i/micro1_practica_frijolandia_arancel.py",
       "title": "Práctica 03: comercio internacional y arancel en Frijolandia",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-metodo-cientifico",
-      "script": "figures/clasica_v2_metodo.py",
+      "script": "figures/clasica/clasica_v2_metodo.py",
       "title": "Diagrama de flujo del método científico (Bolaños, Anexo 2)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-flujo-matrices",
-      "script": "figures/clasica_v2_matrices.py",
+      "script": "figures/clasica/clasica_v2_matrices.py",
       "title": "Descomposición física del producto y viabilidad de Perron-Frobenius",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-frontera-composiciones",
-      "script": "figures/clasica_v2_frontera_comp.py",
+      "script": "figures/clasica/clasica_v2_frontera_comp.py",
       "title": "Frontera salario-beneficio según signo de gamma y Ejemplo 11",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-linealizacion-mcp",
-      "script": "figures/clasica_v2_mcp_lin.py",
+      "script": "figures/clasica/clasica_v2_mcp_lin.py",
       "title": "Linealización r = R(1 - omega) e invarianza de la MCP",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-gravitacion-boggio",
-      "script": "figures/clasica_v2_gravitacion.py",
+      "script": "figures/clasica/clasica_v2_gravitacion.py",
       "title": "Gravitación de Boggio e hipérbola de demanda efectiva",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-torrens-bbk",
-      "script": "figures/clasica_v2_torrens.py",
+      "script": "figures/clasica/clasica_v2_torrens.py",
       "title": "Regímenes Torrens-BBK y trayectoria oscilante y_t B^{-1}",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-p1-descomposicion",
-      "script": "figures/clasica_v2_p1_descomp.py",
+      "script": "figures/clasica/clasica_v2_p1_descomp.py",
       "title": "Descomposición física de maíz y acero (Práctica 1)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-p1-wr-gamma",
-      "script": "figures/clasica_v2_p1_wr.py",
+      "script": "figures/clasica/clasica_v2_p1_wr.py",
       "title": "Frontera w_l1 - r para gamma > 0 vs gamma = 0 (Práctica 1)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-p2-recta-sraffa",
-      "script": "figures/clasica_v2_p2_mcp.py",
+      "script": "figures/clasica/clasica_v2_p2_mcp.py",
       "title": "Recta sraffiana r = R(1 - omega) con R = 1.1920 (Práctica 2)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "clasica/m2-p2-hiperbola",
-      "script": "figures/clasica_v2_p2_hip.py",
+      "script": "figures/clasica/clasica_v2_p2_hip.py",
       "title": "Hipérbola y*p = 50 y convergencia desde (20, 2.50) (Práctica 2)",
       "seed": "determinista (sin aleatoriedad)",
       "updated": "2026-12-06"
     },
     {
       "id": "microeconomia-ii/aversion-riesgo-comparada",
-      "script": "figures/micro2_aversion_riesgo_comparada.py",
+      "script": "figures/microeconomia-ii/micro2_aversion_riesgo_comparada.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/aversion-riesgo-comparada-light.svg",
         "public/assets/figures/microeconomia-ii/aversion-riesgo-comparada-dark.svg"
@@ -1410,7 +1340,7 @@
     },
     {
       "id": "microeconomia-ii/axiomas-preferencias",
-      "script": "figures/micro2_axiomas_preferencias.py",
+      "script": "figures/microeconomia-ii/micro2_axiomas_preferencias.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/axiomas-preferencias-light.svg",
         "public/assets/figures/microeconomia-ii/axiomas-preferencias-dark.svg"
@@ -1418,7 +1348,7 @@
     },
     {
       "id": "microeconomia-ii/bienes-publicos-freerider",
-      "script": "figures/micro2_bienes_publicos_freerider.py",
+      "script": "figures/microeconomia-ii/micro2_bienes_publicos_freerider.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/bienes-publicos-freerider-light.svg",
         "public/assets/figures/microeconomia-ii/bienes-publicos-freerider-dark.svg"
@@ -1426,7 +1356,7 @@
     },
     {
       "id": "microeconomia-ii/caja-edgeworth-contrato",
-      "script": "figures/micro2_caja_edgeworth_contrato.py",
+      "script": "figures/microeconomia-ii/micro2_caja_edgeworth_contrato.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/caja-edgeworth-contrato-light.svg",
         "public/assets/figures/microeconomia-ii/caja-edgeworth-contrato-dark.svg"
@@ -1434,7 +1364,7 @@
     },
     {
       "id": "microeconomia-ii/diferenciacion-rms-tts-tmt",
-      "script": "figures/micro2_diferenciacion_rms_tts_tmt.py",
+      "script": "figures/microeconomia-ii/micro2_diferenciacion_rms_tts_tmt.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/diferenciacion-rms-tts-tmt-light.svg",
         "public/assets/figures/microeconomia-ii/diferenciacion-rms-tts-tmt-dark.svg"
@@ -1442,7 +1372,7 @@
     },
     {
       "id": "microeconomia-ii/externalidad-cmgp-cmgs-pie",
-      "script": "figures/micro2_externalidad_cmgp_cmgs_pie.py",
+      "script": "figures/microeconomia-ii/micro2_externalidad_cmgp_cmgs_pie.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-light.svg",
         "public/assets/figures/microeconomia-ii/externalidad-cmgp-cmgs-pie-dark.svg"
@@ -1450,7 +1380,7 @@
     },
     {
       "id": "microeconomia-ii/fpp-conjunta-robinson",
-      "script": "figures/micro2_fpp_conjunta_robinson.py",
+      "script": "figures/microeconomia-ii/micro2_fpp_conjunta_robinson.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/fpp-conjunta-robinson-light.svg",
         "public/assets/figures/microeconomia-ii/fpp-conjunta-robinson-dark.svg"
@@ -1458,7 +1388,7 @@
     },
     {
       "id": "microeconomia-ii/fpp-tmt-autarquia",
-      "script": "figures/micro2_fpp_tmt_autarquia.py",
+      "script": "figures/microeconomia-ii/micro2_fpp_tmt_autarquia.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/fpp-tmt-autarquia-light.svg",
         "public/assets/figures/microeconomia-ii/fpp-tmt-autarquia-dark.svg"
@@ -1466,7 +1396,7 @@
     },
     {
       "id": "microeconomia-ii/frontera-bienestar-social",
-      "script": "figures/micro2_frontera_bienestar_social.py",
+      "script": "figures/microeconomia-ii/micro2_frontera_bienestar_social.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/frontera-bienestar-social-light.svg",
         "public/assets/figures/microeconomia-ii/frontera-bienestar-social-dark.svg"
@@ -1474,7 +1404,7 @@
     },
     {
       "id": "microeconomia-ii/jensen-equivalente-cierto",
-      "script": "figures/micro2_jensen_equivalente_cierto.py",
+      "script": "figures/microeconomia-ii/micro2_jensen_equivalente_cierto.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/jensen-equivalente-cierto-light.svg",
         "public/assets/figures/microeconomia-ii/jensen-equivalente-cierto-dark.svg"
@@ -1482,7 +1412,7 @@
     },
     {
       "id": "microeconomia-ii/normas-vs-impuestos",
-      "script": "figures/micro2_normas_vs_impuestos.py",
+      "script": "figures/microeconomia-ii/micro2_normas_vs_impuestos.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/normas-vs-impuestos-light.svg",
         "public/assets/figures/microeconomia-ii/normas-vs-impuestos-dark.svg"
@@ -1490,7 +1420,7 @@
     },
     {
       "id": "microeconomia-ii/practica1-edgeworth-esquina",
-      "script": "figures/micro2_practica1_edgeworth_esquina.py",
+      "script": "figures/microeconomia-ii/micro2_practica1_edgeworth_esquina.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-light.svg",
         "public/assets/figures/microeconomia-ii/practica1-edgeworth-esquina-dark.svg"
@@ -1498,7 +1428,7 @@
     },
     {
       "id": "microeconomia-ii/practica3-deposito-reembolsable",
-      "script": "figures/micro2_practica3_deposito_reembolsable.py",
+      "script": "figures/microeconomia-ii/micro2_practica3_deposito_reembolsable.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-light.svg",
         "public/assets/figures/microeconomia-ii/practica3-deposito-reembolsable-dark.svg"
@@ -1506,7 +1436,7 @@
     },
     {
       "id": "microeconomia-ii/practica5-seleccion-adversa-seguros",
-      "script": "figures/micro2_practica5_seleccion_adversa_seguros.py",
+      "script": "figures/microeconomia-ii/micro2_practica5_seleccion_adversa_seguros.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/practica5-seleccion-adversa-seguros-light.svg",
         "public/assets/figures/microeconomia-ii/practica5-seleccion-adversa-seguros-dark.svg"
@@ -1514,7 +1444,7 @@
     },
     {
       "id": "microeconomia-ii/preferencias-unimodales-black",
-      "script": "figures/micro2_preferencias_unimodales_black.py",
+      "script": "figures/microeconomia-ii/micro2_preferencias_unimodales_black.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/preferencias-unimodales-black-light.svg",
         "public/assets/figures/microeconomia-ii/preferencias-unimodales-black-dark.svg"
@@ -1522,7 +1452,7 @@
     },
     {
       "id": "microeconomia-ii/redes-masa-critica",
-      "script": "figures/micro2_redes_masa_critica.py",
+      "script": "figures/microeconomia-ii/micro2_redes_masa_critica.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/redes-masa-critica-light.svg",
         "public/assets/figures/microeconomia-ii/redes-masa-critica-dark.svg"
@@ -1530,7 +1460,7 @@
     },
     {
       "id": "microeconomia-ii/riesgo-moral-contrato",
-      "script": "figures/micro2_riesgo_moral_contrato.py",
+      "script": "figures/microeconomia-ii/micro2_riesgo_moral_contrato.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/riesgo-moral-contrato-light.svg",
         "public/assets/figures/microeconomia-ii/riesgo-moral-contrato-dark.svg"
@@ -1538,7 +1468,7 @@
     },
     {
       "id": "microeconomia-ii/samuelson-suma-vertical",
-      "script": "figures/micro2_samuelson_suma_vertical.py",
+      "script": "figures/microeconomia-ii/micro2_samuelson_suma_vertical.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/samuelson-suma-vertical-light.svg",
         "public/assets/figures/microeconomia-ii/samuelson-suma-vertical-dark.svg"
@@ -1546,7 +1476,7 @@
     },
     {
       "id": "microeconomia-ii/seguros-capm-sml",
-      "script": "figures/micro2_seguros_capm_sml.py",
+      "script": "figures/microeconomia-ii/micro2_seguros_capm_sml.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/seguros-capm-sml-light.svg",
         "public/assets/figures/microeconomia-ii/seguros-capm-sml-dark.svg"
@@ -1554,7 +1484,7 @@
     },
     {
       "id": "microeconomia-ii/spence-equilibrio-separador",
-      "script": "figures/micro2_spence_equilibrio_separador.py",
+      "script": "figures/microeconomia-ii/micro2_spence_equilibrio_separador.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/spence-equilibrio-separador-light.svg",
         "public/assets/figures/microeconomia-ii/spence-equilibrio-separador-dark.svg"
@@ -1562,7 +1492,7 @@
     },
     {
       "id": "microeconomia-ii/tobon-vasco-mitigacion",
-      "script": "figures/micro2_tobon_vasco_mitigacion.py",
+      "script": "figures/microeconomia-ii/micro2_tobon_vasco_mitigacion.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-light.svg",
         "public/assets/figures/microeconomia-ii/tobon-vasco-mitigacion-dark.svg"
@@ -1570,7 +1500,7 @@
     },
     {
       "id": "microeconomia-ii/walras-exceso-demanda",
-      "script": "figures/micro2_walras_exceso_demanda.py",
+      "script": "figures/microeconomia-ii/micro2_walras_exceso_demanda.py",
       "outputs": [
         "public/assets/figures/microeconomia-ii/walras-exceso-demanda-light.svg",
         "public/assets/figures/microeconomia-ii/walras-exceso-demanda-dark.svg"
@@ -1578,7 +1508,7 @@
     },
     {
       "id": "macroeconomia/solow-hechos-estilizados-pib",
-      "script": "figures/macro_solow_hechos_estilizados_pib.py",
+      "script": "figures/macroeconomia/macro_solow_hechos_estilizados_pib.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-hechos-estilizados-pib-light.svg",
         "public/assets/figures/macroeconomia/solow-hechos-estilizados-pib-dark.svg"
@@ -1586,7 +1516,7 @@
     },
     {
       "id": "macroeconomia/solow-ahorro-poblacion-inversion",
-      "script": "figures/macro_solow_ahorro_poblacion_inversion.py",
+      "script": "figures/macroeconomia/macro_solow_ahorro_poblacion_inversion.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-ahorro-poblacion-inversion-light.svg",
         "public/assets/figures/macroeconomia/solow-ahorro-poblacion-inversion-dark.svg"
@@ -1594,7 +1524,7 @@
     },
     {
       "id": "macroeconomia/solow-funcion-produccion-inada",
-      "script": "figures/macro_solow_funcion_produccion_inada.py",
+      "script": "figures/macroeconomia/macro_solow_funcion_produccion_inada.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-funcion-produccion-inada-light.svg",
         "public/assets/figures/macroeconomia/solow-funcion-produccion-inada-dark.svg"
@@ -1602,7 +1532,7 @@
     },
     {
       "id": "macroeconomia/solow-tasa-crecimiento-k",
-      "script": "figures/macro_solow_tasa_crecimiento_k.py",
+      "script": "figures/macroeconomia/macro_solow_tasa_crecimiento_k.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-tasa-crecimiento-k-light.svg",
         "public/assets/figures/macroeconomia/solow-tasa-crecimiento-k-dark.svg"
@@ -1610,7 +1540,7 @@
     },
     {
       "id": "macroeconomia/solow-diagrama-fundamental",
-      "script": "figures/macro_solow_diagrama_fundamental.py",
+      "script": "figures/macroeconomia/macro_solow_diagrama_fundamental.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-diagrama-fundamental-light.svg",
         "public/assets/figures/macroeconomia/solow-diagrama-fundamental-dark.svg"
@@ -1618,7 +1548,7 @@
     },
     {
       "id": "macroeconomia/solow-choque-ahorro",
-      "script": "figures/macro_solow_choque_ahorro.py",
+      "script": "figures/macroeconomia/macro_solow_choque_ahorro.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-choque-ahorro-light.svg",
         "public/assets/figures/macroeconomia/solow-choque-ahorro-dark.svg"
@@ -1626,7 +1556,7 @@
     },
     {
       "id": "macroeconomia/solow-regla-oro-consumo",
-      "script": "figures/macro_solow_regla_oro_consumo.py",
+      "script": "figures/macroeconomia/macro_solow_regla_oro_consumo.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-regla-oro-consumo-light.svg",
         "public/assets/figures/macroeconomia/solow-regla-oro-consumo-dark.svg"
@@ -1634,7 +1564,7 @@
     },
     {
       "id": "macroeconomia/solow-ineficiencia-dinamica",
-      "script": "figures/macro_solow_ineficiencia_dinamica.py",
+      "script": "figures/macroeconomia/macro_solow_ineficiencia_dinamica.py",
       "outputs": [
         "public/assets/figures/macroeconomia/solow-ineficiencia-dinamica-light.svg",
         "public/assets/figures/macroeconomia/solow-ineficiencia-dinamica-dark.svg"
