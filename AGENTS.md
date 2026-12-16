@@ -1,167 +1,155 @@
-## Development
+# Guía de Arquitectura y Mantenimiento — Ecoudea (`AGENTS.md`)
 
-When starting the dev server, use background mode:
+> **Fuente única de verdad** para humanos y agentes de IA. `CLAUDE.md` enlaza a este archivo para evitar instrucciones duplicadas o contradictorias.
 
-```
-astro dev --background
-```
+## 1. Estructura del repositorio
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Build & Deploy
-
-```
-npm run build    # astro build + gzip precompression (GitHub Pages)
-```
-
-- `dist/` is gzip-precompressed by `scripts/gzip.mjs` — GitHub Pages serves `.gz` automatically.
-- Deploy is automatic via `.github/workflows/deploy.yml` on push to `master` (~2 min).
-- `npm install` (not `npm ci`) — the lockfile can drift.
-- Settings → Pages → Source must be "GitHub Actions".
-
-## Content Structure (for efficient commits)
-
-```
-src/content/courses/*.md   # course metadata (title, description, category, order)
-src/content/classes/*.md   # one file per class (frontmatter + Markdown body)
-src/pages/                 # routes (index, cursos/[course], cursos/[course]/[class], acercade)
-src/components/            # Astro components (Navbar, Footer, CourseCard, ...)
-public/assets/             # static: images, KaTeX, fonts, JS helpers
-```
-
-Guidelines:
-
-- **One class = one file.** Editing a class never touches other files → small, reviewable commits.
-- **Never edit `public/assets/` blindly.** Images there are referenced by name from Markdown; use `tools/optimize-images.ps1` for optimization (writes to a separate folder, never overwrites).
-- **Frontmatter of classes:** `title`, `course` (course id), `order` (sequential), `classType` (`clase`|`practica`|`presentacion`|`guia`), optional `description`, `tags`, `math` (`true` if LaTeX — controls KaTeX loading).
-- **New course:** add `src/content/courses/<id>.md` + classes referencing `course: <id>`.
-
-## Math (KaTeX SSR)
-
-Las fórmulas se renderizan **en el build** con KaTeX (sin JS en el cliente, sin
-recuadro gris ni parpadeo). Pipeline en `astro.config.mjs`:
-
-- `remark-math` + `remarkNormalizeMath` (`src/lib/markdown-math.mjs`): protege
-  `_`/`\\` y convierte code-spans, `$...$` y entornos display.
-- `rehypeMathNormalize`: normaliza `<script type="math/tex">`, HTML crudo y
-  desenvuelve `<code>` que envuelve math.
-- `rehype-katex`: renderiza a HTML + MathML.
-- El CSS se importa desde el paquete `katex` en las páginas con fórmulas, así
-  que las fuentes se empaquetan con Vite (no hay rutas `/assets/...` rotas).
-
-Al agregar o editar contenido con LaTeX, ejecuta `npm run content:fix`
-(normaliza delimitadores `$$`, re-indenta los bloques `$$` de los ítems de lista,
-arregla listas `1.` pegadas a HTML crudo y `$` dentro de `<pre>`, y limpia
-referencias `\label`).
-
-**En `.astro`:** escapa las llaves de `\begin{...}` como `&#123;` / `&#125;`
-(Astro interpreta `{...}` como expresión). Ejemplo: `\begin&#123;pmatrix&#125;`.
-
-### Notación perfecta para notas (`.md`) y errores comunes a evitar
-
-Para evitar errores de renderizado en notas y prácticas:
-
-1. **Nunca envuelvas en backticks (`` `...` ``) espacios para completar, números sueltos ni fórmulas nuevas:**
-   - `.prose-class code` estiliza todo `<code>` como una píldora verde con borde. Escribir `` `___` `` o `` `1` `` genera recuadros verdes confusos en medio de la prosa.
-   - **Fórmulas inline:** escribe `$x$` directamente (sin backticks). La sintaxis `` `$x$` `` solo existe por compatibilidad heredada de R Markdown.
-   - **Espacios para completar en prácticas:** usa texto claro sin backticks y con pista semántica, p. ej. `**[ ___ (aumento / caída) ]**` o `[ ______ ]` (nunca `___` suelto al inicio de una línea porque CommonMark lo convierte en `<hr>`).
-2. **Delimitadores display `$$` siempre solos en su propia línea:**
-   - Correcto: `$$` en una línea, el contenido LaTeX en las siguientes, y `$$` en su propia línea. Nunca `$$\begin{align*}` ni `\end{align*}$$` pegados en la misma línea (`remark-math` los parsea como inline y rompe el bloque).
-3. **Indentación de `$$` dentro de listas:**
-   - Si un bloque `$$...$$` pertenece a un ítem (`1.` o `-`), debe mantener la indentación del ítem (3–4 espacios); si queda en columna 0, CommonMark cierra la lista y rompe el formato siguiente.
-4. **Línea en blanco antes de listas numeradas tras HTML crudo o `$$`:**
-   - Deja una línea vacía después de `</ol>`, `</div>` o `$$` antes de continuar con `2.` para que CommonMark no absorba el número del ítem.
-5. **Símbolo `$` literal:**
-   - En prosa usa `\$` (dos `$` sin escapar en el mismo párrafo abren modo matemático); dentro de `<pre>...</pre>` usa `&#36;` (p. ej. `datos&#36;col`).
-6. **KaTeX y `\text{...}`:**
-   - Usa las macros globales de `src/lib/katex-macros.mjs` (`\E`, `\Var`, `\Cov`, `\Corr`, `\Prob`, `\R`, `\N`, `\Z`, `\iid`, `\dd`, `\argmax`, `\argmin`, `\given`, `\xb`).
-   - No uses `\label`, `\nonumber` ni `\notag`; para ecuaciones referenciables usa `\tag{id}` + `$\ref{id}$`. Dentro de `\text{...}` escapa `_` y `#` (`\_`, `\#`).
-7. **Bloques didácticos:**
-   - Usa `:::definicion Título` … `:::` (soportados por `src/lib/remark-blocks.mjs`), no etiquetas JSX/HTML inventadas.
-8. **Links entre clases ("Recorderis"):**
-   - Usa `[concepto](/cursos/<curso>/<clase> "Recorderis breve opcional")` en cualquier `.md`. `astro.config.mjs` añade el `base` automáticamente y `enhance.js` muestra el enlace en azul (`.class-ref`) con ventana emergente de recordatorio (o el resumen de `public/assets/data/class-links.json` si se omite el título).
-9. **Vocabulario / notas desplegables al margen (`<Def>`):**
-   - Usa `<Def title="Palabra" text="Definición breve.">palabra</Def>` para palabras poco comunes o conceptos auxiliares. En escritorio (`xl`) aparece un rectángulo compacto plegado en el margen izquierdo; en móvil abre un popover discreto.
-10. **Validación obligatoria antes de commit:**
-    - `npm run content:fix && npm run build && npm run check:math` (exige 0 errores de KaTeX y 0 bloques `$$` sin convertir).
-11. **Evitar rayas (`—...—`) en citas, subtítulos o enumeraciones largas:**
-    - Para referencias bibliográficas, ejercicios o aclaraciones largas, usa **paréntesis `(...)`** en lugar de rayas (`—Zill & Wright, Ej. 8—` → `(Zill & Wright, Ej. 8)`; `**ILATE** (Inversas, Logarítmicas, ...)`). Las rayas pegadas sin espacio a palabras largas o fórmulas inline crean bloques indivisibles y saltos/espacios irregulares en el texto.
-
-## Commit Convention
-
-Conventional Commits, one logical change per commit:
-
-```
-feat:       new feature / new course / new class
-fix:        bug fix (e.g. LaTeX, links, layout)
-perf:       performance (gzip, prefetch, images)
-refactor:   code changes without behavior change
-style:      typography, colors, spacing
-docs:       AGENTS.md, README, comments
-chore:      tooling, config, deps
+```text
+/
+├── src/
+│   ├── content/
+│   │   ├── courses/*.md           # Metadatos de cursos activos (9 cursos)
+│   │   └── classes/*.md           # Clases activas en carpeta plana (194 archivos, prefijo <curso>-...)
+│   ├── content.config.ts          # Esquemas Zod de Astro Content Collections (courses, classes)
+│   ├── pages/                     # Rutas Astro (index, cursos/[course], cursos/[course]/[class], glosario, laboratorio, millonario, tablero-latex, descargas, acercade)
+│   ├── components/                # Componentes Astro reutilizables (Navbar, Footer, CourseCard, Breadcrumbs, ...)
+│   ├── layouts/                   # BaseLayout (SEO, tema claro/oscuro, KaTeX, herramientas de lectura)
+│   ├── lib/                       # Utilidades (markdown-math.mjs, katex-macros.mjs, remark-blocks.mjs, url.ts, ecuaciones.json, glosario.json)
+│   └── styles/                    # Estilos globales (Tailwind CSS v4)
+├── figures/
+│   ├── style.py                   # Sistema de diseño editorial dual-theme (setup_eco, setup_grid, ROLES, THEMES, save)
+│   ├── overlap.py                 # Detector automático de solapamiento de etiquetas/elementos
+│   ├── check_figures.py           # Validador CLI (npm run figures:check)
+│   ├── manifest.json              # Registro canónico de las 220 figuras activas (id -> script)
+│   └── <curso>/*.py               # Scripts Matplotlib organizados por curso (clasica, estadistica, juegos, macroeconomia, matematicas-i, matematicas-iii, microeconomia-i, microeconomia-ii)
+├── public/
+│   └── assets/
+│       ├── figures/<curso>/*.svg  # SVGs generados en pares -light.svg y -dark.svg
+│       ├── images/                # Portadas e imágenes estáticas
+│       └── js/                    # Scripts de cliente (enhance.js, eco-plot, etc.)
+├── data/
+│   └── millonario-src/<curso>/    # Bancos de preguntas JSON por clase para el juego Millonario
+├── scripts/
+│   ├── *.cjs / *.mjs              # Scripts activos (build, prebuild, content:fix, checks, figures, millonario)
+│   └── legacy/                    # Scripts históricos de migración única (no usados en CI ni package.json)
+├── archive/
+│   ├── classes/                   # Clases y cursos archivados (incl. economia-clasica-v1)
+│   ├── courses/                   # Cursos heredados archivados
+│   ├── figures/                   # Scripts y SVGs huérfanos o de versiones v1 archivadas
+│   └── manifest.json              # Slugs archivados (generan páginas de aviso noindex sin 404)
+├── docs/
+│   ├── estructura-cursos.md       # Mapa completo de cursos, unidades, clases y rangos de order
+│   ├── GUIA_GRAFICAS_ECOUDEA.md   # Guía maestra de diseño de figuras SVG
+│   ├── graficas/                  # Taxonomía, patrones y reglas anti-solapamiento
+│   └── ejemplos/                  # Ejemplos internos (incl. prueba-latex.md)
+└── tools/                         # Utilidades locales de optimización de medios (PowerShell)
 ```
 
-Examples: `feat: add estadistica-iii course`, `fix: repair LaTeX in clase-04`, `perf: gzip assets`.
+---
 
-Commit scoped to content: `git add src/content/classes/estadistica-i-clase-05.md` + `feat(estadistica-i): add clase-05`.
+## 2. Contrato de contenido (`src/content/`)
 
-## Image Optimization
+### Regla de almacenamiento y URLs
+- **Carpeta plana obligatoria en `src/content/classes/`:** cada clase es un archivo `.md` con prefijo estricto `<curso>-...` (por ejemplo, `macroeconomia-i-clase-24.md`, `microeconomia-i-practica-01.md`). Astro genera la ruta `/cursos/<course>/<id>` usando el nombre de archivo sin `.md`.
+- **Nunca cambies el nombre de un archivo publicado** sin actualizar enlaces internos ("Recorderis"), `data/millonario-src/` y, si aplica, registrar el slug anterior en `src/lib/legacy-slugs.json` o `archive/manifest.json`.
+- **Regla de `order`:** todos los cursos inician en `order: 1` (presentación, índice o primera clase) e incrementan de 1 en 1 (`1..N`) sin huecos ni duplicados. Consulta el mapa vigente en [`docs/estructura-cursos.md`](docs/estructura-cursos.md).
 
-`tools/optimize-images.ps1` — safe ffmpeg-based optimizer (WebP/AVIF, resizes, never touches originals):
-
-```
-.\tools\optimize-images.ps1 -Source "D:\Ecoudea-master\public\assets\images" -Out "D:\imgs-web" -MaxWidth 1200
-```
-
-## Figures (Ecoudea)
-
-Al crear o mejorar figuras SVG para clases `.md`:
-
-- **Guía maestra obligatoria:** [`docs/GUIA_GRAFICAS_ECOUDEA.md`](docs/GUIA_GRAFICAS_ECOUDEA.md) (flujo de 6 pasos y Prompt Maestro).
-- **Taxonomía de patrones y propiedades matemáticas:** [`docs/graficas/taxonomia_y_patrones.md`](docs/graficas/taxonomia_y_patrones.md).
-- **API de `figures/style.py` y reglas anti-solapamiento (`figures/overlap.py`):** [`docs/graficas/reglas_anti_solapamiento_y_estilo.md`](docs/graficas/reglas_anti_solapamiento_y_estilo.md).
-- **Regla crítica multi-panel (contraste `light`/`dark`):** **NUNCA** llamar a `plt.subplots(...)` directamente sin pasar por `figures/style.py`. En figuras de 2 o más paneles usar siempre `setup_grid(theme, nrows, ncols, figsize=...)` (o `setup_eco(theme)` para 1 panel); de lo contrario `plt.rcParams` conserva colores negros por defecto en ejes, ticks y espinas cerradas en modo oscuro.
-- **Comandos:** registrar en `figures/manifest.json`, generar con `npm run figures -- <id>` y validar con `python figures/check_figures.py <id>` (**0 errores y 0 avisos** en `light` y `dark`).
-
-## Ground truth (verificado 2026-10-23)
-
-- Raíz canónica: `D:\Ecoudea-master` (rama `master` → `origin/master`, tag `v1-legacy` = estado original).
-- Contenido: 147 clases en 11 ids de curso, 10 archivos de curso. `estadistica-y-probabilidades` (20 clases) no tiene archivo de curso → huérfanas (ver `docs/ESTADO.md`).
-- Metadatos muertos: `bibliography` apunta a `referencias.bib` inexistente (147 clases); `tags` 0 usos; `video*` 0 usos; `unlockMode: sequential` 0 cursos.
-- Base path: `BASE_PATH` / `SITE_URL` por entorno (default `/Ecoudea`); helper `src/lib/url.ts`. 52 usos literales de `${base}` pendientes de migrar (grep de cierre en Fase 8).
-- Componentes sin importar: `Accordion.astro`, `BackToTop.astro`. Deps sin usar: `pagefind`, `@fontsource-variable/space-grotesk`.
-
-## Code Intelligence (MCP)
-
-This project is indexed with **codebase-memory-mcp** (DeusData). The knowledge graph is served via MCP and available as the `codebase-memory` server in OpenCode.
-
-**Before reading many files, use MCP tools to answer structural questions in far fewer tokens:**
-
-- `search_graph` — find functions/classes/routes by name or semantic meaning
-- `get_architecture` — overall structure of components, modules, dependencies
-- `trace_path` — call chains (who calls what, depth up to 5)
-- `get_code_snippet` — fetch exact code by node ID
-- `query_graph` — Cypher-style multi-hop queries
-
-The indexed project name is `D-Ecoudea-master` (root: `D:/Ecoudea-master`). The index is stored locally and auto-syncs on file changes.
-
-To re-index after major changes (or on a new machine), run:
-
-```
-codebase-memory-mcp cli index_repository --repo-path "D:\Ecoudea-master" --mode deep
+### Frontmatter YAML (`src/content.config.ts`)
+```yaml
+---
+title: "Clase 01: Título claro de la clase"
+course: "macroeconomia-i"             # ID exacto del archivo en src/content/courses/<id>.md
+order: 1                              # Entero secuencial 1..N sin huecos ni duplicados
+classType: "clase"                    # clase | practica | presentacion | guia
+unit: "Unidad 1: Nombre de unidad"    # Opcional: agrupa el índice del curso
+description: "Resumen breve para SEO y tarjetas."
+math: true                            # true si contiene fórmulas LaTeX
+conceptos: ["Concepto A", "Concepto B"] # Opcional: alimenta el glosario
+bloom: ["entender", "aplicar"]        # Opcional: string o arreglo de niveles de Bloom
+interactive: false                    # Opcional: true si usa <eco-plot>
+draft: false                          # Opcional: true oculta de build, sitemap y búsqueda
+---
 ```
 
-(Binary is the npm global install; UI option `--ui=true` serves a 3D graph at `http://localhost:9749`.)
+---
 
-## Documentation
+## 3. Reglas de Markdown y KaTeX (SSR)
 
-Full documentation: https://docs.astro.build
+Las fórmulas se renderizan **en el build** con KaTeX (`astro.config.mjs`: `remark-math` + `remarkNormalizeMath` + `rehypeMathNormalize` + `rehype-katex`).
 
-Consult these guides before working on related tasks:
+1. **Nunca envuelvas fórmulas en backticks (`` `...` ``):** escribe `$x$` directamente. Tampoco uses backticks para espacios en blanco o números sueltos en prosa (`.prose-class code` los estiliza como píldoras verdes). Para espacios en prácticas usa `**[ ___ (pista) ]**`.
+2. **Delimitadores display `$$` siempre solos en su propia línea:** nunca escribas `$$\begin{align*}` ni `\end{align*}$$` en la misma línea.
+3. **Indentación de `$$` dentro de listas:** mantén 3–4 espacios de indentación dentro de ítems `1.` o `-` para no romper la lista de CommonMark.
+4. **Línea en blanco antes de listas numeradas tras HTML crudo o `$$`.**
+5. **Símbolo `$` literal:** en prosa escribe `\$` (ej. `\$100`); dentro de `<pre>` usa `&#36;`. **Nunca pongas `\$` dentro de `$...$`** (escribe `$P_t =$ \$1` o `\$$2^k$`).
+6. **Macros y ecuaciones referenciables:** usa las macros de [`src/lib/katex-macros.mjs`](src/lib/katex-macros.mjs) (`\E`, `\Var`, `\Cov`, `\Corr`, `\Prob`, `\R`, `\N`, `\Z`, `\iid`, `\dd`, `\argmax`, `\argmin`, `\given`, `\xb`). No uses `\label`, `\nonumber` ni `\notag`; usa `\tag{id}` + `$\ref{id}$`. Dentro de `\text{...}` escapa `_` y `#` (`\_`, `\#`).
+7. **Bloques didácticos:** usa `:::definicion Título` … `:::` (`src/lib/remark-blocks.mjs`).
+8. **Enlaces "Recorderis" entre clases:** `[concepto](/cursos/<curso>/<clase> "Recorderis breve opcional")`.
+9. **Vocabulario al margen:** `<Def title="Palabra" text="Definición breve.">palabra</Def>`.
+10. **En archivos `.astro`:** escapa llaves de LaTeX como `&#123;` / `&#125;`.
+11. **Puntuación:** prefiere paréntesis `(...)` en lugar de rayas `—...—` en citas o aclaraciones largas.
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+---
+
+## 4. Figuras SVG (`figures/` y `public/assets/figures/`)
+
+- **Documentación obligatoria:** [`docs/GUIA_GRAFICAS_ECOUDEA.md`](docs/GUIA_GRAFICAS_ECOUDEA.md), [`docs/graficas/taxonomia_y_patrones.md`](docs/graficas/taxonomia_y_patrones.md) y [`docs/graficas/reglas_anti_solapamiento_y_estilo.md`](docs/graficas/reglas_anti_solapamiento_y_estilo.md).
+- **Regla crítica de contraste `light`/`dark`:** **NUNCA** llames a `plt.subplots(...)` directamente sin pasar por `figures/style.py`. Usa siempre `setup_eco(theme)` (1 panel) o `setup_grid(theme, nrows, ncols, figsize=...)` (multi-panel).
+- **Ubicación de scripts:** coloca cada script en `figures/<curso>/<nombre>.py` (en la raíz de `figures/` solo van `style.py`, `overlap.py`, `check_figures.py` y `manifest.json`). Al inicio del script incluye:
+  ```python
+  import os, sys
+  sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+  ```
+- **Incrustación en Markdown (dual-theme):**
+  ```html
+  <figure class="eco-fig">
+    <img src="/assets/figures/<curso>/<id>-light.svg" alt="Descripción accesible" class="fig-light" loading="lazy" />
+    <img src="/assets/figures/<curso>/<id>-dark.svg" alt="Descripción accesible" class="fig-dark" loading="lazy" />
+    <figcaption>Pie de figura explicativo.</figcaption>
+  </figure>
+  ```
+  (`remarkBaseImages` / `rehypeBaseImages` anteponen `BASE_PATH` automáticamente).
+
+---
+
+## 5. Flujos paso a paso
+
+### Agregar una nueva clase o práctica
+1. Crea `src/content/classes/<curso>-clase-NN-<slug>.md` (o usa `npm run new:lesson`).
+2. Asigna el siguiente `order` consecutivo (`N+1`) y el `unit` correspondiente.
+3. Si agregas preguntas de Millonario, añádelas en `data/millonario-src/<curso>/`.
+4. Valida: `npm run content:fix && npm run build && npm run check:math && npm run check:links && npm run check:seo`.
+
+### Agregar una nueva figura SVG
+1. Crea el script en `figures/<curso>/<nombre>.py` usando `setup_eco`/`setup_grid` y `save(...)` de `figures/style.py`.
+2. Regístrala en `figures/manifest.json` (`id`, `script`, `title`, `seed`, `updated`).
+3. Genera ambos temas: `npm run figures -- <curso>/<id>`.
+4. Valida 0 errores y 0 avisos: `python figures/check_figures.py <curso>/<id>`.
+5. Incrusta los pares `-light.svg` y `-dark.svg` en el `.md` y ejecuta `npm run build && npm run check:links`.
+
+---
+
+## 6. Comandos oficiales
+
+| Comando | Propósito |
+| :--- | :--- |
+| `npm install` | Instala dependencias (no usar `npm ci`, el lockfile puede variar). |
+| `astro dev --background` | Inicia el servidor local en segundo plano (`astro dev stop` / `status` / `logs`). |
+| `npm run content:fix` | Normaliza `$$`, indentación en listas, listas tras HTML y `$` en `<pre>`. |
+| `npm run build` | `prebuild` (`gen-indices.cjs`) + `astro build` + `post-eqrefs` + `cache-bust-figures` + `pagefind` + `offline-manifest` + `gzip`. |
+| `npm run check:math` | Verifica 0 errores de KaTeX y 0 bloques `$$` sin renderizar en `dist/`. |
+| `npm run check:links` | Verifica 0 enlaces/imágenes rotos y 0 referencias a `localhost` en `dist/`. |
+| `npm run check:seo` | Valida `sitemap` y `robots.txt`. |
+| `npm run check:offline` | Verifica el manifiesto offline / PWA. |
+| `npm run figures -- <id>` | Genera/regenera una figura (`light` + `dark`) desde `figures/manifest.json`. |
+| `npm run figures:check` | Ejecuta `python figures/check_figures.py` sobre todas las figuras registradas. |
+| `npm run new:course` / `new:lesson` | Asistentes para crear nuevos cursos o clases. |
+
+---
+
+## 7. Convención de commits y despliegue
+
+- **Conventional Commits** (un cambio lógico por commit): `feat:`, `fix:`, `perf:`, `refactor:`, `style:`, `docs:`, `chore:`.
+  Ejemplo: `feat(macroeconomia-i): add clase-27`, `fix(matematicas-ii): repair LaTeX in practica-01`.
+- **Despliegue:** automático vía `.github/workflows/deploy.yml` en cada push a `master` (`BASE_PATH=/Ecoudea`, `SITE_URL=https://ecoudea2025.github.io`, `dist/` precomprimido con gzip).
+- **Estado actual verificado:** 9 cursos activos, 194 clases activas (`order: 1..N`), 220 figuras activas registradas en `figures/manifest.json`.
