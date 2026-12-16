@@ -2,224 +2,62 @@
   "economia-clasica-28-objeto-metodo-enfoque-clasico": {
     "course": "economia-clasica",
     "title": "Clase 01: Objeto, Método y Enfoque Clásico vs. Neoclásico",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Objeto de la economía política, método de abstracción progresiva y contraste estructural entre los enfoques clásico y neoclásico."
   },
   "economia-clasica-29-estructura-productiva-y-matrices": {
     "course": "economia-clasica",
     "title": "Clase 02: Estructura Productiva, Matrices A y B e Inversa de Leontief",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Formalización matricial del sistema productivo clásico: matriz técnica A, matriz sociotécnica B, excedente social e inversa de Leontief."
   },
   "economia-clasica-30-precios-relativos-trabajo-y-salario": {
     "course": "economia-clasica",
     "title": "Clase 03: Precios Relativos, Sistemas Matriciales, Trabajo y Salario",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Precios relativos y absolutos, ausencia del dinero, formas matriciales del sistema de precios, homogenización del trabajo y salario natural."
   },
   "economia-clasica-31-adam-smith-precios-naturales-y-componentes": {
     "course": "economia-clasica",
     "title": "Clase 04: Adam Smith, Trabajo Comandado y Teoría de los Componentes",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Los dos problemas del valor en Adam Smith: trabajo comandado como patrón, teoría de los componentes y la circularidad lógica en el beneficio."
   },
   "economia-clasica-32-david-ricardo-trigo-valor-trabajo-y-distribucion": {
     "course": "economia-clasica",
     "title": "Clase 05: David Ricardo, Trigo-Trigo, Valor-Trabajo y Distribución",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Teoría ricardiana de los precios: modelo del cereal con renta diferencial, valor-trabajo, composiciones de capital y relación inversa w-r."
   },
   "economia-clasica-33-piero-sraffa-precios-produccion-y-mercancia-patron": {
     "course": "economia-clasica",
     "title": "Clase 06: Piero Sraffa, Precios de Producción y Mercancía Patrón",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Sistema sraffiano provisional y definitivo, matrices descomponibles, frontera salario-beneficio y construcción matricial de la MCP."
   },
   "economia-clasica-34-gravitacion-precios-de-mercado-y-competencia": {
     "course": "economia-clasica",
     "title": "Clase 07: Gravitación, Precios de Mercado y Modelo de Boggio",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Regla Cantillon-Smith, gravitación y mano invisible en competencia real vs. teórica, aportes de Ricardo y Marx, y modelo dinámico de Boggio."
   },
   "economia-clasica-35-precios-de-reproduccion-torrens-y-bbk": {
     "course": "economia-clasica",
     "title": "Clase 08: Precios de Reproducción: Modelos de Torrens y BBK",
-    "unit": "Módulo II: Formalización Matricial y Dinámica Clásica",
+    "unit": "Formalización Matricial y Dinámica Clásica",
     "summary": "Unificación de equilibrio y desequilibrio mediante precios de reproducción: despliegue matricial de Torrens y modelo BBK con consumo."
   },
   "economia-clasica-36-practica-01-matrices-produccion-y-ricardo": {
     "course": "economia-clasica",
     "title": "Práctica 01: Matrices Productivas, Trabajo y Teoría Ricardiana",
-    "unit": "Módulo II: Prácticas Matriciales",
+    "unit": "Prácticas Matriciales",
     "summary": "Ejercicios resueltos paso a paso sobre matrices A, B, inversa de Leontief, homogenización laboral, Smith y Ricardo."
   },
   "economia-clasica-37-practica-02-sraffa-mcp-gravitacion-y-reproduccion": {
     "course": "economia-clasica",
     "title": "Práctica 02: Sraffa, Mercancía Patrón, Gravitación y Reproducción",
-    "unit": "Módulo II: Prácticas Matriciales",
+    "unit": "Prácticas Matriciales",
     "summary": "Ejercicios resueltos sobre sistema sraffiano, bienes no básicos, construcción de la MCP, modelo de Boggio, Torrens y BBK."
-  },
-  "economia-clasica-clase-02-sociedad-mercado": {
-    "course": "economia-clasica",
-    "title": "Clase 02: La sociedad de mercado",
-    "unit": "",
-    "summary": "Sistema económico, sociedad de mercado y sus cuatro rasgos: intercambio, descentralización, interés propio y propiedad privada."
-  },
-  "economia-clasica-clase-03-regulacion-equilibrio": {
-    "course": "economia-clasica",
-    "title": "Clase 03: Regulación por los mercados y equilibrio",
-    "unit": "",
-    "summary": "El problema de la coordinación, el sistema de precios como mecanismo y las nociones de equilibrio y estabilidad."
-  },
-  "economia-clasica-clase-04-clasica-vs-neoclasica": {
-    "course": "economia-clasica",
-    "title": "Clase 04: Enfoque clásico vs enfoque neoclásico",
-    "unit": "",
-    "summary": "Presupuestos, núcleo y diferencias: reproducción-excedente frente a oferta-demanda; contraste con el equilibrio general."
-  },
-  "economia-clasica-clase-06-metodos-excedente": {
-    "course": "economia-clasica",
-    "title": "Clase 06: Métodos, sistema y excedente",
-    "unit": "",
-    "summary": "Método de producción, sistema viable y excedente social con el ejemplo trigo-hierro de 2 sectores."
-  },
-  "economia-clasica-clase-07-matrices-leontief": {
-    "course": "economia-clasica",
-    "title": "Clase 07: Matrices A, B y Leontief",
-    "unit": "",
-    "summary": "Coeficientes aij, bij, matriz sociotécnica B = A + ls, excedente E = y[I − B] e inversa de Leontief."
-  },
-  "economia-clasica-clase-08-crecimiento-hipotesis": {
-    "course": "economia-clasica",
-    "title": "Clase 08: Crecimiento y las 10 hipótesis",
-    "unit": "",
-    "summary": "Tasa física de excedente, condiciones de crecimiento y el blindaje de 10 hipótesis del sistema simplificado."
-  },
-  "economia-clasica-clase-10-precio-relativo": {
-    "course": "economia-clasica",
-    "title": "Clase 10: Precio relativo y numerario",
-    "unit": "",
-    "summary": "Precio relativo, numerario, precio absoluto y por qué la teoría empieza por el trueque generalizado."
-  },
-  "economia-clasica-clase-11-sistema-precios": {
-    "course": "economia-clasica",
-    "title": "Clase 11: El sistema de precios y su equilibrio",
-    "unit": "",
-    "summary": "Capital, tasa de ganancia y el ejemplo Sraffa 2×2: de precios de desequilibrio al precio de equilibrio con r uniforme."
-  },
-  "economia-clasica-clase-12-trabajo-salario": {
-    "course": "economia-clasica",
-    "title": "Clase 12: Trabajo homogéneo y salario",
-    "unit": "",
-    "summary": "Definición económica del trabajo, homogenización por salarios y el salario natural de Smith y Ricardo."
-  },
-  "economia-clasica-clase-14-smith": {
-    "course": "economia-clasica",
-    "title": "Clase 14: Smith y los precios naturales",
-    "unit": "",
-    "summary": "Teoría smithiana: componentes del precio, medida invariable en trabajo comandado y determinación de los naturales."
-  },
-  "economia-clasica-clase-15-trigo-trigo": {
-    "course": "economia-clasica",
-    "title": "Clase 15: Ricardo y el modelo trigo-trigo",
-    "unit": "",
-    "summary": "El modelo de un solo bien: la tasa de beneficio como cociente físico y su independencia de los precios."
-  },
-  "economia-clasica-clase-16-valor-trabajo": {
-    "course": "economia-clasica",
-    "title": "Clase 16: Valor-trabajo y su modificación",
-    "unit": "",
-    "summary": "Teoría del valor-trabajo, sus fallos con capital heterogéneo y la versión modificada con proporciones salariales."
-  },
-  "economia-clasica-clase-17-dificultad-produccion": {
-    "course": "economia-clasica",
-    "title": "Clase 17: Dificultad de producción",
-    "unit": "",
-    "summary": "Teoría general del valor-dificultad: mercancía homotética, r como tasa física y precios determinados por dh."
-  },
-  "economia-clasica-clase-19-sraffa-definitivo": {
-    "course": "economia-clasica",
-    "title": "Clase 19: El sistema definitivo de Sraffa",
-    "unit": "",
-    "summary": "De la teoría provisional a la definitiva: salario fuera del costo, sistema simultáneo y distribución como reparto."
-  },
-  "economia-clasica-clase-20-frontera-w-r": {
-    "course": "economia-clasica",
-    "title": "Clase 20: La frontera salario-beneficio",
-    "unit": "",
-    "summary": "Relación inversa w-r, tasa máxima R y lectura del conflicto distributivo en la frontera."
-  },
-  "economia-clasica-clase-21-mercancia-patron": {
-    "course": "economia-clasica",
-    "title": "Clase 21: La mercancía patrón",
-    "unit": "",
-    "summary": "Unidad invariable de medida: mercancía compuesta patrón, precio patrón y frontera lineal."
-  },
-  "economia-clasica-clase-23-gravitacion": {
-    "course": "economia-clasica",
-    "title": "Clase 23: La gravitación de los mercados",
-    "unit": "",
-    "summary": "Teoría de la gravitación: Smith, Ricardo-Marx, competencia real y autores contemporáneos."
-  },
-  "economia-clasica-clase-24-torrens-bbk": {
-    "course": "economia-clasica",
-    "title": "Clase 24: Torrens y BBK, equilibrio y desequilibrio juntos",
-    "unit": "",
-    "summary": "Precios de reproducción: modelo de Torrens y modelo Benetti-Bidard-Klimovsky como generalización."
-  },
-  "economia-clasica-clase-25-metodo": {
-    "course": "economia-clasica",
-    "title": "Clase 25: El método de la economía clásica",
-    "unit": "",
-    "summary": "Anexos 1 y 2: objeto de las ciencias económicas y método de abstracción, concretización y validación."
-  },
-  "economia-clasica-guia-27-cierre": {
-    "course": "economia-clasica",
-    "title": "Guía de cierre y lecturas",
-    "unit": "",
-    "summary": "Qué sigue: renta, capital fijo, producción conjunta, debates y bibliografía esencial."
-  },
-  "economia-clasica-practica-05-fundamentos": {
-    "course": "economia-clasica",
-    "title": "Práctica 01: fundamentos ortodoxos",
-    "unit": "",
-    "summary": "Cuestionario y ejercicios de síntesis sobre sociedad de mercado, regulación y contraste clásico-neoclásico."
-  },
-  "economia-clasica-practica-09-sistema-productivo": {
-    "course": "economia-clasica",
-    "title": "Práctica 02: sistema productivo",
-    "unit": "",
-    "summary": "Ejercicios numéricos con el sistema trigo-hierro: coeficientes, excedente, Leontief y crecimiento."
-  },
-  "economia-clasica-practica-13-precios-relativos": {
-    "course": "economia-clasica",
-    "title": "Práctica 03: precios relativos",
-    "unit": "",
-    "summary": "Ejercicios con numerario, sistema Sraffa 2×2, tasas diferenciales y homogenización del trabajo."
-  },
-  "economia-clasica-practica-18-smith-ricardo": {
-    "course": "economia-clasica",
-    "title": "Práctica 04: Smith y Ricardo",
-    "unit": "",
-    "summary": "Ejercicios sobre precio natural, trigo-trigo, valor-trabajo y dificultad de producción."
-  },
-  "economia-clasica-practica-22-sistema-sraffa": {
-    "course": "economia-clasica",
-    "title": "Práctica 05: el sistema Sraffa",
-    "unit": "",
-    "summary": "Ejercicios con el sistema definitivo, frontera w-r y mercancía patrón."
-  },
-  "economia-clasica-practica-26-integracion": {
-    "course": "economia-clasica",
-    "title": "Práctica 06: integración final",
-    "unit": "",
-    "summary": "Cuestionario de síntesis y ejercicios numéricos integradores de todo el curso (base: pp. 267-298)."
-  },
-  "economia-clasica-presentacion-01-curso": {
-    "course": "economia-clasica",
-    "title": "Presentación del curso",
-    "unit": "",
-    "summary": "Mapa del curso: pregunta guía, unidades, notación y método de trabajo."
   },
   "estadistica-ii-clase-01": {
     "course": "estadistica-ii",
