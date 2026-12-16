@@ -1,7 +1,7 @@
 ---
 title: "Clase 02: Árboles de Decisión (Sin Morir con los Grafos)"
 course: "teoria-de-juegos"
-order: 2
+order: 3
 classType: "clase"
 description: "Traducción sin dolor de la forma extensiva: nodos, precedencia, conjuntos de información, azar y el Caballo de Selten."
 math: true

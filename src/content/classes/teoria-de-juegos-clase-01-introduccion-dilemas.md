@@ -1,7 +1,7 @@
 ---
 title: "Clase 01: ¿Qué es Pensar Estratégicamente? Dilemas Reales"
 course: "teoria-de-juegos"
-order: 1
+order: 2
 classType: "clase"
 description: "Introducción intuitiva a la Teoría de Juegos: Dilema del Prisionero, Batalla de los Sexos, Entrada al Mercado, Matching Pennies y Carta Más Alta."
 math: true

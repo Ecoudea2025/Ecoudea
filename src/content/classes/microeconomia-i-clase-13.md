@@ -1,7 +1,7 @@
 ---
 title: "Clase 13: Tecnología y Producción a Corto Plazo"
 course: "microeconomia-i"
-order: 14
+order: 15
 classType: "clase"
 description: "Conjunto de producción, función de producción a corto plazo, producto total, medio y marginal, ley de rendimientos decrecientes y etapas."
 math: true

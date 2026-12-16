@@ -1,7 +1,7 @@
 ---
 title: "Práctica 04: Taller 4 Resuelto (Bayes-Nash, PBE y Señalización)"
 course: "teoria-de-juegos"
-order: 18
+order: 19
 classType: "practica"
 description: "Solución paso a paso de los 9 problemas del Cuarto Taller: juegos bayesianos, Cournot con costos inciertos, Bertrand asimétrico, Regla de Bayes y PBE."
 math: true

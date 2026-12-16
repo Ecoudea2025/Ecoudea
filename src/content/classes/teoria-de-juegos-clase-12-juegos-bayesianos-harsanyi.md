@@ -1,7 +1,7 @@
 ---
 title: "Clase 12: ¿Y Si No Sé Quién Eres? Juegos Bayesianos y Harsanyi"
 course: "teoria-de-juegos"
-order: 15
+order: 16
 classType: "clase"
 description: "Información incompleta, transformación de Harsanyi con tipos y Naturaleza, Equilibrio de Bayes-Nash en Batalla de los Sexos, Cournot y subastas."
 math: true

@@ -26,7 +26,7 @@ $$
 $$
 
 
-Siendo `$F_0(x)$` la distribución de probabilidad hipótetica que se
+Siendo $F_0(x)$ la distribución de probabilidad hipótetica que se
 quiere probar.
 
 Entre las pruebas de bondad de ajuste más usadas se tiene:
@@ -871,10 +871,10 @@ $$
 $$
 
 
-Suponga que en una población se clasifica según los atributos `$A$` y
-`$B$`, y además suponga que existen `$r$` categorías en el atributo
-`$A$` y `$c$` categorías en el atributo `$B$`, de forma que hay un total
-de `$r\times c$` posibles combinaciones entre los atributos, tal que
+Suponga que en una población se clasifica según los atributos $A$ y
+$B$, y además suponga que existen $r$ categorías en el atributo
+$A$ y $c$ categorías en el atributo $B$, de forma que hay un total
+de $r\times c$ posibles combinaciones entre los atributos, tal que
 
 <table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
 <tbody>
@@ -1012,9 +1012,9 @@ de `$r\times c$` posibles combinaciones entre los atributos, tal que
 </tbody>
 </table>
 
-Donde `$O_{ij}$`: es el número de observaciones entre la i-ésima
-categoría de `$A$` y la j-ésima categoría de `$B$`, `$R_{i}$`: es la
-suma de las observaciones por fila, y `$C_{j}$`: es la suma de las
+Donde $O_{ij}$: es el número de observaciones entre la i-ésima
+categoría de $A$ y la j-ésima categoría de $B$, $R_{i}$: es la
+suma de las observaciones por fila, y $C_{j}$: es la suma de las
 observaciones por columnas, tal que
 
 $$
@@ -1023,15 +1023,15 @@ $$
 
 
 Ahora, con el fin de probar si hay o no independencia entre las
-categorías, es necesario calcular `$E_{ij}$` el número de observaciones
-esperadas en la casilla `$ij$`, tal que
+categorías, es necesario calcular $E_{ij}$ el número de observaciones
+esperadas en la casilla $ij$, tal que
 
 $$
 \begin{align*}E_{ij}=np_{ij}\end{align*}
 $$
 
 
-donde `$pij$` es la probabilidad conjunta bajo el supuesto de
+donde $pij$ es la probabilidad conjunta bajo el supuesto de
 independiencia, entonces
 
 $$
@@ -1045,7 +1045,7 @@ $$
 $$
 
 
-Una vez calculados cada uno de los `$E_{ij}$`, es posible reescribir
+Una vez calculados cada uno de los $E_{ij}$, es posible reescribir
 dichos valores de forma en forma de matríz de la forma
 
 <table class="table table-striped" style="width: auto !important; margin-left: auto; margin-right: auto;">
@@ -1149,8 +1149,8 @@ dichos valores de forma en forma de matríz de la forma
 </tbody>
 </table>
 
-Finalmente, al comparar las frecuencias observadas `$O_{ij}$` con las
-frecuencias esperadas `$E_{ij}$`, se tendrá que el estadístico de prueba
+Finalmente, al comparar las frecuencias observadas $O_{ij}$ con las
+frecuencias esperadas $E_{ij}$, se tendrá que el estadístico de prueba
 para probar la independencia, será de la forma
 
 $$
@@ -1543,9 +1543,9 @@ $\alpha = 0.05$.
 </main>
 
 
-## Implementación en R: Tablas de Contingencia y Prueba `$\chi^2$`
+## Implementación en R: Tablas de Contingencia y Prueba $\chi^2$
 
-El siguiente script en R simula una encuesta sobre medio de transporte y estado emocional (caso `Clase15WV.R`), construye la tabla de frecuencias observadas `$O_{ij}$`, calcula los totales marginales, obtiene las frecuencias esperadas `$E_{ij}$` y ejecuta la prueba de independencia con `chisq.test()`:
+El siguiente script en R simula una encuesta sobre medio de transporte y estado emocional (caso `Clase15WV.R`), construye la tabla de frecuencias observadas $O_{ij}$, calcula los totales marginales, obtiene las frecuencias esperadas $E_{ij}$ y ejecuta la prueba de independencia con `chisq.test()`:
 
 ```r
 # ==============================================================================

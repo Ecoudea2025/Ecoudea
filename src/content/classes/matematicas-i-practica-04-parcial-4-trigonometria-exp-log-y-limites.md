@@ -15,21 +15,21 @@ Prepara el **Parcial 4** (desde Funciones trigonométricas hasta Límites infini
 
 ### Bloque 1: Trigonometría, Inversas, Exponenciales y Logaritmos
 
-> **Consejo de parcial:** Al evaluar `$\arctan(\tan \theta)$` o `$\arcsin(\sin \theta)$`, verifica primero si `$\theta$` cae dentro del rango principal de la función inversa.
+> **Consejo de parcial:** Al evaluar $\arctan(\tan \theta)$ o $\arcsin(\sin \theta)$, verifica primero si $\theta$ cae dentro del rango principal de la función inversa.
 
-1. **(Ejemplo resuelto — Composición trigonométrica inversa):** Evalúe `$\tan(\arcsin(1/4))$` y `$\arctan(\tan(3\pi/4))$` (Zill & Wright, 2011).
+1. **(Ejemplo resuelto — Composición trigonométrica inversa):** Evalúe $\tan(\arcsin(1/4))$ y $\arctan(\tan(3\pi/4))$ (Zill & Wright, 2011).
 2. **(Problema independiente — Ecuación logarítmica y crecimiento):**
-   a) Resuelva `$\ln 2 + \ln(4x - 1) = \ln(2x + 5)$`.
-   b) Un cultivo bacteriano `$P(t) = P_0 e^{kt}$` se duplica en `$2$` horas. Halle el tiempo necesario para que crezca `$20$` veces su tamaño inicial.
+   a) Resuelva $\ln 2 + \ln(4x - 1) = \ln(2x + 5)$.
+   b) Un cultivo bacteriano $P(t) = P_0 e^{kt}$ se duplica en $2$ horas. Halle el tiempo necesario para que crezca $20$ veces su tamaño inicial.
 
 ### Bloque 2: Límites, Emparedado, Asíntotas y Continuidad
 
-> **Consejo de parcial:** Cuando un límite al infinito contiene `$\sqrt{x^2 + c}$` y `$x \to -\infty$`, sustituye `$\sqrt{x^2} = |x| = -x$` para no errar el signo.
+> **Consejo de parcial:** Cuando un límite al infinito contiene $\sqrt{x^2 + c}$ y $x \to -\infty$, sustituye $\sqrt{x^2} = |x| = -x$ para no errar el signo.
 
-3. **(Ejemplo resuelto — Asíntotas horizontales duales):** Halle las asíntotas horizontales de `$f(x) = \frac{5x}{\sqrt{x^2 + 4}}$` (Zill & Wright, 2011).
+3. **(Ejemplo resuelto — Asíntotas horizontales duales):** Halle las asíntotas horizontales de $f(x) = \frac{5x}{\sqrt{x^2 + 4}}$ (Zill & Wright, 2011).
 4. **(Ejercicio guiado — Continuidad por tramos y TVI):**
-   a) Determine `$k$` para que `$f(x) = kx + 1$` si `$x \le 3$` y `$f(x) = 2 - kx$` si `$x > 3$` sea continua en `$x = 3$`.
-   b) Demuestre que `$x^5 + 3x - 1 = 0$` tiene al menos una raíz en `$[-1, 1]$`.
+   a) Determine $k$ para que $f(x) = kx + 1$ si $x \le 3$ y $f(x) = 2 - kx$ si $x > 3$ sea continua en $x = 3$.
+   b) Demuestre que $x^5 + 3x - 1 = 0$ tiene al menos una raíz en $[-1, 1]$.
    *Pista: Evalúa en los extremos y aplica el Teorema del Valor Intermedio.*
 5. **(Verdadero, Falso o Incierto — Justificación sobre límites):** Indique si cada afirmación es verdadera o falsa y justifique:
    a) Si $\lim_{x \to a} f(x)$ existe, entonces $f(a)$ está definido.
@@ -47,27 +47,27 @@ Prepara el **Parcial 4** (desde Funciones trigonométricas hasta Límites infini
 Revisa cada demostración y el manejo exacto de dominios y signos.
 
 ### Solución 1
-- Sea `$t = \arcsin(1/4) \in (0, \pi/2)$` con `$\sin t = 1/4$`. Por Pitágoras, `$\cos t = \frac{\sqrt{15}}{4}$`, luego `$\tan(\arcsin(1/4)) = \frac{1}{\sqrt{15}} = \frac{\sqrt{15}}{15}$`.
-- Como `$3\pi/4 \notin (-\pi/2, \pi/2)$`, primero evaluamos `$\tan(3\pi/4) = -1$`, y luego `$\arctan(-1) = -\frac{\pi}{4}$`.
+- Sea $t = \arcsin(1/4) \in (0, \pi/2)$ con $\sin t = 1/4$. Por Pitágoras, $\cos t = \frac{\sqrt{15}}{4}$, luego $\tan(\arcsin(1/4)) = \frac{1}{\sqrt{15}} = \frac{\sqrt{15}}{15}$.
+- Como $3\pi/4 \notin (-\pi/2, \pi/2)$, primero evaluamos $\tan(3\pi/4) = -1$, y luego $\arctan(-1) = -\frac{\pi}{4}$.
 
 ### Solución 2
-a) `$\ln(8x - 2) = \ln(2x + 5) \implies 8x - 2 = 2x + 5 \implies x = \frac{7}{6}$` (válido pues `$4(7/6) - 1 > 0$`).
-b) `$2P_0 = P_0 e^{2k} \implies k = \frac{\ln 2}{2}$`. Para `$20P_0 = P_0 e^{kt}$`, se obtiene `$t = \frac{2\ln 20}{\ln 2} \approx 8.64$` horas.
+a) $\ln(8x - 2) = \ln(2x + 5) \implies 8x - 2 = 2x + 5 \implies x = \frac{7}{6}$ (válido pues $4(7/6) - 1 > 0$).
+b) $2P_0 = P_0 e^{2k} \implies k = \frac{\ln 2}{2}$. Para $20P_0 = P_0 e^{kt}$, se obtiene $t = \frac{2\ln 20}{\ln 2} \approx 8.64$ horas.
 
 ### Solución 3
-Dividiendo numerador y denominador por `$\sqrt{x^2} = |x|$`:
+Dividiendo numerador y denominador por $\sqrt{x^2} = |x|$:
 
 $$
 \lim_{x \to \infty} \frac{5x}{x\sqrt{1 + 4/x^2}} = 5, \qquad \lim_{x \to -\infty} \frac{5x}{-x\sqrt{1 + 4/x^2}} = -5 \tag{M1-13.1}
 $$
 
-Así, `$y = 5$` y `$y = -5$` son las dos asíntotas horizontales.
+Así, $y = 5$ y $y = -5$ son las dos asíntotas horizontales.
 
-> **Errores frecuentes:** Simplificar `$\sqrt{x^2} = x$` para todo real, perdiendo la asíntota `$y = -5$`.
+> **Errores frecuentes:** Simplificar $\sqrt{x^2} = x$ para todo real, perdiendo la asíntota $y = -5$.
 
 ### Solución 4
-a) Igualando límites laterales en `$x = 3$`: `$3k + 1 = 2 - 3k \implies 6k = 1 \implies k = \frac{1}{6}$`.
-b) `$g(x) = x^5 + 3x - 1$` es polinomial (continua en `$[-1, 1]$`), `$g(-1) = -5 < 0$` y `$g(1) = 3 > 0$`. Por el Teorema del Valor Intermedio existe `$c \in (-1, 1)$` con `$g(c) = 0$`.
+a) Igualando límites laterales en $x = 3$: $3k + 1 = 2 - 3k \implies 6k = 1 \implies k = \frac{1}{6}$.
+b) $g(x) = x^5 + 3x - 1$ es polinomial (continua en $[-1, 1]$), $g(-1) = -5 < 0$ y $g(1) = 3 > 0$. Por el Teorema del Valor Intermedio existe $c \in (-1, 1)$ con $g(c) = 0$.
 
 ### Solución 5
 a) **Falsa.** El límite solo depende del comportamiento en un entorno perforado $0 < |x - a| < \delta$. Por ejemplo, $\lim_{x \to 0} \frac{\sin x}{x} = 1$, aunque la función no está definida en $x = 0$.

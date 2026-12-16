@@ -1,7 +1,7 @@
 ---
 title: "Práctica 02: Taller de Teoría del Productor y Costos"
 course: "microeconomia-i"
-order: 19
+order: 20
 classType: "practica"
 description: "Taller resuelto de Teoría del Productor: etapas de producción, CES, minimización de costos, envolvente LP, dos plantas, beneficio y V/F/I."
 math: true

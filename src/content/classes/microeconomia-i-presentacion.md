@@ -1,7 +1,7 @@
 ---
 title: "Principios de Microeconomía: Programa y Ruta del Curso"
 course: "microeconomia-i"
-order: 0
+order: 1
 classType: "presentacion"
 description: "Presentación oficial del curso Principios de Microeconomía (1503701) de la Universidad de Antioquia: unidades, metodología, bibliografía y mapa de clases."
 math: false

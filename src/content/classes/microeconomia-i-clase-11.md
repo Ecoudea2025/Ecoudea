@@ -1,7 +1,7 @@
 ---
 title: "Clase 11: Preferencias Reveladas, Dotaciones y Oferta de Trabajo"
 course: "microeconomia-i"
-order: 11
+order: 12
 classType: "clase"
 description: "Axiomas WARP y SARP de preferencias reveladas, índices de precios y cantidades de Laspeyres y Paasche, dotaciones iniciales y oferta de trabajo."
 math: true

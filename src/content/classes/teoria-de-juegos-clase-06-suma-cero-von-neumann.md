@@ -1,7 +1,7 @@
 ---
 title: "Clase 06: Suma Cero, Paranoia Racional y Von Neumann"
 course: "teoria-de-juegos"
-order: 6
+order: 7
 classType: "clase"
 description: "Juegos de suma cero: estrategias Maximin y Minimax, punto de silla, Teorema de Von Neumann y cálculo práctico en matrices."
 math: true

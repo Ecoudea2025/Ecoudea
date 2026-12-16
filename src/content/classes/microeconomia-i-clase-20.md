@@ -1,7 +1,7 @@
 ---
 title: "Clase 20: Controles de Precios, Cuotas e Incidencia de Impuestos"
 course: "microeconomia-i"
-order: 22
+order: 23
 classType: "clase"
 description: "Precios máximos y mínimos, cuotas de producción, invariancia legal de impuestos, traslación fiscal por elasticidades y triángulo de Harberger (PIE)."
 math: true

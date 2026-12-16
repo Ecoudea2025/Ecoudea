@@ -7,22 +7,22 @@ description: "Prueba de hipótesis. - Prueba de hipótesis para diferencia de pr
 math: true
 ---
 
-## Prueba de hipótesis para diferencia de proporciones `$p_1 - p_2$`
+## Prueba de hipótesis para diferencia de proporciones $p_1 - p_2$
 
-Sean `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
-`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$` dos muestras aleatorias *iid* de
-tamaño `$n_1$` y `$n_2$`, tal que `$X_{i}\sim b(n_i,p_i)$`, para
-`$i=1,2$`, entonces si `$n_1$` y `$n_2$` son suficientemente grandes tal
-que `$n_1, n_2\geq30$`, y si las proporciones desconocidas `$p_1$` y
-`$p_2$` no se encuentran cercanas a `$0$` o `$1$`, tal que `$n_ip_i>5$`
-y `$n_i(1-p_i)>5$`, para `$i=1,2$`, entonces un una prueba de hipótesis
-para la diferencia de las proporciones `$p_1-p_2$` será de la forma
+Sean $X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$ y
+$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$ dos muestras aleatorias *iid* de
+tamaño $n_1$ y $n_2$, tal que $X_{i}\sim b(n_i,p_i)$, para
+$i=1,2$, entonces si $n_1$ y $n_2$ son suficientemente grandes tal
+que $n_1, n_2\geq30$, y si las proporciones desconocidas $p_1$ y
+$p_2$ no se encuentran cercanas a $0$ o $1$, tal que $n_ip_i>5$
+y $n_i(1-p_i)>5$, para $i=1,2$, entonces un una prueba de hipótesis
+para la diferencia de las proporciones $p_1-p_2$ será de la forma
 
-| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba (`$\hat{p}^* = \frac{x_1+x_2}{n_1+n_2}$`) | Región Crítica (`$RC$`) |
+| Hipótesis Alternativa ($H_1$) | Estadístico de prueba ($\hat{p}^* = \frac{x_1+x_2}{n_1+n_2}$) | Región Crítica ($RC$) |
 | :--- | :---: | :---: |
-| `$H_1: p_1 - p_2 \neq d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$\lvert Z_c \rvert > Z_{\alpha/2}$` |
-| `$H_1: p_1 - p_2 > d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c > Z_{\alpha}$` |
-| `$H_1: p_1 - p_2 < d_0$` | `$Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$` | `$Z_c < -Z_{\alpha}$` |
+| $H_1: p_1 - p_2 \neq d_0$ | $Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$ | $\lvert Z_c \rvert > Z_{\alpha/2}$ |
+| $H_1: p_1 - p_2 > d_0$ | $Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$ | $Z_c > Z_{\alpha}$ |
+| $H_1: p_1 - p_2 < d_0$ | $Z_c = \dfrac{(\hat{p}_1 - \hat{p}_2) - d_0}{\sqrt{p^*(1-p^*)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$ | $Z_c < -Z_{\alpha}$ |
 
 <button id="Show10" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -153,19 +153,19 @@ superiores al promedio.
 </p>
 </main>
 
-## Prueba de hipótesis para una varianza `$\sigma^2$`
+## Prueba de hipótesis para una varianza $\sigma^2$
 
-Sea `$X_{1}, X_{2}, \ldots, X_{n}$` una muestra aleatoria de una
-población normal de tamaño `$n$` con medias `$\mathbb{E}(X)=\mu$` y
-varianza desconocidas `$Var(X)=\sigma_1^2<\infty$`, entonces un
-contraste de hipótesis para la varianza real `$\sigma^2$`, a un nivel de
-significancia `$\alpha$` será de la forma
+Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria de una
+población normal de tamaño $n$ con medias $\mathbb{E}(X)=\mu$ y
+varianza desconocidas $Var(X)=\sigma_1^2<\infty$, entonces un
+contraste de hipótesis para la varianza real $\sigma^2$, a un nivel de
+significancia $\alpha$ será de la forma
 
-| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| Hipótesis Alternativa ($H_1$) | Estadístico de prueba | Región Crítica ($RC$) |
 | :--- | :---: | :---: |
-| `$H_1: \sigma^2 \neq \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha/2,\, n-1}$` o `$\chi^2_c > \chi^2_{\alpha/2,\, n-1}$` |
-| `$H_1: \sigma^2 > \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c > \chi^2_{\alpha,\, n-1}$` |
-| `$H_1: \sigma^2 < \sigma_0^2$` | `$\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$` | `$\chi^2_c < \chi^2_{1-\alpha,\, n-1}$` |
+| $H_1: \sigma^2 \neq \sigma_0^2$ | $\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$ | $\chi^2_c < \chi^2_{1-\alpha/2,\, n-1}$ o $\chi^2_c > \chi^2_{\alpha/2,\, n-1}$ |
+| $H_1: \sigma^2 > \sigma_0^2$ | $\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$ | $\chi^2_c > \chi^2_{\alpha,\, n-1}$ |
+| $H_1: \sigma^2 < \sigma_0^2$ | $\chi^2_c = \dfrac{(n-1)S^2}{\sigma_0^2} \sim \chi^2_{n-1}$ | $\chi^2_c < \chi^2_{1-\alpha,\, n-1}$ |
 
 <button id="Show11" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -312,22 +312,22 @@ $300000$ millones de pesos$^2$.
 </p>
 </main>
 
-## Prueba de hipótesis para cociente de varianzas `$\sigma^2_1/\sigma^2_2$`
+## Prueba de hipótesis para cociente de varianzas $\sigma^2_1/\sigma^2_2$
 
-Sea `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
-`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$` dos muestras aleatorias normales
-de tamaños `$n_1$`, y `$n_2$` con medias `$\mathbb{E}(X_{1})=\mu_1$` y
-`$\mathbb{E}(X_{2})=\mu_2$`, y varianzas desconocidas
-`$Var(X_{1})=\sigma_1^2<\infty$` y `$Var(X_{2})=\sigma^2_2<\infty$`,
+Sea $X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$ y
+$X_{2,1}, X_{2,2}, \ldots, X_{2,n_1}$ dos muestras aleatorias normales
+de tamaños $n_1$, y $n_2$ con medias $\mathbb{E}(X_{1})=\mu_1$ y
+$\mathbb{E}(X_{2})=\mu_2$, y varianzas desconocidas
+$Var(X_{1})=\sigma_1^2<\infty$ y $Var(X_{2})=\sigma^2_2<\infty$,
 respectivamente, entonces un contraste de hipótesis para el cociente de
-varianzas `$\sigma^2_1/\sigma^2_2$`, a un nivel de significancia
-`$\alpha$` será de la forma
+varianzas $\sigma^2_1/\sigma^2_2$, a un nivel de significancia
+$\alpha$ será de la forma
 
-| Hipótesis Alternativa (`$H_1$`) | Estadístico de prueba | Región Crítica (`$RC$`) |
+| Hipótesis Alternativa ($H_1$) | Estadístico de prueba | Región Crítica ($RC$) |
 | :--- | :---: | :---: |
-| `$H_1: \sigma_1^2 / \sigma_2^2 \neq 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha/2,\, n_1-1,\, n_2-1}$` o `$F_c > F_{\alpha/2,\, n_1-1,\, n_2-1}$` |
-| `$H_1: \sigma_1^2 / \sigma_2^2 > 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c > F_{\alpha,\, n_1-1,\, n_2-1}$` |
-| `$H_1: \sigma_1^2 / \sigma_2^2 < 1$` | `$F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$` | `$F_c < F_{1-\alpha,\, n_1-1,\, n_2-1}$` |
+| $H_1: \sigma_1^2 / \sigma_2^2 \neq 1$ | $F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$ | $F_c < F_{1-\alpha/2,\, n_1-1,\, n_2-1}$ o $F_c > F_{\alpha/2,\, n_1-1,\, n_2-1}$ |
+| $H_1: \sigma_1^2 / \sigma_2^2 > 1$ | $F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$ | $F_c > F_{\alpha,\, n_1-1,\, n_2-1}$ |
+| $H_1: \sigma_1^2 / \sigma_2^2 < 1$ | $F_c = \dfrac{S_1^2}{S_2^2} \sim F_{n_1-1,\, n_2-1}$ | $F_c < F_{1-\alpha,\, n_1-1,\, n_2-1}$ |
 
 <button id="Show12" class="btn btn-secondary">
 Mostrar Ejercicio
@@ -531,7 +531,7 @@ encapsulado.
 
 ## Implementación en R: Diferencia de Proporciones y Pruebas de Varianza
 
-El siguiente script implementa la prueba de hipótesis para una varianza poblacional (`$\chi^2$`, caso `Clase13WV.R`) y el contraste de diferencia de proporciones (`$p_1 - p_2$`):
+El siguiente script implementa la prueba de hipótesis para una varianza poblacional ($\chi^2$, caso `Clase13WV.R`) y el contraste de diferencia de proporciones ($p_1 - p_2$):
 
 ```r
 # ==============================================================================

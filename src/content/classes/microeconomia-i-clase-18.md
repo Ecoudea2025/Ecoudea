@@ -1,7 +1,7 @@
 ---
 title: "Clase 18: La Empresa Competitiva y la Oferta de la Industria"
 course: "microeconomia-i"
-order: 20
+order: 21
 classType: "clase"
 description: "Competencia perfecta, condición de cierre a corto plazo, oferta de la empresa y de la industria a largo plazo, libre entrada y renta ricardiana."
 math: true

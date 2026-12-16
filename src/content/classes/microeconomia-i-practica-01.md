@@ -1,7 +1,7 @@
 ---
 title: "Práctica 01: Taller Integral de Teoría del Consumidor"
 course: "microeconomia-i"
-order: 13
+order: 14
 classType: "practica"
 description: "Taller resuelto de Teoría del Consumidor: tarifas por tramos, subsidios vs transferencias, Slutsky y Hicks, WARP, intertemporal y V/F/I."
 math: true

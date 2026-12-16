@@ -1,7 +1,7 @@
 ---
 title: "Clase 16: Curvas de Costos a Corto y Largo Plazo y Envolvente"
 course: "microeconomia-i"
-order: 17
+order: 18
 classType: "clase"
 description: "Costos fijos, variables, medios y marginales a corto plazo, área bajo CMg, rendimientos a escala, envolvente LP y asignación entre dos plantas."
 math: true

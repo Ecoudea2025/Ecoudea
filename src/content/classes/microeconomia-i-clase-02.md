@@ -1,7 +1,7 @@
 ---
 title: "Clase 02: Herramientas Matemáticas para la Optimización"
 course: "microeconomia-i"
-order: 2
+order: 3
 classType: "clase"
 description: "Optimización libre y restringida con multiplicadores de Lagrange, Teorema de la Envolvente, concavidad, cuasicóncavidad y homogeneidad."
 math: true

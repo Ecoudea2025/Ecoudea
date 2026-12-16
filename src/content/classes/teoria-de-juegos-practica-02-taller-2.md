@@ -1,7 +1,7 @@
 ---
 title: "Práctica 02: Taller 2 Resuelto (Oligopolio, Comunes y Farber)"
 course: "teoria-de-juegos"
-order: 10
+order: 11
 classType: "practica"
 description: "Solución paso a paso de los 13 problemas del Segundo Taller: pescadores, Cournot discreto y N firmas, Bertrand, bienes públicos, Farber y Trade Wars."
 math: true

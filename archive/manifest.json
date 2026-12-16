@@ -57,6 +57,114 @@
   ],
   "classes": [
     {
+      "id": "economia-clasica-clase-02-sociedad-mercado",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-03-regulacion-equilibrio",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-04-clasica-vs-neoclasica",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-06-metodos-excedente",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-07-matrices-leontief",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-08-crecimiento-hipotesis",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-10-precio-relativo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-11-sistema-precios",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-12-trabajo-salario",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-14-smith",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-15-trigo-trigo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-16-valor-trabajo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-17-dificultad-produccion",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-19-sraffa-definitivo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-20-frontera-w-r",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-21-mercancia-patron",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-23-gravitacion",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-24-torrens-bbk",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-clase-25-metodo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-guia-27-cierre",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-05-fundamentos",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-09-sistema-productivo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-13-precios-relativos",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-18-smith-ricardo",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-22-sistema-sraffa",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-practica-26-integracion",
+      "course": "economia-clasica"
+    },
+    {
+      "id": "economia-clasica-presentacion-01-curso",
+      "course": "economia-clasica"
+    },
+    {
       "id": "especializacion-socioeconomica-clase-01-sesion-04",
       "course": "especializacion-socioeconomica"
     },

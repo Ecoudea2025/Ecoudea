@@ -1,7 +1,7 @@
 ---
 title: "Clase 14: Producción a Largo Plazo: Isocuantas, TMST y Escala"
 course: "microeconomia-i"
-order: 15
+order: 16
 classType: "clase"
 description: "Mapas de isocuantas, Tasa Marginal de Sustitución Técnica (TMST), elasticidad de sustitución, rendimientos a escala y progreso técnico."
 math: true

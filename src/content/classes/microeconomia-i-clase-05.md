@@ -1,7 +1,7 @@
 ---
 title: "Clase 05: Preferencias, Axiomas, Curvas de Indiferencia y TMS"
 course: "microeconomia-i"
-order: 5
+order: 6
 classType: "clase"
 description: "Relación de preferencia, axiomas de racionalidad (completitud y transitividad), curvas de indiferencia, convexidad y Tasa Marginal de Sustitución."
 math: true

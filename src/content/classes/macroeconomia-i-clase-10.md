@@ -14,7 +14,7 @@ El Modelo del Ciclo de Vida
 
 El principio rector de la **Teoría del Ciclo de Vida** (desarrollada por Franco Modigliani) establece que **el consumo y el ahorro de cada individuo están determinados por la etapa biológica y laboral en la que se encuentra dentro de su ciclo vital**.
 
-A lo largo del tiempo `$t$`, la vida económica de una persona se divide en tres grandes etapas:
+A lo largo del tiempo $t$, la vida económica de una persona se divide en tres grandes etapas:
 
 1. **Edad no productiva (Juventud / Formación):** El individuo aún no genera ingresos laborales propios, pero requiere consumir.
 2. **Edad productiva (Madurez Laboral):** El individuo trabaja, genera ingresos crecientes que superan su consumo, paga deudas previas y acumula activos para el futuro.
@@ -24,19 +24,19 @@ A lo largo del tiempo `$t$`, la vida económica de una persona se divide en tres
 Deducción Algebraica del Consumo Constante ($\bar{C}$)
 ------------------------------------------------------
 
-Supongamos que el consumidor planifica en un horizonte largo (aproximado por `$\infty$`) y desea mantener un **nivel de consumo perfectamente estable** en todos los períodos:
+Supongamos que el consumidor planifica en un horizonte largo (aproximado por $\infty$) y desea mantener un **nivel de consumo perfectamente estable** en todos los períodos:
 
 $$
 \begin{align*}C_{t+i}^* = \bar{C}, \quad \forall i = 0, 1, 2, \ldots\end{align*}
 $$
 
-Partimos de la Restricción Presupuestaria Intertemporal con activos iniciales `$A_t$` e ingresos laborales gravados a una tasa impositiva proporcional `$\tau$`:
+Partimos de la Restricción Presupuestaria Intertemporal con activos iniciales $A_t$ e ingresos laborales gravados a una tasa impositiva proporcional $\tau$:
 
 $$
 \begin{align*}\sum_{i=0}^\infty \frac{C_{t+i}^*}{(1 + r)^i} = (1 + r)A_t + \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}\end{align*}
 $$
 
-Sustituyendo `$C_{t+i}^* = \bar{C}$` y extrayendo la constante fuera de la sumatoria:
+Sustituyendo $C_{t+i}^* = \bar{C}$ y extrayendo la constante fuera de la sumatoria:
 
 $$
 \begin{align*}\bar{C} \sum_{i=0}^\infty \frac{1}{(1 + r)^i} = (1 + r)A_t + \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}\end{align*}
@@ -44,41 +44,41 @@ $$
 
 ### Paso a Paso: Resolución de la Serie Geométrica Infinita
 
-Para encontrar el valor exacto de la sumatoria `$\sum_{i=0}^\infty \frac{1}{(1 + r)^i}$`, definimos el factor de descuento como `$\phi$`:
+Para encontrar el valor exacto de la sumatoria $\sum_{i=0}^\infty \frac{1}{(1 + r)^i}$, definimos el factor de descuento como $\phi$:
 
 $$
 \begin{align*}\phi \equiv \frac{1}{1 + r} < 1 \quad (\text{dado que } r > 0)\end{align*}
 $$
 
-1. **Planteamos la suma parcial `$S$` hasta el término `$N$`:**
+1. **Planteamos la suma parcial $S$ hasta el término $N$:**
 
 $$
 \begin{align*}S = 1 + \phi + \phi^2 + \phi^3 + \ldots + \phi^{N - 1} + \phi^N \tag{10.1}\end{align*}
 $$
 
-2. **Multiplicamos toda la ecuación `(1)` por `$\phi$`:**
+2. **Multiplicamos toda la ecuación `(1)` por $\phi$:**
 
 $$
 \begin{align*}\phi S = \phi + \phi^2 + \phi^3 + \phi^4 + \ldots + \phi^N + \phi^{N + 1} \tag{10.2}\end{align*}
 $$
 
-3. **Restamos miembro a miembro `(1)` menos `(2)` (`$S - \phi S$`):**
+3. **Restamos miembro a miembro `(1)` menos `(2)` ($S - \phi S$):**
 
-Observemos que todos los términos intermedios (`$\phi, \phi^2, \phi^3, \ldots, \phi^N$`) se cancelan diagonalmente, sobreviviendo únicamente el primer término de `$S$` y el último término de `$\phi S$`:
+Observemos que todos los términos intermedios ($\phi, \phi^2, \phi^3, \ldots, \phi^N$) se cancelan diagonalmente, sobreviviendo únicamente el primer término de $S$ y el último término de $\phi S$:
 
 $$
 \begin{align*}S - \phi S &= 1 - \phi^{N + 1} \\ S(1 - \phi) &= 1 - \phi^{N + 1} \\ S &= \frac{1 - \phi^{N + 1}}{1 - \phi}\end{align*}
 $$
 
-4. **Tomamos el límite cuando `$N \to \infty$`:**
+4. **Tomamos el límite cuando $N \to \infty$:**
 
-Como `$0 < \phi < 1$`, al elevar `$\phi$` a una potencia infinita el término `$\phi^{N + 1}$` converge a cero (`$\lim_{N \to \infty} \phi^{N + 1} = 0$`):
+Como $0 < \phi < 1$, al elevar $\phi$ a una potencia infinita el término $\phi^{N + 1}$ converge a cero ($\lim_{N \to \infty} \phi^{N + 1} = 0$):
 
 $$
 \begin{align*}\lim_{N \to \infty} \frac{1 - \phi^{N + 1}}{1 - \phi} = \frac{1}{1 - \phi}\end{align*}
 $$
 
-5. **Sustituimos de vuelta `$\phi = \frac{1}{1 + r}$`:**
+5. **Sustituimos de vuelta $\phi = \frac{1}{1 + r}$:**
 
 $$
 \begin{align*}\frac{1}{1 - \frac{1}{1 + r}} = \frac{1}{\frac{1 + r - 1}{1 + r}} = \frac{1}{\frac{r}{1 + r}} = \frac{1 + r}{r}\end{align*}
@@ -92,29 +92,29 @@ $$
 
 ### Despeje Final del Consumo Permanente ($\bar{C}$)
 
-Reemplazamos el valor de la serie `$\frac{1 + r}{r}$` en nuestra restricción presupuestaria:
+Reemplazamos el valor de la serie $\frac{1 + r}{r}$ en nuestra restricción presupuestaria:
 
 $$
 \begin{align*}\bar{C} \left( \frac{1 + r}{r} \right) = (1 + r)A_t + \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}\end{align*}
 $$
 
-Multiplicando ambos lados por `$\frac{r}{1 + r}$`, obtenemos la **ecuación fundamental del consumo en el Ciclo de Vida**:
+Multiplicando ambos lados por $\frac{r}{1 + r}$, obtenemos la **ecuación fundamental del consumo en el Ciclo de Vida**:
 
 $$
 \begin{align*}\bar{C} = r A_t + \frac{r}{1 + r} \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}\end{align*}
 $$
 
-* **`$r A_t$`:** Es el rendimiento financiero permanente que entrega el stock de riqueza física/financiera inicial (el individuo consume solo los intereses sin comerse el capital base).
-* **`$\frac{r}{1 + r} \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}$`:** Es el **valor de anualidad** de su riqueza humana neta de impuestos.
+* **$r A_t$:** Es el rendimiento financiero permanente que entrega el stock de riqueza física/financiera inicial (el individuo consume solo los intereses sin comerse el capital base).
+* **$\frac{r}{1 + r} \sum_{i=0}^\infty \frac{Y_{\ell t+i}(1 - \tau)}{(1 + r)^i}$:** Es el **valor de anualidad** de su riqueza humana neta de impuestos.
 
 
 Descomposición por Etapas Vitales
 ---------------------------------
 
-Podemos particionar la sumatoria infinita de ingresos según las edades específicas de un individuo que vive hasta los `$78$` años:
-* **De `$i = 0$` a `$15$` años (Edad no productiva):** El ingreso laboral es nulo (`$Y_{\ell t+i} = 0$`).
-* **De `$i = 16$` a `$60$` años (Edad productiva):** El individuo trabaja y percibe ingresos laborales netos de impuestos `$Y_{\ell t+i}(1 - \tau)$`.
-* **De `$i = 61$` a `$78$` años (Jubilación / Retiro):** El individuo deja de trabajar y percibe flujos de retiro o pensión `$Y_{t+i}^p$` (o `$0$` si depende exclusivamente de su ahorro privado).
+Podemos particionar la sumatoria infinita de ingresos según las edades específicas de un individuo que vive hasta los $78$ años:
+* **De $i = 0$ a $15$ años (Edad no productiva):** El ingreso laboral es nulo ($Y_{\ell t+i} = 0$).
+* **De $i = 16$ a $60$ años (Edad productiva):** El individuo trabaja y percibe ingresos laborales netos de impuestos $Y_{\ell t+i}(1 - \tau)$.
+* **De $i = 61$ a $78$ años (Jubilación / Retiro):** El individuo deja de trabajar y percibe flujos de retiro o pensión $Y_{t+i}^p$ (o $0$ si depende exclusivamente de su ahorro privado).
 
 La ecuación de consumo constante se desglosa explícitamente como:
 

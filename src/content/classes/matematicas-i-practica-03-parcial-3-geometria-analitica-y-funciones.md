@@ -15,11 +15,11 @@ Prepara el **Parcial 3** (Plano cartesiano hasta Operaciones con funciones) expl
 
 ### Bloque 1: Rectas, Circunferencias y Desigualdades
 
-> **Consejo de parcial:** La recta tangente a una circunferencia en un punto `$P$` siempre es perpendicular al radio que une el centro `$C$` con `$P$`.
+> **Consejo de parcial:** La recta tangente a una circunferencia en un punto $P$ siempre es perpendicular al radio que une el centro $C$ con $P$.
 
-1. **(Ejemplo resuelto — Tangente a circunferencia):** Halle la ecuación de la recta tangente `$L$` a la circunferencia `$(x - 3)^2 + (y - 4)^2 = 4$` en el punto `$P(4, 4 - \sqrt{3})$`.
-2. **(Ejercicio guiado — Desigualdad racional):** Resuelva `$x \le 3 - \frac{6}{x + 2}$` y escriba la solución en notación de intervalos (Zill & Wright, 2011).
-   *Pista: Pasa todo al lado izquierdo, reduce a común denominador `$(x + 2)$` y aplica tabla de signos.*
+1. **(Ejemplo resuelto — Tangente a circunferencia):** Halle la ecuación de la recta tangente $L$ a la circunferencia $(x - 3)^2 + (y - 4)^2 = 4$ en el punto $P(4, 4 - \sqrt{3})$.
+2. **(Ejercicio guiado — Desigualdad racional):** Resuelva $x \le 3 - \frac{6}{x + 2}$ y escriba la solución en notación de intervalos (Zill & Wright, 2011).
+   *Pista: Pasa todo al lado izquierdo, reduce a común denominador $(x + 2)$ y aplica tabla de signos.*
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/circunferencia-tangente-light.svg" alt="Circunferencia de centro (3, 4) y radio 2 con radio hacia P(4, 4-√3) y tangente perpendicular." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -29,12 +29,12 @@ Prepara el **Parcial 3** (Plano cartesiano hasta Operaciones con funciones) expl
 
 ### Bloque 2: Funciones, Dominio y Transformaciones Gráficas
 
-> **Consejo de parcial:** Al transformar `$y = f(x)$` en `$y = D + A\,f(Bx + C)$`, aplica primero escalamiento y reflexión, y al final los desplazamientos.
+> **Consejo de parcial:** Al transformar $y = f(x)$ en $y = D + A\,f(Bx + C)$, aplica primero escalamiento y reflexión, y al final los desplazamientos.
 
-3. **(Ejemplo resuelto — Dominio y rango):** Determine el dominio y el rango de `$f(x) = 4 + \sqrt{x - 3}$` y `$g(x) = \sqrt{x^2 + 2x - 15}$`.
+3. **(Ejemplo resuelto — Dominio y rango):** Determine el dominio y el rango de $f(x) = 4 + \sqrt{x - 3}$ y $g(x) = \sqrt{x^2 + 2x - 15}$.
 4. **(Problema independiente — Transformaciones y simetría):**
-   a) Grafique paso a paso `$y = 2 - 2\sqrt{x - 3}$` indicando vértice e intersecciones.
-   b) Determine la paridad de `$f(x) = x^3$` y `$g(x) = x^{2/3}$` y halle `$(f \circ g)(x)$` con su dominio para `$f(x) = \sqrt{x - 3}$` y `$g(x) = x^2 + 2$`.
+   a) Grafique paso a paso $y = 2 - 2\sqrt{x - 3}$ indicando vértice e intersecciones.
+   b) Determine la paridad de $f(x) = x^3$ y $g(x) = x^{2/3}$ y halle $(f \circ g)(x)$ con su dominio para $f(x) = \sqrt{x - 3}$ y $g(x) = x^2 + 2$.
 5. **(Verdadero, Falso o Incierto — Justificación geométrica):** Indique si cada afirmación es verdadera o falsa y justifique:
    a) La ecuación $x^2 + y^2 - 4x + 6y + 15 = 0$ representa una circunferencia real.
    b) Si $f$ es una función par y $g$ es impar, entonces el producto $h(x) = f(x)g(x)$ es una función impar.
@@ -51,7 +51,7 @@ Prepara el **Parcial 3** (Plano cartesiano hasta Operaciones con funciones) expl
 Contrasta tus resultados analíticos y gráficos con el desarrollo detallado.
 
 ### Solución 1
-El centro es `$C(3, 4)$`. La pendiente del radio `$CP$` es `$m_r = \frac{(4 - \sqrt{3}) - 4}{4 - 3} = -\sqrt{3}$`. La tangente perpendicular tiene pendiente `$m_L = \frac{1}{\sqrt{3}}$`. Su ecuación es `$y - (4 - \sqrt{3}) = \frac{1}{\sqrt{3}}(x - 4)$`.
+El centro es $C(3, 4)$. La pendiente del radio $CP$ es $m_r = \frac{(4 - \sqrt{3}) - 4}{4 - 3} = -\sqrt{3}$. La tangente perpendicular tiene pendiente $m_L = \frac{1}{\sqrt{3}}$. Su ecuación es $y - (4 - \sqrt{3}) = \frac{1}{\sqrt{3}}(x - 4)$.
 
 ### Solución 2
 Pasando todo a un lado:
@@ -60,17 +60,17 @@ $$
 x - 3 + \frac{6}{x + 2} \le 0 \implies \frac{x^2 - x - 6 + 6}{x + 2} = \frac{x(x - 1)}{x + 2} \le 0 \tag{M1-12.1}
 $$
 
-Los puntos críticos son `$x = -2$` (abierto, anula denominador), `$x = 0$` y `$x = 1$` (cerrados). Evaluando signos en los cuatro intervalos se obtiene `$(-\infty, -2) \cup [0, 1]$`.
+Los puntos críticos son $x = -2$ (abierto, anula denominador), $x = 0$ y $x = 1$ (cerrados). Evaluando signos en los cuatro intervalos se obtiene $(-\infty, -2) \cup [0, 1]$.
 
-> **Errores frecuentes:** Incluir `$x = -2$` en la solución cerrada o multiplicar por `$(x + 2)$` asumiendo que es positivo.
+> **Errores frecuentes:** Incluir $x = -2$ en la solución cerrada o multiplicar por $(x + 2)$ asumiendo que es positivo.
 
 ### Solución 3
-- Para `$f(x) = 4 + \sqrt{x - 3}$`: `$x - 3 \ge 0 \implies \text{Dom}(f) = [3, \infty)$` y `$\text{Ran}(f) = [4, \infty)$`.
-- Para `$g(x) = \sqrt{(x + 5)(x - 3)}$`: `$\text{Dom}(g) = (-\infty, -5] \cup [3, \infty)$`.
+- Para $f(x) = 4 + \sqrt{x - 3}$: $x - 3 \ge 0 \implies \text{Dom}(f) = [3, \infty)$ y $\text{Ran}(f) = [4, \infty)$.
+- Para $g(x) = \sqrt{(x + 5)(x - 3)}$: $\text{Dom}(g) = (-\infty, -5] \cup [3, \infty)$.
 
 ### Solución 4
-a) Parte de `$(0, 0)$` en `$\sqrt{x}$`, estira por `$2$`, refleja en el eje `$x$`, traslada `$3$` a la derecha y `$2$` arriba: vértice en `$(3, 2)$`, corte en `$x$` en `$(4, 0)$`, dominio `$[3, \infty)$`, rango `$(-\infty, 2]$`.
-b) `$x^3$` es impar y `$x^{2/3}$` es par. Para `$(f \circ g)(x) = \sqrt{(x^2 + 2) - 3} = \sqrt{x^2 - 1}$`, se requiere `$x^2 - 1 \ge 0$`, luego su dominio es `$(-\infty, -1] \cup [1, \infty)$`.
+a) Parte de $(0, 0)$ en $\sqrt{x}$, estira por $2$, refleja en el eje $x$, traslada $3$ a la derecha y $2$ arriba: vértice en $(3, 2)$, corte en $x$ en $(4, 0)$, dominio $[3, \infty)$, rango $(-\infty, 2]$.
+b) $x^3$ es impar y $x^{2/3}$ es par. Para $(f \circ g)(x) = \sqrt{(x^2 + 2) - 3} = \sqrt{x^2 - 1}$, se requiere $x^2 - 1 \ge 0$, luego su dominio es $(-\infty, -1] \cup [1, \infty)$.
 
 ### Solución 5
 a) **Falsa.** Completando cuadrados: $(x - 2)^2 + (y + 3)^2 = 4 + 9 - 15 = -2 < 0$. Como $r^2 = -2 < 0$, no existen puntos reales $(x, y)$ que satisfagan la ecuación.

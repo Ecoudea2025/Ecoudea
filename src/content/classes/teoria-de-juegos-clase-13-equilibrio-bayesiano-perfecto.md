@@ -1,7 +1,7 @@
 ---
 title: "Clase 13: Modo Detective (Equilibrio Bayesiano Perfecto)"
 course: "teoria-de-juegos"
-order: 16
+order: 17
 classType: "clase"
 description: "Equilibrio Bayesiano Perfecto (PBE): creencias en conjuntos de información, racionalidad secuencial, Regla de Bayes y Criterio Intuitivo de Cho-Kreps."
 math: true

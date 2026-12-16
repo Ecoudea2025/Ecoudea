@@ -1,7 +1,7 @@
 ---
 title: "Clase 14: Diferenciación Conceptual II (Bienes y Samuelson)"
 course: "microeconomia-ii"
-order: 17
+order: 18
 classType: "clase"
 description: "Clasificación de bienes (públicos, comunes, club), diferencia entre suma horizontal y vertical de Samuelson, Lindahl, Tiebout y VCG."
 math: true
@@ -32,20 +32,21 @@ Además de estos dos ejes, la literatura distingue tres conceptos complementario
 
 ## Diferencia matemática clave: suma horizontal frente a suma vertical
 
-¿Cómo cambia la condición de eficiencia cuando pasamos de un bien privado `$X$` a un bien público puro `$Y$`?
+¿Cómo cambia la condición de eficiencia cuando pasamos de un bien privado $X$ a un bien público puro $Y$?
 
-1. **Bien privado `$(X)$`:** La oferta total se reparte entre los consumidores `$(X = x_1 + x_2)$`, y todos enfrentan el mismo precio `$P_x$`. Por ello, la demanda de mercado se obtiene mediante **suma horizontal de cantidades**, y la eficiencia exige igualar las `$RMS$` individuales al costo marginal relativo:
+1. **Bien privado $(X)$:** La oferta total se reparte entre los consumidores $(X = x_1 + x_2)$, y todos enfrentan el mismo precio $P_x$. Por ello, la demanda de mercado se obtiene mediante **suma horizontal de cantidades**, y la eficiencia exige igualar las $RMS$ individuales al costo marginal relativo:
    $$
    RMS_1 = RMS_2 = \frac{P_x}{P_y} = TMT_{x,y}
    $$
-2. **Bien público puro `$(Y)$`:** Como es no rival, ambos consumen exactamente la **misma cantidad** `$(Y_1 = Y_2 = Y)$`. En cambio, cada agente puede valorar ese bien de forma distinta. Para hallar el beneficio marginal social de una unidad adicional de `$Y$`, debemos sumar verticalmente lo que cada individuo está dispuesto a pagar por esa misma unidad (Samuelson, 1954).
+
+2. **Bien público puro $(Y)$:** Como es no rival, ambos consumen exactamente la **misma cantidad** $(Y_1 = Y_2 = Y)$. En cambio, cada agente puede valorar ese bien de forma distinta. Para hallar el beneficio marginal social de una unidad adicional de $Y$, debemos sumar verticalmente lo que cada individuo está dispuesto a pagar por esa misma unidad (Samuelson, 1954).
 
 <figure class="eco-figure">
   <img src="/assets/figures/microeconomia-ii/samuelson-suma-vertical-light.svg" alt="Regla de Samuelson: suma vertical de RMS individuales" class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <img src="/assets/figures/microeconomia-ii/samuelson-suma-vertical-dark.svg" alt="" aria-hidden="true" class="fig-dark w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
   <figcaption>Figura: Regla de Samuelson: suma vertical de RMS individuales.</figcaption>
 </figure>
-Formalmente, maximizamos `$U_1(x_1, Y)$` fijando `$U_2(x_2, Y) = \bar{U}_2$` sujeto a la frontera tecnológica lineal `$x_1 + x_2 + (P_y / P_x) Y = M_1 + M_2$` (con `$P_x = 1$` y costo marginal relativo `$CMg_Y / CMg_X = P_y / P_x$`, respectivamente):
+Formalmente, maximizamos $U_1(x_1, Y)$ fijando $U_2(x_2, Y) = \bar{U}_2$ sujeto a la frontera tecnológica lineal $x_1 + x_2 + (P_y / P_x) Y = M_1 + M_2$ (con $P_x = 1$ y costo marginal relativo $CMg_Y / CMg_X = P_y / P_x$, respectivamente):
 
 $$
 \begin{aligned}
@@ -53,7 +54,7 @@ $$
 \end{aligned}
 $$
 
-Al tomar las condiciones de primer orden respecto a `$x_1, x_2, Y$` y cancelar `$\lambda$` y `$\mu$`, obtenemos la célebre **Regla de Samuelson**:
+Al tomar las condiciones de primer orden respecto a $x_1, x_2, Y$ y cancelar $\lambda$ y $\mu$, obtenemos la célebre **Regla de Samuelson**:
 
 $$
 \begin{aligned}
@@ -63,7 +64,7 @@ $$
 
 ## Equilibrio de Lindahl, problema del polizón, Tiebout y VCG
 
-En la práctica, si el Estado pregunta a cada ciudadano su `$RMS$` para cobrarle un **precio personalizado de Lindahl** (como `$\phi_i = RMS_i \cdot P_x$`, tal que `$\sum \phi_i = P_y$`, respectivamente), aparece el **problema del polizón** (*free rider*): como el bien es no excluible, cada persona tiene incentivos a subdeclarar su valoración esperando que los demás financien el bien. Bajo contribuciones voluntarias (equilibrio de Nash), los agentes aportan demasiado poco y el bien público queda subprovisto respecto al óptimo de Samuelson.
+En la práctica, si el Estado pregunta a cada ciudadano su $RMS$ para cobrarle un **precio personalizado de Lindahl** (como $\phi_i = RMS_i \cdot P_x$, tal que $\sum \phi_i = P_y$, respectivamente), aparece el **problema del polizón** (*free rider*): como el bien es no excluible, cada persona tiene incentivos a subdeclarar su valoración esperando que los demás financien el bien. Bajo contribuciones voluntarias (equilibrio de Nash), los agentes aportan demasiado poco y el bien público queda subprovisto respecto al óptimo de Samuelson.
 
 Para resolver este problema de revelación existen tres mecanismos clásicos:
 - **Hipótesis de Tiebout (1956):** En bienes públicos locales, los ciudadanos "votan con los pies" mudándose al municipio que ofrece la combinación de impuestos y servicios públicos más cercana a sus preferencias.
@@ -76,7 +77,7 @@ Para resolver este problema de revelación existen tres mecanismos clásicos:
 
 **Equilibrio:** Nivel de provisión pública donde la suma de las valoraciones marginales iguala al costo marginal, o bien equilibrio voluntario de Nash con subprovisión.
 
-**Utilidad:** Función que depende del consumo privado individual `$X_i$` y del nivel compartido del bien público `$Y$`.
+**Utilidad:** Función que depende del consumo privado individual $X_i$ y del nivel compartido del bien público $Y$.
 
 ## Referencias
 

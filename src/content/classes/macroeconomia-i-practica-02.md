@@ -1,7 +1,7 @@
 ---
 title: "Práctica 02: Sostenibilidad Fiscal, Equilibrio General y Dinero CIA (Parcial 2)"
 course: "macroeconomia-i"
-order: 29
+order: 28
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Ejercicios analíticos estilo Wilman Gómez para el Parcial 2: - Sostenibilidad deuda/PIB y R.P.I. del gobierno - Equilibrio general competitivo y estática comparativa - Boom tecnológico permanente vs. transitorio - Modelo logarítmico completo - Cash-in-Advance, ilusión monetaria y dominancia fiscal"

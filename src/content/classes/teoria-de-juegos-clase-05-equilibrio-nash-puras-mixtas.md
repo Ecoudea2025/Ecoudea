@@ -1,7 +1,7 @@
 ---
 title: "Clase 05: Equilibrio de Nash (Puras, Mixtas y Penaltis)"
 course: "teoria-de-juegos"
-order: 5
+order: 6
 classType: "clase"
 description: "Equilibrio de Nash en estrategias puras y mixtas, correspondencia de mejor respuesta, Teorema de Nash y dominancia por estrategias mixtas."
 math: true

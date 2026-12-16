@@ -1,7 +1,7 @@
 ---
 title: "Clase 07: Elección Óptima del Consumidor y Demandas Marshallianas"
 course: "microeconomia-i"
-order: 7
+order: 8
 classType: "clase"
 description: "Problema de Maximización de la Utilidad (PMU): tangencia, multiplicador de Lagrange, soluciones de esquina, vértices y demandas marshallianas."
 math: true

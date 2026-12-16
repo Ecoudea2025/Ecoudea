@@ -31,6 +31,8 @@ const classes = defineCollection({
     unit: z.string().optional(),
     /** Borrador: no se publica (ni página, ni listados, ni sitemap, ni búsqueda) */
     draft: z.boolean().default(false),
+    /** Taxonomía de Bloom asociada a la clase */
+    bloom: z.union([z.string(), z.array(z.string())]).optional(),
     /** Habilita el motor de gráficas interactivas <eco-plot> en la clase */
     interactive: z.boolean().default(false),
   }),

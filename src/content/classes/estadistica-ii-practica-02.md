@@ -9,8 +9,8 @@ math: true
 
 ## Lista de ejercicios
 
-1.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de un
-    proceso Bernoulli con parámetro desconocido `$p$` y función de
+1.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de un
+    proceso Bernoulli con parámetro desconocido $p$ y función de
     distribución dada por
     
     $$
@@ -46,9 +46,9 @@ math: true
     </li>
     </ol>
 
-2.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Binomial con parámetros desconocido `$p$` y parámetro
-    `$k$` conocido o desconocido, con función de distribución dada por
+2.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Binomial con parámetros desconocido $p$ y parámetro
+    $k$ conocido o desconocido, con función de distribución dada por
     
     $$
     \begin{align*}f(x) = \left(\begin{array}{c}k\\ x\end{array}\right)p^x(1-p)^{k-x} \text{ para } x=0,1,\ldots, k; \quad 0\leq p \leq 1\end{align*}
@@ -91,8 +91,8 @@ math: true
     </li>
     </ol>
 
-3.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Geométrica con parámetro desconocido `$p$` y función de
+3.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Geométrica con parámetro desconocido $p$ y función de
     distribución dada por
     
     $$
@@ -128,8 +128,8 @@ math: true
     </li>
     </ol>
 
-4.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Poisson con parámetro desconocido `$\lambda$` y función
+4.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Poisson con parámetro desconocido $\lambda$ y función
     de distribución dada por
     
     $$
@@ -165,8 +165,8 @@ math: true
     </li>
     </ol>
 
-5.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Exponencial con parámetro desconocido `$\beta$` y
+5.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Exponencial con parámetro desconocido $\beta$ y
     función de distribución dada por
     
     $$
@@ -202,9 +202,9 @@ math: true
     </li>
     </ol>
 
-6.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Normal con parámetros conocidos o desconocidos `$\mu$`
-    y `$\sigma^2$`, con función de distribución dada por
+6.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Normal con parámetros conocidos o desconocidos $\mu$
+    y $\sigma^2$, con función de distribución dada por
     
     $$
     \begin{align*}f(x) = \frac{1}{\sqrt{2\pi\sigma^2}}e^{-\frac{(x - \mu)^2}{2\sigma^2}} \text{ para } -\infty<\mu<\infty; \quad -\infty<x<\infty; \quad \sigma^2 > 0\end{align*}
@@ -249,9 +249,9 @@ math: true
     </li>
     </ol>
 
-7.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
+7.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
     distribución Lognormal con parámetros conocidos o desconocidos
-    `$\mu$` y `$\sigma^2$`, con función de distribución dada por
+    $\mu$ y $\sigma^2$, con función de distribución dada por
     
     $$
     \begin{align*}f(x) = \frac{1}{\sqrt{2\pi\sigma^2} x}e^{-\frac{(\ln(x) - \mu)^2}{2\sigma^2}} \text{ para } x>0; \quad -\infty<\mu<\infty; \quad \sigma^2 > 0\end{align*}
@@ -287,9 +287,9 @@ math: true
     </li>
     </ol>
 
-8.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
+8.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
     distribución Gamma con parámetros conocidos o desconocidos
-    `$\alpha$` y `$\beta$`, con función de distribución dada por
+    $\alpha$ y $\beta$, con función de distribución dada por
     
     $$
     \begin{align*}f(x) = \frac{1}{\Gamma(\alpha)\beta^\alpha}x^{\alpha-1}e^{-\frac{x}{\beta}} \text{ para } x>0; \quad \alpha > 0; \quad \beta > 0\end{align*}
@@ -332,8 +332,8 @@ math: true
     </li>
     </ol>
 
-9.  Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Rayleigh con parámetro desconocido `$\theta$` y función
+9.  Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Rayleigh con parámetro desconocido $\theta$ y función
     de distribución dada por
     
     $$
@@ -379,9 +379,9 @@ math: true
     </li>
     </ol>
 
-10. Sea `$X_1, X_2, \ldots, X_n$` una muestra aleatoria `$iid$` de una
+10. Sea $X_1, X_2, \ldots, X_n$ una muestra aleatoria $iid$ de una
     distribución de probabilidad continua con parámetros conocido
-    `$\alpha$`, parámetro desconocido `$\theta$` y función de
+    $\alpha$, parámetro desconocido $\theta$ y función de
     distribución dada por
     
     $$
@@ -416,8 +416,8 @@ math: true
     </li>
     </ol>
 
-11. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de una
-    variable aleatoria continua Exponencial tal que `$X\sim Exp(\beta)$`
+11. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de una
+    variable aleatoria continua Exponencial tal que $X\sim Exp(\beta)$
     y suponga los siguientes estimadores.
     
     $$
@@ -436,9 +436,9 @@ math: true
     </li>
     </ol>
 
-12. Suponga `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de
+12. Suponga $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de
     una variable aleatoria continua Uniforme tal que
-    `$X\sim Unif(\theta, \theta + 1)$` y suponga los siguientes
+    $X\sim Unif(\theta, \theta + 1)$ y suponga los siguientes
     estimadores
     
     $$
@@ -456,9 +456,9 @@ math: true
     </li>
     </ol>
 
-13. Suponga `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de
+13. Suponga $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de
     una variable aleatoria discreta Poisson tal que
-    `$X\sim Pois(\lambda)$` y suponga los siguientes estimadores
+    $X\sim Pois(\lambda)$ y suponga los siguientes estimadores
     
     $$
     \begin{align*}\hat{\lambda}_1&=\bar{X} \\     \hat{\lambda}_2&=\frac{X_1+X_5+2X_7+X_9}{3} \\     \hat{\lambda}_3&=\frac{1}{n} \sum_{i=1}^{n-3}X_i\\     \hat{\lambda}_4&= 2X_{21} - X_{13}\end{align*}
@@ -475,9 +475,9 @@ math: true
     </li>
     </ol>
 
-14. Suponga `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de
+14. Suponga $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de
     una variable aleatoria continua Normal tal que
-    `$X\sim N(\mu, \sigma^2)$`, muestre si  
+    $X\sim N(\mu, \sigma^2)$, muestre si  
     
     $$
     \begin{align*}S^2_n=\frac{1}{n}\sum_{i=1}^{n}(X_i-\mu)^2\end{align*}
@@ -495,9 +495,9 @@ math: true
     </li>
     </ol>
 
-15. Suponga `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de
+15. Suponga $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de
     una variable aleatoria continua Normal tal que
-    `$X\sim N(0, \sigma^2)$`, muestre si
+    $X\sim N(0, \sigma^2)$, muestre si
     
     $$
     \begin{align*}\hat{\sigma}^2 = \sum_{i=1}^{n}\frac{X^2_i}{n}\end{align*}
@@ -515,9 +515,9 @@ math: true
     </li>
     </ol>
 
-16. Suponga `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de
+16. Suponga $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de
     una variable aleatoria continua Normal tal que
-    `$X\sim N(\mu, \sigma^2)$`, muestre si  
+    $X\sim N(\mu, \sigma^2)$, muestre si  
     
     $$
     \begin{align*}S^2_{n-2}=\frac{1}{n-2}\sum_{i=1}^{n}(X_i-\bar{X})^2\end{align*}
@@ -535,9 +535,9 @@ math: true
     </li>
     </ol>
 
-17. Si se consideran los estimadores `$S^2_{n}$`, `$S^2_{n-1}$`, y
-    `$S^2_{n-2}$` del parámetro `$\sigma^2$` de una distribución
-    `$N(\mu,\sigma^2)$`.
+17. Si se consideran los estimadores $S^2_{n}$, $S^2_{n-1}$, y
+    $S^2_{n-2}$ del parámetro $\sigma^2$ de una distribución
+    $N(\mu,\sigma^2)$.
     <ol type="a">
     <li>
     Determine cuál de estos estimadores es más eficaz, si se considera
@@ -549,8 +549,8 @@ math: true
     </li>
     </ol>
 
-18. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de una
-    variable aleatoria discreta Binomial tal que `$X\sim Bin(n,p)$` y
+18. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de una
+    variable aleatoria discreta Binomial tal que $X\sim Bin(n,p)$ y
     suponga los estimadores
     
     $$
@@ -571,9 +571,9 @@ math: true
     </li>
     </ol>
 
-19. Sea `$X_1$` y `$X_2$` una muestra aleatoria de dos observaciones de
-    una población Normal con media `$\mu$` y varianza `$\sigma^2$`.
-    Considere los siguientes tres estimadores puntuales de `$\mu$`:
+19. Sea $X_1$ y $X_2$ una muestra aleatoria de dos observaciones de
+    una población Normal con media $\mu$ y varianza $\sigma^2$.
+    Considere los siguientes tres estimadores puntuales de $\mu$:
     
     $$
     \begin{align*}\bar{X}^{(1)}&=\frac{1}{3}X_1+\frac{1}{3}X_2 \\     \bar{X}^{(2)}&=\frac{1}{4}X_1+\frac{1}{4}X_2 \\     \bar{X}^{(3)}&=\frac{1}{2}X_1+\frac{1}{2}X_2\end{align*}
@@ -589,10 +589,10 @@ math: true
     </li>
     </ol>
 
-20. Sea `$X_1$`, `$X_2$` y `$X_3$` una muestra aleatoria de tres
-    observaciones de una población Normal con media `$\mu$` y varianza
-    `$\sigma^2$`. Considere los siguientes dos estimadores puntuales de
-    `$\mu$`:
+20. Sea $X_1$, $X_2$ y $X_3$ una muestra aleatoria de tres
+    observaciones de una población Normal con media $\mu$ y varianza
+    $\sigma^2$. Considere los siguientes dos estimadores puntuales de
+    $\mu$:
     
     $$
     \begin{align*}\vec{X}^{(1)}&=\frac{X_1+2X_2+3X_3}{6}\\     \vec{X}^{(2)}&=\frac{X_1+4X_2+X_3}{6}\end{align*}
@@ -612,25 +612,25 @@ math: true
     </li>
     </ol>
 
-21. Sea `$X_1, X_2, X_3$` y `$X_4$` una muestra aleatoria de cuatro
-    observaciones de una población Binomial con parámetro `$p$`
+21. Sea $X_1, X_2, X_3$ y $X_4$ una muestra aleatoria de cuatro
+    observaciones de una población Binomial con parámetro $p$
     desconocido. Demuestre si los siguientes estimadores son o no
-    consistentes para la proporción poblacional `$p$`
+    consistentes para la proporción poblacional $p$
     
     $$
     \begin{align*}\breve{p}_{1}&=\frac{2X_1-X_2}{n+2}\\     \breve{p}_{2}&=\frac{4X_1-3X_2+2X_3}{n}\\     \breve{p}_{3}&=\frac{X_1-2X_2+5X_3}{n^2+5}\\     \breve{p}_{4}&=\frac{X_1-2X_2+5X_3+3X_4}{n^3-2n^2+5} \\\end{align*}
     $$
 
-22. Sea `$X_1, X_2, X_3$` y `$X_4$` una muestra aleatoria de cuatro
-    observaciones de una población `$N(\mu, \sigma^2)$`. Demuestre si
+22. Sea $X_1, X_2, X_3$ y $X_4$ una muestra aleatoria de cuatro
+    observaciones de una población $N(\mu, \sigma^2)$. Demuestre si
     los siguientes estimadores son o no consistentes para el parámetro
-    `$\mu$`.
+    $\mu$.
     
     $$
     \begin{align*}\breve{\mu}_{1}&=2x_1+3x_2-6x_3 \\     \breve{\mu}_{2}&=\frac{4x_1-3x_2+2x_3}{n} \\     \breve{\mu}_{3}&=\frac{x_1-2x_2+5x_3}{n+5}\end{align*}
     $$
 
-23. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria de un
+23. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria de un
     distribución con función de densidad de probabilidad dada por
     
     $$
@@ -654,7 +654,7 @@ math: true
     </li>
     </ol>
 
-24. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria de un
+24. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria de un
     distribución con función de distribución acumulada dada por
     
     $$
@@ -678,7 +678,7 @@ math: true
     </li>
     </ol>
 
-25. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria de un
+25. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria de un
     distribución Uniforme con función de distribución acumulada dada por
     
     $$
@@ -702,60 +702,60 @@ math: true
     </li>
     </ol>
 
-26. Sean `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de una
-    distribución Pareto tal que `$X \sim Pareto(\alpha, \beta)$`, con
+26. Sean $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de una
+    distribución Pareto tal que $X \sim Pareto(\alpha, \beta)$, con
     función de densidad de probabilidad dada por
     
     $$
     \begin{align*}f(x)=\alpha\beta^{\alpha}x^{-(\alpha+1)} \quad para \quad x>\beta; \quad \alpha>0; \quad \beta>0\end{align*}
     $$
 
-    Demuestre que si `$\beta$` es conocida, entonces se tendrá que
-    `$\prod_{i=1}^{n} X_i$` es un estadístico suficiente para
-    `$\alpha$`.
+    Demuestre que si $\beta$ es conocida, entonces se tendrá que
+    $\prod_{i=1}^{n} X_i$ es un estadístico suficiente para
+    $\alpha$.
 
-27. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria de una función de
+27. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria de una función de
     densidad de probabilidad dada por
     
     $$
     \begin{align*}f(x;\theta)= e^{-(x-\theta)}; \quad x>\theta\end{align*}
     $$
 
-    Demuestre que `$X_{(1)} = min(X_1, X_2, \ldots, X_n)$` es un
-    estadístico suficiente para `$\theta$`.
+    Demuestre que $X_{(1)} = min(X_1, X_2, \ldots, X_n)$ es un
+    estadístico suficiente para $\theta$.
 
-28. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria de una función de
+28. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria de una función de
     densidad de probabilidad dada por
     
     $$
     \begin{align*}f(x;\theta)= \frac{3x^2}{\theta^3}; \quad 0\leq x\leq \theta;\quad \theta>0\end{align*}
     $$
 
-    Demuestre que `$X_{(n)} = max(X_1, X_2, \ldots, X_n)$` es un
-    estadístico suficiente para `$\theta$`.
+    Demuestre que $X_{(n)} = max(X_1, X_2, \ldots, X_n)$ es un
+    estadístico suficiente para $\theta$.
 
-29. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de una
+29. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de una
     variable aleatoria continua Weibull tal que
-    `$X\sim Wei(\alpha, \beta)$`, con función de densidad de
+    $X\sim Wei(\alpha, \beta)$, con función de densidad de
     probabilidad dada por
     
     $$
     \begin{align*}f(x)= \frac{1}{\alpha}\beta x^{\beta-1}e^{-\frac{x^\beta}{\alpha}}; \quad x\geq 0;\quad \alpha>0; \quad \beta>0\end{align*}
     $$
 
-    Demuestre que, para un valor `$\beta$` conocido,
-    `$\sum_{i=1}^{n}X_i^\beta$` es suficiente para `$\alpha$`.
+    Demuestre que, para un valor $\beta$ conocido,
+    $\sum_{i=1}^{n}X_i^\beta$ es suficiente para $\alpha$.
 
-30. Sea `$X_1, X_2, \dots, X_n$` una muestra aleatoria `$iid$` de una
+30. Sea $X_1, X_2, \dots, X_n$ una muestra aleatoria $iid$ de una
     variable aleatoria de una familia de distribuciones potencias con
-    parámetros `$\alpha$` y `$\theta$`, con función de densidad de
+    parámetros $\alpha$ y $\theta$, con función de densidad de
     probabilidad dada por
     
     $$
     \begin{align*}f(x)= \frac{\alpha x^{\alpha-1}}{\theta^\alpha}; \quad 0\leq x\leq\theta; \quad \alpha >0; \quad \theta>0\end{align*}
     $$
 
-    Si `$\theta=3$` demuestre que
-    `$\mathbb{E}(X)=\theta\alpha/(\alpha+1)$` y encuentre el estimador
-    de `$\alpha$` por el método de los momentos.
+    Si $\theta=3$ demuestre que
+    $\mathbb{E}(X)=\theta\alpha/(\alpha+1)$ y encuentre el estimador
+    de $\alpha$ por el método de los momentos.
     <!-- Preguntar también por segundo momento-->

@@ -1,7 +1,7 @@
 ---
 title: "Clase 06: Función de Utilidad Ordinal y Familias Funcionales"
 course: "microeconomia-i"
-order: 6
+order: 7
 classType: "clase"
 description: "Utilidad ordinal, invariancia ante transformaciones monótonas crecientes, utilidad marginal y familias Cobb-Douglas, Leontief, lineal, cuasilineal y CES."
 math: true

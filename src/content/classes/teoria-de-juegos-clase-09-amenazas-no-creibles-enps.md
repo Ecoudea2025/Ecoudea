@@ -1,7 +1,7 @@
 ---
 title: "Clase 09: Amenazas Vacías y Subjuegos (Sin Sufrir con el Sombrerito)"
 course: "teoria-de-juegos"
-order: 11
+order: 12
 classType: "clase"
 description: "Por qué el Equilibrio de Nash acepta amenazas no creíbles, inducción hacia atrás (Zermelo) y Equilibrio Perfecto en Subjuegos (Selten) sin dolor."
 math: true

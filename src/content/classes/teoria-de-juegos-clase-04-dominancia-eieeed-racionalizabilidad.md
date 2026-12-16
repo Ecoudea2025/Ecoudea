@@ -1,7 +1,7 @@
 ---
 title: "Clase 04: Eliminar Jugadas Bobas (Dominancia, EIEED y Racionalidad)"
 course: "teoria-de-juegos"
-order: 4
+order: 5
 classType: "clase"
 description: "Cómo resolver juegos descartando estrategias estrictamente dominadas (EIEED), conocimiento común de racionalidad y estrategias racionalizables."
 math: true

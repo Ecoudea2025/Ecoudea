@@ -24,13 +24,13 @@ $$
 \end{align*}
 $$
 
-Con base en este sistema de ecuaciones derivaremos formalmente la **función de oferta de trabajo `$(N^s)$`**, demostraremos por qué tiene pendiente positiva en el plano `$(N, W)$` y deduciremos hacia dónde se desplaza cuando varía la tasa de interés real `$r$`.
+Con base en este sistema de ecuaciones derivaremos formalmente la **función de oferta de trabajo $(N^s)$**, demostraremos por qué tiene pendiente positiva en el plano $(N, W)$ y deduciremos hacia dónde se desplaza cuando varía la tasa de interés real $r$.
 
 
 Deducción de la Curva de Oferta de Trabajo y Su Pendiente
 ---------------------------------------------------------
 
-Combinando las ecuaciones **`(1)` y `(3)`** (despejando `$\lambda = U_{mg C_1}$` de `(1)` y reemplazando en `(3)`), obtenemos la ecuación que gobierna la **función de oferta de trabajo** en el período `$t = 1$`:
+Combinando las ecuaciones **`(1)` y `(3)`** (despejando $\lambda = U_{mg C_1}$ de `(1)` y reemplazando en `(3)`), obtenemos la ecuación que gobierna la **función de oferta de trabajo** en el período $t = 1$:
 
 $$
 \begin{align*}
@@ -38,10 +38,10 @@ U_{mg \ell_1} = U_{mg C_1} W_1
 \end{align*}
 $$
 
-Recordemos las dos propiedades fundamentales de la utilidad marginal del ocio `$(U_{mg \ell_1})$`:
+Recordemos las dos propiedades fundamentales de la utilidad marginal del ocio $(U_{mg \ell_1})$:
 
-1. Es estrictamente positiva: `$U_{mg \ell_1} > 0$`.
-2. Es estrictamente decreciente respecto al ocio (por concavidad de `$u$`):
+1. Es estrictamente positiva: $U_{mg \ell_1} > 0$.
+2. Es estrictamente decreciente respecto al ocio (por concavidad de $u$):
 
 $$
 \begin{align*}
@@ -49,9 +49,9 @@ $$
 \end{align*}
 $$
 
-### Demostración de la Pendiente Positiva `$(\frac{\partial N}{\partial W} > 0)$`
+### Demostración de la Pendiente Positiva $(\frac{\partial N}{\partial W} > 0)$
 
-Evaluemos qué sucede cuando sube el salario real `$W_1$` (manteniendo constante la utilidad marginal del consumo `$U_{mg C_1}$` para aislar el efecto sustitución puro). Derivamos el lado derecho de la condición intratemporal respecto a `$W_1$`:
+Evaluemos qué sucede cuando sube el salario real $W_1$ (manteniendo constante la utilidad marginal del consumo $U_{mg C_1}$ para aislar el efecto sustitución puro). Derivamos el lado derecho de la condición intratemporal respecto a $W_1$:
 
 $$
 \begin{align*}
@@ -59,9 +59,9 @@ $$
 \end{align*}
 $$
 
-El hecho de que esta derivada sea estrictamente positiva implica que, al aumentar `$W_1$`, el lado derecho de `$U_{mg \ell_1} = U_{mg C_1} W_1$` aumenta. Para que la igualdad vuelva a cumplirse, el lado izquierdo `$(U_{mg \ell_1})$` también debe **aumentar**.
+El hecho de que esta derivada sea estrictamente positiva implica que, al aumentar $W_1$, el lado derecho de $U_{mg \ell_1} = U_{mg C_1} W_1$ aumenta. Para que la igualdad vuelva a cumplirse, el lado izquierdo $(U_{mg \ell_1})$ también debe **aumentar**.
 
-Ahora bien, como `$\frac{\partial U_{mg \ell_1}}{\partial \ell_1} < 0$`, la única manera de que aumente la utilidad marginal del ocio es **disminuyendo la cantidad de ocio `$(\nabla \ell_1)$`**. Y puesto que el tiempo total `$h$` es fijo `$(\ell_1 = h - N_1)$`, reducir el ocio equivale necesariamente a **aumentar las horas trabajadas `$(\Delta N_1)$`**:
+Ahora bien, como $\frac{\partial U_{mg \ell_1}}{\partial \ell_1} < 0$, la única manera de que aumente la utilidad marginal del ocio es **disminuyendo la cantidad de ocio $(\nabla \ell_1)$**. Y puesto que el tiempo total $h$ es fijo $(\ell_1 = h - N_1)$, reducir el ocio equivale necesariamente a **aumentar las horas trabajadas $(\Delta N_1)$**:
 
 $$
 \begin{align*}
@@ -77,22 +77,22 @@ $$
 \end{align*}
 $$
 
-> **Intuición económica:** Un mayor salario real encarece el precio relativo del ocio: cada hora que el individuo decide descansar le cuesta más bienes de consumo que deja de comprar. Por este efecto sustitución, ofrece más horas de trabajo cuando sube `$W_1$`.
+> **Intuición económica:** Un mayor salario real encarece el precio relativo del ocio: cada hora que el individuo decide descansar le cuesta más bienes de consumo que deja de comprar. Por este efecto sustitución, ofrece más horas de trabajo cuando sube $W_1$.
 
 
-Desplazamiento de la Oferta de Trabajo ante Cambios en `$r$`
+Desplazamiento de la Oferta de Trabajo ante Cambios en $r$
 ----------------------------------------------------------
 
-Supongamos ahora que el salario corriente `$W_1$` permanece fijo, pero cambia la **tasa de interés real `$(r)$`**. ¿Se desplaza la curva de oferta de trabajo hacia la derecha o hacia la izquierda? Para demostrarlo analíticamente, utilizamos las dos condiciones del trabajo: las ecuaciones **`(3)` y `(4)`**.
+Supongamos ahora que el salario corriente $W_1$ permanece fijo, pero cambia la **tasa de interés real $(r)$**. ¿Se desplaza la curva de oferta de trabajo hacia la derecha o hacia la izquierda? Para demostrarlo analíticamente, utilizamos las dos condiciones del trabajo: las ecuaciones **`(3)` y `(4)`**.
 
 ### Paso 1: Relación Intertemporal entre Ocio Presente y Ocio Futuro
 
-Despejamos el término con `$\lambda$` en cada ecuación:
+Despejamos el término con $\lambda$ en cada ecuación:
 
-- De **`(3)`**: `$U_{mg \ell_1} = \lambda W_1 \implies \lambda = \frac{U_{mg \ell_1}}{W_1}$`.
-- De **`(4)`**: `$\beta U_{mg \ell_2} = \frac{\lambda W_2}{1 + r} \implies \lambda = \frac{\beta U_{mg \ell_2} (1 + r)}{W_2}$`.
+- De **`(3)`**: $U_{mg \ell_1} = \lambda W_1 \implies \lambda = \frac{U_{mg \ell_1}}{W_1}$.
+- De **`(4)`**: $\beta U_{mg \ell_2} = \frac{\lambda W_2}{1 + r} \implies \lambda = \frac{\beta U_{mg \ell_2} (1 + r)}{W_2}$.
 
-Dividiendo la ecuación `(3)` entre la ecuación `(4)` (equivalentemente, igualando `$\lambda$` en ambas):
+Dividiendo la ecuación `(3)` entre la ecuación `(4)` (equivalentemente, igualando $\lambda$ en ambas):
 
 $$
 \begin{align*}
@@ -100,7 +100,7 @@ $$
 \end{align*}
 $$
 
-Despejando `$U_{mg \ell_1}$` al multiplicar por `$\beta U_{mg \ell_2}$`:
+Despejando $U_{mg \ell_1}$ al multiplicar por $\beta U_{mg \ell_2}$:
 
 $$
 \begin{align*}
@@ -108,9 +108,9 @@ U_{mg \ell_1} = \beta U_{mg \ell_2} \left[ \frac{W_1 (1 + r)}{W_2} \right]
 \end{align*}
 $$
 
-### Paso 2: Derivada Parcial Respecto a la Tasa de Interés Real `$(r)$`
+### Paso 2: Derivada Parcial Respecto a la Tasa de Interés Real $(r)$
 
-Derivamos `$U_{mg \ell_1}$` respecto a `$r$` manteniendo constantes `$W_1$`, `$W_2$` y `$U_{mg \ell_2}$`:
+Derivamos $U_{mg \ell_1}$ respecto a $r$ manteniendo constantes $W_1$, $W_2$ y $U_{mg \ell_2}$:
 
 $$
 \begin{align*}
@@ -118,10 +118,10 @@ $$
 \end{align*}
 $$
 
-Como `$\beta > 0$`, `$U_{mg \ell_2} > 0$` y `$W_1, W_2 > 0$`, esta derivada es **estrictamente positiva**. De aquí seguimos la cadena lógica completa:
+Como $\beta > 0$, $U_{mg \ell_2} > 0$ y $W_1, W_2 > 0$, esta derivada es **estrictamente positiva**. De aquí seguimos la cadena lógica completa:
 
-1. **Si aumenta la tasa de interés real `$( \Delta r > 0 )$`:** aumenta `$U_{mg \ell_1}$`, lo cual exige **reducir el ocio presente `$( \nabla \ell_1 )$`**, es decir, **aumentar la oferta de trabajo hoy `$( \Delta N_1 )$`** para un mismo salario `$W_1$`. Gráficamente, la curva `$N^s$` se desplaza hacia la **derecha** (pasando de `$N_1$` a `$N_2$` al nivel `$W_1$`).
-2. **Si disminuye la tasa de interés real `$( \nabla r )$`:** cae `$U_{mg \ell_1}$`, lo cual induce a **aumentar el ocio presente `$( \Delta \ell_1 )$`**, es decir, **reducir la oferta de trabajo hoy `$( \nabla N_1 )$`** para un mismo salario `$W_1$`. Gráficamente, la curva `$N^s$` se desplaza hacia la **izquierda**.
+1. **Si aumenta la tasa de interés real $( \Delta r > 0 )$:** aumenta $U_{mg \ell_1}$, lo cual exige **reducir el ocio presente $( \nabla \ell_1 )$**, es decir, **aumentar la oferta de trabajo hoy $( \Delta N_1 )$** para un mismo salario $W_1$. Gráficamente, la curva $N^s$ se desplaza hacia la **derecha** (pasando de $N_1$ a $N_2$ al nivel $W_1$).
+2. **Si disminuye la tasa de interés real $( \nabla r )$:** cae $U_{mg \ell_1}$, lo cual induce a **aumentar el ocio presente $( \Delta \ell_1 )$**, es decir, **reducir la oferta de trabajo hoy $( \nabla N_1 )$** para un mismo salario $W_1$. Gráficamente, la curva $N^s$ se desplaza hacia la **izquierda**.
 
 $$
 \begin{align*}
@@ -129,7 +129,7 @@ $$
 \end{align*}
 $$
 
-> **Intuición económica (Sustitución intertemporal del ocio):** Cuando sube la tasa de interés real `$r$`, cada peso ganado trabajando hoy y ahorrado en el mercado financiero rinde más consumo futuro `$(1 + r)$`. Por tanto, el consumidor sustituye ocio presente por trabajo presente: trabaja más hoy `$(N_1 \to N_2)$` para ahorrar ese ingreso adicional y disfrutar de mayor consumo y ocio mañana.
+> **Intuición económica (Sustitución intertemporal del ocio):** Cuando sube la tasa de interés real $r$, cada peso ganado trabajando hoy y ahorrado en el mercado financiero rinde más consumo futuro $(1 + r)$. Por tanto, el consumidor sustituye ocio presente por trabajo presente: trabaja más hoy $(N_1 \to N_2)$ para ahorrar ese ingreso adicional y disfrutar de mayor consumo y ocio mañana.
 
 <figure class="eco-figure">
   <img src="/assets/figures/macroeconomia/oferta-trabajo-light.svg" alt="Curva de oferta de trabajo creciente hacia la asintota de tiempo total; al subir r se desplaza a la derecha y al bajar a la izquierda." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />

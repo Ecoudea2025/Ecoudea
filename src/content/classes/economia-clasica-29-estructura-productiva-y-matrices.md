@@ -1,13 +1,13 @@
 ---
 title: "Clase 02: Estructura Productiva, Matrices A y B e Inversa de Leontief"
 course: "economia-clasica"
-order: 29
+order: 2
 classType: "clase"
 description: "Formalización matricial del sistema productivo clásico: matriz técnica A, matriz sociotécnica B, excedente social e inversa de Leontief."
 bloom: "entender, aplicar, analizar"
 prerequisites: "economia-clasica-1"
 math: true
-unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
+unit: "Formalización Matricial y Dinámica Clásica"
 ---
 
 # Estructura Productiva, Matrices A y B e Inversa de Leontief
@@ -23,7 +23,7 @@ En una economía moderna, ninguna industria es autosuficiente: producir trigo re
 Adoptamos las **diez hipótesis básicas** del sistema de producción simplificado de (Bolaños, 2012):
 
 1. El sistema de producción existe y sus condiciones técnicas son datos conocidos.
-2. **Hipótesis de nomenclatura:** Los `$n$` sectores productivos se identifican unívocamente por los `$n$` bienes que producen.
+2. **Hipótesis de nomenclatura:** Los $n$ sectores productivos se identifican unívocamente por los $n$ bienes que producen.
 3. Cada mercancía se produce mediante un único método dominante de producción.
 4. **Coeficientes técnicos constantes:** Las proporciones de insumos son fijas y existen rendimientos constantes a escala.
 5. Producción simple: cada industria produce una sola mercancía (sin producción conjunta).
@@ -33,19 +33,19 @@ Adoptamos las **diez hipótesis básicas** del sistema de producción simplifica
 9. Ausencia inicial de recursos naturales escasos (tierra con renta nula).
 10. Trabajo homogéneo: los trabajos concretos han sido reducidos a trabajo asalariado general.
 
-Definimos las variables físicas del sistema con `$i, j \in \{1, 2, \dots, n\}$`:
+Definimos las variables físicas del sistema con $i, j \in \{1, 2, \dots, n\}$:
 
-- `$y_i > 0$`: cantidad física total producida del bien `$i$` (producto bruto sectorial).
-- `$y_{ij} \ge 0$`: cantidad física del bien `$j$` empleada como medio de producción estricto en el sector `$i$`.
-- `$L_i > 0$`: cantidad de trabajo homogéneo empleado en la producción del bien `$i$`.
-- `$s_j \ge 0$`: cantidad del bien `$j$` en la canasta de subsistencia normal por unidad de trabajo; el vector fila es `$\mathbf{s} = [s_1, s_2, \dots, s_n]$`.
-- `$y_{ij}^+ = y_{ij} + L_i s_j$`: consumo productivo total del bien `$j$` en el sector `$i$` (insumos estrictos más subsistencias laborales).
+- $y_i > 0$: cantidad física total producida del bien $i$ (producto bruto sectorial).
+- $y_{ij} \ge 0$: cantidad física del bien $j$ empleada como medio de producción estricto en el sector $i$.
+- $L_i > 0$: cantidad de trabajo homogéneo empleado en la producción del bien $i$.
+- $s_j \ge 0$: cantidad del bien $j$ en la canasta de subsistencia normal por unidad de trabajo; el vector fila es $\mathbf{s} = [s_1, s_2, \dots, s_n]$.
+- $y_{ij}^+ = y_{ij} + L_i s_j$: consumo productivo total del bien $j$ en el sector $i$ (insumos estrictos más subsistencias laborales).
 
 ## Despliegue Matricial Paso a Paso
 
-### Paso 1: Sistema Físico y Coeficientes Técnicos : `$\mathbf{A}$` y `$\mathbf{l}$`
+### Paso 1: Sistema Físico y Coeficientes Técnicos : $\mathbf{A}$ y $\mathbf{l}$
 
-El sistema productivo de `$n$` bienes con trabajo explícito se representa mediante las `$n$` relaciones técnicas:
+El sistema productivo de $n$ bienes con trabajo explícito se representa mediante las $n$ relaciones técnicas:
 
 $$
 \begin{align*}
@@ -56,7 +56,7 @@ y_{n1} \oplus y_{n2} \oplus \dots \oplus y_{nn} \oplus L_n &\to y_n \\tag{ec29-1
 \end{align*}
 $$
 
-Dividiendo cada fila `$i$` entre su producción bruta `$y_i$`, obtenemos los coeficientes unitarios que son invariantes ante cambios de escala:
+Dividiendo cada fila $i$ entre su producción bruta $y_i$, obtenemos los coeficientes unitarios que son invariantes ante cambios de escala:
 
 $$
 \begin{align*}
@@ -64,7 +64,7 @@ a_{ij} = \frac{y_{ij}}{y_i}, \qquad l_i = \frac{L_i}{y_i} \qquad \forall i, j = 
 \end{align*}
 $$
 
-Agrupando estos coeficientes construimos la **matriz técnica** `$\mathbf{A} \in \mathbb{R}^{n \times n}$` y el **vector columna de coeficientes de trabajo directo** `$\mathbf{l} \in \mathbb{R}^{n \times 1}$`:
+Agrupando estos coeficientes construimos la **matriz técnica** $\mathbf{A} \in \mathbb{R}^{n \times n}$ y el **vector columna de coeficientes de trabajo directo** $\mathbf{l} \in \mathbb{R}^{n \times 1}$:
 
 $$
 \begin{align*}
@@ -86,11 +86,11 @@ l_n
 \end{align*}
 $$
 
-Cada fila `$i$` de `$\mathbf{A}$` junto con `$l_i$` describe completamente la receta técnica para fabricar `$(1)$` unidad del bien `$i$`. Así, la estructura productiva unitaria se sintetiza como `$[\mathbf{A} \;\; \mathbf{l}] \to \mathbf{I}$`.
+Cada fila $i$ de $\mathbf{A}$ junto con $l_i$ describe completamente la receta técnica para fabricar $(1)$ unidad del bien $i$. Así, la estructura productiva unitaria se sintetiza como $[\mathbf{A} \;\; \mathbf{l}] \to \mathbf{I}$.
 
 ### Paso 2: Matriz de Subsistencias ($\mathbf{l}\mathbf{s}$) y Matriz Sociotécnica ($\mathbf{B}$)
 
-Cuando incorporamos las subsistencias de los trabajadores dentro del consumo productivo ($y_{ij}^+ = y_{ij} + L_i s_j$), definimos el **coeficiente técnico de insumos y subsistencias** `$b_{ij}$`:
+Cuando incorporamos las subsistencias de los trabajadores dentro del consumo productivo ($y_{ij}^+ = y_{ij} + L_i s_j$), definimos el **coeficiente técnico de insumos y subsistencias** $b_{ij}$:
 
 $$
 \begin{align*}
@@ -98,7 +98,7 @@ b_{ij} = \frac{y_{ij}^+}{y_i} = \frac{y_{ij} + L_i s_j}{y_i} = a_{ij} + l_i s_j 
 \end{align*}
 $$
 
-En notación matricial, el producto externo entre el vector columna `$\mathbf{l}$`, de dimensión `$n \times 1$`,  y el vector fila `$\mathbf{s}$`,de dimensión `$1 \times n$`,  genera la matriz `$\mathbf{l}\mathbf{s} \in \mathbb{R}^{n \times n}$` de coeficientes de subsistencias:
+En notación matricial, el producto externo entre el vector columna $\mathbf{l}$, de dimensión $n \times 1$,  y el vector fila $\mathbf{s}$,de dimensión $1 \times n$,  genera la matriz $\mathbf{l}\mathbf{s} \in \mathbb{R}^{n \times n}$ de coeficientes de subsistencias:
 
 $$
 \begin{align*}
@@ -126,7 +126,7 @@ a_{n1} + l_n s_1 & \cdots & a_{nn} + l_n s_n
 \end{align*}
 $$
 
-A `$\mathbf{B}$` se le denomina **matriz sociotécnica** porque fusiona una realidad estrictamente tecnológica ($\mathbf{A}$) con una realidad histórica e institucional: la canasta de subsistencia normal ($\mathbf{s}$) de la clase trabajadora (Bolaños, 2012).
+A $\mathbf{B}$ se le denomina **matriz sociotécnica** porque fusiona una realidad estrictamente tecnológica ($\mathbf{A}$) con una realidad histórica e institucional: la canasta de subsistencia normal ($\mathbf{s}$) de la clase trabajadora (Bolaños, 2012).
 
 <figure class="eco-figure">
   <img src="/assets/figures/clasica/m2-flujo-matrices-light.svg" alt="Descomposición física del producto en insumos, subsistencias y excedente junto a la condición de viabilidad de Perron-Frobenius." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -145,7 +145,7 @@ $$
 \end{align*}
 $$
 
-La canasta de subsistencia por unidad de trabajo es `$\mathbf{s} = [5.125 \;\; 0]$`, es decir, `$5\frac{1}{8}$` quintales de trigo y `$0$` toneladas de hierro. Calculamos los coeficientes dividiendo la fila 1 entre `$y_1 = 10.250.000$` y la fila 2 entre `$y_2 = 3.000.000$`:
+La canasta de subsistencia por unidad de trabajo es $\mathbf{s} = [5.125 \;\; 0]$, es decir, $5\frac{1}{8}$ quintales de trigo y $0$ toneladas de hierro. Calculamos los coeficientes dividiendo la fila 1 entre $y_1 = 10.250.000$ y la fila 2 entre $y_2 = 3.000.000$:
 
 $$
 \begin{align*}
@@ -178,7 +178,7 @@ $$
 \end{align*}
 $$
 
-Ahora calculamos la matriz de subsistencias `$\mathbf{l}\mathbf{s}$` y la sumamos a `$\mathbf{A}$` para obtener `$\mathbf{B}$`:
+Ahora calculamos la matriz de subsistencias $\mathbf{l}\mathbf{s}$ y la sumamos a $\mathbf{A}$ para obtener $\mathbf{B}$:
 
 $$
 \begin{align*}
@@ -213,13 +213,13 @@ $$
 \end{align*}
 $$
 
-> **Intuición económica:** El coeficiente `$b_{21} = \frac{41}{30} \approx 1.3667$` indica que producir 1 tonelada de hierro exige, entre insumo directo ($1.2983$) y alimentación de los obreros metalúrgicos ($0.0683$), un total de `$1.3667$` quintales de trigo. Todo el sistema está físicamente acoplado antes de que exista cualquier precio.
+> **Intuición económica:** El coeficiente $b_{21} = \frac{41}{30} \approx 1.3667$ indica que producir 1 tonelada de hierro exige, entre insumo directo ($1.2983$) y alimentación de los obreros metalúrgicos ($0.0683$), un total de $1.3667$ quintales de trigo. Todo el sistema está físicamente acoplado antes de que exista cualquier precio.
 
 ## Excedente Social, Viabilidad e Inversa de Leontief
 
 ### Determinación del Excedente Social ($\mathbf{E}$)
 
-Sea `$\mathbf{y} = [y_1, y_2, \dots, y_n]$` el **vector fila** de producciones brutas. El requerimiento total del bien `$j$` en toda la economía se obtiene sumando sobre las filas de `$\mathbf{y}\mathbf{B}$`: `$\sum_{i=1}^n y_i b_{ij}$`. Por lo tanto, el vector fila del **excedente social** o producto neto `$\mathbf{E} = [E_1, E_2, \dots, E_n]$` viene dado por:
+Sea $\mathbf{y} = [y_1, y_2, \dots, y_n]$ el **vector fila** de producciones brutas. El requerimiento total del bien $j$ en toda la economía se obtiene sumando sobre las filas de $\mathbf{y}\mathbf{B}$: $\sum_{i=1}^n y_i b_{ij}$. Por lo tanto, el vector fila del **excedente social** o producto neto $\mathbf{E} = [E_1, E_2, \dots, E_n]$ viene dado por:
 
 $$
 \begin{align*}
@@ -227,7 +227,7 @@ $$
 \end{align*}
 $$
 
-En nuestro ejemplo numérico con `$\mathbf{y} = [10.250.000 \;\; 3.000.000]$`:
+En nuestro ejemplo numérico con $\mathbf{y} = [10.250.000 \;\; 3.000.000]$:
 
 $$
 \begin{align*}
@@ -258,7 +258,7 @@ $$
 
 ### Inversa de Leontief y Teorema de Perron-Frobenius
 
-Si fijamos exógenamente un vector de excedente deseado `$\mathbf{E} \ge \mathbf{0}$`, con `$E_i > 0$` para al menos un sector, podemos despejar las producciones brutas `$\mathbf{y}$` necesarias para sostener ese excedente:
+Si fijamos exógenamente un vector de excedente deseado $\mathbf{E} \ge \mathbf{0}$, con $E_i > 0$ para al menos un sector, podemos despejar las producciones brutas $\mathbf{y}$ necesarias para sostener ese excedente:
 
 $$
 \begin{align*}
@@ -266,9 +266,9 @@ $$
 \end{align*}
 $$
 
-La matriz `$[\mathbf{I} - \mathbf{B}]^{-1}$` es la **matriz inversa de Leontief**. Cada elemento `$\alpha_{ij}$` de su fila `$i$` mide los requerimientos **directos e indirectos** del bien `$j$` necesarios en toda la economía para entregar una unidad neta del bien `$i$` al excedente social.
+La matriz $[\mathbf{I} - \mathbf{B}]^{-1}$ es la **matriz inversa de Leontief**. Cada elemento $\alpha_{ij}$ de su fila $i$ mide los requerimientos **directos e indirectos** del bien $j$ necesarios en toda la economía para entregar una unidad neta del bien $i$ al excedente social.
 
-Para que el vector solución `$\mathbf{y}$` sea económicamente viable (sin producciones negativas), todos los elementos de `$[\mathbf{I} - \mathbf{B}]^{-1}$` deben ser no negativos. Por el **Teorema de Perron-Frobenius** para matrices no negativas, esto se garantiza si y solo si el valor propio dominante `$\lambda_{\max}(\mathbf{B})$` es estrictamente menor que `$(1)$`:
+Para que el vector solución $\mathbf{y}$ sea económicamente viable (sin producciones negativas), todos los elementos de $[\mathbf{I} - \mathbf{B}]^{-1}$ deben ser no negativos. Por el **Teorema de Perron-Frobenius** para matrices no negativas, esto se garantiza si y solo si el valor propio dominante $\lambda_{\max}(\mathbf{B})$ es estrictamente menor que $(1)$:
 
 $$
 \begin{align*}
@@ -294,7 +294,7 @@ $$
 \end{align*}
 $$
 
-> **Error común:** Un estudiante suele pensar que si `$b_{21} = 1.3667 > 1$`, el sistema es inviable. Esto es falso: lo que importa no es que un coeficiente cruzado supere la unidad, sino que el producto propio neto supere los requerimientos circulares globales,`$\det(\mathbf{I}-\mathbf{B}) > 0$` y `$b_{ii} < 1$`, .
+> **Error común:** Un estudiante suele pensar que si $b_{21} = 1.3667 > 1$, el sistema es inviable. Esto es falso: lo que importa no es que un coeficiente cruzado supere la unidad, sino que el producto propio neto supere los requerimientos circulares globales,$\det(\mathbf{I}-\mathbf{B}) > 0$ y $b_{ii} < 1$, .
 
 ## Bienes Básicos, Utilización del Excedente y Crecimiento
 
@@ -303,12 +303,12 @@ $$
 | **Bien básico (fundamental)** | Interviene directa o indirectamente en la producción de **todos** los bienes | Su ausencia paraliza el sistema; determina la tasa de ganancia y los precios básicos |
 | **Bien no básico (no fundamental)** | No interviene en la producción de todos los bienes (ejemplo: bienes de lujo) | Desempeño pasivo; un impuesto o mejora técnica sobre él solo altera su propio precio |
 
-El excedente social `$\mathbf{E}$` admite dos destinos fundamentales: consumo improductivo final `$\mathbf{F}$` y acumulación productiva `$\mathbf{G}$`, de modo que `$\mathbf{E} = \mathbf{G} + \mathbf{F}$`.
+El excedente social $\mathbf{E}$ admite dos destinos fundamentales: consumo improductivo final $\mathbf{F}$ y acumulación productiva $\mathbf{G}$, de modo que $\mathbf{E} = \mathbf{G} + \mathbf{F}$.
 
 - **Reproducción simple ($\mathbf{E} = \mathbf{F}$):** Todo el excedente se consume improductivamente; el sistema se repite indefinidamente a la misma escala.
-- **Reproducción ampliada (`$\mathbf{E} = \mathbf{G}$` o `$\mathbf{E} = \mathbf{G} + \mathbf{F}$`):** Parte o todo el excedente se invierte en medios de producción y subsistencias adicionales. La **tasa física de excedente** del bien `$j$` es `$e_j = E_j / \sum_{i=1}^n y_{ij}^+$`. Bajo rendimientos constantes, el sistema crece a la tasa mínima de excedente `$\min_j(e_j)$`, salvo que se reajuste la estructura productiva hasta igualar todas las tasas físicas sectoriales ($e_1 = e_2 = \dots = e_n = g^*$), caso que estudiaremos en profundidad con el modelo de Torrens (Spaventa, 1984; Bolaños, 2012).
+- **Reproducción ampliada ($\mathbf{E} = \mathbf{G}$ o $\mathbf{E} = \mathbf{G} + \mathbf{F}$):** Parte o todo el excedente se invierte en medios de producción y subsistencias adicionales. La **tasa física de excedente** del bien $j$ es $e_j = E_j / \sum_{i=1}^n y_{ij}^+$. Bajo rendimientos constantes, el sistema crece a la tasa mínima de excedente $\min_j(e_j)$, salvo que se reajuste la estructura productiva hasta igualar todas las tasas físicas sectoriales ($e_1 = e_2 = \dots = e_n = g^*$), caso que estudiaremos en profundidad con el modelo de Torrens (Spaventa, 1984; Bolaños, 2012).
 
-> **Advertencia metodológica:** En un sistema **estrictamente viable sin excedente**,`$\mathbf{E} = \mathbf{0}$`, es decir, `$\mathbf{y}[\mathbf{I}-\mathbf{B}] = \mathbf{0}$` con `$\det(\mathbf{I}-\mathbf{B}) = 0$`, la proporción entre las producciones sectoriales es única (definida por una homotecia): cualquier alteración de escala en un sector destruiría la viabilidad del sistema. Solo la presencia de un excedente positivo otorga grados de libertad para cambiar la estructura productiva.
+> **Advertencia metodológica:** En un sistema **estrictamente viable sin excedente**,$\mathbf{E} = \mathbf{0}$, es decir, $\mathbf{y}[\mathbf{I}-\mathbf{B}] = \mathbf{0}$ con $\det(\mathbf{I}-\mathbf{B}) = 0$, la proporción entre las producciones sectoriales es única (definida por una homotecia): cualquier alteración de escala en un sector destruiría la viabilidad del sistema. Solo la presencia de un excedente positivo otorga grados de libertad para cambiar la estructura productiva.
 
 ### Resolución Matricial en Python (`numpy`)
 
@@ -341,8 +341,8 @@ print("Inversa de Leontief (I - B)^(-1):\n", np.round(leontief_inv, 4))
 
 ## Mini-glosario
 
-- **Matriz técnica ($\mathbf{A}$):** Matriz cuadrada cuyos elementos `$a_{ij}$` indican la cantidad física del bien `$j$` requerida como medio de producción estricto por unidad del bien `$i$`.
-- **Matriz sociotécnica ($\mathbf{B}$):** Matriz `$\mathbf{B} = \mathbf{A} + \mathbf{l}\mathbf{s}$` que consolida los requerimientos físicos de insumos materiales y las subsistencias laborales unitarias.
+- **Matriz técnica ($\mathbf{A}$):** Matriz cuadrada cuyos elementos $a_{ij}$ indican la cantidad física del bien $j$ requerida como medio de producción estricto por unidad del bien $i$.
+- **Matriz sociotécnica ($\mathbf{B}$):** Matriz $\mathbf{B} = \mathbf{A} + \mathbf{l}\mathbf{s}$ que consolida los requerimientos físicos de insumos materiales y las subsistencias laborales unitarias.
 - **Excedente social ($\mathbf{E}$):** Vector de cantidades físicas de bienes que sobran tras reponer todo el consumo productivo del sistema ($\mathbf{E} = \mathbf{y}[\mathbf{I}-\mathbf{B}]$).
 - **Inversa de Leontief ($[\mathbf{I}-\mathbf{B}]^{-1}$):** Matriz cuyos elementos miden los requerimientos totales (directos e indirectos) de bienes necesarios para obtener una unidad neta en el excedente.
 - **Bien básico:** Mercancía que entra directa o indirectamente en la producción de todas las mercancías del sistema económico.

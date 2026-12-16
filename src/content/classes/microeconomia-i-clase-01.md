@@ -1,7 +1,7 @@
 ---
 title: "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
 course: "microeconomia-i"
-order: 1
+order: 2
 classType: "clase"
 description: "Evolución histórica del valor, construcción de modelos, optimización, equilibrio, mercado de apartamentos y eficiencia de Pareto."
 math: true

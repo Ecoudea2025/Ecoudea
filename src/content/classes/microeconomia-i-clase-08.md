@@ -1,7 +1,7 @@
 ---
 title: "Clase 08: Dualidad del Consumidor, PMG, Roy y Shephard"
 course: "microeconomia-i"
-order: 8
+order: 9
 classType: "clase"
 description: "Utilidad indirecta, Identidad de Roy, Problema de Minimización del Gasto (PMG), demandas hicksianas, función de gasto y Lema de Shephard."
 math: true

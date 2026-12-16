@@ -1,7 +1,7 @@
 ---
 title: "Clase 09: Curvas de Engel, Agregación y Elasticidades"
 course: "microeconomia-i"
-order: 9
+order: 10
 classType: "clase"
 description: "Senda de expansión del ingreso, curvas de Engel, bienes normales e inferiores, agregación horizontal de demanda, elasticidades y Curva de Laffer."
 math: true

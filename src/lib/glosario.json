@@ -214,16 +214,6 @@
       }
     ]
   },
-  "bienes-basicos": {
-    "label": "Bienes básicos",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-19-sraffa-definitivo",
-        "classTitle": "Clase 19: El sistema definitivo de Sraffa"
-      }
-    ]
-  },
   "bienes-publicos": {
     "label": "Bienes públicos",
     "refs": [
@@ -879,16 +869,6 @@
       }
     ]
   },
-  "distribucion-del-producto": {
-    "label": "Distribución del producto",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-15-trigo-trigo",
-        "classTitle": "Clase 15: Ricardo y el modelo trigo-trigo"
-      }
-    ]
-  },
   "division-sintetica": {
     "label": "División sintética",
     "refs": [
@@ -1359,21 +1339,6 @@
       }
     ]
   },
-  "excedente": {
-    "label": "Excedente",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-06-metodos-excedente",
-        "classTitle": "Clase 06: Métodos, sistema y excedente"
-      },
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-presentacion-01-curso",
-        "classTitle": "Presentación del curso"
-      }
-    ]
-  },
   "excedente-del-productor": {
     "label": "Excedente del productor",
     "refs": [
@@ -1501,16 +1466,6 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-06-clase-06-produccion-comercio",
         "classTitle": "Clase 06: Equilibrio General con Producción y Comercio"
-      }
-    ]
-  },
-  "frontera-salario-beneficio": {
-    "label": "Frontera salario-beneficio",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-20-frontera-w-r",
-        "classTitle": "Clase 20: La frontera salario-beneficio"
       }
     ]
   },
@@ -1759,16 +1714,6 @@
       }
     ]
   },
-  "interes-propio": {
-    "label": "Interés propio",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-02-sociedad-mercado",
-        "classTitle": "Clase 02: La sociedad de mercado"
-      }
-    ]
-  },
   "isobeneficio": {
     "label": "Isobeneficio",
     "refs": [
@@ -2004,16 +1949,6 @@
       }
     ]
   },
-  "medida-invariable-del-valor": {
-    "label": "Medida invariable del valor",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-14-smith",
-        "classTitle": "Clase 14: Smith y los precios naturales"
-      }
-    ]
-  },
   "mejor-respuesta": {
     "label": "Mejor respuesta",
     "refs": [
@@ -2034,21 +1969,6 @@
       }
     ]
   },
-  "mercancia-patron": {
-    "label": "Mercancía patrón",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-20-frontera-w-r",
-        "classTitle": "Clase 20: La frontera salario-beneficio"
-      },
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-presentacion-01-curso",
-        "classTitle": "Presentación del curso"
-      }
-    ]
-  },
   "metodo-de-newton": {
     "label": "Método de Newton",
     "refs": [
@@ -2066,16 +1986,6 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-05a-desigualdades-y-valor-absoluto",
         "classTitle": "Clase 05A: Desigualdades y Valor Absoluto"
-      }
-    ]
-  },
-  "metodos-de-produccion": {
-    "label": "Métodos de producción",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-06-metodos-excedente",
-        "classTitle": "Clase 06: Métodos, sistema y excedente"
       }
     ]
   },
@@ -2141,16 +2051,6 @@
         "course": "teoria-de-juegos",
         "class": "teoria-de-juegos-clase-10-stackelberg-sindicatos-rubinstein",
         "classTitle": "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
-      }
-    ]
-  },
-  "modelo-trigo-trigo": {
-    "label": "Modelo trigo-trigo",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-15-trigo-trigo",
-        "classTitle": "Clase 15: Ricardo y el modelo trigo-trigo"
       }
     ]
   },
@@ -2232,11 +2132,6 @@
   "numerario": {
     "label": "Numerario",
     "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-11-sistema-precios",
-        "classTitle": "Clase 11: El sistema de precios y su equilibrio"
-      },
       {
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-03",
@@ -2429,16 +2324,6 @@
       }
     ]
   },
-  "precio-de-mercado": {
-    "label": "Precio de mercado",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-14-smith",
-        "classTitle": "Clase 14: Smith y los precios naturales"
-      }
-    ]
-  },
   "precio-de-reserva": {
     "label": "Precio de reserva",
     "refs": [
@@ -2446,16 +2331,6 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-clase-01",
         "classTitle": "Clase 01: Objeto de la Microeconomía, Modelos y Equilibrio"
-      }
-    ]
-  },
-  "precio-natural": {
-    "label": "Precio natural",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-14-smith",
-        "classTitle": "Clase 14: Smith y los precios naturales"
       }
     ]
   },
@@ -2526,16 +2401,6 @@
         "course": "matematicas-i",
         "class": "matematicas-i-clase-02-numeros-reales-exponentes-y-polinomios",
         "classTitle": "Clase 02: Números Reales, Exponentes y Polinomios"
-      }
-    ]
-  },
-  "propiedad-privada": {
-    "label": "Propiedad privada",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-02-sociedad-mercado",
-        "classTitle": "Clase 02: La sociedad de mercado"
       }
     ]
   },
@@ -2819,16 +2684,6 @@
       }
     ]
   },
-  "salario-y-beneficio": {
-    "label": "Salario y beneficio",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-19-sraffa-definitivo",
-        "classTitle": "Clase 19: El sistema definitivo de Sraffa"
-      }
-    ]
-  },
   "seguro-actuarialmente-justo": {
     "label": "Seguro actuarialmente justo",
     "refs": [
@@ -2889,26 +2744,6 @@
       }
     ]
   },
-  "sistema-de-precios": {
-    "label": "Sistema de precios",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-11-sistema-precios",
-        "classTitle": "Clase 11: El sistema de precios y su equilibrio"
-      }
-    ]
-  },
-  "sistema-definitivo-de-sraffa": {
-    "label": "Sistema definitivo de Sraffa",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-19-sraffa-definitivo",
-        "classTitle": "Clase 19: El sistema definitivo de Sraffa"
-      }
-    ]
-  },
   "slutsky-y-hicks": {
     "label": "Slutsky y Hicks",
     "refs": [
@@ -2916,16 +2751,6 @@
         "course": "microeconomia-i",
         "class": "microeconomia-i-practica-01",
         "classTitle": "Práctica 01: Taller Integral de Teoría del Consumidor"
-      }
-    ]
-  },
-  "sociedad-de-mercado": {
-    "label": "Sociedad de mercado",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-02-sociedad-mercado",
-        "classTitle": "Clase 02: La sociedad de mercado"
       }
     ]
   },
@@ -2989,16 +2814,6 @@
       }
     ]
   },
-  "subsistencias": {
-    "label": "Subsistencias",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-06-metodos-excedente",
-        "classTitle": "Clase 06: Métodos, sistema y excedente"
-      }
-    ]
-  },
   "suma-cero": {
     "label": "Suma cero",
     "refs": [
@@ -3029,26 +2844,6 @@
       }
     ]
   },
-  "tasa-de-beneficio": {
-    "label": "Tasa de beneficio",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-15-trigo-trigo",
-        "classTitle": "Clase 15: Ricardo y el modelo trigo-trigo"
-      }
-    ]
-  },
-  "tasa-de-ganancia": {
-    "label": "Tasa de ganancia",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-11-sistema-precios",
-        "classTitle": "Clase 11: El sistema de precios y su equilibrio"
-      }
-    ]
-  },
   "tasa-de-sacrificio": {
     "label": "Tasa de sacrificio",
     "refs": [
@@ -3076,16 +2871,6 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-03-clase-03-diferenciacion-umg-rms-tts-tmt",
         "classTitle": "Clase 03: Diferenciación Conceptual I (Umg, RMS, TTS y TMT)"
-      }
-    ]
-  },
-  "tasa-maxima-de-beneficio": {
-    "label": "Tasa máxima de beneficio",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-clase-20-frontera-w-r",
-        "classTitle": "Clase 20: La frontera salario-beneficio"
       }
     ]
   },
@@ -3211,16 +2996,6 @@
         "course": "microeconomia-ii",
         "class": "microeconomia-ii-05-clase-05-walras-existencia-bienestar",
         "classTitle": "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas"
-      }
-    ]
-  },
-  "teoria-clasica-de-los-precios": {
-    "label": "Teoría clásica de los precios",
-    "refs": [
-      {
-        "course": "economia-clasica",
-        "class": "economia-clasica-presentacion-01-curso",
-        "classTitle": "Presentación del curso"
       }
     ]
   },

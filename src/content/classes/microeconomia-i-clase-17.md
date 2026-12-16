@@ -1,7 +1,7 @@
 ---
 title: "Clase 17: Maximización del Beneficio, Hotelling y Demanda de Factores"
 course: "microeconomia-i"
-order: 18
+order: 19
 classType: "clase"
 description: "Maximización del beneficio a corto y largo plazo, rectas isobeneficio, Lema de Hotelling, Excedente del Productor y descomposición de demanda."
 math: true

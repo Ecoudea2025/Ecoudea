@@ -1,7 +1,7 @@
 ---
 title: "Clase 10: Descomposición de Slutsky y Hicks y Ley de la Demanda"
 course: "microeconomia-i"
-order: 10
+order: 11
 classType: "clase"
 description: "Separación del efecto sustitución y efecto ingreso por Slutsky y Hicks, bienes normales, inferiores y Giffen, y Ecuación de Slutsky."
 math: true

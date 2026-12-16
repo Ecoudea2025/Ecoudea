@@ -1,7 +1,7 @@
 ---
 title: "Clase 19: Equilibrio Parcial, Estática Comparativa y Telaraña"
 course: "microeconomia-i"
-order: 21
+order: 22
 classType: "clase"
 description: "Equilibrio en muy corto, corto y largo plazo, estática comparativa diferencial y en elasticidades, teorema de la telaraña y eficiencia."
 math: true

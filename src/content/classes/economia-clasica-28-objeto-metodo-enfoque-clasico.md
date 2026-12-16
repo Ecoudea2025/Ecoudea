@@ -1,13 +1,13 @@
 ---
 title: "Clase 01: Objeto, Método y Enfoque Clásico vs. Neoclásico"
 course: "economia-clasica"
-order: 28
+order: 1
 classType: "clase"
 description: "Objeto de la economía política, método de abstracción progresiva y contraste estructural entre los enfoques clásico y neoclásico."
 bloom: "recordar, entender, analizar"
 prerequisites: "introduccion-economia-0"
 math: true
-unit: "Módulo II: Formalización Matricial y Dinámica Clásica"
+unit: "Formalización Matricial y Dinámica Clásica"
 ---
 
 # Objeto, Método y Enfoque Clásico vs. Neoclásico
@@ -35,7 +35,7 @@ Para transformar la observación caótica de precios monetarios, deudas y transa
 El investigador parte del **concreto figurado** (cantidades producidas, precios monetarios, salarios diarios) y aísla conceptualmente los elementos esenciales, descartando lo accidental y coyuntural. De allí emergen las **categorías económicas** (mercancía, trabajo, capital, salario, tasa de ganancia) y se articula una **teoría general**, compuesta por tres bloques:
 
 1. **Supuestos o hipótesis básicas:** Condiciones de validez de las leyes abstractas (por ejemplo, libre competencia, ausencia provisional de dinero, rendimientos constantes).
-2. **Estructura lógica:** Sistema de relaciones causales o ecuaciones matemáticas que conectan las variables económicas,`$\mathbf{A}$`, `$\mathbf{l}$`, `$\mathbf{p}$`, `$w$`, `$r$`, .
+2. **Estructura lógica:** Sistema de relaciones causales o ecuaciones matemáticas que conectan las variables económicas,$\mathbf{A}$, $\mathbf{l}$, $\mathbf{p}$, $w$, $r$, .
 3. **Conclusiones o hipótesis de la teoría:** Proposiciones generales deducidas de la estructura lógica (por ejemplo, la relación inversa y antagónica entre salario y tasa de ganancia).
 
 ### Fase 2 y Fase 3: Concretización Progresiva y Validación Empírica
@@ -58,7 +58,7 @@ Las dos grandes teorías generales ortodoxas son la **teoría clásica de los pr
 | **Naturaleza de la producción** | Proceso circular: mercancías producidas por medio de mercancías | Proceso unidireccional (austriaco) o circular con factores primarios escasos |
 | **Trabajo y tierra** | Específicos: el salario y la renta no se determinan como precios de mercancías | Mercancías corrientes: salario y renta se fijan por oferta y demanda (pleno empleo) |
 | **Datos exógenos de partida** | Condiciones técnicas ($\mathbf{A}, \mathbf{l}$), salario normal ($\mathbf{s}$) o tasa de ganancia ($r$), excedente | Preferencias subjetivas, dotaciones iniciales de bienes y tecnología |
-| **Variables endógenas** | Precios relativos de producción ($\mathbf{p}$) y una variable distributiva,`$r$` o `$w$` | Precios relativos y cantidades físicas transadas en todos los mercados |
+| **Variables endógenas** | Precios relativos de producción ($\mathbf{p}$) y una variable distributiva,$r$ o $w$ | Precios relativos y cantidades físicas transadas en todos los mercados |
 | **Noción de equilibrio** | Uniformidad de la tasa de ganancia sectorial ($r_1 = r_2 = \dots = r_n = r$); no exige pleno empleo | Vaciado simultáneo de todos los mercados (oferta = demanda) con pleno empleo |
 
 > **Error común:** Es un error frecuente equiparar "economía clásica" con "economía neoclásica" bajo la etiqueta genérica de "ortodoxia". Aunque ambas comparten el enfoque real (precios relativos antes que monetarios), la teoría clásica es una teoría **objetiva** del excedente, la reproducción y el conflicto distributivo entre clases, mientras que la teoría neoclásica es una teoría **subjetiva** de la escasez, la utilidad marginal y la asignación óptima (Bolaños, 2012).
@@ -84,4 +84,4 @@ El núcleo de todo este programa es la **teoría de los precios** o teoría del 
 - **Equilibrio clásico:** Estado de reposo en el cual los precios permiten reponer los consumos productivos de todas las ramas y garantizan una tasa de ganancia uniforme en toda la economía.
 - **Precio natural (o de producción):** Precio relativo de equilibrio de largo plazo determinado por las condiciones técnicas de producción y la norma de distribución del excedente.
 
-> **Siguiente paso:** En la **Clase 2** formalizaremos la base material del enfoque clásico mediante el álgebra lineal: construiremos la matriz técnica `$\mathbf{A}$`, el vector de trabajo `$\mathbf{l}$`, la matriz sociotécnica `$\mathbf{B}$` y la inversa de Leontief `$[\mathbf{I}-\mathbf{B}]^{-1}$` para determinar cuándo un sistema productivo es viable y genera excedente social.
+> **Siguiente paso:** En la **Clase 2** formalizaremos la base material del enfoque clásico mediante el álgebra lineal: construiremos la matriz técnica $\mathbf{A}$, el vector de trabajo $\mathbf{l}$, la matriz sociotécnica $\mathbf{B}$ y la inversa de Leontief $[\mathbf{I}-\mathbf{B}]^{-1}$ para determinar cuándo un sistema productivo es viable y genera excedente social.

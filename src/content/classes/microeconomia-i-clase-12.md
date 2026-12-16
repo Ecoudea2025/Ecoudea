@@ -1,7 +1,7 @@
 ---
 title: "Clase 12: Elección Intertemporal y Medidas de Bienestar (EC, VC, VE)"
 course: "microeconomia-i"
-order: 12
+order: 13
 classType: "clase"
 description: "Consumo intertemporal, tasa de interés real e inflación, prestamistas vs prestatarios, valor presente y comparación de EC, VC y VE."
 math: true

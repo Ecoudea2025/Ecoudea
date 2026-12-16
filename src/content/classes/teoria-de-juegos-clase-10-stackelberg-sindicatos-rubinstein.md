@@ -1,7 +1,7 @@
 ---
 title: "Clase 10: Stackelberg, Sindicatos y Negociación de Rubinstein"
 course: "teoria-de-juegos"
-order: 12
+order: 13
 classType: "clase"
 description: "Aplicaciones del ENPS: liderazgo en cantidades de Stackelberg, salarios y empleo con sindicatos (Leontief) y negociación secuencial de Stahl-Rubinstein."
 math: true

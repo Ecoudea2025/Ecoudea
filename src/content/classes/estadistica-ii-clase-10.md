@@ -7,24 +7,24 @@ description: "Estimación por intervalos. - Intervalos de confianza para diferen
 math: true
 ---
 
-## Intervalos de confianza para diferencia de medias `$\mu_1 - \mu_2$`
+## Intervalos de confianza para diferencia de medias $\mu_1 - \mu_2$
 
-Sea `$X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$` y
-`$X_{2,1}, X_{2,2}, \ldots, X_{2,n_2}$` dos muestras aleatorias *iid* de
-tamaños `$n_1$`, y `$n_2$` con medias desconocidas
-`$\mathbb{E}(X_{1})=\mu_1$` y `$\mathbb{E}(X_{2})=\mu_2$`, y varianzas
-`$Var(X_{1})=\sigma_1^2<\infty$` y `$Var(X_{2})=\sigma^2_2<\infty$`,
+Sea $X_{1,1}, X_{1,2}, \ldots, X_{1,n_1}$ y
+$X_{2,1}, X_{2,2}, \ldots, X_{2,n_2}$ dos muestras aleatorias *iid* de
+tamaños $n_1$, y $n_2$ con medias desconocidas
+$\mathbb{E}(X_{1})=\mu_1$ y $\mathbb{E}(X_{2})=\mu_2$, y varianzas
+$Var(X_{1})=\sigma_1^2<\infty$ y $Var(X_{2})=\sigma^2_2<\infty$,
 respectivamente, entonces dependiendo de las condiciones, se tendrán los
 siguientes intervalos de confianza para la diferencia de medias
-`$\mu_1 - \mu_2$`.
+$\mu_1 - \mu_2$.
 
-| Condición sobre varianzas y tamaños muestrales | Intervalo de Confianza `$100(1-\alpha)\%$` para `$\mu_1 - \mu_2$` |
+| Condición sobre varianzas y tamaños muestrales | Intervalo de Confianza $100(1-\alpha)\%$ para $\mu_1 - \mu_2$ |
 | :--- | :---: |
-| `$\sigma_1^2, \sigma_2^2$` conocidas, normales o `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$` |
-| `$\sigma_1^2, \sigma_2^2$` desconocidas, `$n_1,n_2 \geq 30$` | `$(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
-| `$\sigma_1^2 = \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, n_1+n_2-2}\sqrt{S_p^2\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$` |
-| `$\sigma_1^2 \neq \sigma_2^2$` desconocidas, normales, `$n_1<30$` o `$n_2<30$` | `$(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, \nu}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$` |
-| **Muestras pareadas** (`$d_i = X_{1i} - X_{2i}$`, `$n_d$` pares) | `$\bar{d} \pm t_{\alpha/2,\, n_d - 1} \dfrac{S_d}{\sqrt{n_d}}$` |
+| $\sigma_1^2, \sigma_2^2$ conocidas, normales o $n_1,n_2 \geq 30$ | $(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$ |
+| $\sigma_1^2, \sigma_2^2$ desconocidas, $n_1,n_2 \geq 30$ | $(\bar{X}_1 - \bar{X}_2) \pm Z_{\alpha/2}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$ |
+| $\sigma_1^2 = \sigma_2^2$ desconocidas, normales, $n_1<30$ o $n_2<30$ | $(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, n_1+n_2-2}\sqrt{S_p^2\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$ |
+| $\sigma_1^2 \neq \sigma_2^2$ desconocidas, normales, $n_1<30$ o $n_2<30$ | $(\bar{X}_1 - \bar{X}_2) \pm t_{\alpha/2,\, \nu}\sqrt{\dfrac{S_1^2}{n_1} + \dfrac{S_2^2}{n_2}}$ |
+| **Muestras pareadas** ($d_i = X_{1i} - X_{2i}$, $n_d$ pares) | $\bar{d} \pm t_{\alpha/2,\, n_d - 1} \dfrac{S_d}{\sqrt{n_d}}$ |
 
 <button id="Show1" class="btn btn-secondary">
 Mostrar Ejercicio 1
@@ -503,7 +503,7 @@ de corte de dos tipos de madera.
 
 ## Implementación en R: Diferencia de Medias y Datos Pareados
 
-En R, los intervalos de confianza para `$\mu_1 - \mu_2$` se calculan directamente con `t.test()`, controlando si las varianzas son iguales (`var.equal = TRUE`) o distintas (Welch, por defecto), o bien si las muestras son pareadas (`paired = TRUE`):
+En R, los intervalos de confianza para $\mu_1 - \mu_2$ se calculan directamente con `t.test()`, controlando si las varianzas son iguales (`var.equal = TRUE`) o distintas (Welch, por defecto), o bien si las muestras son pareadas (`paired = TRUE`):
 
 ```r
 # ==============================================================================

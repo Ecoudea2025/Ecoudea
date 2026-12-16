@@ -1,7 +1,7 @@
 ---
 title: "Clase 07: Cournot, Bertrand y la Tragedia de los Comunes"
 course: "teoria-de-juegos"
-order: 7
+order: 8
 classType: "clase"
 description: "Aplicaciones económicas del Equilibrio de Nash: duopolio de Cournot en cantidades, paradoja de Bertrand en precios y sobreexplotación de los comunes."
 math: true

@@ -1,7 +1,7 @@
 ---
 title: "Clase 14: Señalización, Beer & Quiche, Spence y Reputación"
 course: "teoria-de-juegos"
-order: 17
+order: 18
 classType: "clase"
 description: "Juegos de señalización: Desayuno en el Lejano Oeste (Beer & Quiche), modelo educativo de Spence (1973), Cheap Talk de Crawford-Sobel y reputación."
 math: true

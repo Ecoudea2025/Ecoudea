@@ -1,7 +1,7 @@
 ---
 title: "Clase 15: Minimización de Costos, Senda de Expansión y Dualidad"
 course: "microeconomia-i"
-order: 16
+order: 17
 classType: "clase"
 description: "Costo económico vs contable, isocostos, minimización de costos, senda de expansión, factores inferiores, demandas condicionadas y Shephard."
 math: true

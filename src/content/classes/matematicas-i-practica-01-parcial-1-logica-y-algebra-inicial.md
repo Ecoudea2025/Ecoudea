@@ -15,11 +15,11 @@ Prepara el **Parcial 1** (Unidad 1 hasta Productos notables de la Unidad 2) reso
 
 ### Bloque 1: Lógica Matemática, Cuantificadores y Conjuntos
 
-> **Consejo de parcial:** Al negar un cuantificador anidado, cambia `$\forall$` por `$\exists$` (y viceversa) antes de negar el predicado interno.
+> **Consejo de parcial:** Al negar un cuantificador anidado, cambia $\forall$ por $\exists$ (y viceversa) antes de negar el predicado interno.
 
-1. **(Ejemplo resuelto — Implicación y contrarrecíproco):** Escriba el recíproco y el contrarrecíproco de *"Si `$f$` es diferenciable en `$a$`, entonces `$f$` es continua en `$a$`"* e indique cuál es equivalente al enunciado original.
-2. **(Ejercicio guiado — Inclusión-exclusión y Venn):** En una encuesta a `$120$` estudiantes de Economía UdeA, `$75$` estudian Estadística `$(E)$`, `$55$` estudian Macroeconomía `$(M)$` y `$25$` cursan ambas. Halle cuántos estudian al menos una y cuántos no cursan ninguna.
-   *Pista: Aplica `$n(E \cup M) = n(E) + n(M) - n(E \cap M)$` y resta del universo `$U = 120$`.*
+1. **(Ejemplo resuelto — Implicación y contrarrecíproco):** Escriba el recíproco y el contrarrecíproco de *"Si $f$ es diferenciable en $a$, entonces $f$ es continua en $a$"* e indique cuál es equivalente al enunciado original.
+2. **(Ejercicio guiado — Inclusión-exclusión y Venn):** En una encuesta a $120$ estudiantes de Economía UdeA, $75$ estudian Estadística $(E)$, $55$ estudian Macroeconomía $(M)$ y $25$ cursan ambas. Halle cuántos estudian al menos una y cuántos no cursan ninguna.
+   *Pista: Aplica $n(E \cup M) = n(E) + n(M) - n(E \cap M)$ y resta del universo $U = 120$.*
 
 <figure class="eco-figure">
   <img src="/assets/figures/matematicas-i/practica1-venn-light.svg" alt="Diagrama de Venn con n(U)=120, solo E=50, intersección E∩M=25, solo M=30 y exterior=15." class="fig-light w-full h-auto rounded-xl border border-border-subtle" loading="lazy" decoding="async" />
@@ -29,12 +29,12 @@ Prepara el **Parcial 1** (Unidad 1 hasta Productos notables de la Unidad 2) reso
 
 ### Bloque 2: Reales, Exponentes y Productos Notables
 
-> **Consejo de parcial:** Convierte toda raíz `$\sqrt[n]{x^m}$` a potencia fraccionaria `$x^{m/n}$` antes de simplificar cocientes.
+> **Consejo de parcial:** Convierte toda raíz $\sqrt[n]{x^m}$ a potencia fraccionaria $x^{m/n}$ antes de simplificar cocientes.
 
-3. **(Ejemplo resuelto — Exponentes negativos y radicales):** Simplifique `$x^2 \cdot \frac{1}{2}(x^2 + 4)^{-1/2}(2x) + 2x\sqrt{x^2 + 4}$` (Zill & Wright, 2011).
+3. **(Ejemplo resuelto — Exponentes negativos y radicales):** Simplifique $x^2 \cdot \frac{1}{2}(x^2 + 4)^{-1/2}(2x) + 2x\sqrt{x^2 + 4}$ (Zill & Wright, 2011).
 4. **(Problema independiente — Expansión y cubos):**
-   a) Desarrolle `$(1 - 2x)^3$` y determine el coeficiente de `$x^2$`.
-   b) Evalúe sin calculadora `$(-27)^{5/3}$` y complete el cuadrado en `$2x^2 + 6x + 5$`.
+   a) Desarrolle $(1 - 2x)^3$ y determine el coeficiente de $x^2$.
+   b) Evalúe sin calculadora $(-27)^{5/3}$ y complete el cuadrado en $2x^2 + 6x + 5$.
 5. **(Verdadero, Falso o Incierto — Justificación lógica y algebraica):** Indique si cada afirmación es verdadera o falsa y justifique brevemente:
    a) Para todo $a, b \in \mathbb{R}$, $\sqrt{a^2 + b^2} = a + b$.
    b) La negación de $\forall x \in \mathbb{R},\; \exists y \in \mathbb{R} : x + y = 0$ es $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R} : x + y \ne 0$.
@@ -45,24 +45,24 @@ Prepara el **Parcial 1** (Unidad 1 hasta Productos notables de la Unidad 2) reso
 Revisa el procedimiento completo de cada punto antes de pasar al siguiente bloque.
 
 ### Solución 1
-- **Recíproco:** *"Si `$f$` es continua en `$a$`, entonces `$f$` es diferenciable en `$a$`"* (Falso; contraejemplo `$f(x) = \lvert x \rvert$` en `$0$`).
-- **Contrarrecíproco:** *"Si `$f$` no es continua en `$a$`, entonces `$f$` no es diferenciable en `$a$`"* (**Lógicamente equivalente** al enunciado original).
+- **Recíproco:** *"Si $f$ es continua en $a$, entonces $f$ es diferenciable en $a$"* (Falso; contraejemplo $f(x) = \lvert x \rvert$ en $0$).
+- **Contrarrecíproco:** *"Si $f$ no es continua en $a$, entonces $f$ no es diferenciable en $a$"* (**Lógicamente equivalente** al enunciado original).
 
 ### Solución 2
-`$n(E \cup M) = 75 + 55 - 25 = 105$` estudiantes cursan al menos una materia; fuera de la unión quedan `$120 - 105 = 15$` estudiantes.
+$n(E \cup M) = 75 + 55 - 25 = 105$ estudiantes cursan al menos una materia; fuera de la unión quedan $120 - 105 = 15$ estudiantes.
 
-> **Errores frecuentes:** Sumar `$75 + 55 = 130$` olvidando descontar la intersección de `$25$` estudiantes contados dos veces.
+> **Errores frecuentes:** Sumar $75 + 55 = 130$ olvidando descontar la intersección de $25$ estudiantes contados dos veces.
 
 ### Solución 3
-Factorizando `$(x^2 + 4)^{-1/2}$`:
+Factorizando $(x^2 + 4)^{-1/2}$:
 
 $$
 \frac{x^3}{\sqrt{x^2 + 4}} + 2x\sqrt{x^2 + 4} = \frac{x^3 + 2x(x^2 + 4)}{\sqrt{x^2 + 4}} = \frac{3x^3 + 8x}{\sqrt{x^2 + 4}} \tag{M1-10.1}
 $$
 
 ### Solución 4
-a) `$(1 - 2x)^3 = 1 - 6x + 12x^2 - 8x^3$`, luego el coeficiente de `$x^2$` es `$12$`.
-b) `$(-27)^{5/3} = (\sqrt[3]{-27})^5 = (-3)^5 = -243$`. Completando el cuadrado: `$2\left(x^2 + 3x + \frac{9}{4}\right) + 5 - \frac{9}{2} = 2\left(x + \frac{3}{2}\right)^2 + \frac{1}{2}$`.
+a) $(1 - 2x)^3 = 1 - 6x + 12x^2 - 8x^3$, luego el coeficiente de $x^2$ es $12$.
+b) $(-27)^{5/3} = (\sqrt[3]{-27})^5 = (-3)^5 = -243$. Completando el cuadrado: $2\left(x^2 + 3x + \frac{9}{4}\right) + 5 - \frac{9}{2} = 2\left(x + \frac{3}{2}\right)^2 + \frac{1}{2}$.
 
 ### Solución 5
 a) **Falsa.** Contraejemplo: con $a = 3$ y $b = 4$, $\sqrt{3^2 + 4^2} = \sqrt{25} = 5 \ne 3 + 4 = 7$.

@@ -1,7 +1,7 @@
 ---
 title: "Clase 11: Corridas Bancarias, Torneos y Juegos Repetidos"
 course: "teoria-de-juegos"
-order: 13
+order: 14
 classType: "clase"
 description: "Juegos de dos etapas con información imperfecta (Diamond-Dybvig, aranceles, Lazear-Rosen) y Juegos Repetidos: estrategias gatillo y Teorema Folk."
 math: true

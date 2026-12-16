@@ -1,7 +1,7 @@
 ---
 title: "Clase 04: Restricciones No Lineales, Impuestos y Tarifas"
 course: "microeconomia-i"
-order: 4
+order: 5
 classType: "clase"
 description: "Impuestos específicos, ad valorem y de suma fija, racionamiento, subsidios en especie (cupones) y tarifas escalonadas por tramos."
 math: true

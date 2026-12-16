@@ -1,7 +1,7 @@
 ---
 title: "Presentación: Teoría de Juegos sin Morir en el Intento"
 course: "teoria-de-juegos"
-order: 0
+order: 1
 classType: "presentacion"
 description: "Guía de supervivencia para Teoría de Juegos 1503704: por qué la lógica estratégica manda, cómo traducir la notación y mapa del curso."
 math: true

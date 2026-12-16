@@ -1,7 +1,7 @@
 ---
 title: "Clase 01: La Mano Invisible, Supuestos e Instituciones"
 course: "microeconomia-ii"
-order: 1
+order: 2
 classType: "clase"
 description: "Motivación clásica de Adam Smith, supuestos formales del equilibrio general walrasiano y economía institucional de Coase y North."
 math: true
@@ -27,7 +27,7 @@ Para entender el salto metodológico de esta unidad, conviene contrastar dos for
 1. **Enfoque de equilibrio parcial:** Analiza únicamente el mercado de la gasolina manteniendo fijos los precios de los automóviles, del transporte público y de los alimentos (*ceteris paribus*). Es útil cuando el sector estudiado es pequeño respecto al resto de la economía y sus efectos indirectos son despreciables.
 2. **Enfoque de equilibrio general:** Modela todos los mercados de bienes y factores simultáneamente. Un alza en la gasolina encarece el transporte de alimentos, reduce la demanda de vehículos grandes, eleva la demanda de transporte público y modifica el ingreso real de los hogares, lo cual vuelve a repercutir sobre la demanda inicial de gasolina.
 
-Formalmente, en una economía con `$L$` bienes, el equilibrio general exige encontrar un vector de precios `$\mathbf{P}^* = (P_1^*, P_2^*, \dots, P_L^*)$` tal que la demanda agregada iguale a la oferta agregada en los `$L$` mercados al mismo tiempo.
+Formalmente, en una economía con $L$ bienes, el equilibrio general exige encontrar un vector de precios $\mathbf{P}^* = (P_1^*, P_2^*, \dots, P_L^*)$ tal que la demanda agregada iguale a la oferta agregada en los $L$ mercados al mismo tiempo.
 
 <eco-diagram diagram="biosfera"></eco-diagram>
 
@@ -37,7 +37,7 @@ Toda demostración de eficiencia de los mercados descansa sobre un conjunto estr
 
 | Supuesto clásico | Significado formal | Qué ocurre cuando se rompe | Unidad donde se estudia |
 | :--- | :--- | :--- | :--- |
-| Atomicidad y precio-aceptación | Ningún agente tiene peso para alterar `$P_j$` | Poder de mercado, monopolio y oligopolio | Teoría de Juegos / Micro I |
+| Atomicidad y precio-aceptación | Ningún agente tiene peso para alterar $P_j$ | Poder de mercado, monopolio y oligopolio | Teoría de Juegos / Micro I |
 | Información perfecta y simétrica | Todos conocen calidades, estados y acciones | Selección adversa y riesgo moral | Unidad 5 y Unidad 6 |
 | Ausencia de externalidades | La utilidad depende solo del consumo propio | Contaminación, congestión y sobreexplotación | Unidad 3 |
 | Bienes privados puros | Consumo rival y excluible | Problema del polizón y subprovisión | Unidad 4 |

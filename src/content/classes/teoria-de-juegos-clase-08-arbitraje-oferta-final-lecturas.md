@@ -1,7 +1,7 @@
 ---
 title: "Clase 08: Arbitraje de Oferta Final y Lecturas Clave"
 course: "teoria-de-juegos"
-order: 8
+order: 9
 classType: "clase"
 description: "Modelo de Farber (1980) de arbitraje de oferta final, análisis estratégico de Myerson (1999) y guerras comerciales en Harrison y Rutström (1991)."
 math: true

@@ -1,7 +1,7 @@
 ---
 title: "Matemáticas II (1504102) — Índice del Curso Ecoudea"
 course: "matematicas-ii"
-order: 0
+order: 1
 classType: "guia"
 description: "Mapa curricular completo de Matemáticas II para Economía UdeA: 13 clases magistrales y 4 prácticas de parcial alineadas al programa oficial 1504102 y Zill y Wright."
 bloom: "recordar, entender, aplicar, analizar"
@@ -23,19 +23,19 @@ Este curso cubre las cuatro unidades del programa oficial de **Matemáticas II**
 
 ### Unidad 2: La Integral Definida
 
-6. [Clase 05A: Teorema Fundamental del Cálculo y Sustitución u](/cursos/matematicas-ii/matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion) — TFC I y II, límites variables, TVM para integrales y sustitución `$u$` con cambio de límites.
-7. [Clase 05B: Área entre Curvas y Excedentes Económicos](/cursos/matematicas-ii/matematicas-ii-05b-clase-07-area-entre-curvas-y-excedentes) — Áreas en `$dx$` y `$dy$`, regiones con cruces y excedentes del consumidor y productor.
+6. [Clase 05A: Teorema Fundamental del Cálculo y Sustitución u](/cursos/matematicas-ii/matematicas-ii-05a-clase-06-teorema-fundamental-y-sustitucion) — TFC I y II, límites variables, TVM para integrales y sustitución $u$ con cambio de límites.
+7. [Clase 05B: Área entre Curvas y Excedentes Económicos](/cursos/matematicas-ii/matematicas-ii-05b-clase-07-area-entre-curvas-y-excedentes) — Áreas en $dx$ y $dy$, regiones con cruces y excedentes del consumidor y productor.
 
 ### Unidad 3: Funciones Trascendentes
 
-8. [Clase 06A: Integración de Logarítmicas y Exponenciales](/cursos/matematicas-ii/matematicas-ii-06a-clase-08-integracion-logaritmicas-y-exponenciales) — Integrales de `$\frac{1}{u}$`, `$e^u$`, `$b^u$`, división larga en racionales y valor presente continuo.
-9. [Clase 06B: Funciones Trigonométricas Inversas: Derivación e Integración](/cursos/matematicas-ii/matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion) — Restricción de dominios, deducción implícita de derivadas, integrales con parámetro `$a$` y completación de cuadrados.
+8. [Clase 06A: Integración de Logarítmicas y Exponenciales](/cursos/matematicas-ii/matematicas-ii-06a-clase-08-integracion-logaritmicas-y-exponenciales) — Integrales de $\frac{1}{u}$, $e^u$, $b^u$, división larga en racionales y valor presente continuo.
+9. [Clase 06B: Funciones Trigonométricas Inversas: Derivación e Integración](/cursos/matematicas-ii/matematicas-ii-06b-clase-09-trigonometricas-inversas-derivacion-integracion) — Restricción de dominios, deducción implícita de derivadas, integrales con parámetro $a$ y completación de cuadrados.
 10. [Clase 07: Ecuaciones Diferenciales y Modelos Exponenciales](/cursos/matematicas-ii/matematicas-ii-07-clase-07-ecuaciones-diferenciales-y-modelos-exponenciales) — EDO separables y lineales, factor integrante, campos de dirección, crecimiento malthusiano y logística de Verhulst.
 
 ### Unidad 4: Derivadas para Funciones de Varias Variables
 
-11. [Clase 08A: Funciones de Varias Variables, Curvas de Nivel y Límites](/cursos/matematicas-ii/matematicas-ii-08a-clase-11-varias-variables-curvas-nivel-y-limites) — Dominios en `$\mathbb{R}^2$`, mapas de contorno e isocuantas, límites por trayectorias y polares.
-12. [Clase 08B: Derivadas Parciales, Cadena, Implícita y Gradiente](/cursos/matematicas-ii/matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente) — Parciales, Teorema de Clairaut, regla de la cadena, `$\text{TMST}$`, gradiente y derivada direccional.
+11. [Clase 08A: Funciones de Varias Variables, Curvas de Nivel y Límites](/cursos/matematicas-ii/matematicas-ii-08a-clase-11-varias-variables-curvas-nivel-y-limites) — Dominios en $\mathbb{R}^2$, mapas de contorno e isocuantas, límites por trayectorias y polares.
+12. [Clase 08B: Derivadas Parciales, Cadena, Implícita y Gradiente](/cursos/matematicas-ii/matematicas-ii-08b-clase-12-derivadas-parciales-cadena-y-gradiente) — Parciales, Teorema de Clairaut, regla de la cadena, $\text{TMST}$, gradiente y derivada direccional.
 13. [Clase 09: Extremos Multivariables y Multiplicadores de Lagrange](/cursos/matematicas-ii/matematicas-ii-09-clase-09-extremos-multivariables-y-multiplicadores-de-lagrange) — Puntos críticos, determinante Hessiano, puntos silla, extremos absolutos y optimización restringida de Lagrange.
 
 ## Prácticas de Parcial (Evaluación UdeA)

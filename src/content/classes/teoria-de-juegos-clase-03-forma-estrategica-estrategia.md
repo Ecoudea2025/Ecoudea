@@ -1,7 +1,7 @@
 ---
 title: "Clase 03: De Árbol a Tabla: Qué Es Realmente una Estrategia"
 course: "teoria-de-juegos"
-order: 3
+order: 4
 classType: "clase"
 description: "Diferencia vital entre acción y estrategia, paso de forma extensiva a forma estratégica G(Gamma) y por qué las matrices explotan en tamaño."
 math: true

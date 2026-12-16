@@ -1,7 +1,7 @@
 ---
 title: "Práctica 01: Taller 1 Resuelto (Forma Estratégica y Nash)"
 course: "teoria-de-juegos"
-order: 9
+order: 10
 classType: "practica"
 description: "Solución clara y paso a paso de los 19 problemas del Primer Taller: árboles a matrices, EIEED, Nash puras y mixtas, comunes, suma cero y lecturas."
 math: true

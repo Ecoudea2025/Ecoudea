@@ -1,7 +1,7 @@
 ---
 title: "Práctica 03: Taller de Competencia Perfecta y Equilibrio Parcial"
 course: "microeconomia-i"
-order: 23
+order: 24
 classType: "practica"
 description: "Taller resuelto de Unidad 4: punto de cierre, subsidios con libre entrada, chorizos, chicharrón, Frijolandia con arancel, telaraña y V/F/I."
 math: true

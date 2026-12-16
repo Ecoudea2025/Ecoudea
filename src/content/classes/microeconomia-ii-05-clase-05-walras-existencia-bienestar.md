@@ -1,7 +1,7 @@
 ---
 title: "Clase 05: Equilibrio Walrasiano, Ley de Walras y Teoremas"
 course: "microeconomia-ii"
-order: 5
+order: 6
 classType: "clase"
 description: "Demandas brutas y netas, demostración algebraica de la Ley de Walras, teorema de punto fijo de Brouwer y los dos Teoremas del Bienestar."
 math: true
@@ -13,9 +13,9 @@ conceptos: ["Ley de Walras", "Demanda neta", "Teoremas del bienestar"]
 
 ## De la planificación sin precios al equilibrio competitivo
 
-> **Conexión previa:** En la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") un planificador encontraba la curva de contrato igualando `$RMS_A = RMS_B$`. En una economía de mercado no existe tal planificador: cada agente parte de una dotación inicial `$\boldsymbol{\omega}^i = (\omega_x^i, \omega_y^i)$`, observa precios `$(P_x, P_y)$` y maximiza su propia utilidad.
+> **Conexión previa:** En la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") un planificador encontraba la curva de contrato igualando $RMS_A = RMS_B$. En una economía de mercado no existe tal planificador: cada agente parte de una dotación inicial $\boldsymbol{\omega}^i = (\omega_x^i, \omega_y^i)$, observa precios $(P_x, P_y)$ y maximiza su propia utilidad.
 
-Cuando existen precios positivos `$P_x > 0$` y `$P_y > 0$`, la riqueza monetaria de cada consumidor `$i$` no es un número exógeno fijo, sino el valor de mercado de su dotación inicial:
+Cuando existen precios positivos $P_x > 0$ y $P_y > 0$, la riqueza monetaria de cada consumidor $i$ no es un número exógeno fijo, sino el valor de mercado de su dotación inicial:
 
 $$
 \begin{aligned}
@@ -23,7 +23,7 @@ M_i(\mathbf{P}) = P_x \omega_x^i + P_y \omega_y^i
 \end{aligned}
 $$
 
-Al maximizar su utilidad sujeto a `$P_x x_i + P_y y_i \le M_i(\mathbf{P})$`, cada consumidor genera sus **demandas brutas** `$X_j^i(\mathbf{P})$` (cantidad total que desea consumir del bien `$j$`, respectivamente) y sus **demandas netas** o excesos de demanda individuales:
+Al maximizar su utilidad sujeto a $P_x x_i + P_y y_i \le M_i(\mathbf{P})$, cada consumidor genera sus **demandas brutas** $X_j^i(\mathbf{P})$ (cantidad total que desea consumir del bien $j$, respectivamente) y sus **demandas netas** o excesos de demanda individuales:
 
 $$
 \begin{aligned}
@@ -31,7 +31,7 @@ Z_j^i(\mathbf{P}) = X_j^i(\mathbf{P}) - \omega_j^i
 \end{aligned}
 $$
 
-Si `$Z_j^i > 0$`, el agente es comprador neto del bien `$j$`; si `$Z_j^i < 0$`, es vendedor neto. Sumando sobre todos los agentes obtenemos el **exceso de demanda agregado** `$Z_j(\mathbf{P}) = \sum_i Z_j^i(\mathbf{P})$`. Un **equilibrio general walrasiano** es un vector de precios `$\mathbf{P}^*$` tal que `$Z_j(\mathbf{P}^*) = 0$` para todos los bienes `$j$` simultáneamente (Mas-Colell, Whinston y Green, 1995).
+Si $Z_j^i > 0$, el agente es comprador neto del bien $j$; si $Z_j^i < 0$, es vendedor neto. Sumando sobre todos los agentes obtenemos el **exceso de demanda agregado** $Z_j(\mathbf{P}) = \sum_i Z_j^i(\mathbf{P})$. Un **equilibrio general walrasiano** es un vector de precios $\mathbf{P}^*$ tal que $Z_j(\mathbf{P}^*) = 0$ para todos los bienes $j$ simultáneamente (Mas-Colell, Whinston y Green, 1995).
 
 ## Demostración algebraica de la Ley de Walras
 
@@ -45,7 +45,7 @@ P_x Z_x^i(\mathbf{P}) + P_y Z_y^i(\mathbf{P}) &= 0
 \end{aligned}
 $$
 
-Sumando esta identidad sobre todos los consumidores `$i \in \{A, B\}$`, obtenemos la **Ley de Walras**, que se cumple para **cualquier** vector de precios `$\mathbf{P}$`, esté o no la economía en equilibrio:
+Sumando esta identidad sobre todos los consumidores $i \in \{A, B\}$, obtenemos la **Ley de Walras**, que se cumple para **cualquier** vector de precios $\mathbf{P}$, esté o no la economía en equilibrio:
 
 $$
 \begin{aligned}
@@ -55,14 +55,14 @@ $$
 
 Esta identidad tiene dos consecuencias operativas fundamentales:
 
-1. **Normalización de precios:** Como las demandas dependen únicamente de los precios relativos `$P_x / P_y$` (son homogéneas de grado cero en `$\mathbf{P}$`, respectivamente), podemos fijar un bien como numerario, por ejemplo `$P_y = 1$`, y resolver solo para `$P_x$`.
-2. **Reducción de mercados independientes:** En una economía con `$L$` mercados, si `$L - 1$` mercados están en equilibrio (como `$Z_j(\mathbf{P}^*) = 0$` para `$j = 1, \dots, L-1$`, respectivamente) y `$P_L > 0$`, entonces por la Ley de Walras el mercado `$L$` también está automáticamente en equilibrio `$(Z_L(\mathbf{P}^*) = 0)$`.
+1. **Normalización de precios:** Como las demandas dependen únicamente de los precios relativos $P_x / P_y$ (son homogéneas de grado cero en $\mathbf{P}$, respectivamente), podemos fijar un bien como numerario, por ejemplo $P_y = 1$, y resolver solo para $P_x$.
+2. **Reducción de mercados independientes:** En una economía con $L$ mercados, si $L - 1$ mercados están en equilibrio (como $Z_j(\mathbf{P}^*) = 0$ para $j = 1, \dots, L-1$, respectivamente) y $P_L > 0$, entonces por la Ley de Walras el mercado $L$ también está automáticamente en equilibrio $(Z_L(\mathbf{P}^*) = 0)$.
 
-> **Error común:** Pensar que la Ley de Walras solo se cumple en equilibrio. No: es una identidad presupuestaria válida para todo `$\mathbf{P} \gg \mathbf{0}$`. Si en un mercado hay exceso de demanda positivo `$(Z_x > 0)$`, obligatoriamente en el otro hay exceso de oferta `$(Z_y < 0)$` de igual valor monetario.
+> **Error común:** Pensar que la Ley de Walras solo se cumple en equilibrio. No: es una identidad presupuestaria válida para todo $\mathbf{P} \gg \mathbf{0}$. Si en un mercado hay exceso de demanda positivo $(Z_x > 0)$, obligatoriamente en el otro hay exceso de oferta $(Z_y < 0)$ de igual valor monetario.
 
 ## Deducción completa para dos consumidores Cobb-Douglas
 
-Sean `$U_A = x_A^\alpha y_A^{1-\alpha}$` con dotación `$(\omega_x^A, \omega_y^A)$` y `$U_B = x_B^\beta y_B^{1-\beta}$` con dotación `$(\omega_x^B, \omega_y^B)$`. Fijamos `$P_y = 1$` y llamamos `$p = P_x / P_y$`. Sus demandas brutas óptimas son:
+Sean $U_A = x_A^\alpha y_A^{1-\alpha}$ con dotación $(\omega_x^A, \omega_y^A)$ y $U_B = x_B^\beta y_B^{1-\beta}$ con dotación $(\omega_x^B, \omega_y^B)$. Fijamos $P_y = 1$ y llamamos $p = P_x / P_y$. Sus demandas brutas óptimas son:
 
 $$
 \begin{aligned}
@@ -71,7 +71,7 @@ X_x^B &= \frac{\beta (p \omega_x^B + \omega_y^B)}{p}, & X_y^B &= (1-\beta)(p \om
 \end{aligned}
 $$
 
-Igualamos a cero el exceso de demanda del bien `$X$` `$(Z_x(p) = X_x^A + X_x^B - \omega_x^A - \omega_x^B = 0)$`:
+Igualamos a cero el exceso de demanda del bien $X$ $(Z_x(p) = X_x^A + X_x^B - \omega_x^A - \omega_x^B = 0)$:
 
 $$
 \begin{aligned}
@@ -82,9 +82,9 @@ p^* = \left(\frac{P_x}{P_y}\right)^* &= \frac{\alpha \omega_y^A + \beta \omega_y
 \end{aligned}
 $$
 
-Para verificar la Ley de Walras con un ejemplo numérico, toma `$\alpha = 0.5$`, `$\beta = 0.5$`, `$\boldsymbol{\omega}^A = (8, 2)$` y `$\boldsymbol{\omega}^B = (2, 8)$`. Entonces `$p^* = (0.5\cdot 2 + 0.5\cdot 8)/(0.5\cdot 8 + 0.5\cdot 2) = 5/5 = 1$`. Evalúa fuera de equilibrio en `$p = 2$`: `$M_A = 18, M_B = 12$`, por lo que `$X_x^A = 4.5$`, `$X_x^B = 3$`, dando `$Z_x(2) = 7.5 - 10 = -2.5$`. En el bien `$Y$`, `$X_y^A = 9$`, `$X_y^B = 6$`, dando `$Z_y(2) = 15 - 10 = +5$`. Comprobamos: `$p Z_x(2) + 1\cdot Z_y(2) = 2(-2.5) + 1(5) = 0$`.
+Para verificar la Ley de Walras con un ejemplo numérico, toma $\alpha = 0.5$, $\beta = 0.5$, $\boldsymbol{\omega}^A = (8, 2)$ y $\boldsymbol{\omega}^B = (2, 8)$. Entonces $p^* = (0.5\cdot 2 + 0.5\cdot 8)/(0.5\cdot 8 + 0.5\cdot 2) = 5/5 = 1$. Evalúa fuera de equilibrio en $p = 2$: $M_A = 18, M_B = 12$, por lo que $X_x^A = 4.5$, $X_x^B = 3$, dando $Z_x(2) = 7.5 - 10 = -2.5$. En el bien $Y$, $X_y^A = 9$, $X_y^B = 6$, dando $Z_y(2) = 15 - 10 = +5$. Comprobamos: $p Z_x(2) + 1\cdot Z_y(2) = 2(-2.5) + 1(5) = 0$.
 
-> **Espacio para gráfica 1:** Explora el exceso de demanda neto `$Z_x(P_x/P_y)$` y su cruce por cero en el simulador de la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") o desde el Laboratorio de Ecoudea.
+> **Espacio para gráfica 1:** Explora el exceso de demanda neto $Z_x(P_x/P_y)$ y su cruce por cero en el simulador de la [Clase 04](/cursos/microeconomia-ii/microeconomia-ii-04-clase-04-edgeworth-pareto "Recorderis: Clase 04: Caja de Edgeworth, Pareto y Curva de Contrato") o desde el Laboratorio de Ecoudea.
 
 <eco-lab model="micro2-edgeworth-walras" layout="3"></eco-lab>
 
@@ -96,7 +96,7 @@ Para verificar la Ley de Walras con un ejemplo numérico, toma `$\alpha = 0.5$`,
 
 ## Existencia (Brouwer) y los Teoremas del Bienestar
 
-¿Siempre existe un vector `$\mathbf{P}^*$` que vacíe todos los mercados? Arrow y Debreu demostraron en 1954 que si las preferencias son continuas, convexas y localmente no saciables, y las dotaciones son positivas, la función de ajuste de precios sobre el **símplex unitario** `$S = \{\mathbf{P} \in \mathbb{R}_+^L : \sum P_j = 1\}$` es continua de un conjunto compacto y convexo en sí mismo (Arrow y Debreu, 1954). Por el **Teorema de Punto Fijo de Brouwer**, existe al menos un punto fijo `$\mathbf{P}^*$` donde `$\mathbf{Z}(\mathbf{P}^*) = \mathbf{0}$`. La unicidad requiere condiciones adicionales como la **sustituibilidad bruta** (como `$\partial Z_j / \partial P_k > 0$` para `$j \neq k$`, respectivamente).
+¿Siempre existe un vector $\mathbf{P}^*$ que vacíe todos los mercados? Arrow y Debreu demostraron en 1954 que si las preferencias son continuas, convexas y localmente no saciables, y las dotaciones son positivas, la función de ajuste de precios sobre el **símplex unitario** $S = \{\mathbf{P} \in \mathbb{R}_+^L : \sum P_j = 1\}$ es continua de un conjunto compacto y convexo en sí mismo (Arrow y Debreu, 1954). Por el **Teorema de Punto Fijo de Brouwer**, existe al menos un punto fijo $\mathbf{P}^*$ donde $\mathbf{Z}(\mathbf{P}^*) = \mathbf{0}$. La unicidad requiere condiciones adicionales como la **sustituibilidad bruta** (como $\partial Z_j / \partial P_k > 0$ para $j \neq k$, respectivamente).
 
 Esta conexión entre precios y eficiencia culmina en dos pilares de la teoría económica:
 

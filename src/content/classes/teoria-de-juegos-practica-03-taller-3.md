@@ -1,7 +1,7 @@
 ---
 title: "Práctica 03: Taller 3 Resuelto (Subjuegos, Stackelberg y Rubinstein)"
 course: "teoria-de-juegos"
-order: 14
+order: 15
 classType: "practica"
 description: "Solución completa de los 11 problemas del Tercer Taller: entrada al mercado, I+D Norte/Sur, Figuras 1 a 6 (EN y ENPS), sindicato, Stackelberg y Rubinstein."
 math: true

@@ -1,7 +1,7 @@
 ---
 title: "Práctica 05: Crecimiento Económico y Solow (Estilo Wilman)"
 course: "macroeconomia-i"
-order: 27
+order: 31
 classType: "practica"
 unit: "Práctica y Ejercicios"
 description: "Ejercicios analíticos y numéricos estilo Wilman Gómez sobre hechos del crecimiento, ecuación de Solow-Swan, estática comparativa y Regla de Oro."

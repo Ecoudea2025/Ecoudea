@@ -1,7 +1,7 @@
 ---
 title: "Clase 03: Restricción Presupuestaria y Estática Comparativa"
 course: "microeconomia-i"
-order: 3
+order: 4
 classType: "clase"
 description: "Conjunto de consumo, recta presupuestaria, bien compuesto, numerario, ausencia de ilusión monetaria y estática de precios y renta."
 math: true
