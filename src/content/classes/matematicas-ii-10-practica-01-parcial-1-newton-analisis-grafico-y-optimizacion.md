@@ -47,7 +47,7 @@ Bosqueje una curva continua $f(x)$ en $\mathbb{R}$ que satisfaga: $f(0) = 2$, $f
 
 ### Problema 3: Incidencia de Impuesto Específico en Monopolio
 
-Un monopolista enfrenta demanda $p = 100 - 2q$ y costo $C(q) = 20q + 150$. El gobierno impone un impuesto de \$$t$ por unidad producida. Determine la cantidad óptima $q^*(t)$, el precio $p^*(t)$ y qué porcentaje del impuesto se traslada al consumidor.
+Un monopolista enfrenta demanda $p = 100 - 2q$ y costo $C(q) = 20q + 150$. El gobierno impone un impuesto de $t$ dólares por unidad producida. Determine la cantidad óptima $q^*(t)$, el precio $p^*(t)$ y qué porcentaje del impuesto se traslada al consumidor.
 
 ### Problema 4: Análisis Completo de Función Racional con Asíntota Oblicua
 

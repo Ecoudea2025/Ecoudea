@@ -26,9 +26,11 @@ Las funciones exponenciales y logarítmicas gobiernan el interés compuesto, la 
 ### Paso 1: La Función Exponencial y el Número $e$
 
 :::definicion Función exponencial
+
 Para toda base $b > 0$ con $b \ne 1$, la función **exponencial** $f(x) = b^x$ tiene dominio $(-\infty, \infty)$, rango $(0, \infty)$, intercepto en $(0, 1)$ y asíntota horizontal en $y = 0$:
 - Si $b > 1$, la función es estrictamente **creciente** (crecimiento exponencial).
 - Si $0 < b < 1$, la función es estrictamente **decreciente** (decaimiento exponencial).
+
 :::
 
 Cuando el interés se capitaliza $n$ veces al año, un capital $P$ a tasa nominal $r$ crece a $A(t) = P\left(1 + \frac{r}{n}\right)^{nt}$. Al hacer $n \to \infty$ (capitalización instantánea), aparece de forma natural la constante $e \approx 2.71828$:

@@ -48,7 +48,8 @@ $$
 c^*(k^*) = A (k^*)^{\alpha} - (n + \delta) k^* \tag{26.3}
 $$
 
-:::definicion Nivel de capital de Regla de Oro ($k_{OR}$)
+:::definicion Nivel de capital de Regla de Oro
+
 El **capital por trabajador de la Regla de Oro** ($k_{OR}$) es el nivel de estado estacionario que maximiza el consumo per cápita de largo plazo $c^*(k^*)$:
 
 $$
@@ -60,6 +61,7 @@ La condición necesaria de primer orden establece que el producto marginal del c
 $$
 f'(k_{OR}) = \alpha A k_{OR}^{\alpha - 1} = n + \delta \tag{26.5}
 $$
+
 :::
 
 ---

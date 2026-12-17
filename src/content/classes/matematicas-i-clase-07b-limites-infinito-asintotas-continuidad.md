@@ -26,10 +26,12 @@ En economía, los límites al infinito revelan el comportamiento de **estado est
 ### Paso 1: Teorema del Emparedado (Compresión)
 
 :::definicion Teorema de Compresión o del Emparedado
+
 Si $g(x) \le f(x) \le h(x)$ para todo $x$ en un intervalo abierto que contiene a $a$ (salvo posiblemente en $a$), y además $\lim_{x \to a} g(x) = \lim_{x \to a} h(x) = L$, entonces:
 $$
 \lim_{x \to a} f(x) = L \tag{M1-7B.1}
 $$
+
 :::
 
 Este resultado es indispensable cuando $f(x)$ oscila infinitamente cerca de $a$, de modo que la sustitución directa o la factorización no funcionan.
@@ -76,10 +78,12 @@ Recordando que $\sqrt{x^2} = |x|$, dividimos numerador y denominador por $|x|$:
 ### Paso 3: Continuidad y Clasificación de Discontinuidades
 
 :::definicion Continuidad en un punto
+
 Una función $f$ es **continua en $x = a$** si cumple simultáneamente tres condiciones:
 1. $f(a)$ está definido.
 2. $\lim_{x \to a} f(x)$ existe.
 3. $\lim_{x \to a} f(x) = f(a)$.
+
 :::
 
 Cuando falla al menos una condición, $f$ es discontinua en $a$:

@@ -83,11 +83,13 @@ Resuelva $\dfrac{x}{x - 2} \le 3$.
 ### Paso 3: Valor Absoluto, Propiedades y Desigualdad Triangular
 
 :::definicion Valor absoluto
+
 Para todo $x \in \mathbb{R}$, el valor absoluto se define por partes como:
 $$
 |x| = \begin{cases} x & \text{si } x \ge 0 \\ -x & \text{si } x < 0 \end{cases} \tag{M1-5A.1}
 $$
 Geométricamente, $|x - c|$ representa la **distancia** entre $x$ y el centro $c$ sobre la recta real.
+
 :::
 
 Para todo $a > 0$, las desigualdades con valor absoluto se traducen directamente en intervalos centrados:

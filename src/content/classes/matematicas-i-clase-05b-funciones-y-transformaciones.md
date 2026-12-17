@@ -27,9 +27,11 @@ Toda relación económica —como la demanda $q(p)$, el costo total $C(q)$ o la 
 ### Paso 1: Función Real, Dominio Natural y Prueba de la Recta Vertical
 
 :::definicion Función real y dominio natural
+
 Una **función** $f: X \to Y$ asigna a cada elemento $x \in X$ un **único** valor $y = f(x) \in Y$. Cuando se da una fórmula algebraica sin especificar $X$, su **dominio natural** es el mayor subconjunto de $\mathbb{R}$ donde todas las operaciones están bien definidas:
 1. Los denominadores deben ser distintos de cero.
 2. Los radicandos de raíces de índice par ($\sqrt{\cdot}, \sqrt[4]{\cdot}$) deben ser $\ge 0$.
+
 :::
 
 Gráficamente, una curva en el plano cartesiano representa a una función $y = f(x)$ si y solo si supera la **prueba de la recta vertical**: ninguna recta vertical $x = k$ puede cortar la gráfica en más de un punto.
@@ -98,7 +100,9 @@ Partimos de la función básica $f(x) = \sqrt{x}$ cuyo vértice está en $(0, 0)
 Dadas dos funciones $f$ y $g$, el dominio de la suma $f + g$, la resta $f - g$ y el producto $fg$ es la intersección $\text{Dom}(f) \cap \text{Dom}(g)$. En el cociente $f/g$ se excluyen además los puntos donde $g(x) = 0$, lo cual puede generar **asíntotas verticales** o **discontinuidades removibles (huecos)** si el factor se cancela con el numerador.
 
 :::definicion Composición de funciones
+
 La **composición** $f \circ g$ se define mediante $(f \circ g)(x) = f(g(x))$. Su dominio consta de todos los $x \in \text{Dom}(g)$ tales que $g(x) \in \text{Dom}(f)$. En general, la composición **no es conmutativa**: $f \circ g \ne g \circ f$.
+
 :::
 
 #### Ejemplo resuelto 3: Dominio de una composición y función racional con hueco

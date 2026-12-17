@@ -97,9 +97,9 @@ Sean $u_1 = \sqrt{w_1}$ y $u_2 = \sqrt{w_2}$, de modo que $w_1 = u_1^2$ y $w_2 =
   0.2 u_1 + 0.8 u_2 - 2 = 0.6 u_1 + 0.4 u_2 - 0 \implies 0.4(u_2 - u_1) = 2 \implies u_2 - u_1 = 5
   $$
   Sustituyendo $u_2 = u_1 + 5$ en la primera ecuación:
-$$
-0.2 u_1 + 0.8(u_1 + 5) = 6 \implies u_1 + 4 = 6 \implies u_1^* = 2, \qquad u_2^* = 7
-$$
+  $$
+  0.2 u_1 + 0.8(u_1 + 5) = 6 \implies u_1 + 4 = 6 \implies u_1^* = 2, \qquad u_2^* = 7
+  $$
   Elevando al cuadrado para recuperar los salarios: **$w_1^* = 4$** (si fracasa) y **$w_2^* = 49$** (si tiene éxito). El costo salarial esperado sube a $0.2(4) + 0.8(49) = 0.8 + 39.2 = 40$, generando un **costo de agencia** de $40 - 36 = 4$ unidades monetarias respecto al *first best*.
 
 > **Siguiente paso:** Has completado todas las unidades y talleres de Microeconomía II. Repasa los simuladores interactivos de las Clases 07, 13 y 15 y utiliza las cinco prácticas como autoevaluación antes de tus parciales.

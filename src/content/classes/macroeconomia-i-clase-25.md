@@ -47,6 +47,7 @@ I_t = S_t \tag{25.3}
 $$
 
 :::definicion Supuestos conductuales del modelo de Solow-Swan básico
+
 En la versión canónica de Solow (1956) y Swan (1956):
 
 1. **Tasa de ahorro exógena y constante:** Los hogares ahorran una fracción fija $s \in (0, 1)$ de su ingreso total y consumen el resto:
@@ -56,6 +57,7 @@ En la versión canónica de Solow (1956) y Swan (1956):
 
 2. **Depreciación proporcional:** El capital físico se deprecia a una tasa constante $\delta \in (0, 1)$ por período, de modo que el desgaste agregado es $D_t = \delta K_t$.
 3. **Población y tecnología exógenas:** La fuerza laboral crece a tasa constante $n \ge 0$ ($\dot{L}_t / L_t = n$) y la tecnología permanece constante ($A_t = A > 0$).
+
 :::
 
 La inversión neta (el cambio en el stock de capital agregado) es la diferencia entre la inversión bruta y la depreciación:

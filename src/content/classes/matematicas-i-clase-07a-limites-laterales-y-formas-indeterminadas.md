@@ -28,10 +28,12 @@ El límite responde a una pregunta clave: ¿a qué altura $L$ se aproxima $f(x)$
 ### Paso 1: Enfoque Intuitivo, Límites Laterales y Existencia
 
 :::definicion Límite bilateral y límites laterales
+
 Decimos que $\lim_{x \to a} f(x) = L$ si los valores de $f(x)$ se acercan arbitrariamente a $L$ cuando $x$ se aproxima a $a$ por ambos lados, con $x \ne a$. El límite bilateral existe si y solo si ambos **límites laterales** existen y coinciden:
 $$
 \lim_{x \to a} f(x) = L \iff \lim_{x \to a^-} f(x) = L \quad \text{y} \quad \lim_{x \to a^+} f(x) = L \tag{M1-7A.1}
 $$
+
 :::
 
 > **Error común:** Creer que la existencia de $\lim_{x \to a} f(x)$ depende del valor $f(a)$. En realidad, lo que ocurre exactamente en $x = a$ es irrelevante para el límite: $f(a)$ puede no estar definido (un hueco) o tomar un valor distinto de $L$ (un punto saltado), y aun así el límite existe si ambos laterales convergen al mismo $L$.
@@ -99,10 +101,12 @@ $$
 ### Paso 4: Definición Formal $\varepsilon$-$\delta$
 
 :::definicion Definición formal de límite
+
 Decimos que $\lim_{x \to a} f(x) = L$ si para todo $\varepsilon > 0$ existe $\delta > 0$ tal que:
 $$
 0 < |x - a| < \delta \implies |f(x) - L| < \varepsilon \tag{M1-7A.4}
 $$
+
 :::
 
 Geométricamente, para cualquier banda horizontal de tolerancia $(L - \varepsilon, L + \varepsilon)$, siempre es posible elegir un entorno perforado $(a - \delta, a + \delta)$ cuya gráfica quede íntegramente contenida dentro de la banda.

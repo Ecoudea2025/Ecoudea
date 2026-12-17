@@ -70,6 +70,7 @@ donde cada símbolo pertenece a su respectivo dominio económico:
 - $A_t > 0$ mide el nivel de tecnología o <Def title="Productividad Total de los Factores (PTF)" text="Componente de la producción que no se explica por el volumen de capital ni de trabajo, sino por la eficiencia organizacional, institucional y tecnológica.">productividad total de los factores (PTF)</Def>.
 
 :::definicion Propiedades de la función de producción neoclásica
+
 Una función de producción $F: \R_{++}^3 \to \R_{++}$, dos veces continuamente diferenciable en $(K_t, L_t)$, es **neoclásica** si satisface simultáneamente tres propiedades:
 
 1. **Rendimientos constantes a escala (homogeneidad de grado 1 en $K_t$ y $L_t$):** Para todo escalar $\lambda > 0$,
@@ -89,6 +90,7 @@ Una función de producción $F: \R_{++}^3 \to \R_{++}$, dos veces continuamente 
    $$
    \lim_{L_t \to 0} \frac{\partial F}{\partial L_t} = \infty, \qquad \lim_{L_t \to \infty} \frac{\partial F}{\partial L_t} = 0 \tag{24.5}
    $$
+
 :::
 
 ### Forma funcional Cobb-Douglas y su versión intensiva (per cápita)

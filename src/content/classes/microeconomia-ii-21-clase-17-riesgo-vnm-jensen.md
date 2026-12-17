@@ -23,7 +23,7 @@ E[W] = \sum_{s=1}^S p_s W_s
 \end{aligned}
 $$
 
-¿Basta el valor esperado para ordenar loterías? En 1713, Nicolás Bernoulli planteó la **Paradoja de San Petersburgo**: se lanza una moneda justa hasta que salga cara en el lanzamiento $k$, pagando \$$2^k$. El valor esperado del juego es infinito:
+¿Basta el valor esperado para ordenar loterías? En 1713, Nicolás Bernoulli planteó la **Paradoja de San Petersburgo**: se lanza una moneda justa hasta que salga cara en el lanzamiento $k$, pagando $2^k$ pesos. El valor esperado del juego es infinito:
 
 $$
 \begin{aligned}

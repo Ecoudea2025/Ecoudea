@@ -26,11 +26,13 @@ En economía y series de tiempo, las ondas sinusoidales modelan fluctuaciones es
 ### Paso 1: Círculo Unitario y las Seis Funciones Trigonométricas
 
 :::definicion Funciones circulares
+
 Para todo número real $t$ que recorre un arco de longitud $t$ sobre el círculo unitario $x^2 + y^2 = 1$ desde $(1, 0)$, el punto terminal tiene coordenadas $P(t) = (\cos t, \sin t)$. A partir de allí se definen:
 $$
 \tan t = \frac{\sin t}{\cos t}, \quad \cot t = \frac{\cos t}{\sin t}, \quad \sec t = \frac{1}{\cos t}, \quad \csc t = \frac{1}{\sin t} \tag{M1-6B.1}
 $$
 en todos los puntos donde los denominadores no se anulen.
+
 :::
 
 Al sustituir $x = \cos t$ y $y = \sin t$ en $x^2 + y^2 = 1$ obtenemos la identidad pitagórica fundamental y sus derivadas al dividir por $\cos^2 t$ o usar ángulos dobles:

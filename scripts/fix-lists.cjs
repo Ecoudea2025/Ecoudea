@@ -17,6 +17,8 @@ const files = fs.readdirSync(classesDir).filter((f) => f.endsWith('.md'));
 const HTML_CLOSER = /^\s*<\/(ol|ul|li|div|table|p|blockquote)>\s*$/;
 const NUMBERED_ITEM = /^\s*\d+\.\s/;
 const DISPLAY_CLOSE = /^\s*\$\$\s*$/;
+const BLOCK_OPEN = /^:::[a-z]+(?:\s|$)/;
+const BLOCK_CLOSE = /^:::\s*$/;
 
 let changed = 0;
 let inserted = 0;
@@ -31,17 +33,29 @@ for (const file of files) {
   const lines = body.split('\n');
   const out = [];
   let added = 0;
+  let inFence = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    if (/^\s*```/.test(line)) inFence = !inFence;
     const prev = out.length ? out[out.length - 1] : '';
-    if (
-      NUMBERED_ITEM.test(line) &&
-      prev !== '' &&
-      (HTML_CLOSER.test(prev) || DISPLAY_CLOSE.test(prev))
-    ) {
-      out.push('');
-      added++;
+    if (!inFence) {
+      if (
+        NUMBERED_ITEM.test(line) &&
+        prev !== '' &&
+        (HTML_CLOSER.test(prev) || DISPLAY_CLOSE.test(prev))
+      ) {
+        out.push('');
+        added++;
+      }
+      if (BLOCK_OPEN.test(prev.trim()) && line.trim() !== '') {
+        out.push('');
+        added++;
+      }
+      if (BLOCK_CLOSE.test(line.trim()) && prev.trim() !== '') {
+        out.push('');
+        added++;
+      }
     }
     out.push(line);
   }

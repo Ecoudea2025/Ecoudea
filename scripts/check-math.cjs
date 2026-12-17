@@ -41,6 +41,11 @@ for (const f of files(DIST)) {
     bad++;
     console.error(`[math] ${path.relative(DIST, f)}: ${brokenCode.length} span(s) <code> con Markdown/math roto (revisa backticks).`);
   }
+  const brokenBlocks = noPre.match(/(?:<p>\s*:::|:::\s*<\/(?:p|li)>)/g);
+  if (brokenBlocks) {
+    bad++;
+    console.error(`[math] ${path.relative(DIST, f)}: ${brokenBlocks.length} marca(s) ::: sin convertir en bloque didáctico.`);
+  }
 }
 if (bad > 0) {
   console.error(`[math] ${bad} fórmula(s) rota(s). Revisa el TeX indicado arriba.`);
